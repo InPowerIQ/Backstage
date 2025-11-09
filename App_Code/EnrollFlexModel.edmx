@@ -1,0 +1,1116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="EnrollFlexModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="EnrollFlexModelStoreContainer">
+          <EntitySet Name="ACA_REPORT_STATUS" EntityType="EnrollFlexModel.Store.ACA_REPORT_STATUS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="COBRA_EVENT_DATE_TYPES" EntityType="EnrollFlexModel.Store.COBRA_EVENT_DATE_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="COBRA_EVENT_DATES" EntityType="EnrollFlexModel.Store.COBRA_EVENT_DATES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="COBRA_LETTER_TYPES" EntityType="EnrollFlexModel.Store.COBRA_LETTER_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="COBRA_OUTBOUND_LETTERS" EntityType="EnrollFlexModel.Store.COBRA_OUTBOUND_LETTERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="EMP_ACA_REPORT_STATUS" EntityType="EnrollFlexModel.Store.EMP_ACA_REPORT_STATUS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ENROLL_TERM_EVENTS" EntityType="EnrollFlexModel.Store.ENROLL_TERM_EVENTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FLEX_BENEFIT_TYPES" EntityType="EnrollFlexModel.Store.FLEX_BENEFIT_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PART_CONTRIBUTION_AMOUNTS" EntityType="EnrollFlexModel.Store.PART_CONTRIBUTION_AMOUNTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTICIPANT_CONTRIBUTIONS" EntityType="EnrollFlexModel.Store.PARTICIPANT_CONTRIBUTIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="REPORTING_LOCATIONS" EntityType="EnrollFlexModel.Store.REPORTING_LOCATIONS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="CBR_OUT_CBR_LET_FK" Association="EnrollFlexModel.Store.CBR_OUT_CBR_LET_FK">
+            <End Role="COBRA_LETTER_TYPES" EntitySet="COBRA_LETTER_TYPES" />
+            <End Role="COBRA_OUTBOUND_LETTERS" EntitySet="COBRA_OUTBOUND_LETTERS" />
+          </AssociationSet>
+          <AssociationSet Name="CBR_OUT_ENR_TRM_FK" Association="EnrollFlexModel.Store.CBR_OUT_ENR_TRM_FK">
+            <End Role="ENROLL_TERM_EVENTS" EntitySet="ENROLL_TERM_EVENTS" />
+            <End Role="COBRA_OUTBOUND_LETTERS" EntitySet="COBRA_OUTBOUND_LETTERS" />
+          </AssociationSet>
+          <AssociationSet Name="CED_CEDT_FK" Association="EnrollFlexModel.Store.CED_CEDT_FK">
+            <End Role="COBRA_EVENT_DATE_TYPES" EntitySet="COBRA_EVENT_DATE_TYPES" />
+            <End Role="COBRA_EVENT_DATES" EntitySet="COBRA_EVENT_DATES" />
+          </AssociationSet>
+          <AssociationSet Name="EARS_ARS_FK" Association="EnrollFlexModel.Store.EARS_ARS_FK">
+            <End Role="ACA_REPORT_STATUS" EntitySet="ACA_REPORT_STATUS" />
+            <End Role="EMP_ACA_REPORT_STATUS" EntitySet="EMP_ACA_REPORT_STATUS" />
+          </AssociationSet>
+          <AssociationSet Name="EARS_REP_LOC_FK" Association="EnrollFlexModel.Store.EARS_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="EMP_ACA_REPORT_STATUS" EntitySet="EMP_ACA_REPORT_STATUS" />
+          </AssociationSet>
+          <AssociationSet Name="ENR_TRM_CBR_LET_FK" Association="EnrollFlexModel.Store.ENR_TRM_CBR_LET_FK">
+            <End Role="COBRA_LETTER_TYPES" EntitySet="COBRA_LETTER_TYPES" />
+            <End Role="ENROLL_TERM_EVENTS" EntitySet="ENROLL_TERM_EVENTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRT_AMT_FLX_BEN_FK" Association="EnrollFlexModel.Store.PRT_AMT_FLX_BEN_FK">
+            <End Role="FLEX_BENEFIT_TYPES" EntitySet="FLEX_BENEFIT_TYPES" />
+            <End Role="PART_CONTRIBUTION_AMOUNTS" EntitySet="PART_CONTRIBUTION_AMOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRT_CON_FLX_BEN_FK" Association="EnrollFlexModel.Store.PRT_CON_FLX_BEN_FK">
+            <End Role="FLEX_BENEFIT_TYPES" EntitySet="FLEX_BENEFIT_TYPES" />
+            <End Role="PARTICIPANT_CONTRIBUTIONS" EntitySet="PARTICIPANT_CONTRIBUTIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_COBRA_FK" Association="EnrollFlexModel.Store.REP_LOC_REP_LOC_COBRA_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_FK" Association="EnrollFlexModel.Store.REP_LOC_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACA_REPORT_STATUS">
+          <Key>
+            <PropertyRef Name="ACA_REP_STA_ID" />
+          </Key>
+          <Property Name="ACA_REP_STA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="STATUS_CODE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EXCLUDE_REPORT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="COBRA_EVENT_DATE_TYPES">
+          <Key>
+            <PropertyRef Name="CBR_EVT_DT_TYP_ID" />
+          </Key>
+          <Property Name="CBR_EVT_DT_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CBR_EVT_DT_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="SYSTEM_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="COBRA_EVENT_DATES">
+          <Key>
+            <PropertyRef Name="CBR_EVT_DT_ID" />
+          </Key>
+          <Property Name="CBR_EVT_DT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EVENT_DATE" Type="date" Nullable="false" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CBR_EVT_DT_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="COBRA_LETTER_TYPES">
+          <Key>
+            <PropertyRef Name="CBR_LET_ID" />
+          </Key>
+          <Property Name="CBR_LET_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CBR_LET_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" />
+          <Property Name="OFFER_PLANS" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="RDF_NAME" Type="varchar2" Nullable="false" MaxLength="80" />
+          <Property Name="CONTACT_DETAILS" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="SIGNATURE" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="TITLE" Type="varchar2" MaxLength="255" />
+          <Property Name="CHECK_PAYABLE_TO" Type="varchar2" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SIGNATURE_FILE_NAME" Type="varchar2" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="COBRA_OUTBOUND_LETTERS">
+          <Key>
+            <PropertyRef Name="CBR_OUT_ID" />
+          </Key>
+          <Property Name="CBR_OUT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="RECIPIENT_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="SCHEDULED_DATE" Type="date" Nullable="false" />
+          <Property Name="PRINTED_DATE" Type="date" />
+          <Property Name="PRINT_STATUS" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ADDRESS_1" Type="varchar2" MaxLength="60" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" MaxLength="30" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="EVENT_DATE" Type="date" Nullable="false" />
+          <Property Name="CBR_LET_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_PRT_ID" Type="number" Precision="10" />
+          <Property Name="GRP_INS_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ENR_TRM_EVT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CBR_EVT_DT_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="EMP_ACA_REPORT_STATUS">
+          <Key>
+            <PropertyRef Name="EMP_ACA_REP_STA_ID" />
+          </Key>
+          <Property Name="EMP_ACA_REP_STA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="ACA_REP_STA_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="ENROLL_TERM_EVENTS">
+          <Key>
+            <PropertyRef Name="ENR_TRM_EVT_ID" />
+          </Key>
+          <Property Name="ENR_TRM_EVT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EVENT_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" />
+          <Property Name="MAIL_EMPLOYEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MAIL_SPOUSE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MAIL_DEPENDANT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="OFFER_MONTHS" Type="number" Nullable="false" Precision="2" />
+          <Property Name="COBRA_ELECTION_DUE_DAYS" Type="number" Nullable="false" Precision="3" />
+          <Property Name="SHOW_USER_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CBR_LET_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SHOW_USER_CBR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_USER_EMP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_USER_PLN_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_USER_PLN_CBR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_USER_DEP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="REQUIRED_LETTER_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_USER_DEP_CBR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MANDATE_TERM_DATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="FLEX_BENEFIT_TYPES">
+          <Key>
+            <PropertyRef Name="FLX_BEN_ID" />
+          </Key>
+          <Property Name="FLX_BEN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="FLX_BEN_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="MBI_PLAN_TYPE" Type="varchar2" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="PART_CONTRIBUTION_AMOUNTS">
+          <Key>
+            <PropertyRef Name="PRT_CON_AMT_ID" />
+          </Key>
+          <Property Name="PRT_CON_AMT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="REMARKS" Type="varchar2" MaxLength="30" />
+          <Property Name="FLX_BEN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_PRT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTICIPANT_CONTRIBUTIONS">
+          <Key>
+            <PropertyRef Name="PRT_CON_ID" />
+          </Key>
+          <Property Name="PRT_CON_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CONTRIBUTION_DATE" Type="date" Nullable="false" />
+          <Property Name="AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="AUTO_GENERATED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FLX_BEN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_PRT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_PAY_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="REP_LOC_ID" />
+          </Key>
+          <Property Name="REP_LOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REP_LOC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PARENT_REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="BIL_RATE_BREAK" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BIL_CENSUS_BREAK" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COBRA_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BILL_REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="BALANCE_FORWARD_DATE" Type="date" />
+          <Property Name="BALANCE_FORWARD_ADJ_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="BAL_FWD_CURR_MONTH_DAY" Type="number" />
+          <Property Name="REP_LOC_SUMMARY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_ADJ_DETAILS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="CBR_OUT_CBR_LET_FK">
+          <End Role="COBRA_LETTER_TYPES" Type="EnrollFlexModel.Store.COBRA_LETTER_TYPES" Multiplicity="1" />
+          <End Role="COBRA_OUTBOUND_LETTERS" Type="EnrollFlexModel.Store.COBRA_OUTBOUND_LETTERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COBRA_LETTER_TYPES">
+              <PropertyRef Name="CBR_LET_ID" />
+            </Principal>
+            <Dependent Role="COBRA_OUTBOUND_LETTERS">
+              <PropertyRef Name="CBR_LET_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CBR_OUT_ENR_TRM_FK">
+          <End Role="ENROLL_TERM_EVENTS" Type="EnrollFlexModel.Store.ENROLL_TERM_EVENTS" Multiplicity="1" />
+          <End Role="COBRA_OUTBOUND_LETTERS" Type="EnrollFlexModel.Store.COBRA_OUTBOUND_LETTERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENROLL_TERM_EVENTS">
+              <PropertyRef Name="ENR_TRM_EVT_ID" />
+            </Principal>
+            <Dependent Role="COBRA_OUTBOUND_LETTERS">
+              <PropertyRef Name="ENR_TRM_EVT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CED_CEDT_FK">
+          <End Role="COBRA_EVENT_DATE_TYPES" Type="EnrollFlexModel.Store.COBRA_EVENT_DATE_TYPES" Multiplicity="1" />
+          <End Role="COBRA_EVENT_DATES" Type="EnrollFlexModel.Store.COBRA_EVENT_DATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COBRA_EVENT_DATE_TYPES">
+              <PropertyRef Name="CBR_EVT_DT_TYP_ID" />
+            </Principal>
+            <Dependent Role="COBRA_EVENT_DATES">
+              <PropertyRef Name="CBR_EVT_DT_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="EARS_ARS_FK">
+          <End Role="ACA_REPORT_STATUS" Type="EnrollFlexModel.Store.ACA_REPORT_STATUS" Multiplicity="1" />
+          <End Role="EMP_ACA_REPORT_STATUS" Type="EnrollFlexModel.Store.EMP_ACA_REPORT_STATUS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACA_REPORT_STATUS">
+              <PropertyRef Name="ACA_REP_STA_ID" />
+            </Principal>
+            <Dependent Role="EMP_ACA_REPORT_STATUS">
+              <PropertyRef Name="ACA_REP_STA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="EARS_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="EnrollFlexModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="EMP_ACA_REPORT_STATUS" Type="EnrollFlexModel.Store.EMP_ACA_REPORT_STATUS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="EMP_ACA_REPORT_STATUS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ENR_TRM_CBR_LET_FK">
+          <End Role="COBRA_LETTER_TYPES" Type="EnrollFlexModel.Store.COBRA_LETTER_TYPES" Multiplicity="0..1" />
+          <End Role="ENROLL_TERM_EVENTS" Type="EnrollFlexModel.Store.ENROLL_TERM_EVENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COBRA_LETTER_TYPES">
+              <PropertyRef Name="CBR_LET_ID" />
+            </Principal>
+            <Dependent Role="ENROLL_TERM_EVENTS">
+              <PropertyRef Name="CBR_LET_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRT_AMT_FLX_BEN_FK">
+          <End Role="FLEX_BENEFIT_TYPES" Type="EnrollFlexModel.Store.FLEX_BENEFIT_TYPES" Multiplicity="1" />
+          <End Role="PART_CONTRIBUTION_AMOUNTS" Type="EnrollFlexModel.Store.PART_CONTRIBUTION_AMOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_BENEFIT_TYPES">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Principal>
+            <Dependent Role="PART_CONTRIBUTION_AMOUNTS">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRT_CON_FLX_BEN_FK">
+          <End Role="FLEX_BENEFIT_TYPES" Type="EnrollFlexModel.Store.FLEX_BENEFIT_TYPES" Multiplicity="1" />
+          <End Role="PARTICIPANT_CONTRIBUTIONS" Type="EnrollFlexModel.Store.PARTICIPANT_CONTRIBUTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_BENEFIT_TYPES">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Principal>
+            <Dependent Role="PARTICIPANT_CONTRIBUTIONS">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_COBRA_FK">
+          <End Role="REPORTING_LOCATIONS" Type="EnrollFlexModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="EnrollFlexModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="BILL_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="EnrollFlexModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="EnrollFlexModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="PARENT_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="EnrollFlexModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="EnrollFlexEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ACA_REPORT_STATUS" EntityType="EnrollFlexModel.ACA_REPORT_STATUS" />
+          <EntitySet Name="COBRA_EVENT_DATE_TYPES" EntityType="EnrollFlexModel.COBRA_EVENT_DATE_TYPES" />
+          <EntitySet Name="COBRA_EVENT_DATES" EntityType="EnrollFlexModel.COBRA_EVENT_DATES" />
+          <EntitySet Name="COBRA_LETTER_TYPES" EntityType="EnrollFlexModel.COBRA_LETTER_TYPES" />
+          <EntitySet Name="COBRA_OUTBOUND_LETTERS" EntityType="EnrollFlexModel.COBRA_OUTBOUND_LETTERS" />
+          <EntitySet Name="EMP_ACA_REPORT_STATUS" EntityType="EnrollFlexModel.EMP_ACA_REPORT_STATUS" />
+          <EntitySet Name="ENROLL_TERM_EVENTS" EntityType="EnrollFlexModel.ENROLL_TERM_EVENTS" />
+          <EntitySet Name="FLEX_BENEFIT_TYPES" EntityType="EnrollFlexModel.FLEX_BENEFIT_TYPES" />
+          <EntitySet Name="PART_CONTRIBUTION_AMOUNTS" EntityType="EnrollFlexModel.PART_CONTRIBUTION_AMOUNTS" />
+          <EntitySet Name="PARTICIPANT_CONTRIBUTIONS" EntityType="EnrollFlexModel.PARTICIPANT_CONTRIBUTIONS" />
+          <EntitySet Name="REPORTING_LOCATIONS" EntityType="EnrollFlexModel.REPORTING_LOCATIONS" />
+          <AssociationSet Name="EARS_ARS_FK" Association="EnrollFlexModel.EARS_ARS_FK">
+            <End Role="ACA_REPORT_STATUS" EntitySet="ACA_REPORT_STATUS" />
+            <End Role="EMP_ACA_REPORT_STATUS" EntitySet="EMP_ACA_REPORT_STATUS" />
+          </AssociationSet>
+          <AssociationSet Name="CED_CEDT_FK" Association="EnrollFlexModel.CED_CEDT_FK">
+            <End Role="COBRA_EVENT_DATE_TYPES" EntitySet="COBRA_EVENT_DATE_TYPES" />
+            <End Role="COBRA_EVENT_DATES" EntitySet="COBRA_EVENT_DATES" />
+          </AssociationSet>
+          <AssociationSet Name="CBR_OUT_CBR_LET_FK" Association="EnrollFlexModel.CBR_OUT_CBR_LET_FK">
+            <End Role="COBRA_LETTER_TYPES" EntitySet="COBRA_LETTER_TYPES" />
+            <End Role="COBRA_OUTBOUND_LETTERS" EntitySet="COBRA_OUTBOUND_LETTERS" />
+          </AssociationSet>
+          <AssociationSet Name="ENR_TRM_CBR_LET_FK" Association="EnrollFlexModel.ENR_TRM_CBR_LET_FK">
+            <End Role="COBRA_LETTER_TYPES" EntitySet="COBRA_LETTER_TYPES" />
+            <End Role="ENROLL_TERM_EVENTS" EntitySet="ENROLL_TERM_EVENTS" />
+          </AssociationSet>
+          <AssociationSet Name="CBR_OUT_ENR_TRM_FK" Association="EnrollFlexModel.CBR_OUT_ENR_TRM_FK">
+            <End Role="ENROLL_TERM_EVENTS" EntitySet="ENROLL_TERM_EVENTS" />
+            <End Role="COBRA_OUTBOUND_LETTERS" EntitySet="COBRA_OUTBOUND_LETTERS" />
+          </AssociationSet>
+          <AssociationSet Name="EARS_REP_LOC_FK" Association="EnrollFlexModel.EARS_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="EMP_ACA_REPORT_STATUS" EntitySet="EMP_ACA_REPORT_STATUS" />
+          </AssociationSet>
+          <AssociationSet Name="PRT_AMT_FLX_BEN_FK" Association="EnrollFlexModel.PRT_AMT_FLX_BEN_FK">
+            <End Role="FLEX_BENEFIT_TYPES" EntitySet="FLEX_BENEFIT_TYPES" />
+            <End Role="PART_CONTRIBUTION_AMOUNTS" EntitySet="PART_CONTRIBUTION_AMOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRT_CON_FLX_BEN_FK" Association="EnrollFlexModel.PRT_CON_FLX_BEN_FK">
+            <End Role="FLEX_BENEFIT_TYPES" EntitySet="FLEX_BENEFIT_TYPES" />
+            <End Role="PARTICIPANT_CONTRIBUTIONS" EntitySet="PARTICIPANT_CONTRIBUTIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_COBRA_FK" Association="EnrollFlexModel.REP_LOC_REP_LOC_COBRA_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_FK" Association="EnrollFlexModel.REP_LOC_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACA_REPORT_STATUS">
+          <Key>
+            <PropertyRef Name="ACA_REP_STA_ID" />
+          </Key>
+          <Property Name="ACA_REP_STA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="STATUS_CODE" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="EXCLUDE_REPORT_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="EMP_ACA_REPORT_STATUS" Relationship="EnrollFlexModel.EARS_ARS_FK" FromRole="ACA_REPORT_STATUS" ToRole="EMP_ACA_REPORT_STATUS" />
+        </EntityType>
+        <EntityType Name="COBRA_EVENT_DATE_TYPES">
+          <Key>
+            <PropertyRef Name="CBR_EVT_DT_TYP_ID" />
+          </Key>
+          <Property Name="CBR_EVT_DT_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CBR_EVT_DT_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SYSTEM_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="COBRA_EVENT_DATES" Relationship="EnrollFlexModel.CED_CEDT_FK" FromRole="COBRA_EVENT_DATE_TYPES" ToRole="COBRA_EVENT_DATES" />
+        </EntityType>
+        <EntityType Name="COBRA_EVENT_DATES">
+          <Key>
+            <PropertyRef Name="CBR_EVT_DT_ID" />
+          </Key>
+          <Property Name="CBR_EVT_DT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EVENT_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CBR_EVT_DT_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="COBRA_EVENT_DATE_TYPES" Relationship="EnrollFlexModel.CED_CEDT_FK" FromRole="COBRA_EVENT_DATES" ToRole="COBRA_EVENT_DATE_TYPES" />
+        </EntityType>
+        <EntityType Name="COBRA_LETTER_TYPES">
+          <Key>
+            <PropertyRef Name="CBR_LET_ID" />
+          </Key>
+          <Property Name="CBR_LET_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CBR_LET_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="OFFER_PLANS" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="RDF_NAME" Type="String" Nullable="false" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="CONTACT_DETAILS" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="SIGNATURE" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="TITLE" Type="String" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="CHECK_PAYABLE_TO" Type="String" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="SIGNATURE_FILE_NAME" Type="String" MaxLength="255" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="COBRA_OUTBOUND_LETTERS" Relationship="EnrollFlexModel.CBR_OUT_CBR_LET_FK" FromRole="COBRA_LETTER_TYPES" ToRole="COBRA_OUTBOUND_LETTERS" />
+          <NavigationProperty Name="ENROLL_TERM_EVENTS" Relationship="EnrollFlexModel.ENR_TRM_CBR_LET_FK" FromRole="COBRA_LETTER_TYPES" ToRole="ENROLL_TERM_EVENTS" />
+        </EntityType>
+        <EntityType Name="COBRA_OUTBOUND_LETTERS">
+          <Key>
+            <PropertyRef Name="CBR_OUT_ID" />
+          </Key>
+          <Property Name="CBR_OUT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RECIPIENT_PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="SCHEDULED_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PRINTED_DATE" Type="DateTime" />
+          <Property Name="PRINT_STATUS" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_1" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_2" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CITY" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="STATE" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="EVENT_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CBR_LET_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_PRT_ID" Type="Int32" />
+          <Property Name="GRP_INS_ID" Type="Int32" Nullable="false" />
+          <Property Name="ENR_TRM_EVT_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CBR_EVT_DT_ID" Type="Int32" />
+          <NavigationProperty Name="COBRA_LETTER_TYPES" Relationship="EnrollFlexModel.CBR_OUT_CBR_LET_FK" FromRole="COBRA_OUTBOUND_LETTERS" ToRole="COBRA_LETTER_TYPES" />
+          <NavigationProperty Name="ENROLL_TERM_EVENTS" Relationship="EnrollFlexModel.CBR_OUT_ENR_TRM_FK" FromRole="COBRA_OUTBOUND_LETTERS" ToRole="ENROLL_TERM_EVENTS" />
+        </EntityType>
+        <EntityType Name="EMP_ACA_REPORT_STATUS">
+          <Key>
+            <PropertyRef Name="EMP_ACA_REP_STA_ID" />
+          </Key>
+          <Property Name="EMP_ACA_REP_STA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="REP_LOC_ID" Type="Int32" />
+          <Property Name="ACA_REP_STA_ID" Type="Int32" Nullable="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <NavigationProperty Name="ACA_REPORT_STATUS" Relationship="EnrollFlexModel.EARS_ARS_FK" FromRole="EMP_ACA_REPORT_STATUS" ToRole="ACA_REPORT_STATUS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS" Relationship="EnrollFlexModel.EARS_REP_LOC_FK" FromRole="EMP_ACA_REPORT_STATUS" ToRole="REPORTING_LOCATIONS" />
+        </EntityType>
+        <EntityType Name="ENROLL_TERM_EVENTS">
+          <Key>
+            <PropertyRef Name="ENR_TRM_EVT_ID" />
+          </Key>
+          <Property Name="ENR_TRM_EVT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EVENT_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="MAIL_EMPLOYEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MAIL_SPOUSE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MAIL_DEPENDANT_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="OFFER_MONTHS" Type="Int16" Nullable="false" />
+          <Property Name="COBRA_ELECTION_DUE_DAYS" Type="Int16" Nullable="false" />
+          <Property Name="SHOW_USER_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CBR_LET_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="SHOW_USER_CBR_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SHOW_USER_EMP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SHOW_USER_PLN_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SHOW_USER_PLN_CBR_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SHOW_USER_DEP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="REQUIRED_LETTER_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SHOW_USER_DEP_CBR_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MANDATE_TERM_DATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="COBRA_LETTER_TYPES" Relationship="EnrollFlexModel.ENR_TRM_CBR_LET_FK" FromRole="ENROLL_TERM_EVENTS" ToRole="COBRA_LETTER_TYPES" />
+          <NavigationProperty Name="COBRA_OUTBOUND_LETTERS" Relationship="EnrollFlexModel.CBR_OUT_ENR_TRM_FK" FromRole="ENROLL_TERM_EVENTS" ToRole="COBRA_OUTBOUND_LETTERS" />
+        </EntityType>
+        <EntityType Name="FLEX_BENEFIT_TYPES">
+          <Key>
+            <PropertyRef Name="FLX_BEN_ID" />
+          </Key>
+          <Property Name="FLX_BEN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FLX_BEN_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="MBI_PLAN_TYPE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PART_CONTRIBUTION_AMOUNTS" Relationship="EnrollFlexModel.PRT_AMT_FLX_BEN_FK" FromRole="FLEX_BENEFIT_TYPES" ToRole="PART_CONTRIBUTION_AMOUNTS" />
+          <NavigationProperty Name="PARTICIPANT_CONTRIBUTIONS" Relationship="EnrollFlexModel.PRT_CON_FLX_BEN_FK" FromRole="FLEX_BENEFIT_TYPES" ToRole="PARTICIPANT_CONTRIBUTIONS" />
+        </EntityType>
+        <EntityType Name="PART_CONTRIBUTION_AMOUNTS">
+          <Key>
+            <PropertyRef Name="PRT_CON_AMT_ID" />
+          </Key>
+          <Property Name="PRT_CON_AMT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AMOUNT" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="REMARKS" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="FLX_BEN_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_PRT_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="FLEX_BENEFIT_TYPES" Relationship="EnrollFlexModel.PRT_AMT_FLX_BEN_FK" FromRole="PART_CONTRIBUTION_AMOUNTS" ToRole="FLEX_BENEFIT_TYPES" />
+        </EntityType>
+        <EntityType Name="PARTICIPANT_CONTRIBUTIONS">
+          <Key>
+            <PropertyRef Name="PRT_CON_ID" />
+          </Key>
+          <Property Name="PRT_CON_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CONTRIBUTION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="AMOUNT" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="AUTO_GENERATED_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="FLX_BEN_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_PRT_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_PAY_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="MEMO" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="FLEX_BENEFIT_TYPES" Relationship="EnrollFlexModel.PRT_CON_FLX_BEN_FK" FromRole="PARTICIPANT_CONTRIBUTIONS" ToRole="FLEX_BENEFIT_TYPES" />
+        </EntityType>
+        <EntityType Name="REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="REP_LOC_ID" />
+          </Key>
+          <Property Name="REP_LOC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="REP_LOC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="BILLABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="INTERFACE_PTY_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PARENT_REP_LOC_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="BIL_RATE_BREAK" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="BIL_CENSUS_BREAK" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="COBRA_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="BILL_REP_LOC_ID" Type="Int32" />
+          <Property Name="BALANCE_FORWARD_DATE" Type="DateTime" />
+          <Property Name="BALANCE_FORWARD_ADJ_AMT" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="BAL_FWD_CURR_MONTH_DAY" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="REP_LOC_SUMMARY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SHOW_ADJ_DETAILS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="EMP_ACA_REPORT_STATUS" Relationship="EnrollFlexModel.EARS_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="EMP_ACA_REPORT_STATUS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS1" Relationship="EnrollFlexModel.REP_LOC_REP_LOC_COBRA_FK" FromRole="REPORTING_LOCATIONS" ToRole="REPORTING_LOCATIONS1" />
+          <NavigationProperty Name="REPORTING_LOCATIONS2" Relationship="EnrollFlexModel.REP_LOC_REP_LOC_COBRA_FK" FromRole="REPORTING_LOCATIONS1" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS11" Relationship="EnrollFlexModel.REP_LOC_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="REPORTING_LOCATIONS1" />
+          <NavigationProperty Name="REPORTING_LOCATIONS3" Relationship="EnrollFlexModel.REP_LOC_REP_LOC_FK" FromRole="REPORTING_LOCATIONS1" ToRole="REPORTING_LOCATIONS" />
+        </EntityType>
+        <Association Name="EARS_ARS_FK">
+          <End Role="ACA_REPORT_STATUS" Type="EnrollFlexModel.ACA_REPORT_STATUS" Multiplicity="1" />
+          <End Role="EMP_ACA_REPORT_STATUS" Type="EnrollFlexModel.EMP_ACA_REPORT_STATUS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACA_REPORT_STATUS">
+              <PropertyRef Name="ACA_REP_STA_ID" />
+            </Principal>
+            <Dependent Role="EMP_ACA_REPORT_STATUS">
+              <PropertyRef Name="ACA_REP_STA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CED_CEDT_FK">
+          <End Role="COBRA_EVENT_DATE_TYPES" Type="EnrollFlexModel.COBRA_EVENT_DATE_TYPES" Multiplicity="1" />
+          <End Role="COBRA_EVENT_DATES" Type="EnrollFlexModel.COBRA_EVENT_DATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COBRA_EVENT_DATE_TYPES">
+              <PropertyRef Name="CBR_EVT_DT_TYP_ID" />
+            </Principal>
+            <Dependent Role="COBRA_EVENT_DATES">
+              <PropertyRef Name="CBR_EVT_DT_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CBR_OUT_CBR_LET_FK">
+          <End Role="COBRA_LETTER_TYPES" Type="EnrollFlexModel.COBRA_LETTER_TYPES" Multiplicity="1" />
+          <End Role="COBRA_OUTBOUND_LETTERS" Type="EnrollFlexModel.COBRA_OUTBOUND_LETTERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COBRA_LETTER_TYPES">
+              <PropertyRef Name="CBR_LET_ID" />
+            </Principal>
+            <Dependent Role="COBRA_OUTBOUND_LETTERS">
+              <PropertyRef Name="CBR_LET_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ENR_TRM_CBR_LET_FK">
+          <End Role="COBRA_LETTER_TYPES" Type="EnrollFlexModel.COBRA_LETTER_TYPES" Multiplicity="0..1" />
+          <End Role="ENROLL_TERM_EVENTS" Type="EnrollFlexModel.ENROLL_TERM_EVENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COBRA_LETTER_TYPES">
+              <PropertyRef Name="CBR_LET_ID" />
+            </Principal>
+            <Dependent Role="ENROLL_TERM_EVENTS">
+              <PropertyRef Name="CBR_LET_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CBR_OUT_ENR_TRM_FK">
+          <End Role="ENROLL_TERM_EVENTS" Type="EnrollFlexModel.ENROLL_TERM_EVENTS" Multiplicity="1" />
+          <End Role="COBRA_OUTBOUND_LETTERS" Type="EnrollFlexModel.COBRA_OUTBOUND_LETTERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENROLL_TERM_EVENTS">
+              <PropertyRef Name="ENR_TRM_EVT_ID" />
+            </Principal>
+            <Dependent Role="COBRA_OUTBOUND_LETTERS">
+              <PropertyRef Name="ENR_TRM_EVT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="EARS_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="EnrollFlexModel.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="EMP_ACA_REPORT_STATUS" Type="EnrollFlexModel.EMP_ACA_REPORT_STATUS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="EMP_ACA_REPORT_STATUS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRT_AMT_FLX_BEN_FK">
+          <End Role="FLEX_BENEFIT_TYPES" Type="EnrollFlexModel.FLEX_BENEFIT_TYPES" Multiplicity="1" />
+          <End Role="PART_CONTRIBUTION_AMOUNTS" Type="EnrollFlexModel.PART_CONTRIBUTION_AMOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_BENEFIT_TYPES">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Principal>
+            <Dependent Role="PART_CONTRIBUTION_AMOUNTS">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRT_CON_FLX_BEN_FK">
+          <End Role="FLEX_BENEFIT_TYPES" Type="EnrollFlexModel.FLEX_BENEFIT_TYPES" Multiplicity="1" />
+          <End Role="PARTICIPANT_CONTRIBUTIONS" Type="EnrollFlexModel.PARTICIPANT_CONTRIBUTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_BENEFIT_TYPES">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Principal>
+            <Dependent Role="PARTICIPANT_CONTRIBUTIONS">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_COBRA_FK">
+          <End Role="REPORTING_LOCATIONS" Type="EnrollFlexModel.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="EnrollFlexModel.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="BILL_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="EnrollFlexModel.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="EnrollFlexModel.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="PARENT_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="EnrollFlexModelStoreContainer" CdmEntityContainer="EnrollFlexEntities">
+          <EntitySetMapping Name="ACA_REPORT_STATUS">
+            <EntityTypeMapping TypeName="EnrollFlexModel.ACA_REPORT_STATUS">
+              <MappingFragment StoreEntitySet="ACA_REPORT_STATUS">
+                <ScalarProperty Name="ACA_REP_STA_ID" ColumnName="ACA_REP_STA_ID" />
+                <ScalarProperty Name="STATUS_CODE" ColumnName="STATUS_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="EXCLUDE_REPORT_FLAG" ColumnName="EXCLUDE_REPORT_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COBRA_EVENT_DATE_TYPES">
+            <EntityTypeMapping TypeName="EnrollFlexModel.COBRA_EVENT_DATE_TYPES">
+              <MappingFragment StoreEntitySet="COBRA_EVENT_DATE_TYPES">
+                <ScalarProperty Name="CBR_EVT_DT_TYP_ID" ColumnName="CBR_EVT_DT_TYP_ID" />
+                <ScalarProperty Name="CBR_EVT_DT_CODE" ColumnName="CBR_EVT_DT_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="SYSTEM_FLAG" ColumnName="SYSTEM_FLAG" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COBRA_EVENT_DATES">
+            <EntityTypeMapping TypeName="EnrollFlexModel.COBRA_EVENT_DATES">
+              <MappingFragment StoreEntitySet="COBRA_EVENT_DATES">
+                <ScalarProperty Name="CBR_EVT_DT_ID" ColumnName="CBR_EVT_DT_ID" />
+                <ScalarProperty Name="EVENT_DATE" ColumnName="EVENT_DATE" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="CBR_EVT_DT_TYP_ID" ColumnName="CBR_EVT_DT_TYP_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COBRA_LETTER_TYPES">
+            <EntityTypeMapping TypeName="EnrollFlexModel.COBRA_LETTER_TYPES">
+              <MappingFragment StoreEntitySet="COBRA_LETTER_TYPES">
+                <ScalarProperty Name="CBR_LET_ID" ColumnName="CBR_LET_ID" />
+                <ScalarProperty Name="CBR_LET_CODE" ColumnName="CBR_LET_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="OFFER_PLANS" ColumnName="OFFER_PLANS" />
+                <ScalarProperty Name="RDF_NAME" ColumnName="RDF_NAME" />
+                <ScalarProperty Name="CONTACT_DETAILS" ColumnName="CONTACT_DETAILS" />
+                <ScalarProperty Name="SIGNATURE" ColumnName="SIGNATURE" />
+                <ScalarProperty Name="TITLE" ColumnName="TITLE" />
+                <ScalarProperty Name="CHECK_PAYABLE_TO" ColumnName="CHECK_PAYABLE_TO" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="SIGNATURE_FILE_NAME" ColumnName="SIGNATURE_FILE_NAME" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COBRA_OUTBOUND_LETTERS">
+            <EntityTypeMapping TypeName="EnrollFlexModel.COBRA_OUTBOUND_LETTERS">
+              <MappingFragment StoreEntitySet="COBRA_OUTBOUND_LETTERS">
+                <ScalarProperty Name="CBR_OUT_ID" ColumnName="CBR_OUT_ID" />
+                <ScalarProperty Name="RECIPIENT_PTY_ID" ColumnName="RECIPIENT_PTY_ID" />
+                <ScalarProperty Name="SCHEDULED_DATE" ColumnName="SCHEDULED_DATE" />
+                <ScalarProperty Name="PRINTED_DATE" ColumnName="PRINTED_DATE" />
+                <ScalarProperty Name="PRINT_STATUS" ColumnName="PRINT_STATUS" />
+                <ScalarProperty Name="ADDRESS_1" ColumnName="ADDRESS_1" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="EVENT_DATE" ColumnName="EVENT_DATE" />
+                <ScalarProperty Name="CBR_LET_ID" ColumnName="CBR_LET_ID" />
+                <ScalarProperty Name="PLN_PRT_ID" ColumnName="PLN_PRT_ID" />
+                <ScalarProperty Name="GRP_INS_ID" ColumnName="GRP_INS_ID" />
+                <ScalarProperty Name="ENR_TRM_EVT_ID" ColumnName="ENR_TRM_EVT_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CBR_EVT_DT_ID" ColumnName="CBR_EVT_DT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EMP_ACA_REPORT_STATUS">
+            <EntityTypeMapping TypeName="EnrollFlexModel.EMP_ACA_REPORT_STATUS">
+              <MappingFragment StoreEntitySet="EMP_ACA_REPORT_STATUS">
+                <ScalarProperty Name="EMP_ACA_REP_STA_ID" ColumnName="EMP_ACA_REP_STA_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="ACA_REP_STA_ID" ColumnName="ACA_REP_STA_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ENROLL_TERM_EVENTS">
+            <EntityTypeMapping TypeName="EnrollFlexModel.ENROLL_TERM_EVENTS">
+              <MappingFragment StoreEntitySet="ENROLL_TERM_EVENTS">
+                <ScalarProperty Name="ENR_TRM_EVT_ID" ColumnName="ENR_TRM_EVT_ID" />
+                <ScalarProperty Name="EVENT_CODE" ColumnName="EVENT_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="MAIL_EMPLOYEE_FLAG" ColumnName="MAIL_EMPLOYEE_FLAG" />
+                <ScalarProperty Name="MAIL_SPOUSE_FLAG" ColumnName="MAIL_SPOUSE_FLAG" />
+                <ScalarProperty Name="MAIL_DEPENDANT_FLAG" ColumnName="MAIL_DEPENDANT_FLAG" />
+                <ScalarProperty Name="OFFER_MONTHS" ColumnName="OFFER_MONTHS" />
+                <ScalarProperty Name="COBRA_ELECTION_DUE_DAYS" ColumnName="COBRA_ELECTION_DUE_DAYS" />
+                <ScalarProperty Name="SHOW_USER_FLAG" ColumnName="SHOW_USER_FLAG" />
+                <ScalarProperty Name="CBR_LET_ID" ColumnName="CBR_LET_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="SHOW_USER_CBR_FLAG" ColumnName="SHOW_USER_CBR_FLAG" />
+                <ScalarProperty Name="SHOW_USER_EMP_FLAG" ColumnName="SHOW_USER_EMP_FLAG" />
+                <ScalarProperty Name="SHOW_USER_PLN_FLAG" ColumnName="SHOW_USER_PLN_FLAG" />
+                <ScalarProperty Name="SHOW_USER_PLN_CBR_FLAG" ColumnName="SHOW_USER_PLN_CBR_FLAG" />
+                <ScalarProperty Name="SHOW_USER_DEP_FLAG" ColumnName="SHOW_USER_DEP_FLAG" />
+                <ScalarProperty Name="REQUIRED_LETTER_FLAG" ColumnName="REQUIRED_LETTER_FLAG" />
+                <ScalarProperty Name="SHOW_USER_DEP_CBR_FLAG" ColumnName="SHOW_USER_DEP_CBR_FLAG" />
+                <ScalarProperty Name="MANDATE_TERM_DATE_FLAG" ColumnName="MANDATE_TERM_DATE_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FLEX_BENEFIT_TYPES">
+            <EntityTypeMapping TypeName="EnrollFlexModel.FLEX_BENEFIT_TYPES">
+              <MappingFragment StoreEntitySet="FLEX_BENEFIT_TYPES">
+                <ScalarProperty Name="FLX_BEN_ID" ColumnName="FLX_BEN_ID" />
+                <ScalarProperty Name="FLX_BEN_TYPE" ColumnName="FLX_BEN_TYPE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="MBI_PLAN_TYPE" ColumnName="MBI_PLAN_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PART_CONTRIBUTION_AMOUNTS">
+            <EntityTypeMapping TypeName="EnrollFlexModel.PART_CONTRIBUTION_AMOUNTS">
+              <MappingFragment StoreEntitySet="PART_CONTRIBUTION_AMOUNTS">
+                <ScalarProperty Name="PRT_CON_AMT_ID" ColumnName="PRT_CON_AMT_ID" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="REMARKS" ColumnName="REMARKS" />
+                <ScalarProperty Name="FLX_BEN_ID" ColumnName="FLX_BEN_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_PRT_ID" ColumnName="PLN_PRT_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTICIPANT_CONTRIBUTIONS">
+            <EntityTypeMapping TypeName="EnrollFlexModel.PARTICIPANT_CONTRIBUTIONS">
+              <MappingFragment StoreEntitySet="PARTICIPANT_CONTRIBUTIONS">
+                <ScalarProperty Name="PRT_CON_ID" ColumnName="PRT_CON_ID" />
+                <ScalarProperty Name="CONTRIBUTION_DATE" ColumnName="CONTRIBUTION_DATE" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="AUTO_GENERATED_FLAG" ColumnName="AUTO_GENERATED_FLAG" />
+                <ScalarProperty Name="FLX_BEN_ID" ColumnName="FLX_BEN_ID" />
+                <ScalarProperty Name="PLN_PRT_ID" ColumnName="PLN_PRT_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_PAY_ID" ColumnName="PLN_PAY_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REPORTING_LOCATIONS">
+            <EntityTypeMapping TypeName="EnrollFlexModel.REPORTING_LOCATIONS">
+              <MappingFragment StoreEntitySet="REPORTING_LOCATIONS">
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="REP_LOC_CODE" ColumnName="REP_LOC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="PARENT_REP_LOC_ID" ColumnName="PARENT_REP_LOC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="BIL_RATE_BREAK" ColumnName="BIL_RATE_BREAK" />
+                <ScalarProperty Name="BIL_CENSUS_BREAK" ColumnName="BIL_CENSUS_BREAK" />
+                <ScalarProperty Name="COBRA_FLAG" ColumnName="COBRA_FLAG" />
+                <ScalarProperty Name="BILL_REP_LOC_ID" ColumnName="BILL_REP_LOC_ID" />
+                <ScalarProperty Name="BALANCE_FORWARD_DATE" ColumnName="BALANCE_FORWARD_DATE" />
+                <ScalarProperty Name="BALANCE_FORWARD_ADJ_AMT" ColumnName="BALANCE_FORWARD_ADJ_AMT" />
+                <ScalarProperty Name="BAL_FWD_CURR_MONTH_DAY" ColumnName="BAL_FWD_CURR_MONTH_DAY" />
+                <ScalarProperty Name="REP_LOC_SUMMARY_FLAG" ColumnName="REP_LOC_SUMMARY_FLAG" />
+                <ScalarProperty Name="PORTAL_VIEW_FLAG" ColumnName="PORTAL_VIEW_FLAG" />
+                <ScalarProperty Name="SHOW_ADJ_DETAILS_FLAG" ColumnName="SHOW_ADJ_DETAILS_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="EnrollFlexModel" ZoomLevel="89">
+        <EntityTypeShape EntityType="EnrollFlexModel.ACA_REPORT_STATUS" Width="1.5" PointX="0.75" PointY="8.625" Height="3.1340950520833353" IsExpanded="true" />
+        <EntityTypeShape EntityType="EnrollFlexModel.COBRA_EVENT_DATE_TYPES" Width="1.5" PointX="10.75" PointY="1.125" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="EnrollFlexModel.COBRA_EVENT_DATES" Width="1.5" PointX="13" PointY="1" Height="3.1340950520833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="EnrollFlexModel.COBRA_LETTER_TYPES" Width="1.5" PointX="10.75" PointY="5.25" Height="4.2879036458333335" IsExpanded="true" />
+        <EntityTypeShape EntityType="EnrollFlexModel.COBRA_OUTBOUND_LETTERS" Width="1.5" PointX="15.25" PointY="8.25" Height="5.4417122395833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="EnrollFlexModel.EMP_ACA_REPORT_STATUS" Width="1.5" PointX="3" PointY="2.25" Height="3.9033007812499996" IsExpanded="true" />
+        <EntityTypeShape EntityType="EnrollFlexModel.ENROLL_TERM_EVENTS" Width="1.5" PointX="13" PointY="10.75" Height="5.8263151041666692" IsExpanded="true" />
+        <EntityTypeShape EntityType="EnrollFlexModel.FLEX_BENEFIT_TYPES" Width="1.5" PointX="5.75" PointY="3.5" Height="3.3263964843749996" IsExpanded="true" />
+        <EntityTypeShape EntityType="EnrollFlexModel.PART_CONTRIBUTION_AMOUNTS" Width="1.5" PointX="8" PointY="1.25" Height="3.5186979166666674" IsExpanded="true" />
+        <EntityTypeShape EntityType="EnrollFlexModel.PARTICIPANT_CONTRIBUTIONS" Width="1.5" PointX="8" PointY="5.5" Height="3.7109993489583353" IsExpanded="true" />
+        <EntityTypeShape EntityType="EnrollFlexModel.REPORTING_LOCATIONS" Width="1.5" PointX="0.75" PointY="1.125" Height="6.2109179687500031" IsExpanded="true" />
+        <AssociationConnector Association="EnrollFlexModel.EARS_ARS_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="10.192047526041668" />
+          <ConnectorPoint PointX="3.75" PointY="10.192047526041668" />
+          <ConnectorPoint PointX="3.75" PointY="6.15330078125" />
+        </AssociationConnector>
+        <AssociationConnector Association="EnrollFlexModel.CED_CEDT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="12.25" PointY="2.5958968098958328" />
+          <ConnectorPoint PointX="13" PointY="2.5958968098958328" />
+        </AssociationConnector>
+        <AssociationConnector Association="EnrollFlexModel.CBR_OUT_CBR_LET_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="12.25" PointY="8.8939518229166659" />
+          <ConnectorPoint PointX="15.25" PointY="8.8939518229166659" />
+        </AssociationConnector>
+        <AssociationConnector Association="EnrollFlexModel.ENR_TRM_CBR_LET_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="11.5" PointY="9.5379036458333335" />
+          <ConnectorPoint PointX="11.5" PointY="13.663157552083334" />
+          <ConnectorPoint PointX="13" PointY="13.663157552083334" />
+        </AssociationConnector>
+        <AssociationConnector Association="EnrollFlexModel.CBR_OUT_ENR_TRM_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="14.5" PointY="12.220856119791666" />
+          <ConnectorPoint PointX="15.25" PointY="12.220856119791666" />
+        </AssociationConnector>
+        <AssociationConnector Association="EnrollFlexModel.EARS_REP_LOC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="4.201650390625" />
+          <ConnectorPoint PointX="3" PointY="4.201650390625" />
+        </AssociationConnector>
+        <AssociationConnector Association="EnrollFlexModel.PRT_AMT_FLX_BEN_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.25" PointY="4.1343489583333337" />
+          <ConnectorPoint PointX="8" PointY="4.1343489583333337" />
+        </AssociationConnector>
+        <AssociationConnector Association="EnrollFlexModel.PRT_CON_FLX_BEN_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.25" PointY="6.1631982421875" />
+          <ConnectorPoint PointX="8" PointY="6.1631982421875" />
+        </AssociationConnector>
+        <AssociationConnector Association="EnrollFlexModel.REP_LOC_REP_LOC_COBRA_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.2819230769230767" PointY="7.3359179687500031" />
+          <ConnectorPoint PointX="1.2819230769230767" PointY="7.5859179687500031" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="7.5859179687500031" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="7.3359179687500031" />
+        </AssociationConnector>
+        <AssociationConnector Association="EnrollFlexModel.REP_LOC_REP_LOC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.2819230769230767" PointY="1.125" />
+          <ConnectorPoint PointX="1.2819230769230767" PointY="0.875" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="0.875" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="1.125" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

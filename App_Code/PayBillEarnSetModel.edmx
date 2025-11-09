@@ -1,0 +1,1424 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PayBillEarnModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="PayBillEarnModelStoreContainer">
+          <EntitySet Name="CLI_EARN_SET" EntityType="PayBillEarnModel.Store.CLI_EARN_SET" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLI_EARN_SET_DETAILS" EntityType="PayBillEarnModel.Store.CLI_EARN_SET_DETAILS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_CUSTOM_PAY_FIELDS" EntityType="PayBillEarnModel.Store.CLIENT_CUSTOM_PAY_FIELDS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_EARNINGS" EntityType="PayBillEarnModel.Store.CLIENT_EARNINGS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_PAY_TIME_CODES" EntityType="PayBillEarnModel.Store.CLIENT_PAY_TIME_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_PAYROLL_INFO" EntityType="PayBillEarnModel.Store.CLIENT_PAYROLL_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_PAYROLL_REPORTS" EntityType="PayBillEarnModel.Store.CLIENT_PAYROLL_REPORTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_PAYROLL_SERVICES" EntityType="PayBillEarnModel.Store.CLIENT_PAYROLL_SERVICES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CUSTOM_PAY_FIELD_SEL_LIST" EntityType="PayBillEarnModel.Store.CUSTOM_PAY_FIELD_SEL_LIST" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUPS" EntityType="PayBillEarnModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PAYROLL_SERVICES" EntityType="PayBillEarnModel.Store.PAYROLL_SERVICES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PORTAL_ATTACHMENT_TYPES" EntityType="PayBillEarnModel.Store.PORTAL_ATTACHMENT_TYPES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="CES_CPI_FK" Association="PayBillEarnModel.Store.CES_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLI_EARN_SET" EntitySet="CLI_EARN_SET" />
+          </AssociationSet>
+          <AssociationSet Name="CESD_CES_FK" Association="PayBillEarnModel.Store.CESD_CES_FK">
+            <End Role="CLI_EARN_SET" EntitySet="CLI_EARN_SET" />
+            <End Role="CLI_EARN_SET_DETAILS" EntitySet="CLI_EARN_SET_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="CESD_CPTC_FK" Association="PayBillEarnModel.Store.CESD_CPTC_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="CLI_EARN_SET_DETAILS" EntitySet="CLI_EARN_SET_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="CESD_CSE_FK" Association="PayBillEarnModel.Store.CESD_CSE_FK">
+            <End Role="CLIENT_EARNINGS" EntitySet="CLIENT_EARNINGS" />
+            <End Role="CLI_EARN_SET_DETAILS" EntitySet="CLI_EARN_SET_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="CPCF_CPI_FK" Association="PayBillEarnModel.Store.CPCF_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_CUSTOM_PAY_FIELDS" EntitySet="CLIENT_CUSTOM_PAY_FIELDS" />
+          </AssociationSet>
+          <AssociationSet Name="CPFSL_CPCF_FK" Association="PayBillEarnModel.Store.CPFSL_CPCF_FK">
+            <End Role="CLIENT_CUSTOM_PAY_FIELDS" EntitySet="CLIENT_CUSTOM_PAY_FIELDS" />
+            <End Role="CUSTOM_PAY_FIELD_SEL_LIST" EntitySet="CUSTOM_PAY_FIELD_SEL_LIST" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_GRP_FK" Association="PayBillEarnModel.Store.CPI_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CPR_CPI_FK" Association="PayBillEarnModel.Store.CPR_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAYROLL_REPORTS" EntitySet="CLIENT_PAYROLL_REPORTS" />
+          </AssociationSet>
+          <AssociationSet Name="CPR_PAT2_FK" Association="PayBillEarnModel.Store.CPR_PAT2_FK">
+            <End Role="PORTAL_ATTACHMENT_TYPES" EntitySet="PORTAL_ATTACHMENT_TYPES" />
+            <End Role="CLIENT_PAYROLL_REPORTS" EntitySet="CLIENT_PAYROLL_REPORTS" />
+          </AssociationSet>
+          <AssociationSet Name="CPS_CPI_FK" Association="PayBillEarnModel.Store.CPS_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAYROLL_SERVICES" EntitySet="CLIENT_PAYROLL_SERVICES" />
+          </AssociationSet>
+          <AssociationSet Name="CPS_PSRV_FK" Association="PayBillEarnModel.Store.CPS_PSRV_FK">
+            <End Role="PAYROLL_SERVICES" EntitySet="PAYROLL_SERVICES" />
+            <End Role="CLIENT_PAYROLL_SERVICES" EntitySet="CLIENT_PAYROLL_SERVICES" />
+          </AssociationSet>
+          <AssociationSet Name="CPTC_CPI_FK" Association="PayBillEarnModel.Store.CPTC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="CSE_CPI_FK" Association="PayBillEarnModel.Store.CSE_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_EARNINGS" EntitySet="CLIENT_EARNINGS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CLI_EARN_SET">
+          <Key>
+            <PropertyRef Name="CLI_EARN_SET_ID" />
+          </Key>
+          <Property Name="CLI_EARN_SET_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLI_EAR_SET_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+        </EntityType>
+        <EntityType Name="CLI_EARN_SET_DETAILS">
+          <Key>
+            <PropertyRef Name="CLI_EARN_SET_DET_ID" />
+          </Key>
+          <Property Name="CLI_EARN_SET_DET_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLI_EARN_SET_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INCL_EXCL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CLI_PAY_TIME_ID" Type="number" Precision="10" />
+          <Property Name="CLIENT_EARNING_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLIENT_CUSTOM_PAY_FIELDS">
+          <Key>
+            <PropertyRef Name="CUST_PAY_FLD_ID" />
+          </Key>
+          <Property Name="CUST_PAY_FLD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CUST_PAY_FLD_COLUMN_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="CUST_PAY_FLD_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="CUST_PAY_FLD_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DISPLAY_ORDER" Type="number" Nullable="false" Precision="4" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLIENT_EARNINGS">
+          <Key>
+            <PropertyRef Name="CLIENT_EARNING_ID" />
+          </Key>
+          <Property Name="CLIENT_EARNING_DESC" Type="varchar2" Nullable="false" MaxLength="60" StoreGeneratedPattern="Identity" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="EARN_DED_FRQ_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_EARNING_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="EARNING_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_GL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="TAXABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DATA_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="W2_TARGET_BOX" Type="varchar2" MaxLength="10" />
+          <Property Name="UNIT_RATE" Type="number" Nullable="false" Precision="14" Scale="4" />
+          <Property Name="WC_EXCLUDE_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="SAVINGS_EXCLUDE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="INCLUDE_IN_ADDL_CHECK_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXCL_FROM_NET_CALC_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="TIME_CLOCK_EARNING_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="TIPS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="NONCASH_CLI_DED_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAY_TIME_CODES">
+          <Key>
+            <PropertyRef Name="CLI_PAY_TIME_ID" />
+          </Key>
+          <Property Name="CLI_PAY_TIME_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLIENT_PAY_TIME_DESC" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CLIENT_RATE_FACTOR" Type="number" Nullable="false" Precision="6" Scale="4" />
+          <Property Name="ACCRUE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PAY_TIME_CODE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_GL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="TAXABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="W2_TARGET_BOX" Type="varchar2" MaxLength="10" />
+          <Property Name="CLI_RATE_SCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="WC_REDUCTION_FACTOR" Type="number" Nullable="false" Precision="8" Scale="4" />
+          <Property Name="SAVINGS_EXCLUDE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="TIME_CLOCK_PAY_TIME_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="ADDITIONAL_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="DEFAULT_HOUR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DEFAULT_SALARY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="INCLUDE_IN_AVG_HOURS_REPORT" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+          </Key>
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PAYROLL_PROCESS_LEVEL" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="LEGAL_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="LEGAL_ADDRESS1" Type="varchar2" MaxLength="60" />
+          <Property Name="LEGAL_ADDRESS2" Type="varchar2" MaxLength="60" />
+          <Property Name="LEGAL_CITY" Type="varchar2" MaxLength="30" />
+          <Property Name="LEGAL_ZIP" Type="varchar2" MaxLength="8" />
+          <Property Name="BUSINESS_PHONE" Type="varchar2" MaxLength="15" />
+          <Property Name="BUSINESS_FAX" Type="varchar2" MaxLength="15" />
+          <Property Name="CONTACT_FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_LAST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_MIDDLE_INITIAL" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_TITLE" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_PHONE" Type="varchar2" MaxLength="10" />
+          <Property Name="CONTACT_FAX" Type="varchar2" MaxLength="10" />
+          <Property Name="CONTACT_EMAIL" Type="varchar2" MaxLength="60" />
+          <Property Name="PAYROLL_STATE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SERVICE_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NO_OF_RATES" Type="number" Nullable="false" Precision="3" />
+          <Property Name="EEOC_INFO_REQUIRED" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="WORK_HOURS_PER_YEAR" Type="number" Nullable="false" Precision="4" />
+          <Property Name="INCLUDE_DATA_IN_MT_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="CONTACT_PHONE_EXT" Type="varchar2" MaxLength="10" />
+          <Property Name="BUSINESS_PHONE_EXT" Type="varchar2" MaxLength="10" />
+          <Property Name="ALLOWED_IP_ADDRESS" Type="varchar2" MaxLength="15" />
+          <Property Name="IP_ADDRESS_CHECK_METHOD" Type="varchar2" MaxLength="10" />
+          <Property Name="HOLD_CLIENT_PAYROLL_GEN_REQ" Type="varchar2" MaxLength="1" />
+          <Property Name="MANUAL_EXAMINE_NEEDED" Type="varchar2" MaxLength="1" />
+          <Property Name="PRINT_ACH_STUB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CHECK_HANDLING_INSTRUCTION" Type="varchar2" MaxLength="512" />
+          <Property Name="TIMESHEET_IMPORT_FORMAT" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="SHIP_TO_ADDRESS" Type="varchar2" MaxLength="500" />
+          <Property Name="SHIP_TO_CONTACT_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="SHIP_TO_CONTACT_EMAIL" Type="varchar2" MaxLength="200" />
+          <Property Name="SHIP_TO_CONTACT_PHONE" Type="varchar2" MaxLength="60" />
+          <Property Name="TERM_BUSINESS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="W2_EMPLOYMENT_CODE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACH_THROUGH" Type="varchar2" MaxLength="20" />
+          <Property Name="HOLD_REASON" Type="varchar2" MaxLength="4000" />
+          <Property Name="WEB_KEY" Type="varchar2" MaxLength="60" />
+          <Property Name="NETTIME_DATA_EXCHG_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FTP_SITE_NAME" Type="varchar2" MaxLength="128" />
+          <Property Name="FTP_USERNAME" Type="varchar2" MaxLength="60" />
+          <Property Name="FTP_PASSWORD" Type="varchar2" MaxLength="60" />
+          <Property Name="USE_CLIENT_BANK_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACH_METHOD_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="BLOCK_DIRECT_DEPOSIT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="WEBSERVICE_KEY" Type="varchar2" MaxLength="80" />
+          <Property Name="SSO_WEBKEY" Type="varchar2" MaxLength="80" />
+          <Property Name="CLIENT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="USERNAME" Type="varchar2" MaxLength="20" />
+          <Property Name="PASSWORD" Type="varchar2" MaxLength="20" />
+          <Property Name="LABOUR_LVL_COST_CEN_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="LABOUR_LVL_DEPART_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="LABOUR_LVL_WORKSITE_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="PSD_CODE" Type="varchar2" MaxLength="6" />
+          <Property Name="BUSINESS_DESC" Type="varchar2" MaxLength="40" />
+          <Property Name="NAICS_CODE" Type="varchar2" MaxLength="6" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_REPORTS">
+          <Key>
+            <PropertyRef Name="CLI_PAY_REP_ID" />
+          </Key>
+          <Property Name="CLI_PAY_REP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PORT_ATT_TYP_ID" Type="number" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_SERVICES">
+          <Key>
+            <PropertyRef Name="CLI_PAY_SRV_ID" />
+          </Key>
+          <Property Name="CLI_PAY_SRV_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DISPLAY_ORDER" Type="number" Nullable="false" Precision="3" />
+          <Property Name="PAY_SRV_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CUSTOM_PAY_FIELD_SEL_LIST">
+          <Key>
+            <PropertyRef Name="CUST_PAY_SEL_LIST_ID" />
+          </Key>
+          <Property Name="CUST_PAY_SEL_LIST_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="SEL_LIST_VALUE" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CUST_PAY_FLD_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PAYROLL_SERVICES">
+          <Key>
+            <PropertyRef Name="PAY_SRV_ID" />
+          </Key>
+          <Property Name="PAY_SRV_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PAY_SRV_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="FEE_SCHEDULE_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DISPLAY_ORDER" Type="number" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_INT_GL_ID" Type="number" Nullable="false" Precision="10" />
+        </EntityType>
+        <EntityType Name="PORTAL_ATTACHMENT_TYPES">
+          <Key>
+            <PropertyRef Name="PORT_ATT_TYP_ID" />
+          </Key>
+          <Property Name="PORT_ATT_TYP_ID" Type="number" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_ATT_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_ORDER" Type="number" Nullable="false" Precision="10" />
+          <Property Name="MODULE_NAME" Type="varchar2" MaxLength="50" />
+          <Property Name="QUEUED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="CES_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayBillEarnModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLI_EARN_SET" Type="PayBillEarnModel.Store.CLI_EARN_SET" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLI_EARN_SET">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CESD_CES_FK">
+          <End Role="CLI_EARN_SET" Type="PayBillEarnModel.Store.CLI_EARN_SET" Multiplicity="1" />
+          <End Role="CLI_EARN_SET_DETAILS" Type="PayBillEarnModel.Store.CLI_EARN_SET_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLI_EARN_SET">
+              <PropertyRef Name="CLI_EARN_SET_ID" />
+            </Principal>
+            <Dependent Role="CLI_EARN_SET_DETAILS">
+              <PropertyRef Name="CLI_EARN_SET_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CESD_CPTC_FK">
+          <End Role="CLIENT_PAY_TIME_CODES" Type="PayBillEarnModel.Store.CLIENT_PAY_TIME_CODES" Multiplicity="0..1" />
+          <End Role="CLI_EARN_SET_DETAILS" Type="PayBillEarnModel.Store.CLI_EARN_SET_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="CLI_EARN_SET_DETAILS">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CESD_CSE_FK">
+          <End Role="CLIENT_EARNINGS" Type="PayBillEarnModel.Store.CLIENT_EARNINGS" Multiplicity="0..1" />
+          <End Role="CLI_EARN_SET_DETAILS" Type="PayBillEarnModel.Store.CLI_EARN_SET_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_EARNINGS">
+              <PropertyRef Name="CLIENT_EARNING_ID" />
+            </Principal>
+            <Dependent Role="CLI_EARN_SET_DETAILS">
+              <PropertyRef Name="CLIENT_EARNING_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPCF_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayBillEarnModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_CUSTOM_PAY_FIELDS" Type="PayBillEarnModel.Store.CLIENT_CUSTOM_PAY_FIELDS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_CUSTOM_PAY_FIELDS">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPFSL_CPCF_FK">
+          <End Role="CLIENT_CUSTOM_PAY_FIELDS" Type="PayBillEarnModel.Store.CLIENT_CUSTOM_PAY_FIELDS" Multiplicity="1" />
+          <End Role="CUSTOM_PAY_FIELD_SEL_LIST" Type="PayBillEarnModel.Store.CUSTOM_PAY_FIELD_SEL_LIST" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_CUSTOM_PAY_FIELDS">
+              <PropertyRef Name="CUST_PAY_FLD_ID" />
+            </Principal>
+            <Dependent Role="CUSTOM_PAY_FIELD_SEL_LIST">
+              <PropertyRef Name="CUST_PAY_FLD_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_GRP_FK">
+          <End Role="GROUPS" Type="PayBillEarnModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayBillEarnModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPR_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayBillEarnModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_REPORTS" Type="PayBillEarnModel.Store.CLIENT_PAYROLL_REPORTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_REPORTS">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPR_PAT2_FK">
+          <End Role="PORTAL_ATTACHMENT_TYPES" Type="PayBillEarnModel.Store.PORTAL_ATTACHMENT_TYPES" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_REPORTS" Type="PayBillEarnModel.Store.CLIENT_PAYROLL_REPORTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PORTAL_ATTACHMENT_TYPES">
+              <PropertyRef Name="PORT_ATT_TYP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_REPORTS">
+              <PropertyRef Name="PORT_ATT_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPS_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayBillEarnModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_SERVICES" Type="PayBillEarnModel.Store.CLIENT_PAYROLL_SERVICES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_SERVICES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPS_PSRV_FK">
+          <End Role="PAYROLL_SERVICES" Type="PayBillEarnModel.Store.PAYROLL_SERVICES" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_SERVICES" Type="PayBillEarnModel.Store.CLIENT_PAYROLL_SERVICES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_SERVICES">
+              <PropertyRef Name="PAY_SRV_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_SERVICES">
+              <PropertyRef Name="PAY_SRV_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPTC_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayBillEarnModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_PAY_TIME_CODES" Type="PayBillEarnModel.Store.CLIENT_PAY_TIME_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSE_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayBillEarnModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_EARNINGS" Type="PayBillEarnModel.Store.CLIENT_EARNINGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_EARNINGS">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PayBillEarnModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="PayBillEarnSetEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CLI_EARN_SET" EntityType="PayBillEarnModel.CLI_EARN_SET" />
+          <EntitySet Name="CLI_EARN_SET_DETAILS" EntityType="PayBillEarnModel.CLI_EARN_SET_DETAILS" />
+          <EntitySet Name="CLIENT_EARNINGS" EntityType="PayBillEarnModel.CLIENT_EARNINGS" />
+          <EntitySet Name="CLIENT_PAY_TIME_CODES" EntityType="PayBillEarnModel.CLIENT_PAY_TIME_CODES" />
+          <EntitySet Name="CLIENT_PAYROLL_REPORTS" EntityType="PayBillEarnModel.CLIENT_PAYROLL_REPORTS" />
+          <EntitySet Name="CLIENT_PAYROLL_SERVICES" EntityType="PayBillEarnModel.CLIENT_PAYROLL_SERVICES" />
+          <EntitySet Name="GROUPS" EntityType="PayBillEarnModel.GROUPS" />
+          <EntitySet Name="PAYROLL_SERVICES" EntityType="PayBillEarnModel.PAYROLL_SERVICES" />
+          <EntitySet Name="PORTAL_ATTACHMENT_TYPES" EntityType="PayBillEarnModel.PORTAL_ATTACHMENT_TYPES" />
+          <AssociationSet Name="CESD_CES_FK" Association="PayBillEarnModel.CESD_CES_FK">
+            <End Role="CLI_EARN_SET" EntitySet="CLI_EARN_SET" />
+            <End Role="CLI_EARN_SET_DETAILS" EntitySet="CLI_EARN_SET_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="CESD_CPTC_FK" Association="PayBillEarnModel.CESD_CPTC_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="CLI_EARN_SET_DETAILS" EntitySet="CLI_EARN_SET_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="CESD_CSE_FK" Association="PayBillEarnModel.CESD_CSE_FK">
+            <End Role="CLIENT_EARNINGS" EntitySet="CLIENT_EARNINGS" />
+            <End Role="CLI_EARN_SET_DETAILS" EntitySet="CLI_EARN_SET_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="CPR_PAT2_FK" Association="PayBillEarnModel.CPR_PAT2_FK">
+            <End Role="PORTAL_ATTACHMENT_TYPES" EntitySet="PORTAL_ATTACHMENT_TYPES" />
+            <End Role="CLIENT_PAYROLL_REPORTS" EntitySet="CLIENT_PAYROLL_REPORTS" />
+          </AssociationSet>
+          <AssociationSet Name="CPS_PSRV_FK" Association="PayBillEarnModel.CPS_PSRV_FK">
+            <End Role="PAYROLL_SERVICES" EntitySet="PAYROLL_SERVICES" />
+            <End Role="CLIENT_PAYROLL_SERVICES" EntitySet="CLIENT_PAYROLL_SERVICES" />
+          </AssociationSet>
+          <EntitySet Name="CLIENT_CUSTOM_PAY_FIELDS" EntityType="PayBillEarnModel.CLIENT_CUSTOM_PAY_FIELDS" />
+          <EntitySet Name="CUSTOM_PAY_FIELD_SEL_LIST" EntityType="PayBillEarnModel.CUSTOM_PAY_FIELD_SEL_LIST" />
+          <AssociationSet Name="CPFSL_CPCF_FK" Association="PayBillEarnModel.CPFSL_CPCF_FK">
+            <End Role="CLIENT_CUSTOM_PAY_FIELDS" EntitySet="CLIENT_CUSTOM_PAY_FIELDS" />
+            <End Role="CUSTOM_PAY_FIELD_SEL_LIST" EntitySet="CUSTOM_PAY_FIELD_SEL_LIST" />
+          </AssociationSet>
+          <EntitySet Name="CLIENT_PAYROLL_INFO" EntityType="PayBillEarnModel.CLIENT_PAYROLL_INFO" />
+          <AssociationSet Name="CES_CPI_FK" Association="PayBillEarnModel.CES_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLI_EARN_SET" EntitySet="CLI_EARN_SET" />
+          </AssociationSet>
+          <AssociationSet Name="CPCF_CPI_FK" Association="PayBillEarnModel.CPCF_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_CUSTOM_PAY_FIELDS" EntitySet="CLIENT_CUSTOM_PAY_FIELDS" />
+          </AssociationSet>
+          <AssociationSet Name="CSE_CPI_FK" Association="PayBillEarnModel.CSE_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_EARNINGS" EntitySet="CLIENT_EARNINGS" />
+          </AssociationSet>
+          <AssociationSet Name="CPTC_CPI_FK" Association="PayBillEarnModel.CPTC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_GRP_FK" Association="PayBillEarnModel.CPI_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CPR_CPI_FK" Association="PayBillEarnModel.CPR_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAYROLL_REPORTS" EntitySet="CLIENT_PAYROLL_REPORTS" />
+          </AssociationSet>
+          <AssociationSet Name="CPS_CPI_FK" Association="PayBillEarnModel.CPS_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAYROLL_SERVICES" EntitySet="CLIENT_PAYROLL_SERVICES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CLI_EARN_SET">
+          <Key>
+            <PropertyRef Name="CLI_EARN_SET_ID" />
+          </Key>
+          <Property Name="CLI_EARN_SET_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="CLI_EAR_SET_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="CLI_EARN_SET_DETAILS" Relationship="PayBillEarnModel.CESD_CES_FK" FromRole="CLI_EARN_SET" ToRole="CLI_EARN_SET_DETAILS" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayBillEarnModel.CES_CPI_FK" FromRole="CLI_EARN_SET" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="CLI_EARN_SET_DETAILS">
+          <Key>
+            <PropertyRef Name="CLI_EARN_SET_DET_ID" />
+          </Key>
+          <Property Name="CLI_EARN_SET_DET_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLI_EARN_SET_ID" Type="Int32" Nullable="false" />
+          <Property Name="INCL_EXCL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CLI_PAY_TIME_ID" Type="Int32" />
+          <Property Name="CLIENT_EARNING_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CLI_EARN_SET" Relationship="PayBillEarnModel.CESD_CES_FK" FromRole="CLI_EARN_SET_DETAILS" ToRole="CLI_EARN_SET" />
+          <NavigationProperty Name="CLIENT_PAY_TIME_CODES" Relationship="PayBillEarnModel.CESD_CPTC_FK" FromRole="CLI_EARN_SET_DETAILS" ToRole="CLIENT_PAY_TIME_CODES" />
+          <NavigationProperty Name="CLIENT_EARNINGS" Relationship="PayBillEarnModel.CESD_CSE_FK" FromRole="CLI_EARN_SET_DETAILS" ToRole="CLIENT_EARNINGS" />
+        </EntityType>
+        <EntityType Name="CLIENT_EARNINGS">
+          <Key>
+            <PropertyRef Name="CLIENT_EARNING_ID" />
+          </Key>
+          <Property Name="CLIENT_EARNING_DESC" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="EARN_DED_FRQ_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_EARNING_ID" Type="Int32" Nullable="false" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="EARNING_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PAY_GL_ID" Type="Int32" Nullable="false" />
+          <Property Name="TAXABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATA_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="W2_TARGET_BOX" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="UNIT_RATE" Type="Decimal" Nullable="false" Precision="14" Scale="4" />
+          <Property Name="WC_EXCLUDE_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SAVINGS_EXCLUDE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="INCLUDE_IN_ADDL_CHECK_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXCL_FROM_NET_CALC_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="TIME_CLOCK_EARNING_CODE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="TIPS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="NONCASH_CLI_DED_ID" Type="Int32" />
+          <NavigationProperty Name="CLI_EARN_SET_DETAILS" Relationship="PayBillEarnModel.CESD_CSE_FK" FromRole="CLIENT_EARNINGS" ToRole="CLI_EARN_SET_DETAILS" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayBillEarnModel.CSE_CPI_FK" FromRole="CLIENT_EARNINGS" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAY_TIME_CODES">
+          <Key>
+            <PropertyRef Name="CLI_PAY_TIME_ID" />
+          </Key>
+          <Property Name="CLI_PAY_TIME_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="CLIENT_PAY_TIME_DESC" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CLIENT_RATE_FACTOR" Type="Decimal" Nullable="false" Precision="6" Scale="4" />
+          <Property Name="ACCRUE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PAY_TIME_CODE_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PAY_GL_ID" Type="Int32" Nullable="false" />
+          <Property Name="TAXABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="W2_TARGET_BOX" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CLI_RATE_SCH_ID" Type="Int32" Nullable="false" />
+          <Property Name="WC_REDUCTION_FACTOR" Type="Decimal" Nullable="false" Precision="8" Scale="4" />
+          <Property Name="SAVINGS_EXCLUDE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="TIME_CLOCK_PAY_TIME_CODE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ADDITIONAL_AMOUNT" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="DEFAULT_HOUR_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DEFAULT_SALARY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="INCLUDE_IN_AVG_HOURS_REPORT" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CLI_EARN_SET_DETAILS" Relationship="PayBillEarnModel.CESD_CPTC_FK" FromRole="CLIENT_PAY_TIME_CODES" ToRole="CLI_EARN_SET_DETAILS" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayBillEarnModel.CPTC_CPI_FK" FromRole="CLIENT_PAY_TIME_CODES" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_REPORTS">
+          <Key>
+            <PropertyRef Name="CLI_PAY_REP_ID" />
+          </Key>
+          <Property Name="CLI_PAY_REP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="PORT_ATT_TYP_ID" Type="Decimal" Nullable="false" Precision="38" Scale="0" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PORTAL_ATTACHMENT_TYPES" Relationship="PayBillEarnModel.CPR_PAT2_FK" FromRole="CLIENT_PAYROLL_REPORTS" ToRole="PORTAL_ATTACHMENT_TYPES" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayBillEarnModel.CPR_CPI_FK" FromRole="CLIENT_PAYROLL_REPORTS" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_SERVICES">
+          <Key>
+            <PropertyRef Name="CLI_PAY_SRV_ID" />
+          </Key>
+          <Property Name="CLI_PAY_SRV_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DISPLAY_ORDER" Type="Int16" Nullable="false" />
+          <Property Name="PAY_SRV_ID" Type="Int32" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PAYROLL_SERVICES" Relationship="PayBillEarnModel.CPS_PSRV_FK" FromRole="CLIENT_PAYROLL_SERVICES" ToRole="PAYROLL_SERVICES" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayBillEarnModel.CPS_CPI_FK" FromRole="CLIENT_PAYROLL_SERVICES" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_ID" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_GRP_NUM" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="MPI_C_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_OFFICE_KEY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="K_12_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CORPORATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_REPORT_BASIS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayBillEarnModel.CPI_GRP_FK" FromRole="GROUPS" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="PAYROLL_SERVICES">
+          <Key>
+            <PropertyRef Name="PAY_SRV_ID" />
+          </Key>
+          <Property Name="PAY_SRV_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PAY_SRV_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="FEE_SCHEDULE_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_ORDER" Type="Decimal" Nullable="false" Precision="38" Scale="0" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PAY_INT_GL_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_SERVICES" Relationship="PayBillEarnModel.CPS_PSRV_FK" FromRole="PAYROLL_SERVICES" ToRole="CLIENT_PAYROLL_SERVICES" />
+        </EntityType>
+        <EntityType Name="PORTAL_ATTACHMENT_TYPES">
+          <Key>
+            <PropertyRef Name="PORT_ATT_TYP_ID" />
+          </Key>
+          <Property Name="PORT_ATT_TYP_ID" Type="Decimal" Nullable="false" Precision="38" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_ATT_TYP_CODE" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DISPLAY_ORDER" Type="Int32" Nullable="false" />
+          <Property Name="MODULE_NAME" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="QUEUED_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_REPORTS" Relationship="PayBillEarnModel.CPR_PAT2_FK" FromRole="PORTAL_ATTACHMENT_TYPES" ToRole="CLIENT_PAYROLL_REPORTS" />
+        </EntityType>
+        <Association Name="CESD_CES_FK">
+          <End Role="CLI_EARN_SET" Type="PayBillEarnModel.CLI_EARN_SET" Multiplicity="1" />
+          <End Role="CLI_EARN_SET_DETAILS" Type="PayBillEarnModel.CLI_EARN_SET_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLI_EARN_SET">
+              <PropertyRef Name="CLI_EARN_SET_ID" />
+            </Principal>
+            <Dependent Role="CLI_EARN_SET_DETAILS">
+              <PropertyRef Name="CLI_EARN_SET_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CESD_CPTC_FK">
+          <End Role="CLIENT_PAY_TIME_CODES" Type="PayBillEarnModel.CLIENT_PAY_TIME_CODES" Multiplicity="0..1" />
+          <End Role="CLI_EARN_SET_DETAILS" Type="PayBillEarnModel.CLI_EARN_SET_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="CLI_EARN_SET_DETAILS">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CESD_CSE_FK">
+          <End Role="CLIENT_EARNINGS" Type="PayBillEarnModel.CLIENT_EARNINGS" Multiplicity="0..1" />
+          <End Role="CLI_EARN_SET_DETAILS" Type="PayBillEarnModel.CLI_EARN_SET_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_EARNINGS">
+              <PropertyRef Name="CLIENT_EARNING_ID" />
+            </Principal>
+            <Dependent Role="CLI_EARN_SET_DETAILS">
+              <PropertyRef Name="CLIENT_EARNING_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPR_PAT2_FK">
+          <End Role="PORTAL_ATTACHMENT_TYPES" Type="PayBillEarnModel.PORTAL_ATTACHMENT_TYPES" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_REPORTS" Type="PayBillEarnModel.CLIENT_PAYROLL_REPORTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PORTAL_ATTACHMENT_TYPES">
+              <PropertyRef Name="PORT_ATT_TYP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_REPORTS">
+              <PropertyRef Name="PORT_ATT_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPS_PSRV_FK">
+          <End Role="PAYROLL_SERVICES" Type="PayBillEarnModel.PAYROLL_SERVICES" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_SERVICES" Type="PayBillEarnModel.CLIENT_PAYROLL_SERVICES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_SERVICES">
+              <PropertyRef Name="PAY_SRV_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_SERVICES">
+              <PropertyRef Name="PAY_SRV_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CLIENT_CUSTOM_PAY_FIELDS">
+          <Key>
+            <PropertyRef Name="CUST_PAY_FLD_ID" />
+          </Key>
+          <Property Type="Int32" Name="CUST_PAY_FLD_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CUST_PAY_FLD_COLUMN_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CUST_PAY_FLD_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CUST_PAY_FLD_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="DISPLAY_ORDER" Nullable="false" />
+          <Property Type="String" Name="ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="CUSTOM_PAY_FIELD_SEL_LIST" Relationship="PayBillEarnModel.CPFSL_CPCF_FK" FromRole="CLIENT_CUSTOM_PAY_FIELDS" ToRole="CUSTOM_PAY_FIELD_SEL_LIST" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayBillEarnModel.CPCF_CPI_FK" FromRole="CLIENT_CUSTOM_PAY_FIELDS" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="CUSTOM_PAY_FIELD_SEL_LIST">
+          <Key>
+            <PropertyRef Name="CUST_PAY_SEL_LIST_ID" />
+          </Key>
+          <Property Type="Int32" Name="CUST_PAY_SEL_LIST_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="SEL_LIST_VALUE" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CUST_PAY_FLD_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="CLIENT_CUSTOM_PAY_FIELDS" Relationship="PayBillEarnModel.CPFSL_CPCF_FK" FromRole="CUSTOM_PAY_FIELD_SEL_LIST" ToRole="CLIENT_CUSTOM_PAY_FIELDS" />
+        </EntityType>
+        <Association Name="CPFSL_CPCF_FK">
+          <End Type="PayBillEarnModel.CLIENT_CUSTOM_PAY_FIELDS" Role="CLIENT_CUSTOM_PAY_FIELDS" Multiplicity="1" />
+          <End Type="PayBillEarnModel.CUSTOM_PAY_FIELD_SEL_LIST" Role="CUSTOM_PAY_FIELD_SEL_LIST" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_CUSTOM_PAY_FIELDS">
+              <PropertyRef Name="CUST_PAY_FLD_ID" />
+            </Principal>
+            <Dependent Role="CUSTOM_PAY_FIELD_SEL_LIST">
+              <PropertyRef Name="CUST_PAY_FLD_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CLIENT_PAYROLL_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PAYROLL_PROCESS_LEVEL" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ADDRESS1" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ADDRESS2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_CITY" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ZIP" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_PHONE" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_FAX" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_FIRST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_LAST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_MIDDLE_INITIAL" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_TITLE" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_PHONE" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_FAX" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_EMAIL" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PAYROLL_STATE_ID" Nullable="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="SERVICE_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="NO_OF_RATES" Nullable="false" />
+          <Property Type="String" Name="EEOC_INFO_REQUIRED" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="WORK_HOURS_PER_YEAR" Nullable="false" />
+          <Property Type="String" Name="INCLUDE_DATA_IN_MT_FLAG" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_PHONE_EXT" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_PHONE_EXT" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ALLOWED_IP_ADDRESS" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="IP_ADDRESS_CHECK_METHOD" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HOLD_CLIENT_PAYROLL_GEN_REQ" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MANUAL_EXAMINE_NEEDED" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRINT_ACH_STUB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CHECK_HANDLING_INSTRUCTION" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TIMESHEET_IMPORT_FORMAT" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_ADDRESS" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_EMAIL" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_PHONE" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TERM_BUSINESS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="W2_EMPLOYMENT_CODE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACH_THROUGH" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HOLD_REASON" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEB_KEY" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NETTIME_DATA_EXCHG_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_SITE_NAME" MaxLength="128" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_USERNAME" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_PASSWORD" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="USE_CLIENT_BANK_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ACH_METHOD_ID" Nullable="false" />
+          <Property Type="String" Name="BLOCK_DIRECT_DEPOSIT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEBSERVICE_KEY" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SSO_WEBKEY" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CLIENT_ID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="USERNAME" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PASSWORD" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_COST_CEN_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_DEPART_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_WORKSITE_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PSD_CODE" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_DESC" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAICS_CODE" MaxLength="6" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLI_EARN_SET" Relationship="PayBillEarnModel.CES_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLI_EARN_SET" />
+          <NavigationProperty Name="CLIENT_CUSTOM_PAY_FIELDS" Relationship="PayBillEarnModel.CPCF_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_CUSTOM_PAY_FIELDS" />
+          <NavigationProperty Name="CLIENT_EARNINGS" Relationship="PayBillEarnModel.CSE_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_EARNINGS" />
+          <NavigationProperty Name="CLIENT_PAY_TIME_CODES" Relationship="PayBillEarnModel.CPTC_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_PAY_TIME_CODES" />
+          <NavigationProperty Name="GROUPS" Relationship="PayBillEarnModel.CPI_GRP_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="GROUPS" />
+          <NavigationProperty Name="CLIENT_PAYROLL_REPORTS" Relationship="PayBillEarnModel.CPR_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_PAYROLL_REPORTS" />
+          <NavigationProperty Name="CLIENT_PAYROLL_SERVICES" Relationship="PayBillEarnModel.CPS_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_PAYROLL_SERVICES" />
+        </EntityType>
+        <Association Name="CES_CPI_FK">
+          <End Type="PayBillEarnModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayBillEarnModel.CLI_EARN_SET" Role="CLI_EARN_SET" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLI_EARN_SET">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPCF_CPI_FK">
+          <End Type="PayBillEarnModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayBillEarnModel.CLIENT_CUSTOM_PAY_FIELDS" Role="CLIENT_CUSTOM_PAY_FIELDS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_CUSTOM_PAY_FIELDS">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSE_CPI_FK">
+          <End Type="PayBillEarnModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayBillEarnModel.CLIENT_EARNINGS" Role="CLIENT_EARNINGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_EARNINGS">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPTC_CPI_FK">
+          <End Type="PayBillEarnModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayBillEarnModel.CLIENT_PAY_TIME_CODES" Role="CLIENT_PAY_TIME_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_GRP_FK">
+          <End Type="PayBillEarnModel.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="PayBillEarnModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPR_CPI_FK">
+          <End Type="PayBillEarnModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayBillEarnModel.CLIENT_PAYROLL_REPORTS" Role="CLIENT_PAYROLL_REPORTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_REPORTS">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPS_CPI_FK">
+          <End Type="PayBillEarnModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayBillEarnModel.CLIENT_PAYROLL_SERVICES" Role="CLIENT_PAYROLL_SERVICES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_SERVICES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PayBillEarnModelStoreContainer" CdmEntityContainer="PayBillEarnSetEntities">
+          <EntitySetMapping Name="CLI_EARN_SET">
+            <EntityTypeMapping TypeName="PayBillEarnModel.CLI_EARN_SET">
+              <MappingFragment StoreEntitySet="CLI_EARN_SET">
+                <ScalarProperty Name="CLI_EARN_SET_ID" ColumnName="CLI_EARN_SET_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="CLI_EAR_SET_CODE" ColumnName="CLI_EAR_SET_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLI_EARN_SET_DETAILS">
+            <EntityTypeMapping TypeName="PayBillEarnModel.CLI_EARN_SET_DETAILS">
+              <MappingFragment StoreEntitySet="CLI_EARN_SET_DETAILS">
+                <ScalarProperty Name="CLI_EARN_SET_DET_ID" ColumnName="CLI_EARN_SET_DET_ID" />
+                <ScalarProperty Name="CLI_EARN_SET_ID" ColumnName="CLI_EARN_SET_ID" />
+                <ScalarProperty Name="INCL_EXCL_FLAG" ColumnName="INCL_EXCL_FLAG" />
+                <ScalarProperty Name="CLI_PAY_TIME_ID" ColumnName="CLI_PAY_TIME_ID" />
+                <ScalarProperty Name="CLIENT_EARNING_ID" ColumnName="CLIENT_EARNING_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_EARNINGS">
+            <EntityTypeMapping TypeName="PayBillEarnModel.CLIENT_EARNINGS">
+              <MappingFragment StoreEntitySet="CLIENT_EARNINGS">
+                <ScalarProperty Name="CLIENT_EARNING_DESC" ColumnName="CLIENT_EARNING_DESC" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EARN_DED_FRQ_ID" ColumnName="EARN_DED_FRQ_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLIENT_EARNING_ID" ColumnName="CLIENT_EARNING_ID" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="EARNING_ID" ColumnName="EARNING_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PAY_GL_ID" ColumnName="PAY_GL_ID" />
+                <ScalarProperty Name="TAXABLE_FLAG" ColumnName="TAXABLE_FLAG" />
+                <ScalarProperty Name="EMPLOYEE_CONTRIB_FLAG" ColumnName="EMPLOYEE_CONTRIB_FLAG" />
+                <ScalarProperty Name="EMPLOYER_CONTRIB_FLAG" ColumnName="EMPLOYER_CONTRIB_FLAG" />
+                <ScalarProperty Name="DATA_TYPE" ColumnName="DATA_TYPE" />
+                <ScalarProperty Name="W2_TARGET_BOX" ColumnName="W2_TARGET_BOX" />
+                <ScalarProperty Name="UNIT_RATE" ColumnName="UNIT_RATE" />
+                <ScalarProperty Name="WC_EXCLUDE_FLAG" ColumnName="WC_EXCLUDE_FLAG" />
+                <ScalarProperty Name="SAVINGS_EXCLUDE_FLAG" ColumnName="SAVINGS_EXCLUDE_FLAG" />
+                <ScalarProperty Name="INCLUDE_IN_ADDL_CHECK_FLAG" ColumnName="INCLUDE_IN_ADDL_CHECK_FLAG" />
+                <ScalarProperty Name="EXCL_FROM_NET_CALC_FLAG" ColumnName="EXCL_FROM_NET_CALC_FLAG" />
+                <ScalarProperty Name="TIME_CLOCK_EARNING_CODE" ColumnName="TIME_CLOCK_EARNING_CODE" />
+                <ScalarProperty Name="TIPS_FLAG" ColumnName="TIPS_FLAG" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="NONCASH_CLI_DED_ID" ColumnName="NONCASH_CLI_DED_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_PAY_TIME_CODES">
+            <EntityTypeMapping TypeName="PayBillEarnModel.CLIENT_PAY_TIME_CODES">
+              <MappingFragment StoreEntitySet="CLIENT_PAY_TIME_CODES">
+                <ScalarProperty Name="CLI_PAY_TIME_ID" ColumnName="CLI_PAY_TIME_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="CLIENT_PAY_TIME_DESC" ColumnName="CLIENT_PAY_TIME_DESC" />
+                <ScalarProperty Name="CLIENT_RATE_FACTOR" ColumnName="CLIENT_RATE_FACTOR" />
+                <ScalarProperty Name="ACCRUE_FLAG" ColumnName="ACCRUE_FLAG" />
+                <ScalarProperty Name="PAY_TIME_CODE_ID" ColumnName="PAY_TIME_CODE_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PAY_GL_ID" ColumnName="PAY_GL_ID" />
+                <ScalarProperty Name="TAXABLE_FLAG" ColumnName="TAXABLE_FLAG" />
+                <ScalarProperty Name="EMPLOYEE_CONTRIB_FLAG" ColumnName="EMPLOYEE_CONTRIB_FLAG" />
+                <ScalarProperty Name="EMPLOYER_CONTRIB_FLAG" ColumnName="EMPLOYER_CONTRIB_FLAG" />
+                <ScalarProperty Name="W2_TARGET_BOX" ColumnName="W2_TARGET_BOX" />
+                <ScalarProperty Name="CLI_RATE_SCH_ID" ColumnName="CLI_RATE_SCH_ID" />
+                <ScalarProperty Name="WC_REDUCTION_FACTOR" ColumnName="WC_REDUCTION_FACTOR" />
+                <ScalarProperty Name="SAVINGS_EXCLUDE_FLAG" ColumnName="SAVINGS_EXCLUDE_FLAG" />
+                <ScalarProperty Name="TIME_CLOCK_PAY_TIME_CODE" ColumnName="TIME_CLOCK_PAY_TIME_CODE" />
+                <ScalarProperty Name="ADDITIONAL_AMOUNT" ColumnName="ADDITIONAL_AMOUNT" />
+                <ScalarProperty Name="DEFAULT_HOUR_FLAG" ColumnName="DEFAULT_HOUR_FLAG" />
+                <ScalarProperty Name="DEFAULT_SALARY_FLAG" ColumnName="DEFAULT_SALARY_FLAG" />
+                <ScalarProperty Name="INCLUDE_IN_AVG_HOURS_REPORT" ColumnName="INCLUDE_IN_AVG_HOURS_REPORT" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_PAYROLL_REPORTS">
+            <EntityTypeMapping TypeName="PayBillEarnModel.CLIENT_PAYROLL_REPORTS">
+              <MappingFragment StoreEntitySet="CLIENT_PAYROLL_REPORTS">
+                <ScalarProperty Name="CLI_PAY_REP_ID" ColumnName="CLI_PAY_REP_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="PORT_ATT_TYP_ID" ColumnName="PORT_ATT_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_PAYROLL_SERVICES">
+            <EntityTypeMapping TypeName="PayBillEarnModel.CLIENT_PAYROLL_SERVICES">
+              <MappingFragment StoreEntitySet="CLIENT_PAYROLL_SERVICES">
+                <ScalarProperty Name="CLI_PAY_SRV_ID" ColumnName="CLI_PAY_SRV_ID" />
+                <ScalarProperty Name="DISPLAY_ORDER" ColumnName="DISPLAY_ORDER" />
+                <ScalarProperty Name="PAY_SRV_ID" ColumnName="PAY_SRV_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="PayBillEarnModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYROLL_SERVICES">
+            <EntityTypeMapping TypeName="PayBillEarnModel.PAYROLL_SERVICES">
+              <MappingFragment StoreEntitySet="PAYROLL_SERVICES">
+                <ScalarProperty Name="PAY_SRV_ID" ColumnName="PAY_SRV_ID" />
+                <ScalarProperty Name="PAY_SRV_CODE" ColumnName="PAY_SRV_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="FEE_SCHEDULE_TYPE" ColumnName="FEE_SCHEDULE_TYPE" />
+                <ScalarProperty Name="DISPLAY_ORDER" ColumnName="DISPLAY_ORDER" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PAY_INT_GL_ID" ColumnName="PAY_INT_GL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PORTAL_ATTACHMENT_TYPES">
+            <EntityTypeMapping TypeName="PayBillEarnModel.PORTAL_ATTACHMENT_TYPES">
+              <MappingFragment StoreEntitySet="PORTAL_ATTACHMENT_TYPES">
+                <ScalarProperty Name="PORT_ATT_TYP_ID" ColumnName="PORT_ATT_TYP_ID" />
+                <ScalarProperty Name="PORT_ATT_TYP_CODE" ColumnName="PORT_ATT_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DISPLAY_ORDER" ColumnName="DISPLAY_ORDER" />
+                <ScalarProperty Name="MODULE_NAME" ColumnName="MODULE_NAME" />
+                <ScalarProperty Name="QUEUED_FLAG" ColumnName="QUEUED_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_CUSTOM_PAY_FIELDS">
+            <EntityTypeMapping TypeName="PayBillEarnModel.CLIENT_CUSTOM_PAY_FIELDS">
+              <MappingFragment StoreEntitySet="CLIENT_CUSTOM_PAY_FIELDS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="DISPLAY_ORDER" ColumnName="DISPLAY_ORDER" />
+                <ScalarProperty Name="CUST_PAY_FLD_TYPE" ColumnName="CUST_PAY_FLD_TYPE" />
+                <ScalarProperty Name="CUST_PAY_FLD_NAME" ColumnName="CUST_PAY_FLD_NAME" />
+                <ScalarProperty Name="CUST_PAY_FLD_COLUMN_NAME" ColumnName="CUST_PAY_FLD_COLUMN_NAME" />
+                <ScalarProperty Name="CUST_PAY_FLD_ID" ColumnName="CUST_PAY_FLD_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CUSTOM_PAY_FIELD_SEL_LIST">
+            <EntityTypeMapping TypeName="PayBillEarnModel.CUSTOM_PAY_FIELD_SEL_LIST">
+              <MappingFragment StoreEntitySet="CUSTOM_PAY_FIELD_SEL_LIST">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CUST_PAY_FLD_ID" ColumnName="CUST_PAY_FLD_ID" />
+                <ScalarProperty Name="SEL_LIST_VALUE" ColumnName="SEL_LIST_VALUE" />
+                <ScalarProperty Name="CUST_PAY_SEL_LIST_ID" ColumnName="CUST_PAY_SEL_LIST_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_PAYROLL_INFO">
+            <EntityTypeMapping TypeName="PayBillEarnModel.CLIENT_PAYROLL_INFO">
+              <MappingFragment StoreEntitySet="CLIENT_PAYROLL_INFO">
+                <ScalarProperty Name="NAICS_CODE" ColumnName="NAICS_CODE" />
+                <ScalarProperty Name="BUSINESS_DESC" ColumnName="BUSINESS_DESC" />
+                <ScalarProperty Name="PSD_CODE" ColumnName="PSD_CODE" />
+                <ScalarProperty Name="LABOUR_LVL_WORKSITE_STRATUS" ColumnName="LABOUR_LVL_WORKSITE_STRATUS" />
+                <ScalarProperty Name="LABOUR_LVL_DEPART_STRATUS" ColumnName="LABOUR_LVL_DEPART_STRATUS" />
+                <ScalarProperty Name="LABOUR_LVL_COST_CEN_STRATUS" ColumnName="LABOUR_LVL_COST_CEN_STRATUS" />
+                <ScalarProperty Name="PASSWORD" ColumnName="PASSWORD" />
+                <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+                <ScalarProperty Name="CLIENT_ID" ColumnName="CLIENT_ID" />
+                <ScalarProperty Name="SSO_WEBKEY" ColumnName="SSO_WEBKEY" />
+                <ScalarProperty Name="WEBSERVICE_KEY" ColumnName="WEBSERVICE_KEY" />
+                <ScalarProperty Name="BLOCK_DIRECT_DEPOSIT_FLAG" ColumnName="BLOCK_DIRECT_DEPOSIT_FLAG" />
+                <ScalarProperty Name="ACH_METHOD_ID" ColumnName="ACH_METHOD_ID" />
+                <ScalarProperty Name="USE_CLIENT_BANK_FLAG" ColumnName="USE_CLIENT_BANK_FLAG" />
+                <ScalarProperty Name="FTP_PASSWORD" ColumnName="FTP_PASSWORD" />
+                <ScalarProperty Name="FTP_USERNAME" ColumnName="FTP_USERNAME" />
+                <ScalarProperty Name="FTP_SITE_NAME" ColumnName="FTP_SITE_NAME" />
+                <ScalarProperty Name="NETTIME_DATA_EXCHG_FLAG" ColumnName="NETTIME_DATA_EXCHG_FLAG" />
+                <ScalarProperty Name="WEB_KEY" ColumnName="WEB_KEY" />
+                <ScalarProperty Name="HOLD_REASON" ColumnName="HOLD_REASON" />
+                <ScalarProperty Name="ACH_THROUGH" ColumnName="ACH_THROUGH" />
+                <ScalarProperty Name="W2_EMPLOYMENT_CODE" ColumnName="W2_EMPLOYMENT_CODE" />
+                <ScalarProperty Name="TERM_BUSINESS_FLAG" ColumnName="TERM_BUSINESS_FLAG" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_PHONE" ColumnName="SHIP_TO_CONTACT_PHONE" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_EMAIL" ColumnName="SHIP_TO_CONTACT_EMAIL" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_NAME" ColumnName="SHIP_TO_CONTACT_NAME" />
+                <ScalarProperty Name="SHIP_TO_ADDRESS" ColumnName="SHIP_TO_ADDRESS" />
+                <ScalarProperty Name="TIMESHEET_IMPORT_FORMAT" ColumnName="TIMESHEET_IMPORT_FORMAT" />
+                <ScalarProperty Name="CHECK_HANDLING_INSTRUCTION" ColumnName="CHECK_HANDLING_INSTRUCTION" />
+                <ScalarProperty Name="PRINT_ACH_STUB_FLAG" ColumnName="PRINT_ACH_STUB_FLAG" />
+                <ScalarProperty Name="MANUAL_EXAMINE_NEEDED" ColumnName="MANUAL_EXAMINE_NEEDED" />
+                <ScalarProperty Name="HOLD_CLIENT_PAYROLL_GEN_REQ" ColumnName="HOLD_CLIENT_PAYROLL_GEN_REQ" />
+                <ScalarProperty Name="IP_ADDRESS_CHECK_METHOD" ColumnName="IP_ADDRESS_CHECK_METHOD" />
+                <ScalarProperty Name="ALLOWED_IP_ADDRESS" ColumnName="ALLOWED_IP_ADDRESS" />
+                <ScalarProperty Name="BUSINESS_PHONE_EXT" ColumnName="BUSINESS_PHONE_EXT" />
+                <ScalarProperty Name="CONTACT_PHONE_EXT" ColumnName="CONTACT_PHONE_EXT" />
+                <ScalarProperty Name="INCLUDE_DATA_IN_MT_FLAG" ColumnName="INCLUDE_DATA_IN_MT_FLAG" />
+                <ScalarProperty Name="WORK_HOURS_PER_YEAR" ColumnName="WORK_HOURS_PER_YEAR" />
+                <ScalarProperty Name="EEOC_INFO_REQUIRED" ColumnName="EEOC_INFO_REQUIRED" />
+                <ScalarProperty Name="NO_OF_RATES" ColumnName="NO_OF_RATES" />
+                <ScalarProperty Name="SERVICE_TYPE" ColumnName="SERVICE_TYPE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PAYROLL_STATE_ID" ColumnName="PAYROLL_STATE_ID" />
+                <ScalarProperty Name="CONTACT_EMAIL" ColumnName="CONTACT_EMAIL" />
+                <ScalarProperty Name="CONTACT_FAX" ColumnName="CONTACT_FAX" />
+                <ScalarProperty Name="CONTACT_PHONE" ColumnName="CONTACT_PHONE" />
+                <ScalarProperty Name="CONTACT_TITLE" ColumnName="CONTACT_TITLE" />
+                <ScalarProperty Name="CONTACT_MIDDLE_INITIAL" ColumnName="CONTACT_MIDDLE_INITIAL" />
+                <ScalarProperty Name="CONTACT_LAST_NAME" ColumnName="CONTACT_LAST_NAME" />
+                <ScalarProperty Name="CONTACT_FIRST_NAME" ColumnName="CONTACT_FIRST_NAME" />
+                <ScalarProperty Name="BUSINESS_FAX" ColumnName="BUSINESS_FAX" />
+                <ScalarProperty Name="BUSINESS_PHONE" ColumnName="BUSINESS_PHONE" />
+                <ScalarProperty Name="LEGAL_ZIP" ColumnName="LEGAL_ZIP" />
+                <ScalarProperty Name="LEGAL_CITY" ColumnName="LEGAL_CITY" />
+                <ScalarProperty Name="LEGAL_ADDRESS2" ColumnName="LEGAL_ADDRESS2" />
+                <ScalarProperty Name="LEGAL_ADDRESS1" ColumnName="LEGAL_ADDRESS1" />
+                <ScalarProperty Name="LEGAL_NAME" ColumnName="LEGAL_NAME" />
+                <ScalarProperty Name="PAYROLL_PROCESS_LEVEL" ColumnName="PAYROLL_PROCESS_LEVEL" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="PayBillEarnSetModel">
+        <EntityTypeShape EntityType="PayBillEarnModel.CLI_EARN_SET" Width="1.5" PointX="5.25" PointY="6.125" Height="3.1340950520833335" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayBillEarnModel.CLI_EARN_SET_DETAILS" Width="1.5" PointX="7.5" PointY="13" Height="3.5186979166666639" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayBillEarnModel.CLIENT_EARNINGS" Width="1.5" PointX="5.25" PointY="10" Height="6.5955208333333317" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayBillEarnModel.CLIENT_PAY_TIME_CODES" Width="1.5" PointX="5.25" PointY="17.25" Height="6.210917968749996" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayBillEarnModel.CLIENT_PAYROLL_REPORTS" Width="1.5" PointX="8.25" PointY="9.375" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayBillEarnModel.CLIENT_PAYROLL_SERVICES" Width="1.5" PointX="10.25" PointY="13.25" Height="3.1340950520833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayBillEarnModel.GROUPS" Width="1.5" PointX="0.75" PointY="12.25" Height="5.0571093750000031" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayBillEarnModel.PAYROLL_SERVICES" Width="1.5" PointX="8" PointY="18.125" Height="3.3263964843750031" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayBillEarnModel.PORTAL_ATTACHMENT_TYPES" Width="1.5" PointX="6" PointY="1.125" Height="3.3263964843750031" IsExpanded="true" />
+        <AssociationConnector Association="PayBillEarnModel.CESD_CES_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="7.6920475260416667" />
+          <ConnectorPoint PointX="7.072916666666667" PointY="7.6920475260416659" />
+          <ConnectorPoint PointX="7.239583333333333" PointY="7.6920475260416667" />
+          <ConnectorPoint PointX="7.84375" PointY="7.6920475260416667" />
+          <ConnectorPoint PointX="7.84375" PointY="13" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayBillEarnModel.CESD_CPTC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="22.4874072265625" />
+          <ConnectorPoint PointX="7.71875" PointY="22.4874072265625" />
+          <ConnectorPoint PointX="7.71875" PointY="16.518697916666664" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayBillEarnModel.CESD_CSE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="14.759348958333332" />
+          <ConnectorPoint PointX="7.5" PointY="14.759348958333332" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayBillEarnModel.CPR_PAT2_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.15625" PointY="4.4513964843750031" />
+          <ConnectorPoint PointX="7.15625" PointY="9.65625" />
+          <ConnectorPoint PointX="7.760416666666667" PointY="9.65625" />
+          <ConnectorPoint PointX="7.927083333333333" PointY="9.65625" />
+          <ConnectorPoint PointX="8.25" PointY="9.65625" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayBillEarnModel.CPS_PSRV_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="9.5" PointY="19.7881982421875" />
+          <ConnectorPoint PointX="11" PointY="19.7881982421875" />
+          <ConnectorPoint PointX="11" PointY="16.384095052083335" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PayBillEarnModel.CLIENT_CUSTOM_PAY_FIELDS" Width="1.5" PointX="5.25" PointY="25.125" Height="3.7109993489583317" />
+        <EntityTypeShape EntityType="PayBillEarnModel.CUSTOM_PAY_FIELD_SEL_LIST" Width="1.5" PointX="7.5" PointY="25.5" Height="2.7494921875000031" />
+        <AssociationConnector Association="PayBillEarnModel.CPFSL_CPCF_FK" >
+          <ConnectorPoint PointX="6.75" PointY="26.87474609375" />
+          <ConnectorPoint PointX="7.5" PointY="26.87474609375" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PayBillEarnModel.CLIENT_PAYROLL_INFO" Width="1.5" PointX="3" PointY="7.5" Height="14.672180989583332" />
+        <AssociationConnector Association="PayBillEarnModel.CES_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="8.3795475260416659" />
+          <ConnectorPoint PointX="5.25" PointY="8.3795475260416659" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayBillEarnModel.CPCF_CPI_FK" >
+          <ConnectorPoint PointX="3.75" PointY="22.172180989583332" />
+          <ConnectorPoint PointX="3.75" PointY="26.980499674479169" />
+          <ConnectorPoint PointX="5.25" PointY="26.980499674479169" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayBillEarnModel.CSE_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="13.297760416666668" />
+          <ConnectorPoint PointX="5.25" PointY="13.297760416666668" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayBillEarnModel.CPTC_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="19.711090494791666" />
+          <ConnectorPoint PointX="5.25" PointY="19.711090494791666" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayBillEarnModel.CPI_GRP_FK" >
+          <ConnectorPoint PointX="2.25" PointY="14.778554687500002" />
+          <ConnectorPoint PointX="3" PointY="14.778554687500002" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayBillEarnModel.CPR_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="9.859375" />
+          <ConnectorPoint PointX="7.760416666666667" PointY="9.859375" />
+          <ConnectorPoint PointX="7.927083333333333" PointY="9.859375" />
+          <ConnectorPoint PointX="8.25" PointY="9.859375" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayBillEarnModel.CPS_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="16.922760416666669" />
+          <ConnectorPoint PointX="7.635416666666667" PointY="16.922760416666669" />
+          <ConnectorPoint PointX="7.802083333333333" PointY="16.922760416666669" />
+          <ConnectorPoint PointX="10.5937475" PointY="16.922760416666669" />
+          <ConnectorPoint PointX="10.5937475" PointY="16.384095052083335" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,965 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="EmploymentSlimModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="EmploymentSlimModelStoreContainer">
+          <EntitySet Name="ENROLL_TERM_EVENTS" EntityType="EmploymentSlimModel.Store.ENROLL_TERM_EVENTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUP_INSURED" EntityType="EmploymentSlimModel.Store.GROUP_INSURED" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUPS" EntityType="EmploymentSlimModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PART_REPORTING_LOCATIONS" EntityType="EmploymentSlimModel.Store.PART_REPORTING_LOCATIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="EmploymentSlimModel.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_PARTICIPANTS" EntityType="EmploymentSlimModel.Store.PLAN_PARTICIPANTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLANS" EntityType="EmploymentSlimModel.Store.PLANS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="GRP_INS_ENR_TRM_FK" Association="EmploymentSlimModel.Store.GRP_INS_ENR_TRM_FK">
+            <End Role="ENROLL_TERM_EVENTS" EntitySet="ENROLL_TERM_EVENTS" />
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+          </AssociationSet>
+          <AssociationSet Name="GRP_INS_GRP_FK" Association="EmploymentSlimModel.Store.GRP_INS_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+          </AssociationSet>
+          <AssociationSet Name="GRP_INS_PTY_FK" Association="EmploymentSlimModel.Store.GRP_INS_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_GRP_FK" Association="EmploymentSlimModel.Store.PLN_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_ENR_TRM_FK" Association="EmploymentSlimModel.Store.PLN_PRT_ENR_TRM_FK">
+            <End Role="ENROLL_TERM_EVENTS" EntitySet="ENROLL_TERM_EVENTS" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_GRP_INS_FK" Association="EmploymentSlimModel.Store.PLN_PRT_GRP_INS_FK">
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_PLN_FK" Association="EmploymentSlimModel.Store.PLN_PRT_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_PTY_FK" Association="EmploymentSlimModel.Store.PLN_PRT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRT_LOC_PLN_PRT_FK" Association="EmploymentSlimModel.Store.PRT_LOC_PLN_PRT_FK">
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+            <End Role="PART_REPORTING_LOCATIONS" EntitySet="PART_REPORTING_LOCATIONS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ENROLL_TERM_EVENTS">
+          <Key>
+            <PropertyRef Name="ENR_TRM_EVT_ID" />
+          </Key>
+          <Property Name="ENR_TRM_EVT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EVENT_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" />
+          <Property Name="MAIL_EMPLOYEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MAIL_SPOUSE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MAIL_DEPENDANT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="OFFER_MONTHS" Type="number" Nullable="false" Precision="2" />
+          <Property Name="COBRA_ELECTION_DUE_DAYS" Type="number" Nullable="false" Precision="3" />
+          <Property Name="SHOW_USER_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CBR_LET_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SHOW_USER_CBR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_USER_EMP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_USER_PLN_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_USER_PLN_CBR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_USER_DEP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="REQUIRED_LETTER_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_USER_DEP_CBR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MANDATE_TERM_DATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="GROUP_INSURED">
+          <Key>
+            <PropertyRef Name="GRP_INS_ID" />
+          </Key>
+          <Property Name="GRP_INS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="HIRE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="ANNUAL_SALARY" Type="number" Precision="12" Scale="2" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ENR_TRM_EVT_ID" Type="number" Precision="10" />
+          <Property Name="CLS_DES_ID" Type="number" Precision="10" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="COBRA_SUBSIDY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SUBSIDY_EFFECTIVE_DATE" Type="date" />
+          <Property Name="SUBSIDY_TERMINATION_DATE" Type="date" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="BEN_CLS_ID" Type="number" Precision="10" />
+          <Property Name="BENEFIT_ANNUAL_SALARY" Type="number" Precision="12" Scale="2" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PART_REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="PRT_LOC_ID" />
+          </Key>
+          <Property Name="PRT_LOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="REP_LOC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_PRT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="PLAN_PARTICIPANTS">
+          <Key>
+            <PropertyRef Name="PLN_PRT_ID" />
+          </Key>
+          <Property Name="PLN_PRT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="EMPLOYEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_INS_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ENR_TRM_EVT_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="PLANS">
+          <Key>
+            <PropertyRef Name="PLN_ID" />
+          </Key>
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="AGE_DETERMINATION_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_FND_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="NON_BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ID_CARD_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="RATE_SCHEDULE_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="POLICY_NUMBER" Type="varchar2" MaxLength="30" />
+          <Property Name="SALARY_REQUIRED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORTAL_DESCRIPTION" Type="varchar2" MaxLength="512" />
+          <Property Name="PORTAL_ENROLL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXTERNAL_PLN_NUM" Type="varchar2" MaxLength="10" />
+          <Property Name="GRAND_FATHERED_PLAN_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="HDHP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="GRP_INS_ENR_TRM_FK">
+          <End Role="ENROLL_TERM_EVENTS" Type="EmploymentSlimModel.Store.ENROLL_TERM_EVENTS" Multiplicity="0..1" />
+          <End Role="GROUP_INSURED" Type="EmploymentSlimModel.Store.GROUP_INSURED" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENROLL_TERM_EVENTS">
+              <PropertyRef Name="ENR_TRM_EVT_ID" />
+            </Principal>
+            <Dependent Role="GROUP_INSURED">
+              <PropertyRef Name="ENR_TRM_EVT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GRP_INS_GRP_FK">
+          <End Role="GROUPS" Type="EmploymentSlimModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="GROUP_INSURED" Type="EmploymentSlimModel.Store.GROUP_INSURED" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="GROUP_INSURED">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GRP_INS_PTY_FK">
+          <End Role="PARTIES" Type="EmploymentSlimModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="GROUP_INSURED" Type="EmploymentSlimModel.Store.GROUP_INSURED" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="GROUP_INSURED">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_GRP_FK">
+          <End Role="GROUPS" Type="EmploymentSlimModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="PLANS" Type="EmploymentSlimModel.Store.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_ENR_TRM_FK">
+          <End Role="ENROLL_TERM_EVENTS" Type="EmploymentSlimModel.Store.ENROLL_TERM_EVENTS" Multiplicity="0..1" />
+          <End Role="PLAN_PARTICIPANTS" Type="EmploymentSlimModel.Store.PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENROLL_TERM_EVENTS">
+              <PropertyRef Name="ENR_TRM_EVT_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="ENR_TRM_EVT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_GRP_INS_FK">
+          <End Role="GROUP_INSURED" Type="EmploymentSlimModel.Store.GROUP_INSURED" Multiplicity="1" />
+          <End Role="PLAN_PARTICIPANTS" Type="EmploymentSlimModel.Store.PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUP_INSURED">
+              <PropertyRef Name="GRP_INS_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="GRP_INS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_PLN_FK">
+          <End Role="PLANS" Type="EmploymentSlimModel.Store.PLANS" Multiplicity="1" />
+          <End Role="PLAN_PARTICIPANTS" Type="EmploymentSlimModel.Store.PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_PTY_FK">
+          <End Role="PARTIES" Type="EmploymentSlimModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PLAN_PARTICIPANTS" Type="EmploymentSlimModel.Store.PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRT_LOC_PLN_PRT_FK">
+          <End Role="PLAN_PARTICIPANTS" Type="EmploymentSlimModel.Store.PLAN_PARTICIPANTS" Multiplicity="1" />
+          <End Role="PART_REPORTING_LOCATIONS" Type="EmploymentSlimModel.Store.PART_REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="PLN_PRT_ID" />
+            </Principal>
+            <Dependent Role="PART_REPORTING_LOCATIONS">
+              <PropertyRef Name="PLN_PRT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="EmploymentSlimModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="EmploymentSlimEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="GROUP_INSURED" EntityType="EmploymentSlimModel.GROUP_INSURED" />
+          <EntitySet Name="GROUPS" EntityType="EmploymentSlimModel.GROUPS" />
+          <EntitySet Name="PARTIES" EntityType="EmploymentSlimModel.PARTIES" />
+          <EntitySet Name="PLAN_PARTICIPANTS" EntityType="EmploymentSlimModel.PLAN_PARTICIPANTS" />
+          <EntitySet Name="PLANS" EntityType="EmploymentSlimModel.PLANS" />
+          <AssociationSet Name="GRP_INS_GRP_FK" Association="EmploymentSlimModel.GRP_INS_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+          </AssociationSet>
+          <AssociationSet Name="GRP_INS_PTY_FK" Association="EmploymentSlimModel.GRP_INS_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_GRP_INS_FK" Association="EmploymentSlimModel.PLN_PRT_GRP_INS_FK">
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_GRP_FK" Association="EmploymentSlimModel.PLN_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_PTY_FK" Association="EmploymentSlimModel.PLN_PRT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_PLN_FK" Association="EmploymentSlimModel.PLN_PRT_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <EntitySet Name="ENROLL_TERM_EVENTS" EntityType="EmploymentSlimModel.ENROLL_TERM_EVENTS" />
+          <EntitySet Name="PART_REPORTING_LOCATIONS" EntityType="EmploymentSlimModel.PART_REPORTING_LOCATIONS" />
+          <AssociationSet Name="GRP_INS_ENR_TRM_FK" Association="EmploymentSlimModel.GRP_INS_ENR_TRM_FK">
+            <End Role="ENROLL_TERM_EVENTS" EntitySet="ENROLL_TERM_EVENTS" />
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_ENR_TRM_FK" Association="EmploymentSlimModel.PLN_PRT_ENR_TRM_FK">
+            <End Role="ENROLL_TERM_EVENTS" EntitySet="ENROLL_TERM_EVENTS" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRT_LOC_PLN_PRT_FK" Association="EmploymentSlimModel.PRT_LOC_PLN_PRT_FK">
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+            <End Role="PART_REPORTING_LOCATIONS" EntitySet="PART_REPORTING_LOCATIONS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="GROUP_INSURED">
+          <Key>
+            <PropertyRef Name="GRP_INS_ID" />
+          </Key>
+          <Property Name="GRP_INS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="HIRE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="ANNUAL_SALARY" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="COBRA_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ENR_TRM_EVT_ID" Type="Int32" />
+          <Property Name="CLS_DES_ID" Type="Int32" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="COBRA_SUBSIDY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SUBSIDY_EFFECTIVE_DATE" Type="DateTime" />
+          <Property Name="SUBSIDY_TERMINATION_DATE" Type="DateTime" />
+          <Property Name="REP_LOC_ID" Type="Int32" />
+          <Property Name="BEN_CLS_ID" Type="Int32" />
+          <Property Name="BENEFIT_ANNUAL_SALARY" Type="Decimal" Precision="12" Scale="2" />
+          <NavigationProperty Name="GROUPS" Relationship="EmploymentSlimModel.GRP_INS_GRP_FK" FromRole="GROUP_INSURED" ToRole="GROUPS" />
+          <NavigationProperty Name="PARTIES" Relationship="EmploymentSlimModel.GRP_INS_PTY_FK" FromRole="GROUP_INSURED" ToRole="PARTIES" />
+          <NavigationProperty Name="PLAN_PARTICIPANTS" Relationship="EmploymentSlimModel.PLN_PRT_GRP_INS_FK" FromRole="GROUP_INSURED" ToRole="PLAN_PARTICIPANTS" />
+          <NavigationProperty Name="ENROLL_TERM_EVENTS" Relationship="EmploymentSlimModel.GRP_INS_ENR_TRM_FK" FromRole="GROUP_INSURED" ToRole="ENROLL_TERM_EVENTS" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_ID" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_GRP_NUM" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="MPI_C_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_OFFICE_KEY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="K_12_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CORPORATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_REPORT_BASIS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="GROUP_INSURED" Relationship="EmploymentSlimModel.GRP_INS_GRP_FK" FromRole="GROUPS" ToRole="GROUP_INSURED" />
+          <NavigationProperty Name="PLANS" Relationship="EmploymentSlimModel.PLN_GRP_FK" FromRole="GROUPS" ToRole="PLANS" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="FID_SSN" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PAYMENT_METHOD" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ABA_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ROUTING_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_INITIAL" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BIRTH_DATE" Type="DateTime" />
+          <Property Name="GENDER" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MARITAL_STATUS" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATE_OF_DEATH" Type="DateTime" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="DateTime" />
+          <Property Name="INTERFACE_PTY_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="Decimal" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_CATEGORY" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="SUFFIX" Type="String" MaxLength="4" Unicode="false" FixedLength="false" />
+          <Property Name="DEPENDENT_SSN" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NPI" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="GROUP_INSURED" Relationship="EmploymentSlimModel.GRP_INS_PTY_FK" FromRole="PARTIES" ToRole="GROUP_INSURED" />
+          <NavigationProperty Name="PLAN_PARTICIPANTS" Relationship="EmploymentSlimModel.PLN_PRT_PTY_FK" FromRole="PARTIES" ToRole="PLAN_PARTICIPANTS" />
+        </EntityType>
+        <EntityType Name="PLAN_PARTICIPANTS">
+          <Key>
+            <PropertyRef Name="PLN_PRT_ID" />
+          </Key>
+          <Property Name="PLN_PRT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="EMPLOYEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="BILLABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" />
+          <Property Name="GRP_INS_ID" Type="Int32" Nullable="false" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ENR_TRM_EVT_ID" Type="Int32" />
+          <NavigationProperty Name="GROUP_INSURED" Relationship="EmploymentSlimModel.PLN_PRT_GRP_INS_FK" FromRole="PLAN_PARTICIPANTS" ToRole="GROUP_INSURED" />
+          <NavigationProperty Name="PARTIES" Relationship="EmploymentSlimModel.PLN_PRT_PTY_FK" FromRole="PLAN_PARTICIPANTS" ToRole="PARTIES" />
+          <NavigationProperty Name="PLANS" Relationship="EmploymentSlimModel.PLN_PRT_PLN_FK" FromRole="PLAN_PARTICIPANTS" ToRole="PLANS" />
+          <NavigationProperty Name="ENROLL_TERM_EVENTS" Relationship="EmploymentSlimModel.PLN_PRT_ENR_TRM_FK" FromRole="PLAN_PARTICIPANTS" ToRole="ENROLL_TERM_EVENTS" />
+          <NavigationProperty Name="PART_REPORTING_LOCATIONS" Relationship="EmploymentSlimModel.PRT_LOC_PLN_PRT_FK" FromRole="PLAN_PARTICIPANTS" ToRole="PART_REPORTING_LOCATIONS" />
+        </EntityType>
+        <EntityType Name="PLANS">
+          <Key>
+            <PropertyRef Name="PLN_ID" />
+          </Key>
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="AGE_DETERMINATION_TYPE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_FND_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="NON_BILLABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ID_CARD_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="RATE_SCHEDULE_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="POLICY_NUMBER" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="SALARY_REQUIRED_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORTAL_DESCRIPTION" Type="String" MaxLength="512" Unicode="false" FixedLength="false" />
+          <Property Name="PORTAL_ENROLL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXTERNAL_PLN_NUM" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="GRAND_FATHERED_PLAN_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="HDHP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="GROUPS" Relationship="EmploymentSlimModel.PLN_GRP_FK" FromRole="PLANS" ToRole="GROUPS" />
+          <NavigationProperty Name="PLAN_PARTICIPANTS" Relationship="EmploymentSlimModel.PLN_PRT_PLN_FK" FromRole="PLANS" ToRole="PLAN_PARTICIPANTS" />
+        </EntityType>
+        <Association Name="GRP_INS_GRP_FK">
+          <End Role="GROUPS" Type="EmploymentSlimModel.GROUPS" Multiplicity="1" />
+          <End Role="GROUP_INSURED" Type="EmploymentSlimModel.GROUP_INSURED" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="GROUP_INSURED">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GRP_INS_PTY_FK">
+          <End Role="PARTIES" Type="EmploymentSlimModel.PARTIES" Multiplicity="1" />
+          <End Role="GROUP_INSURED" Type="EmploymentSlimModel.GROUP_INSURED" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="GROUP_INSURED">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_GRP_INS_FK">
+          <End Role="GROUP_INSURED" Type="EmploymentSlimModel.GROUP_INSURED" Multiplicity="1" />
+          <End Role="PLAN_PARTICIPANTS" Type="EmploymentSlimModel.PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUP_INSURED">
+              <PropertyRef Name="GRP_INS_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="GRP_INS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_GRP_FK">
+          <End Role="GROUPS" Type="EmploymentSlimModel.GROUPS" Multiplicity="1" />
+          <End Role="PLANS" Type="EmploymentSlimModel.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_PTY_FK">
+          <End Role="PARTIES" Type="EmploymentSlimModel.PARTIES" Multiplicity="1" />
+          <End Role="PLAN_PARTICIPANTS" Type="EmploymentSlimModel.PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_PLN_FK">
+          <End Role="PLANS" Type="EmploymentSlimModel.PLANS" Multiplicity="1" />
+          <End Role="PLAN_PARTICIPANTS" Type="EmploymentSlimModel.PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ENROLL_TERM_EVENTS">
+          <Key>
+            <PropertyRef Name="ENR_TRM_EVT_ID" />
+          </Key>
+          <Property Type="Int32" Name="ENR_TRM_EVT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="EVENT_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MAIL_EMPLOYEE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MAIL_SPOUSE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MAIL_DEPENDANT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="OFFER_MONTHS" Nullable="false" />
+          <Property Type="Int16" Name="COBRA_ELECTION_DUE_DAYS" Nullable="false" />
+          <Property Type="String" Name="SHOW_USER_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CBR_LET_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="SHOW_USER_CBR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHOW_USER_EMP_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHOW_USER_PLN_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHOW_USER_PLN_CBR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHOW_USER_DEP_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="REQUIRED_LETTER_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHOW_USER_DEP_CBR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MANDATE_TERM_DATE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="GROUP_INSURED" Relationship="EmploymentSlimModel.GRP_INS_ENR_TRM_FK" FromRole="ENROLL_TERM_EVENTS" ToRole="GROUP_INSURED" />
+          <NavigationProperty Name="PLAN_PARTICIPANTS" Relationship="EmploymentSlimModel.PLN_PRT_ENR_TRM_FK" FromRole="ENROLL_TERM_EVENTS" ToRole="PLAN_PARTICIPANTS" />
+        </EntityType>
+        <EntityType Name="PART_REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="PRT_LOC_ID" />
+          </Key>
+          <Property Type="Int32" Name="PRT_LOC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" />
+          <Property Type="Int32" Name="REP_LOC_ID" Nullable="false" />
+          <Property Type="Int32" Name="PLN_PRT_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="PLAN_PARTICIPANTS" Relationship="EmploymentSlimModel.PRT_LOC_PLN_PRT_FK" FromRole="PART_REPORTING_LOCATIONS" ToRole="PLAN_PARTICIPANTS" />
+        </EntityType>
+        <Association Name="GRP_INS_ENR_TRM_FK">
+          <End Type="EmploymentSlimModel.ENROLL_TERM_EVENTS" Role="ENROLL_TERM_EVENTS" Multiplicity="0..1" />
+          <End Type="EmploymentSlimModel.GROUP_INSURED" Role="GROUP_INSURED" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENROLL_TERM_EVENTS">
+              <PropertyRef Name="ENR_TRM_EVT_ID" />
+            </Principal>
+            <Dependent Role="GROUP_INSURED">
+              <PropertyRef Name="ENR_TRM_EVT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_ENR_TRM_FK">
+          <End Type="EmploymentSlimModel.ENROLL_TERM_EVENTS" Role="ENROLL_TERM_EVENTS" Multiplicity="0..1" />
+          <End Type="EmploymentSlimModel.PLAN_PARTICIPANTS" Role="PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ENROLL_TERM_EVENTS">
+              <PropertyRef Name="ENR_TRM_EVT_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="ENR_TRM_EVT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRT_LOC_PLN_PRT_FK">
+          <End Type="EmploymentSlimModel.PLAN_PARTICIPANTS" Role="PLAN_PARTICIPANTS" Multiplicity="1" />
+          <End Type="EmploymentSlimModel.PART_REPORTING_LOCATIONS" Role="PART_REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="PLN_PRT_ID" />
+            </Principal>
+            <Dependent Role="PART_REPORTING_LOCATIONS">
+              <PropertyRef Name="PLN_PRT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="EmploymentSlimModelStoreContainer" CdmEntityContainer="EmploymentSlimEntities">
+          <EntitySetMapping Name="GROUP_INSURED">
+            <EntityTypeMapping TypeName="EmploymentSlimModel.GROUP_INSURED">
+              <MappingFragment StoreEntitySet="GROUP_INSURED">
+                <ScalarProperty Name="GRP_INS_ID" ColumnName="GRP_INS_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="HIRE_DATE" ColumnName="HIRE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="ANNUAL_SALARY" ColumnName="ANNUAL_SALARY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="COBRA_FLAG" ColumnName="COBRA_FLAG" />
+                <ScalarProperty Name="ENR_TRM_EVT_ID" ColumnName="ENR_TRM_EVT_ID" />
+                <ScalarProperty Name="CLS_DES_ID" ColumnName="CLS_DES_ID" />
+                <ScalarProperty Name="PORTAL_VIEW_FLAG" ColumnName="PORTAL_VIEW_FLAG" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="COBRA_SUBSIDY_FLAG" ColumnName="COBRA_SUBSIDY_FLAG" />
+                <ScalarProperty Name="SUBSIDY_EFFECTIVE_DATE" ColumnName="SUBSIDY_EFFECTIVE_DATE" />
+                <ScalarProperty Name="SUBSIDY_TERMINATION_DATE" ColumnName="SUBSIDY_TERMINATION_DATE" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="BEN_CLS_ID" ColumnName="BEN_CLS_ID" />
+                <ScalarProperty Name="BENEFIT_ANNUAL_SALARY" ColumnName="BENEFIT_ANNUAL_SALARY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="EmploymentSlimModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="EmploymentSlimModel.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_PARTICIPANTS">
+            <EntityTypeMapping TypeName="EmploymentSlimModel.PLAN_PARTICIPANTS">
+              <MappingFragment StoreEntitySet="PLAN_PARTICIPANTS">
+                <ScalarProperty Name="PLN_PRT_ID" ColumnName="PLN_PRT_ID" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EMPLOYEE_FLAG" ColumnName="EMPLOYEE_FLAG" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="GRP_INS_ID" ColumnName="GRP_INS_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ENR_TRM_EVT_ID" ColumnName="ENR_TRM_EVT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLANS">
+            <EntityTypeMapping TypeName="EmploymentSlimModel.PLANS">
+              <MappingFragment StoreEntitySet="PLANS">
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="PLN_NUM" ColumnName="PLN_NUM" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="AGE_DETERMINATION_TYPE" ColumnName="AGE_DETERMINATION_TYPE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PLN_FND_ID" ColumnName="PLN_FND_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="NON_BILLABLE_FLAG" ColumnName="NON_BILLABLE_FLAG" />
+                <ScalarProperty Name="ID_CARD_FLAG" ColumnName="ID_CARD_FLAG" />
+                <ScalarProperty Name="RATE_SCHEDULE_TYPE" ColumnName="RATE_SCHEDULE_TYPE" />
+                <ScalarProperty Name="POLICY_NUMBER" ColumnName="POLICY_NUMBER" />
+                <ScalarProperty Name="SALARY_REQUIRED_FLAG" ColumnName="SALARY_REQUIRED_FLAG" />
+                <ScalarProperty Name="PORTAL_DESCRIPTION" ColumnName="PORTAL_DESCRIPTION" />
+                <ScalarProperty Name="PORTAL_ENROLL_FLAG" ColumnName="PORTAL_ENROLL_FLAG" />
+                <ScalarProperty Name="EXTERNAL_PLN_NUM" ColumnName="EXTERNAL_PLN_NUM" />
+                <ScalarProperty Name="GRAND_FATHERED_PLAN_FLAG" ColumnName="GRAND_FATHERED_PLAN_FLAG" />
+                <ScalarProperty Name="HDHP_FLAG" ColumnName="HDHP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ENROLL_TERM_EVENTS">
+            <EntityTypeMapping TypeName="EmploymentSlimModel.ENROLL_TERM_EVENTS">
+              <MappingFragment StoreEntitySet="ENROLL_TERM_EVENTS">
+                <ScalarProperty Name="MANDATE_TERM_DATE_FLAG" ColumnName="MANDATE_TERM_DATE_FLAG" />
+                <ScalarProperty Name="SHOW_USER_DEP_CBR_FLAG" ColumnName="SHOW_USER_DEP_CBR_FLAG" />
+                <ScalarProperty Name="REQUIRED_LETTER_FLAG" ColumnName="REQUIRED_LETTER_FLAG" />
+                <ScalarProperty Name="SHOW_USER_DEP_FLAG" ColumnName="SHOW_USER_DEP_FLAG" />
+                <ScalarProperty Name="SHOW_USER_PLN_CBR_FLAG" ColumnName="SHOW_USER_PLN_CBR_FLAG" />
+                <ScalarProperty Name="SHOW_USER_PLN_FLAG" ColumnName="SHOW_USER_PLN_FLAG" />
+                <ScalarProperty Name="SHOW_USER_EMP_FLAG" ColumnName="SHOW_USER_EMP_FLAG" />
+                <ScalarProperty Name="SHOW_USER_CBR_FLAG" ColumnName="SHOW_USER_CBR_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CBR_LET_ID" ColumnName="CBR_LET_ID" />
+                <ScalarProperty Name="SHOW_USER_FLAG" ColumnName="SHOW_USER_FLAG" />
+                <ScalarProperty Name="COBRA_ELECTION_DUE_DAYS" ColumnName="COBRA_ELECTION_DUE_DAYS" />
+                <ScalarProperty Name="OFFER_MONTHS" ColumnName="OFFER_MONTHS" />
+                <ScalarProperty Name="MAIL_DEPENDANT_FLAG" ColumnName="MAIL_DEPENDANT_FLAG" />
+                <ScalarProperty Name="MAIL_SPOUSE_FLAG" ColumnName="MAIL_SPOUSE_FLAG" />
+                <ScalarProperty Name="MAIL_EMPLOYEE_FLAG" ColumnName="MAIL_EMPLOYEE_FLAG" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="EVENT_CODE" ColumnName="EVENT_CODE" />
+                <ScalarProperty Name="ENR_TRM_EVT_ID" ColumnName="ENR_TRM_EVT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PART_REPORTING_LOCATIONS">
+            <EntityTypeMapping TypeName="EmploymentSlimModel.PART_REPORTING_LOCATIONS">
+              <MappingFragment StoreEntitySet="PART_REPORTING_LOCATIONS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_PRT_ID" ColumnName="PLN_PRT_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="PRT_LOC_ID" ColumnName="PRT_LOC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="EmploymentModelSlim" ZoomLevel="99">
+        <EntityTypeShape EntityType="EmploymentSlimModel.GROUP_INSURED" Width="1.5" PointX="3" PointY="4" Height="5.8263151041666656" IsExpanded="true" />
+        <EntityTypeShape EntityType="EmploymentSlimModel.GROUPS" Width="1.5" PointX="0.75" PointY="5.25" Height="5.2494108072916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="EmploymentSlimModel.PARTIES" Width="1.5" PointX="0.75" PointY="12.125" Height="7.364726562499996" IsExpanded="true" />
+        <EntityTypeShape EntityType="EmploymentSlimModel.PLAN_PARTICIPANTS" Width="1.5" PointX="5.25" PointY="8.625" Height="4.2879036458333353" IsExpanded="true" />
+        <EntityTypeShape EntityType="EmploymentSlimModel.PLANS" Width="1.5" PointX="3" PointY="11.375" Height="6.210917968749996" IsExpanded="true" />
+        <AssociationConnector Association="EmploymentSlimModel.GRP_INS_GRP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="7.9407216562499983" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="7.9407216562499974" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="7.9407216562499983" />
+          <ConnectorPoint PointX="3" PointY="7.9407216562499983" />
+        </AssociationConnector>
+        <AssociationConnector Association="EmploymentSlimModel.GRP_INS_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="12.126152846153847" />
+          <ConnectorPoint PointX="2.625" PointY="11.751152846153847" />
+          <ConnectorPoint PointX="2.625" PointY="5.939108828124998" />
+          <ConnectorPoint PointX="3" PointY="5.939108828124998" />
+        </AssociationConnector>
+        <AssociationConnector Association="EmploymentSlimModel.PLN_PRT_GRP_INS_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="9.3218082682291659" />
+          <ConnectorPoint PointX="5.25" PointY="9.3218082682291659" />
+        </AssociationConnector>
+        <AssociationConnector Association="EmploymentSlimModel.PLN_GRP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="10.437102114983974" />
+          <ConnectorPoint PointX="2.5660744349011213" PointY="10.753176549885094" />
+          <ConnectorPoint PointX="2.6839255650988791" PointY="10.871027680082852" />
+          <ConnectorPoint PointX="2.6875" PointY="10.874602114983974" />
+          <ConnectorPoint PointX="2.6875" PointY="14.480458984374998" />
+          <ConnectorPoint PointX="3" PointY="14.480458984374998" />
+        </AssociationConnector>
+        <AssociationConnector Association="EmploymentSlimModel.PLN_PRT_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="18.569072265624996" />
+          <ConnectorPoint PointX="6" PointY="18.569072265624996" />
+          <ConnectorPoint PointX="6" PointY="13.297506510416666" />
+        </AssociationConnector>
+        <AssociationConnector Association="EmploymentSlimModel.PLN_PRT_PLN_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="12.336253255208334" />
+          <ConnectorPoint PointX="5.25" PointY="12.336253255208334" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="EmploymentSlimModel.ENROLL_TERM_EVENTS" Width="1.5" PointX="5.375" PointY="1.125" Height="5.8263151041666674" />
+        <EntityTypeShape EntityType="EmploymentSlimModel.PART_REPORTING_LOCATIONS" Width="1.5" PointX="7.5" PointY="9.375" Height="3.1340950520833317" />
+        <AssociationConnector Association="EmploymentSlimModel.GRP_INS_ENR_TRM_FK" >
+          <ConnectorPoint PointX="5.375" PointY="5.4756575520833337" />
+          <ConnectorPoint PointX="4.5" PointY="5.4756575520833337" />
+        </AssociationConnector>
+        <AssociationConnector Association="EmploymentSlimModel.PLN_PRT_ENR_TRM_FK" >
+          <ConnectorPoint PointX="6.0625" PointY="6.9513151041666674" />
+          <ConnectorPoint PointX="6.0625" PointY="8.625" />
+        </AssociationConnector>
+        <AssociationConnector Association="EmploymentSlimModel.PRT_LOC_PLN_PRT_FK" >
+          <ConnectorPoint PointX="6.75" PointY="10.942047526041666" />
+          <ConnectorPoint PointX="7.5" PointY="10.942047526041666" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="20.3000006560484cm" Name="Cigna_network_claims_revd_paid_list" xmlns="http://schemas.telerik.com/reporting/2012/3.9">
+  <DataSources>
+    <SqlDataSource ConnectionString="MyConnStr" SelectCommand="WITH&#xD;&#xA;&#x9;reporting_period AS&#xD;&#xA;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;TO_DATE(:P_REP_PERIOD_START_DATE, 'DD-MON-RR')&#x9;start_date&#x9;-- Need to change the date for every reporting period ( enter 1st day of the month )&#xD;&#xA;&#x9;&#x9;&#x9;, TO_DATE(:P_REP_PERIOD_END_DATE, 'DD-MON-RR')&#x9;end_date&#x9;-- Need to change the date for every reporting period ( enter last day of the month )&#xD;&#xA;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;DUAL&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;, group_lists&#x9;AS&#xD;&#xA;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;SELECT DISTINCT&#xD;&#xA;&#x9;&#x9;&#x9;g.grp_id&#xD;&#xA;&#x9;&#x9;&#x9;, g.grp_num&#xD;&#xA;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;reporting_period&#x9;&#x9;rp&#xD;&#xA;&#x9;&#x9;&#x9;JOIN cigna_networks&#x9;cn&#x9;ON&#x9;( 1 = 1 )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN plan_provider_networks&#x9;ppn&#x9;ON&#x9;( cn.pty_id = ppn.pty_id )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN plans&#x9;&#x9;p&#x9;ON&#x9;( ppn.pln_id = p.pln_id )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN groups&#x9;&#x9;g&#x9;ON&#x9;( p.grp_id = g.grp_id )&#xD;&#xA;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;rp.start_date BETWEEN p.effective_date AND p.termination_date&#xD;&#xA;&#x9;&#x9;&#x9;OR&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;rp.end_date BETWEEN p.effective_date AND p.termination_date&#xD;&#xA;&#x9;&#x9;&#x9;OR&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;p.effective_date BETWEEN rp.start_date AND rp.end_date&#xD;&#xA;&#x9;&#x9;&#x9;OR&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;p.termination_date BETWEEN rp.start_date AND rp.end_date&#xD;&#xA;&#x9;&#x9;&#x9;)&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;, received_claims AS&#xD;&#xA;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;COUNT(ch.clm_hdr_id)&#x9;received_claim_cnt&#xD;&#xA;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;reporting_period&#x9;rp&#xD;&#xA;&#x9;&#x9;&#x9;JOIN group_lists&#x9;gl&#x9;ON&#x9;( 1 = 1 )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN claim_hdrs&#x9;ch&#x9;ON&#x9;( gl.grp_id = ch.grp_id AND ch.frm_typ_id IN ( 1, 7, 8 ) ) -- Only for UB92, HCFA, and SUPER&#xD;&#xA;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;NVL(ch.repriced_date, ch.received_date) BETWEEN rp.start_date AND rp.end_date&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;, paid_claims AS&#xD;&#xA;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;SELECT UNIQUE&#xD;&#xA;&#x9;&#x9;&#x9;ch.clm_hdr_id&#xD;&#xA;&#x9;&#x9;&#x9;, &#x9;CASE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;WHEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;( crpd.chk_date - NVL(ch.repriced_date, ch.received_date) + 1 ) &lt;= 18&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;THEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;'Within 18 Days '&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;ELSE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;'&gt; 18 Days'&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;END &#x9;Paid_Range&#xD;&#xA;&#x9;&#x9;&#x9;,&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;SELECT DISTINCT&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;'Y'&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;claim_details&#x9;&#x9;cd&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;JOIN ineligible_codes&#x9;ic&#x9;ON&#x9;( cd.ine_id = ic.ine_id )&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;cd.clm_hdr_id = ch.clm_hdr_id&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;--AND ic.ine_code IN ( '04', '13', '07', '37', '38', '39', '40', '51', '54', '55', '72', '77', '82', '124', '10', '97', '164', '17', '182', '20', 'A1', 'A91', 'CPT' ) -- commented on 05/06/14 based on the Janey's email&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;AND ic.ine_code IN ( '37', 'A94' ) &#x9;-- added on 05/06/14 &#xD;&#xA;&#x9;&#x9;&#x9;&#x9;)&#x9;ineligible_member_claim&#xD;&#xA;&#x9;&#x9;&#x9;,&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;SELECT DISTINCT&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;'Y'&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;claim_details&#x9;&#x9;cd&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;JOIN ineligible_codes&#x9;ic&#x9;ON&#x9;( cd.ine_id = ic.ine_id )&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;cd.clm_hdr_id = ch.clm_hdr_id&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;AND ic.ine_code IN ( '27', '28', '29', '31', '32', 'MAX', 'OCC', 'OCCP', 'PT', 'PTP', 'SPEECH', 'SPEECHP', 'THERAPY', 'THERAPYP', 'THRP' ) &#xD;&#xA;&#x9;&#x9;&#x9;&#x9;)&#x9;ineligible_benefit_limitation&#xD;&#xA;&#x9;&#x9;&#x9;,&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;SELECT DISTINCT&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;'Y'&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;claim_details&#x9;&#x9;cd&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;JOIN ineligible_codes&#x9;ic&#x9;ON&#x9;( cd.ine_id = ic.ine_id )&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;cd.clm_hdr_id = ch.clm_hdr_id&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;AND ic.ine_code IN ( '57', '76', '182', '19', '560', '24', '25', '26' ) &#xD;&#xA;&#x9;&#x9;&#x9;&#x9;)&#x9;rmi_not_received&#xD;&#xA;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;reporting_period&#x9;&#x9;rp&#xD;&#xA;&#x9;&#x9;&#x9;JOIN group_lists&#x9;&#x9;gl&#x9;ON&#x9;( 1 = 1 )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN check_reg_payment_details&#x9;crpd&#x9;ON&#x9;( gl.grp_id = crpd.grp_id )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN claim_hdrs&#x9;&#x9;&#x9;ch&#x9;ON&#x9;( crpd.clm_hdr_id = ch.clm_hdr_id AND ch.frm_typ_id IN ( 1, 7, 8 ) ) -- Only for UB92, HCFA, and SUPER&#xD;&#xA;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;crpd.chk_date BETWEEN rp.start_date AND rp.end_date&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;, unprocessed_claims AS&#xD;&#xA;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;CASE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;WHEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;( rp.end_date - NVL(ch.repriced_date, ch.received_date) + 1 ) &lt;= 30&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;THEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;'0 - 30'&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;WHEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;( rp.end_date - NVL(ch.repriced_date, ch.received_date) + 1 ) &lt;= 60&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;THEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;'31 - 60'&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;WHEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;( rp.end_date - NVL(ch.repriced_date, ch.received_date) + 1 ) &lt;= 90&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;THEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;'61 - 90'&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;ELSE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;'&gt; 90'&#xD;&#xA;&#x9;&#x9;&#x9;END&#x9;calendar_days_range&#xD;&#xA;&#x9;&#x9;&#x9;, COUNT(ch.clm_hdr_id)&#x9;&#x9;unprocessed_claim_cnt&#xD;&#xA;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;reporting_period&#x9;rp&#xD;&#xA;&#x9;&#x9;&#x9;JOIN group_lists&#x9;gl&#x9;ON&#x9;( 1 = 1 )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN claim_hdrs&#x9;&#x9;ch&#x9;ON&#x9;( gl.grp_id = ch.grp_id AND ch.frm_typ_id IN ( 1, 7, 8 ) ) -- Only for UB92, HCFA, and SUPER&#xD;&#xA;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;NVL(ch.repriced_date, ch.received_date) &lt;= rp.end_date&#xD;&#xA;&#x9;&#x9;&#x9;AND ch.clm_sta_id NOT IN ( 14, 17 )&#x9;-- other than paid/cancel claims&#xD;&#xA;&#x9;&#x9;GROUP BY&#xD;&#xA;&#x9;&#x9;&#x9;CASE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;WHEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;( rp.end_date - NVL(ch.repriced_date, ch.received_date) + 1 ) &lt;= 30&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;THEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;'0 - 30'&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;WHEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;( rp.end_date - NVL(ch.repriced_date, ch.received_date) + 1 ) &lt;= 60&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;THEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;'31 - 60'&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;WHEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;( rp.end_date - NVL(ch.repriced_date, ch.received_date) + 1 ) &lt;= 90&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;THEN&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;'61 - 90'&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;ELSE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;'&gt; 90'&#xD;&#xA;&#x9;&#x9;&#x9;END&#x9;&#x9;&#x9;)&#xD;&#xA;SELECT&#xD;&#xA;&#x9;'Reporting Period: ' || rp.start_date || ' - ' || rp.end_date&#xD;&#xA;FROM&#xD;&#xA;&#x9;reporting_period&#x9;rp&#xD;&#xA;UNION ALL&#xD;&#xA;SELECT&#xD;&#xA;&#x9;'Number of Claims Received from Cigna network ==&gt; ' || rc.received_claim_cnt&#xD;&#xA;FROM&#xD;&#xA;&#x9;received_claims&#x9;rc&#xD;&#xA;UNION ALL&#xD;&#xA;SELECT&#xD;&#xA;&#x9;'Number of Claims Processed from Cigna network ' || pc.paid_range || ' ==&gt; ' || COUNT(pc.clm_hdr_id)&#xD;&#xA;FROM&#xD;&#xA;&#x9;paid_claims&#x9;pc&#xD;&#xA;GROUP BY&#xD;&#xA;&#x9;pc.paid_range&#xD;&#xA;UNION ALL&#xD;&#xA;SELECT&#xD;&#xA;&#x9;'Number of Claims Processed from Cigna network with Ineligible Customer ' || ' ==&gt; ' || COUNT(pc.clm_hdr_id)&#xD;&#xA;FROM&#xD;&#xA;&#x9;paid_claims&#x9;pc&#xD;&#xA;WHERE&#xD;&#xA;&#x9;pc.ineligible_member_claim = 'Y'&#xD;&#xA;UNION ALL&#xD;&#xA;SELECT&#xD;&#xA;&#x9;'Number of Claims Processed from Cigna network with Benefit limitation or Max achieved ' || ' ==&gt; ' || COUNT(pc.clm_hdr_id)&#xD;&#xA;FROM&#xD;&#xA;&#x9;paid_claims&#x9;pc&#xD;&#xA;WHERE&#xD;&#xA;&#x9;pc.ineligible_benefit_limitation = 'Y'&#xD;&#xA;UNION ALL&#xD;&#xA;SELECT&#xD;&#xA;&#x9;'Number of Claims Processed from Cigna network with Request for additional information not received ' || ' ==&gt; ' || COUNT(pc.clm_hdr_id)&#xD;&#xA;FROM&#xD;&#xA;&#x9;paid_claims&#x9;pc&#xD;&#xA;WHERE&#xD;&#xA;&#x9;pc.rmi_not_received = 'Y'&#xD;&#xA;UNION ALL&#xD;&#xA;SELECT&#xD;&#xA;&#x9;'Percent of Claims from Cigna network Processed ' || q.paid_range || ' ==&gt; ' || ROUND( ( q.paid_claims_cnt / rc.received_claim_cnt ) * 100, 2) || '%'&#xD;&#xA;FROM&#xD;&#xA;&#x9;received_claims&#x9;rc&#xD;&#xA;&#x9;JOIN (&#xD;&#xA;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;pc.paid_range&#xD;&#xA;&#x9;&#x9;&#x9;, COUNT(pc.clm_hdr_id)&#x9;paid_claims_cnt&#xD;&#xA;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;paid_claims&#x9;&#x9;pc&#xD;&#xA;&#x9;&#x9;GROUP BY&#xD;&#xA;&#x9;&#x9;&#x9;pc.paid_range&#xD;&#xA;&#x9;&#x9;) q&#x9;ON&#x9;( 1 = 1 )&#xD;&#xA;UNION ALL&#xD;&#xA;SELECT&#xD;&#xA;&#x9;'Open Inventory - Number of Claims ' || uc.calendar_days_range || ' Calendar Days ==&gt; ' || uc.unprocessed_claim_cnt&#xD;&#xA;FROM&#xD;&#xA;&#x9;unprocessed_claims&#x9;uc&#xD;&#xA;&#xD;&#xA;" Name="sdsCignaQuery">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Date" Name="P_REP_PERIOD_START_DATE">
+          <Value>
+            <String>= Parameters.P_REP_PERIOD_START_DATE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Date" Name="P_REP_PERIOD_END_DATE">
+          <Value>
+            <String>= Parameters.P_REP_PERIOD_END_DATE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <DetailSection Height="1.30000005046526cm" Name="detailSection1">
+      <Style VerticalAlign="Middle" />
+      <Items>
+        <Table DataSourceName="sdsCignaQuery" Width="20.0181244988169cm" Height="0.8999999538064cm" Left="0.00010012308478013cm" Top="0cm" Name="tblCignaClaims" StyleName="Normal.TableNormal">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="20.0181244988169cm" Height="0.4499999769032cm" Left="0cm" Top="0cm" Value="= Fields.['REPORTINGPERIOD:'||RP.START_DATE||'-'||RP.END_DATE]" Name="txtReportResult" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="20.0181244988169cm" />
+            </Columns>
+            <Rows>
+              <Row Height="0.4499999769032cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="Detail">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="20.0181244988169cm" Height="0.4499999769032cm" Left="0cm" Top="0cm" Value="Report Result:" Name="txtReportHdr" StyleName="Normal.TableHeader">
+                  <Style>
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+  </Items>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="Black">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="Normal.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style VerticalAlign="Middle">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="10pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style>
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <PageSettings>
+    <PageSettings PaperKind="A4" Landscape="False" ColumnCount="1" ColumnSpacing="0cm">
+      <Margins>
+        <MarginsU Left="2cm" Right="2cm" Top="2cm" Bottom="2cm" />
+      </Margins>
+    </PageSettings>
+  </PageSettings>
+  <ReportParameters>
+    <ReportParameter Name="P_REP_PERIOD_START_DATE" Type="DateTime">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_REP_PERIOD_END_DATE" Type="DateTime">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

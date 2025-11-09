@@ -1,0 +1,360 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ucAltKeyModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ucAltKeyModelStoreContainer">
+          <EntitySet Name="OBJECT_CLASS_INSTANCES" EntityType="ucAltKeyModel.Store.OBJECT_CLASS_INSTANCES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="OBJECT_CLASS_VALUES" EntityType="ucAltKeyModel.Store.OBJECT_CLASS_VALUES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="OBJECT_CLASSIFICATIONS" EntityType="ucAltKeyModel.Store.OBJECT_CLASSIFICATIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="OBJECT_TYPES" EntityType="ucAltKeyModel.Store.OBJECT_TYPES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="OBJ_CLS_OBJ_TYP_FK" Association="ucAltKeyModel.Store.OBJ_CLS_OBJ_TYP_FK">
+            <End Role="OBJECT_TYPES" EntitySet="OBJECT_TYPES" />
+            <End Role="OBJECT_CLASSIFICATIONS" EntitySet="OBJECT_CLASSIFICATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="OBJ_INS_OBJ_VAL_FK" Association="ucAltKeyModel.Store.OBJ_INS_OBJ_VAL_FK">
+            <End Role="OBJECT_CLASS_VALUES" EntitySet="OBJECT_CLASS_VALUES" />
+            <End Role="OBJECT_CLASS_INSTANCES" EntitySet="OBJECT_CLASS_INSTANCES" />
+          </AssociationSet>
+          <AssociationSet Name="OBJ_VAL_OBJ_CLS_FK" Association="ucAltKeyModel.Store.OBJ_VAL_OBJ_CLS_FK">
+            <End Role="OBJECT_CLASSIFICATIONS" EntitySet="OBJECT_CLASSIFICATIONS" />
+            <End Role="OBJECT_CLASS_VALUES" EntitySet="OBJECT_CLASS_VALUES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="OBJECT_CLASS_INSTANCES">
+          <Key>
+            <PropertyRef Name="OBJ_INS_ID" />
+          </Key>
+          <Property Name="OBJ_INS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="NOTES" Type="varchar2" MaxLength="80" />
+          <Property Name="PTY_ID" Type="number" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="PLN_ID" Type="number" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="OBJ_VAL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="OBJECT_CLASS_VALUES">
+          <Key>
+            <PropertyRef Name="OBJ_VAL_ID" />
+          </Key>
+          <Property Name="OBJ_VAL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="OBJ_CLS_VALUE" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="OBJ_CLS_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OBJECT_CLASSIFICATIONS">
+          <Key>
+            <PropertyRef Name="OBJ_CLS_ID" />
+          </Key>
+          <Property Name="OBJ_CLS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="REQUIRED" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="UNIQUE_PER_OBJECT" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="OBJ_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OBJECT_TYPES">
+          <Key>
+            <PropertyRef Name="OBJ_TYP_ID" />
+          </Key>
+          <Property Name="OBJ_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="OBJ_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="OBJ_CLS_OBJ_TYP_FK">
+          <End Role="OBJECT_TYPES" Type="ucAltKeyModel.Store.OBJECT_TYPES" Multiplicity="1" />
+          <End Role="OBJECT_CLASSIFICATIONS" Type="ucAltKeyModel.Store.OBJECT_CLASSIFICATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OBJECT_TYPES">
+              <PropertyRef Name="OBJ_TYP_ID" />
+            </Principal>
+            <Dependent Role="OBJECT_CLASSIFICATIONS">
+              <PropertyRef Name="OBJ_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="OBJ_INS_OBJ_VAL_FK">
+          <End Role="OBJECT_CLASS_VALUES" Type="ucAltKeyModel.Store.OBJECT_CLASS_VALUES" Multiplicity="1" />
+          <End Role="OBJECT_CLASS_INSTANCES" Type="ucAltKeyModel.Store.OBJECT_CLASS_INSTANCES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OBJECT_CLASS_VALUES">
+              <PropertyRef Name="OBJ_VAL_ID" />
+            </Principal>
+            <Dependent Role="OBJECT_CLASS_INSTANCES">
+              <PropertyRef Name="OBJ_VAL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="OBJ_VAL_OBJ_CLS_FK">
+          <End Role="OBJECT_CLASSIFICATIONS" Type="ucAltKeyModel.Store.OBJECT_CLASSIFICATIONS" Multiplicity="1" />
+          <End Role="OBJECT_CLASS_VALUES" Type="ucAltKeyModel.Store.OBJECT_CLASS_VALUES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OBJECT_CLASSIFICATIONS">
+              <PropertyRef Name="OBJ_CLS_ID" />
+            </Principal>
+            <Dependent Role="OBJECT_CLASS_VALUES">
+              <PropertyRef Name="OBJ_CLS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ucAltKeyModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ucAltKeysEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="OBJECT_CLASS_INSTANCES" EntityType="ucAltKeyModel.OBJECT_CLASS_INSTANCES" />
+          <EntitySet Name="OBJECT_CLASS_VALUES" EntityType="ucAltKeyModel.OBJECT_CLASS_VALUES" />
+          <EntitySet Name="OBJECT_CLASSIFICATIONS" EntityType="ucAltKeyModel.OBJECT_CLASSIFICATIONS" />
+          <EntitySet Name="OBJECT_TYPES" EntityType="ucAltKeyModel.OBJECT_TYPES" />
+          <AssociationSet Name="OBJ_INS_OBJ_VAL_FK" Association="ucAltKeyModel.OBJ_INS_OBJ_VAL_FK">
+            <End Role="OBJECT_CLASS_VALUES" EntitySet="OBJECT_CLASS_VALUES" />
+            <End Role="OBJECT_CLASS_INSTANCES" EntitySet="OBJECT_CLASS_INSTANCES" />
+          </AssociationSet>
+          <AssociationSet Name="OBJ_VAL_OBJ_CLS_FK" Association="ucAltKeyModel.OBJ_VAL_OBJ_CLS_FK">
+            <End Role="OBJECT_CLASSIFICATIONS" EntitySet="OBJECT_CLASSIFICATIONS" />
+            <End Role="OBJECT_CLASS_VALUES" EntitySet="OBJECT_CLASS_VALUES" />
+          </AssociationSet>
+          <AssociationSet Name="OBJ_CLS_OBJ_TYP_FK" Association="ucAltKeyModel.OBJ_CLS_OBJ_TYP_FK">
+            <End Role="OBJECT_TYPES" EntitySet="OBJECT_TYPES" />
+            <End Role="OBJECT_CLASSIFICATIONS" EntitySet="OBJECT_CLASSIFICATIONS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="OBJECT_CLASS_INSTANCES">
+          <Key>
+            <PropertyRef Name="OBJ_INS_ID" />
+          </Key>
+          <Property Name="OBJ_INS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="NOTES" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_ID" Type="Int32" />
+          <Property Name="REP_LOC_ID" Type="Int32" />
+          <Property Name="PLN_ID" Type="Int32" />
+          <Property Name="GRP_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OBJ_VAL_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" />
+          <NavigationProperty Name="OBJECT_CLASS_VALUES" Relationship="ucAltKeyModel.OBJ_INS_OBJ_VAL_FK" FromRole="OBJECT_CLASS_INSTANCES" ToRole="OBJECT_CLASS_VALUES" />
+        </EntityType>
+        <EntityType Name="OBJECT_CLASS_VALUES">
+          <Key>
+            <PropertyRef Name="OBJ_VAL_ID" />
+          </Key>
+          <Property Name="OBJ_VAL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OBJ_CLS_VALUE" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OBJ_CLS_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="OBJECT_CLASS_INSTANCES" Relationship="ucAltKeyModel.OBJ_INS_OBJ_VAL_FK" FromRole="OBJECT_CLASS_VALUES" ToRole="OBJECT_CLASS_INSTANCES" />
+          <NavigationProperty Name="OBJECT_CLASSIFICATIONS" Relationship="ucAltKeyModel.OBJ_VAL_OBJ_CLS_FK" FromRole="OBJECT_CLASS_VALUES" ToRole="OBJECT_CLASSIFICATIONS" />
+        </EntityType>
+        <EntityType Name="OBJECT_CLASSIFICATIONS">
+          <Key>
+            <PropertyRef Name="OBJ_CLS_ID" />
+          </Key>
+          <Property Name="OBJ_CLS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="REQUIRED" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="UNIQUE_PER_OBJECT" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OBJ_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="OBJECT_CLASS_VALUES" Relationship="ucAltKeyModel.OBJ_VAL_OBJ_CLS_FK" FromRole="OBJECT_CLASSIFICATIONS" ToRole="OBJECT_CLASS_VALUES" />
+          <NavigationProperty Name="OBJECT_TYPES" Relationship="ucAltKeyModel.OBJ_CLS_OBJ_TYP_FK" FromRole="OBJECT_CLASSIFICATIONS" ToRole="OBJECT_TYPES" />
+        </EntityType>
+        <EntityType Name="OBJECT_TYPES">
+          <Key>
+            <PropertyRef Name="OBJ_TYP_ID" />
+          </Key>
+          <Property Name="OBJ_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OBJ_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="OBJECT_CLASSIFICATIONS" Relationship="ucAltKeyModel.OBJ_CLS_OBJ_TYP_FK" FromRole="OBJECT_TYPES" ToRole="OBJECT_CLASSIFICATIONS" />
+        </EntityType>
+        <Association Name="OBJ_INS_OBJ_VAL_FK">
+          <End Role="OBJECT_CLASS_VALUES" Type="ucAltKeyModel.OBJECT_CLASS_VALUES" Multiplicity="1" />
+          <End Role="OBJECT_CLASS_INSTANCES" Type="ucAltKeyModel.OBJECT_CLASS_INSTANCES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OBJECT_CLASS_VALUES">
+              <PropertyRef Name="OBJ_VAL_ID" />
+            </Principal>
+            <Dependent Role="OBJECT_CLASS_INSTANCES">
+              <PropertyRef Name="OBJ_VAL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="OBJ_VAL_OBJ_CLS_FK">
+          <End Role="OBJECT_CLASSIFICATIONS" Type="ucAltKeyModel.OBJECT_CLASSIFICATIONS" Multiplicity="1" />
+          <End Role="OBJECT_CLASS_VALUES" Type="ucAltKeyModel.OBJECT_CLASS_VALUES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OBJECT_CLASSIFICATIONS">
+              <PropertyRef Name="OBJ_CLS_ID" />
+            </Principal>
+            <Dependent Role="OBJECT_CLASS_VALUES">
+              <PropertyRef Name="OBJ_CLS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="OBJ_CLS_OBJ_TYP_FK">
+          <End Role="OBJECT_TYPES" Type="ucAltKeyModel.OBJECT_TYPES" Multiplicity="1" />
+          <End Role="OBJECT_CLASSIFICATIONS" Type="ucAltKeyModel.OBJECT_CLASSIFICATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OBJECT_TYPES">
+              <PropertyRef Name="OBJ_TYP_ID" />
+            </Principal>
+            <Dependent Role="OBJECT_CLASSIFICATIONS">
+              <PropertyRef Name="OBJ_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ucAltKeyModelStoreContainer" CdmEntityContainer="ucAltKeysEntities">
+          <EntitySetMapping Name="OBJECT_CLASS_INSTANCES">
+            <EntityTypeMapping TypeName="ucAltKeyModel.OBJECT_CLASS_INSTANCES">
+              <MappingFragment StoreEntitySet="OBJECT_CLASS_INSTANCES">
+                <ScalarProperty Name="OBJ_INS_ID" ColumnName="OBJ_INS_ID" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="OBJ_VAL_ID" ColumnName="OBJ_VAL_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OBJECT_CLASS_VALUES">
+            <EntityTypeMapping TypeName="ucAltKeyModel.OBJECT_CLASS_VALUES">
+              <MappingFragment StoreEntitySet="OBJECT_CLASS_VALUES">
+                <ScalarProperty Name="OBJ_VAL_ID" ColumnName="OBJ_VAL_ID" />
+                <ScalarProperty Name="OBJ_CLS_VALUE" ColumnName="OBJ_CLS_VALUE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="OBJ_CLS_ID" ColumnName="OBJ_CLS_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OBJECT_CLASSIFICATIONS">
+            <EntityTypeMapping TypeName="ucAltKeyModel.OBJECT_CLASSIFICATIONS">
+              <MappingFragment StoreEntitySet="OBJECT_CLASSIFICATIONS">
+                <ScalarProperty Name="OBJ_CLS_ID" ColumnName="OBJ_CLS_ID" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="REQUIRED" ColumnName="REQUIRED" />
+                <ScalarProperty Name="UNIQUE_PER_OBJECT" ColumnName="UNIQUE_PER_OBJECT" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="OBJ_TYP_ID" ColumnName="OBJ_TYP_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OBJECT_TYPES">
+            <EntityTypeMapping TypeName="ucAltKeyModel.OBJECT_TYPES">
+              <MappingFragment StoreEntitySet="OBJECT_TYPES">
+                <ScalarProperty Name="OBJ_TYP_ID" ColumnName="OBJ_TYP_ID" />
+                <ScalarProperty Name="OBJ_TYP_CODE" ColumnName="OBJ_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ucAltKeysModel">
+        <EntityTypeShape EntityType="ucAltKeyModel.OBJECT_CLASS_INSTANCES" Width="1.5" PointX="7.5" PointY="1" Height="4.0956022135416656" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucAltKeyModel.OBJECT_CLASS_VALUES" Width="1.5" PointX="5.25" PointY="1.625" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucAltKeyModel.OBJECT_CLASSIFICATIONS" Width="1.5" PointX="3" PointY="1.375" Height="3.3263964843749996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucAltKeyModel.OBJECT_TYPES" Width="1.5" PointX="0.75" PointY="1.75" Height="2.7494921874999991" IsExpanded="true" />
+        <AssociationConnector Association="ucAltKeyModel.OBJ_INS_OBJ_VAL_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="3.0958968098958328" />
+          <ConnectorPoint PointX="7.5" PointY="3.0958968098958328" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucAltKeyModel.OBJ_VAL_OBJ_CLS_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="3.0958968098958328" />
+          <ConnectorPoint PointX="5.25" PointY="3.0958968098958328" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucAltKeyModel.OBJ_CLS_OBJ_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="3.12474609375" />
+          <ConnectorPoint PointX="3" PointY="3.12474609375" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

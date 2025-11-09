@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report DataSourceName="sdsGrpName" Width="16.764000502634cm" UnitOfMeasure="Inch" Name="f1095c" xmlns="http://schemas.telerik.com/reporting/2012/3.9">
+  <Style>
+    <Padding Left="0.5in" />
+  </Style>
+  <DataSources>
+    <SqlDataSource ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;ari.employer_name&#xD;&#xA;&#x9;, ari.EIN&#xD;&#xA;&#x9;, g.grp_num&#xD;&#xA;&#x9;, g.name          &#xD;&#xA;FROM&#xD;&#xA;&#x9;aca_reporting_info      &#x9;ari&#xD;&#xA;&#x9;JOIN aca_annual_reports &#x9;aar&#x9;ON (aar.aca_rep_info_id = ari.aca_rep_info_id)&#xD;&#xA;&#x9;JOIN groups             &#x9;g   &#x9;ON ( g.grp_id = ari.grp_id)&#x9;&#xD;&#xA;WHERE&#xD;&#xA;&#x9;aar.aca_ann_rep_id = :P_ANN_REP_ID&#x9;&#xD;&#xA;GROUP BY&#xD;&#xA;&#x9;ari.employer_name, ari.EIN, g.grp_num, g.name&#xD;&#xA;" Name="sdsGrpName">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_ANN_REP_ID">
+          <Value>
+            <String>= Parameters.P_ANN_REP_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <PageHeaderSection PrintOnFirstPage="True" Height="2.79399988191128cm" Name="pageHeaderSection1" />
+    <DetailSection Height="4.61666774749758in" Name="detailSection1">
+      <Items>
+        <TextBox Width="6.40625063578288in" Height="0.800000011920929in" Left="0.099999984105428in" Top="0.599999984105428in" Value="Multiple Forms Start" Name="textBox1">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="26pt" Bold="True" />
+            <Padding Left="0in" Right="0in" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="= IIf(Parameters.P_SHOW_FLAG.Value = 'Y', 'true', 'false')" />
+          </Bindings>
+        </TextBox>
+        <TextBox Width="6.30625009536743in" Height="0.400000095367432in" Left="0.199999968210856in" Top="3.50000015894572in" Value="= Fields.EMPLOYER_NAME" Name="textBox10">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="20pt" Bold="True" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="= IIf(Parameters.P_SHOW_FLAG.Value = 'Y', 'true', 'false')" />
+          </Bindings>
+        </TextBox>
+        <TextBox Width="6.31in" Height="0.4in" Left="0.199999968210856in" Top="2.5in" Value="= Fields.GRP_NUM + ' - ' + Fields.NAME" Name="textBox8">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="20pt" Bold="True" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="= IIf(Parameters.P_SHOW_FLAG.Value = 'Y', 'true', 'false')" />
+          </Bindings>
+        </TextBox>
+        <TextBox Width="6.30625009536743in" Height="0.400000105301539in" Left="0.199999968210856in" Top="3.00000015894572in" Value="EIN :  {Fields.EIN} " Name="textBox9">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="20pt" Bold="True" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="= IIf(Parameters.P_SHOW_FLAG.Value = 'Y', 'true', 'false')" />
+          </Bindings>
+        </TextBox>
+      </Items>
+    </DetailSection>
+    <PageFooterSection Height="1.26999996467432cm" Name="pageFooterSection1" />
+  </Items>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <PageSettings>
+    <PageSettings PaperKind="Letter" Landscape="False">
+      <Margins>
+        <MarginsU Left="0.5in" Right="0.5in" Top="0.5in" Bottom="0.5in" />
+      </Margins>
+    </PageSettings>
+  </PageSettings>
+  <ReportParameters>
+    <ReportParameter Name="P_SHOW_FLAG">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_ANN_REP_ID" Type="Integer" AllowNull="True">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="15.0000012715658in" Name="CashTrueupReportSFMed" xmlns="http://schemas.telerik.com/reporting/2012/3.9">
+  <DataSources>
+    <SqlDataSource ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;'Total Received' &#xD;&#xA;&#x9;, treaty_name&#xD;&#xA;&#x9;, group_number&#xD;&#xA;&#x9;, rep_loc_code location&#xD;&#xA;&#x9;, policy_number&#x9;&#x9;&#x9;-- Added by Shankari on 09-01-2016&#xD;&#xA;&#x9;, fee_code&#xD;&#xA;&#x9;, earned_date&#xD;&#xA;&#x9;, receipt_date&#xD;&#xA;&#x9;, SUM(NVL(premium_amount,0))  as&#x9;premium_amount&#xD;&#xA;&#x9;, SUM(NVL(escrow_amount,0))   as  &#x9;escrow_amount&#xD;&#xA;FROM &#xD;&#xA;&#x9;cash_trueup_txns&#xD;&#xA;WHERE &#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;&#x9;funding_type   = 'SELF-INS' &#xD;&#xA;&#x9;OR&#xD;&#xA;&#x9;&#x9;funding_type= 'PSLF-INS' &#xD;&#xA;&#x9;)&#xD;&#xA;&#x9;AND plan_type ='MEDICAL'&#xD;&#xA;&#x9;AND&#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;&#x9;fee_code like '%AGG%'  &#xD;&#xA;&#x9;OR  &#xD;&#xA;&#x9;&#x9;fee_code LIKE '%SPEC%' &#xD;&#xA;&#x9;)&#xD;&#xA;&#x9;AND report_month = :P_FROM_RECV_DATE&#xD;&#xA;GROUP BY&#xD;&#xA;&#x9;'Total Received' &#xD;&#xA;&#x9;, treaty_name&#xD;&#xA;&#x9;, group_number&#xD;&#xA;&#x9;, policy_number&#xD;&#xA;&#x9;, rep_loc_code &#xD;&#xA;&#x9;, fee_code&#xD;&#xA;&#x9;, earned_date&#xD;&#xA;&#x9;, receipt_date&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;treaty_name&#xD;&#xA;&#x9;, group_number&#xD;&#xA;&#x9;, rep_loc_code &#xD;&#xA;&#x9;, fee_code&#xD;&#xA;&#x9;, earned_date&#xD;&#xA;&#x9;, receipt_date" Name="sdsCashTrueupSFMed" ParameterValues="{&quot;P_FROM_RECV_DATE&quot;:&quot;02-01-2016&quot;}">
+      <Parameters>
+        <SqlDataSourceParameter DbType="DateTime" Name="P_FROM_RECV_DATE">
+          <Value>
+            <String>= Parameters.P_FROM_RECV_DATE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <DetailSection Height="0.800000031789144in" Name="dtlCashTrueupSFMed">
+      <Items>
+        <Table DataSourceName="sdsCashTrueupSFMed" Width="12.4961329866683in" Height="0.397838003349759in" Left="0in" Top="0.239662006497383in" Name="tblCashTrueupSFMed" StyleName="Normal.TableNormal">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.99999990646404in" Height="0.167669023727975in" Left="0in" Top="0in" Value="= Fields.TREATY_NAME" TextWrap="False" Name="txtTreaty" StyleName="Normal.TableBody">
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style Visible="False" />
+                        <Filters>
+                          <Filter Expression="= Fields.PREMIUM_AMOUNT" Operator="Equal" Value="0" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.00000062148926in" Height="0.167669023727975in" Left="0in" Top="0in" Value="= Fields.GROUP_NUMBER" TextWrap="False" Name="tztGrp" StyleName="Normal.TableBody">
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style Visible="False" />
+                        <Filters>
+                          <Filter Expression="= Fields.PREMIUM_AMOUNT" Operator="Equal" Value="0" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.996130773003521in" Height="0.167669023727975in" Left="0in" Top="0in" Value="= Fields.LOCATION" TextWrap="False" Name="txtLocation" StyleName="Normal.TableBody">
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style Visible="False" />
+                        <Filters>
+                          <Filter Expression="= Fields.PREMIUM_AMOUNT" Operator="Equal" Value="0" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000031074463in" Height="0.167669023727975in" Left="0in" Top="0in" Value="= Fields.FEE_CODE" TextWrap="False" Name="txtFeeCode" StyleName="Normal.TableBody">
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style Visible="False" />
+                        <Filters>
+                          <Filter Expression="= Fields.PREMIUM_AMOUNT" Operator="Equal" Value="0" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000031074463in" Height="0.167669023727975in" Left="0in" Top="0in" Value="= Fields.EARNED_DATE" Format="{0:d}" TextWrap="False" Name="txtEarnedDt" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" />
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style Visible="False" />
+                        <Filters>
+                          <Filter Expression="= Fields.PREMIUM_AMOUNT" Operator="Equal" Value="0" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000013198832in" Height="0.167669023727975in" Left="0in" Top="0in" Value="= Fields.RECEIPT_DATE" Format="{0:d}" TextWrap="False" Name="txtReceiptDt" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" />
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style Visible="False" />
+                        <Filters>
+                          <Filter Expression="= Fields.PREMIUM_AMOUNT" Operator="Equal" Value="0" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.00000026397665in" Height="0.167669023727975in" Left="0in" Top="0in" Value="= Fields.PREMIUM_AMOUNT" Format="{0:N2}" TextWrap="False" Name="txtReceivedAmt" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" />
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style Visible="False" />
+                        <Filters>
+                          <Filter Expression="= Fields.PREMIUM_AMOUNT" Operator="Equal" Value="0" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.49999995245765in" Height="0.167669000014982in" Left="0in" Top="0in" Value="= Fields.ESCROW_AMOUNT" TextWrap="False" Name="txtEscrowAmt" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" />
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style Visible="False" />
+                        <Filters>
+                          <Filter Expression="= Fields.PREMIUM_AMOUNT" Operator="Equal" Value="0" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.99999995323202in" Height="0.167669023727975in" Left="0in" Top="0in" Value="= Fields.POLICY_NUMBER" TextWrap="False" Name="txtPolicyNum" StyleName="Normal.TableBody" />
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="1.99999981247228in" />
+              <Column Width="2.00000074350674in" />
+              <Column Width="0.996130806332086in" />
+              <Column Width="0.999999906236139in" />
+              <Column Width="1.00000037175337in" />
+              <Column Width="1.00000037175337in" />
+              <Column Width="1.00000018554648in" />
+              <Column Width="2.00000037109295in" />
+              <Column Width="1.49999995245765in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.167669000014982in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <Style>
+            <Font Name="Calibri" Size="10pt" />
+          </Style>
+          <RowGroups>
+            <TableGroup Name="detail">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="tREATY_NAME">
+              <ReportItem>
+                <TextBox Width="1.99999994932691in" Height="0.230169010162353in" Left="0in" Top="0in" Value="Treaty" Name="txtTreatyHdr" StyleName="Normal.TableHeader" />
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="gROUP_NUMBER">
+              <ReportItem>
+                <TextBox Width="1.99999991688958in" Height="0.230169010162353in" Left="0in" Top="0in" Value="Group" Name="txtGrpHdr" StyleName="Normal.TableHeader" />
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="lOCATION">
+              <ReportItem>
+                <TextBox Width="0.996130641765164in" Height="0.230169010162353in" Left="0in" Top="0in" Value="Location" Name="txtLocationHdr" StyleName="Normal.TableHeader" />
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group9">
+              <ReportItem>
+                <TextBox Width="1in" Height="0.230169010162353in" Left="0in" Top="0in" Value="Policy_Number" Name="txtPolicyNumHdr" StyleName="Normal.TableHeader" />
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="fEE_CODE">
+              <ReportItem>
+                <TextBox Width="1.00000007373616in" Height="0.230169010162353in" Left="0in" Top="0in" Value="Fee_Code" Name="txtFeeCodeHdr" StyleName="Normal.TableHeader" />
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="eARNED_DATE">
+              <ReportItem>
+                <TextBox Width="0.999999965012223in" Height="0.230169010162353in" Left="0in" Top="0in" Value="Earned_date" Name="txtEarnedDtHdr" StyleName="Normal.TableHeader" />
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="rECEIPT_DATE">
+              <ReportItem>
+                <TextBox Width="1.00000004465056in" Height="0.230169010162353in" Left="0in" Top="0in" Value="Receipt_date" Name="txtReceiptDtHdr" StyleName="Normal.TableHeader" />
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="pREMIUM_AMOUNT">
+              <ReportItem>
+                <TextBox Width="2.00000000504926in" Height="0.230169010162353in" Left="0in" Top="0in" Value="Received_amount" Name="txtReceivedAmtHdr" StyleName="Normal.TableHeader" />
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group8">
+              <ReportItem>
+                <TextBox Width="1.49999995245765in" Height="0.230169003334777in" Left="0in" Top="0in" Value="Escrow_amount" Name="txtEscrowAmtHdr" StyleName="Normal.TableHeader" />
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+        <Table Width="15.5000010249849in" Height="0.239583333333333in" Left="0in" Top="0in" Name="tblReportParams">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.0000000300716in" Height="0.239583333333333in" Left="0in" Top="0in" Value="REPORT PARAMETERS" Name="txtRptParamHdr" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.99999989922326in" Height="0.239583333333333in" Left="0in" Top="0in" Value="FOR EXCEL" Name="txtForExcelHdr" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000143719985in" Height="0.239583333333333in" Left="0in" Top="0in" Value="TREATY ID" Name="txtTreatyIDHdr" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.0000004200799in" Height="0.239583333333333in" Left="0in" Top="0in" Value="= Parameters.P_FOR_EXCEL.Value" Name="txtForExcel" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000004932857in" Height="0.239583333333333in" Left="0in" Top="0in" Value="= Parameters.P_TREATY_ID.Value" Name="txtTreatyID" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000047952788in" Height="0.239583333333333in" Left="0in" Top="0in" Value="GROUP" Name="txtGroupHdr" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.999999959682442in" Height="0.239583333333333in" Left="0in" Top="0in" Value="= Parameters.P_GROUP_NUM.Value" Name="txtGroup" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.00000007153356in" Height="0.239583333333333in" Left="0in" Top="0in" Value="RECEIVED DATE FROM" Name="txtRecvDtFrmHdr" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.4999999390046in" Height="0.239583333333333in" Left="0in" Top="0in" Value="= Format(&quot;{0:dd-MMM-yy}&quot;, CDate(Parameters.P_FROM_RECV_DATE.Value))" Name="txtRecvDtFrm" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="10" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1in" Height="0.239583333333333in" Left="0in" Top="0in" Value="= Format(&quot;{0:dd-MMM-yy}&quot;, CDate(Parameters.P_TO_RECV_DATE.Value))" Name="txtRecvDtUpto" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.00000005063324in" Height="0.239583333333333in" Left="0in" Top="0in" Value="RECEIVED DATE UPTO" Name="txtRecvDtUptpHdr" StyleName="" />
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="1.99999961071545in" />
+              <Column Width="1.99999961071545in" />
+              <Column Width="1.00000049826176in" />
+              <Column Width="1.00000130664981in" />
+              <Column Width="1.00000003632574in" />
+              <Column Width="1.00000049826176in" />
+              <Column Width="0.99999992084173in" />
+              <Column Width="2.00000007265147in" />
+              <Column Width="1.4999999390046in" />
+              <Column Width="2.00000007265147in" />
+              <Column Width="0.999999574389709in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.239583333333333in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="detailTableGroup">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="tableGroup" />
+            <TableGroup Name="tableGroup1" />
+            <TableGroup Name="group" />
+            <TableGroup Name="tableGroup2" />
+            <TableGroup Name="group1" />
+            <TableGroup Name="group2" />
+            <TableGroup Name="group3" />
+            <TableGroup Name="group4" />
+            <TableGroup Name="group5" />
+            <TableGroup Name="group7" />
+            <TableGroup Name="group6" />
+          </ColumnGroups>
+          <NoDataStyle>
+            <BorderStyle Default="Solid" />
+          </NoDataStyle>
+        </Table>
+      </Items>
+    </DetailSection>
+  </Items>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="Black">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="Normal.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style>
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style VerticalAlign="Middle">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="10pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <PageSettings>
+    <PageSettings PaperKind="Letter" Landscape="False" ColumnCount="1" ColumnSpacing="0in">
+      <Margins>
+        <MarginsU Left="1in" Right="1in" Top="1in" Bottom="1in" />
+      </Margins>
+    </PageSettings>
+  </PageSettings>
+  <ReportParameters>
+    <ReportParameter Name="P_FOR_EXCEL">
+      <Value>
+        <String>Y</String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_FROM_RECV_DATE" Type="DateTime" AllowNull="True">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_GROUP_NUM" AllowNull="True" />
+    <ReportParameter Name="P_REP_TYPE" AllowNull="True">
+      <Value>
+        <String>D</String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_TO_RECV_DATE" Type="DateTime" AllowNull="True">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_TREATY_ID" Type="Integer" AllowNull="True" />
+  </ReportParameters>
+</Report>

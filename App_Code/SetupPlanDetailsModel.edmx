@@ -1,0 +1,462 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="SetupPlanDtsModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="SetupPlanDtsModelStoreContainer">
+          <EntitySet Name="CARRIER_TYPES" EntityType="SetupPlanDtsModel.Store.CARRIER_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="SetupPlanDtsModel.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_CARRIERS" EntityType="SetupPlanDtsModel.Store.PLAN_CARRIERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_PROVIDER_NETWORKS" EntityType="SetupPlanDtsModel.Store.PLAN_PROVIDER_NETWORKS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="NETWORK_VIEW" EntityType="SetupPlanDtsModel.Store.NETWORK_VIEW" store:Type="Views" store:Schema="ECS" store:Name="NETWORK_VIEW">
+            <DefiningQuery>SELECT 
+      "NETWORK_VIEW"."PTY_ID" AS "PTY_ID", 
+      "NETWORK_VIEW"."PTY_NUM" AS "PTY_NUM", 
+      "NETWORK_VIEW"."FID_SSN" AS "FID_SSN", 
+      "NETWORK_VIEW"."NAME" AS "NAME"
+      FROM "ECS"."NETWORK_VIEW" "NETWORK_VIEW"</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="PLN_CAR_CAR_TYP_FK" Association="SetupPlanDtsModel.Store.PLN_CAR_CAR_TYP_FK">
+            <End Role="CARRIER_TYPES" EntitySet="CARRIER_TYPES" />
+            <End Role="PLAN_CARRIERS" EntitySet="PLAN_CARRIERS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_CAR_PTY_FK" Association="SetupPlanDtsModel.Store.PLN_CAR_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PLAN_CARRIERS" EntitySet="PLAN_CARRIERS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_NET_PTY_FK" Association="SetupPlanDtsModel.Store.PLN_NET_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PLAN_PROVIDER_NETWORKS" EntitySet="PLAN_PROVIDER_NETWORKS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CARRIER_TYPES">
+          <Key>
+            <PropertyRef Name="CAR_TYP_ID" />
+          </Key>
+          <Property Name="CAR_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CAR_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="PLAN_CARRIERS">
+          <Key>
+            <PropertyRef Name="PLN_CAR_ID" />
+          </Key>
+          <Property Name="PLN_CAR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="CAR_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_PROVIDER_NETWORKS">
+          <Key>
+            <PropertyRef Name="PLN_NET_ID" />
+          </Key>
+          <Property Name="PLN_NET_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+      warning 6002: The table/view 'ECS.NETWORK_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.
+      -->
+        <EntityType Name="NETWORK_VIEW">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+            <PropertyRef Name="PTY_NUM" />
+            <PropertyRef Name="FID_SSN" />
+            <PropertyRef Name="NAME" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+        </EntityType>
+        <Association Name="PLN_CAR_CAR_TYP_FK">
+          <End Role="CARRIER_TYPES" Type="SetupPlanDtsModel.Store.CARRIER_TYPES" Multiplicity="1" />
+          <End Role="PLAN_CARRIERS" Type="SetupPlanDtsModel.Store.PLAN_CARRIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CARRIER_TYPES">
+              <PropertyRef Name="CAR_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CARRIERS">
+              <PropertyRef Name="CAR_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_CAR_PTY_FK">
+          <End Role="PARTIES" Type="SetupPlanDtsModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PLAN_CARRIERS" Type="SetupPlanDtsModel.Store.PLAN_CARRIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CARRIERS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_NET_PTY_FK">
+          <End Role="PARTIES" Type="SetupPlanDtsModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PLAN_PROVIDER_NETWORKS" Type="SetupPlanDtsModel.Store.PLAN_PROVIDER_NETWORKS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PROVIDER_NETWORKS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SetupPlanDtsModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="SetupPlanDetailsModel" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CARRIER_TYPES" EntityType="SetupPlanDtsModel.CARRIER_TYPES" />
+          <EntitySet Name="PARTIES" EntityType="SetupPlanDtsModel.PARTIES" />
+          <EntitySet Name="PLAN_CARRIERS" EntityType="SetupPlanDtsModel.PLAN_CARRIERS" />
+          <EntitySet Name="PLAN_PROVIDER_NETWORKS" EntityType="SetupPlanDtsModel.PLAN_PROVIDER_NETWORKS" />
+          <EntitySet Name="NETWORK_VIEW" EntityType="SetupPlanDtsModel.NETWORK_VIEW" />
+          <AssociationSet Name="PLN_CAR_CAR_TYP_FK" Association="SetupPlanDtsModel.PLN_CAR_CAR_TYP_FK">
+            <End Role="CARRIER_TYPES" EntitySet="CARRIER_TYPES" />
+            <End Role="PLAN_CARRIERS" EntitySet="PLAN_CARRIERS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_CAR_PTY_FK" Association="SetupPlanDtsModel.PLN_CAR_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PLAN_CARRIERS" EntitySet="PLAN_CARRIERS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_NET_PTY_FK" Association="SetupPlanDtsModel.PLN_NET_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PLAN_PROVIDER_NETWORKS" EntitySet="PLAN_PROVIDER_NETWORKS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CARRIER_TYPES">
+          <Key>
+            <PropertyRef Name="CAR_TYP_ID" />
+          </Key>
+          <Property Name="CAR_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CAR_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PLAN_CARRIERS" Relationship="SetupPlanDtsModel.PLN_CAR_CAR_TYP_FK" FromRole="CARRIER_TYPES" ToRole="PLAN_CARRIERS" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="FID_SSN" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PAYMENT_METHOD" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ABA_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ROUTING_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_INITIAL" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BIRTH_DATE" Type="DateTime" />
+          <Property Name="GENDER" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MARITAL_STATUS" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATE_OF_DEATH" Type="DateTime" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="DateTime" />
+          <Property Name="INTERFACE_PTY_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="Decimal" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_CATEGORY" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="SUFFIX" Type="String" MaxLength="4" Unicode="false" FixedLength="false" />
+          <Property Name="DEPENDENT_SSN" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NPI" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PLAN_CARRIERS" Relationship="SetupPlanDtsModel.PLN_CAR_PTY_FK" FromRole="PARTIES" ToRole="PLAN_CARRIERS" />
+          <NavigationProperty Name="PLAN_PROVIDER_NETWORKS" Relationship="SetupPlanDtsModel.PLN_NET_PTY_FK" FromRole="PARTIES" ToRole="PLAN_PROVIDER_NETWORKS" />
+        </EntityType>
+        <EntityType Name="PLAN_CARRIERS">
+          <Key>
+            <PropertyRef Name="PLN_CAR_ID" />
+          </Key>
+          <Property Name="PLN_CAR_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="CAR_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CARRIER_TYPES" Relationship="SetupPlanDtsModel.PLN_CAR_CAR_TYP_FK" FromRole="PLAN_CARRIERS" ToRole="CARRIER_TYPES" />
+          <NavigationProperty Name="PARTIES" Relationship="SetupPlanDtsModel.PLN_CAR_PTY_FK" FromRole="PLAN_CARRIERS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="PLAN_PROVIDER_NETWORKS">
+          <Key>
+            <PropertyRef Name="PLN_NET_ID" />
+          </Key>
+          <Property Name="PLN_NET_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PARTIES" Relationship="SetupPlanDtsModel.PLN_NET_PTY_FK" FromRole="PLAN_PROVIDER_NETWORKS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="NETWORK_VIEW">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+            <PropertyRef Name="PTY_NUM" />
+            <PropertyRef Name="FID_SSN" />
+            <PropertyRef Name="NAME" />
+          </Key>
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="PTY_NUM" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="FID_SSN" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <Association Name="PLN_CAR_CAR_TYP_FK">
+          <End Role="CARRIER_TYPES" Type="SetupPlanDtsModel.CARRIER_TYPES" Multiplicity="1" />
+          <End Role="PLAN_CARRIERS" Type="SetupPlanDtsModel.PLAN_CARRIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CARRIER_TYPES">
+              <PropertyRef Name="CAR_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CARRIERS">
+              <PropertyRef Name="CAR_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_CAR_PTY_FK">
+          <End Role="PARTIES" Type="SetupPlanDtsModel.PARTIES" Multiplicity="1" />
+          <End Role="PLAN_CARRIERS" Type="SetupPlanDtsModel.PLAN_CARRIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CARRIERS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_NET_PTY_FK">
+          <End Role="PARTIES" Type="SetupPlanDtsModel.PARTIES" Multiplicity="1" />
+          <End Role="PLAN_PROVIDER_NETWORKS" Type="SetupPlanDtsModel.PLAN_PROVIDER_NETWORKS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PROVIDER_NETWORKS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SetupPlanDtsModelStoreContainer" CdmEntityContainer="SetupPlanDetailsModel">
+          <EntitySetMapping Name="CARRIER_TYPES">
+            <EntityTypeMapping TypeName="SetupPlanDtsModel.CARRIER_TYPES">
+              <MappingFragment StoreEntitySet="CARRIER_TYPES">
+                <ScalarProperty Name="CAR_TYP_ID" ColumnName="CAR_TYP_ID" />
+                <ScalarProperty Name="CAR_TYP_CODE" ColumnName="CAR_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="SetupPlanDtsModel.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_CARRIERS">
+            <EntityTypeMapping TypeName="SetupPlanDtsModel.PLAN_CARRIERS">
+              <MappingFragment StoreEntitySet="PLAN_CARRIERS">
+                <ScalarProperty Name="PLN_CAR_ID" ColumnName="PLN_CAR_ID" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="CAR_TYP_ID" ColumnName="CAR_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_PROVIDER_NETWORKS">
+            <EntityTypeMapping TypeName="SetupPlanDtsModel.PLAN_PROVIDER_NETWORKS">
+              <MappingFragment StoreEntitySet="PLAN_PROVIDER_NETWORKS">
+                <ScalarProperty Name="PLN_NET_ID" ColumnName="PLN_NET_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NETWORK_VIEW">
+            <EntityTypeMapping TypeName="SetupPlanDtsModel.NETWORK_VIEW">
+              <MappingFragment StoreEntitySet="NETWORK_VIEW">
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="SetupPlanDetailsModel" ZoomLevel="50">
+        <EntityTypeShape EntityType="SetupPlanDtsModel.CARRIER_TYPES" Width="1.5" PointX="0.75" PointY="9.5" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetupPlanDtsModel.PARTIES" Width="1.5" PointX="0.75" PointY="1.25" Height="7.3647265624999987" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetupPlanDtsModel.PLAN_CARRIERS" Width="1.5" PointX="3" PointY="3.125" Height="3.5186979166666656" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetupPlanDtsModel.PLAN_PROVIDER_NETWORKS" Width="1.5" PointX="3" PointY="7.75" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetupPlanDtsModel.NETWORK_VIEW" Width="1.5" PointX="5.75" PointY="0.75" Height="1.7879850260416674" IsExpanded="true" />
+        <AssociationConnector Association="SetupPlanDtsModel.PLN_CAR_CAR_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="9.5011528461538468" />
+          <ConnectorPoint PointX="2.625" PointY="9.1261528461538468" />
+          <ConnectorPoint PointX="2.625" PointY="4.8843489583333328" />
+          <ConnectorPoint PointX="3" PointY="4.8843489583333328" />
+        </AssociationConnector>
+        <AssociationConnector Association="SetupPlanDtsModel.PLN_CAR_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="3.9421744791666664" />
+          <ConnectorPoint PointX="3" PointY="3.9421744791666664" />
+        </AssociationConnector>
+        <AssociationConnector Association="SetupPlanDtsModel.PLN_NET_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="8.18236328125" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="8.18236328125" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="8.18236328125" />
+          <ConnectorPoint PointX="3" PointY="8.18236328125" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

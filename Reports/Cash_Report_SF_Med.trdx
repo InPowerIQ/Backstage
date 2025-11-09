@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="32.774691064267cm" UnitOfMeasure="Cm" Name="Cash_Report_SF_Med" SnapGridSize="0.1cm" xmlns="http://schemas.telerik.com/reporting/2012/3.9">
+  <DataSources>
+    <SqlDataSource ConnectionString="MyConnStr" SelectCommand="SELECT    &#xD;&#xA;&#x9;'Total Received' &#xD;&#xA;&#x9;, treaty_name&#xD;&#xA;&#x9;, group_number&#xD;&#xA;&#x9;, rep_loc_code &#x9;location&#xD;&#xA;&#x9;, policy_number&#x9;&#x9;&#x9;-- Added by Shankari on 09-01-2016&#xD;&#xA;&#x9;, fee_code&#xD;&#xA;&#x9;, earned_date&#xD;&#xA;&#x9;, receipt_date&#xD;&#xA;&#x9;, SUM(NVL(premium_amount,0)) &#x9;premium_amount&#xD;&#xA;        , SUM(NVL(escrow_amount,0)) &#x9;escrow_amount&#xD;&#xA;FROM &#xD;&#xA;&#x9;cash_txns&#xD;&#xA;WHERE &#xD;&#xA;&#x9;( funding_type   = 'SELF-INS' OR  funding_type= 'PSLF-INS' )&#xD;&#xA;&#x9;AND ( plan_type ='MEDICAL')&#xD;&#xA;&#x9;AND ( fee_code like '%AGG%'  OR  fee_code LIKE '%SPEC%' )&#xD;&#xA;&#x9;AND ( report_month = :P_FROM_RECV_DATE )&#xD;&#xA;GROUP BY&#xD;&#xA;        'Total Received' &#xD;&#xA;&#x9;, treaty_name&#xD;&#xA;&#x9;, group_number&#xD;&#xA;&#x9;, policy_number&#xD;&#xA;&#x9;, rep_loc_code &#xD;&#xA;&#x9;, fee_code&#xD;&#xA;&#x9;, earned_date&#xD;&#xA;&#x9;, receipt_date&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;treaty_name&#xD;&#xA;&#x9;, group_number&#xD;&#xA;&#x9;, rep_loc_code &#xD;&#xA;        , fee_code&#xD;&#xA;&#x9;, earned_date&#xD;&#xA;&#x9;, receipt_date&#xD;&#xA;" Name="sdsCashReportSFMed" ParameterValues="{&quot;P_FROM_RECV_DATE&quot;:&quot;05-01-2016&quot;}">
+      <Parameters>
+        <SqlDataSourceParameter DbType="DateTime" Name="P_FROM_RECV_DATE">
+          <Value>
+            <String>= Parameters.P_FROM_RECV_DATE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <DetailSection Height="0.669291337331136in" Name="detailSection1">
+      <Items>
+        <Table DataSourceName="sdsCashReportSFMed" Width="28.0000008474118cm" Height="1cm" Left="0cm" Top="0.499999949534735cm" Name="tblCashRptSfMed" StyleName="Normal.TableNormal">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="4.9999998336924cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.TREATY_NAME" TextWrap="False" Name="txtTreaty" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.99999994419844cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.GROUP_NUMBER" TextWrap="False" Name="txtGrp" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.0000002074727cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.LOCATION" TextWrap="False" Name="txtlocation" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.FEE_CODE" TextWrap="False" Name="txtfeecode" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.00000009913523cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.EARNED_DATE" Format="{0:MM-dd-yyyy}" TextWrap="False" Name="txtEarnedDate" StyleName="Normal.TableBody">
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.00000008858787cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.RECEIPT_DATE" Format="{0:MM-dd-yyyy}" TextWrap="False" Name="txtReceiptDate" StyleName="Normal.TableBody">
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="4.00000028624445cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.PREMIUM_AMOUNT" Format="{0:N2}" TextWrap="False" Name="txtRecvdAmt" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.99999991198018cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.ESCROW_AMOUNT" Format="{0:N2}" TextWrap="False" Name="txtEscrowAmt" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.00000026999566cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.POLICY_NUMBER" TextWrap="False" Name="txtPolicyNum" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="4.99999943606778cm" />
+              <Column Width="2.00000077578517cm" />
+              <Column Width="2.99999949474766cm" />
+              <Column Width="2.99999928613139cm" />
+              <Column Width="2.00000140163396cm" />
+              <Column Width="2.99999949474766cm" />
+              <Column Width="2.99999949474766cm" />
+              <Column Width="4.00000029987277cm" />
+              <Column Width="2.99999970336392cm" />
+            </Columns>
+            <Rows>
+              <Row Height="0.5cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <Style>
+            <Font Name="Arial" Size="11pt" />
+          </Style>
+          <RowGroups>
+            <TableGroup Name="detail">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="tREATY_NAME">
+              <ReportItem>
+                <TextBox Width="4.9999998336924cm" Height="0.5cm" Left="0in" Top="0in" Value="Treaty" Name="txtTreatyHdr" StyleName="Normal.TableHeader">
+                  <Style>
+                    <Font Name="Calibri" Size="11pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="gROUP_NUMBER">
+              <ReportItem>
+                <TextBox Width="1.99999994419844cm" Height="0.5cm" Left="0in" Top="0in" Value="Group" Name="txtGrpHdr" StyleName="Normal.TableHeader">
+                  <Style>
+                    <Font Name="Calibri" Size="11pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="lOCATION">
+              <ReportItem>
+                <TextBox Width="3.0000002074727cm" Height="0.5cm" Left="0in" Top="0in" Value="Location" Name="txtlocationHdr" StyleName="Normal.TableHeader">
+                  <Style>
+                    <Font Name="Calibri" Size="11pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group8">
+              <ReportItem>
+                <TextBox Width="3.00000026999566cm" Height="0.5cm" Left="0in" Top="0in" Value="Policy Number" Name="txtPolicyNumHdr" StyleName="Normal.TableHeader">
+                  <Style>
+                    <Font Name="Calibri" Size="11pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="fEE_CODE">
+              <ReportItem>
+                <TextBox Width="2cm" Height="0.5cm" Left="0in" Top="0in" Value="Fee_code" Name="txtfeecodeHdr" StyleName="Normal.TableHeader">
+                  <Style>
+                    <Font Name="Calibri" Size="11pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="eARNED_DATE">
+              <ReportItem>
+                <TextBox Width="3.00000009913523cm" Height="0.5cm" Left="0in" Top="0in" Value="Earned_date" Name="txtEarnedDateHdr" StyleName="Normal.TableHeader">
+                  <Style>
+                    <Font Name="Calibri" Size="11pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="rECEIPT_DATE">
+              <ReportItem>
+                <TextBox Width="3.00000008858787cm" Height="0.5cm" Left="0in" Top="0in" Value="Receipt_date" Name="txtReceiptDateHdr" StyleName="Normal.TableHeader">
+                  <Style>
+                    <Font Name="Calibri" Size="11pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="pREMIUM_AMOUNT">
+              <ReportItem>
+                <TextBox Width="4.00000028624445cm" Height="0.5cm" Left="0in" Top="0in" Value="Received_amount" Name="txtRecvdAmtHdr" StyleName="Normal.TableHeader">
+                  <Style>
+                    <Font Name="Calibri" Size="11pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="eSCROW_AMOUNT">
+              <ReportItem>
+                <TextBox Width="2.99999991198018cm" Height="0.5cm" Left="0in" Top="0in" Value="Escrow_amount" Name="txtEscrowAmtHdr" StyleName="Normal.TableHeader">
+                  <Style>
+                    <Font Name="Calibri" Size="11pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+        <Table Width="34.9999999067755cm" Height="0.5cm" Left="0.00009992122372211cm" Top="0cm" Name="tblParam">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="4.99999969820875cm" Height="0.5cm" Left="0in" Top="0in" Value="REPORT PARAMETERES" Name="txtReportParam">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.00000001432867cm" Height="0.5cm" Left="0in" Top="0in" Value="FOR EXCEL" Name="txtExcel">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.00000012232992cm" Height="0.5cm" Left="0in" Top="0in" Value="= Parameters.P_FOR_EXCEL.Value" Name="FExcel">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.99999998607483cm" Height="0.5cm" Left="0in" Top="0in" Value="TREATY ID" Name="txtTreatyId" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.99999996369312cm" Height="0.5cm" Left="0in" Top="0in" Value="= Parameters.P_TREATY_ID.Value" Name="FTreatyId" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.99999988189555cm" Height="0.5cm" Left="0in" Top="0in" Value="GROUP" Name="txtGrpNum" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.00000028874436cm" Height="0.5cm" Left="0in" Top="0in" Value="= Parameters.P_GROUP_NUM.Value" Name="FGrpNum" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.99999971922279cm" Height="0.5cm" Left="0in" Top="0in" Value="RECEIVED DATE FROM" Name="txtRecvFrom" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.00000004923218cm" Height="0.5cm" Left="0in" Top="0in" Value="= Parameters.P_FROM_RECV_DATE.Value" Format="{0:dd-MMM-yy}" Name="FRecvFrom" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="4.00000011707666cm" Height="0.5cm" Left="0in" Top="0in" Value="RECEIVED DATE UPTO" Name="txtRecvto" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="10" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.00000007396571cm" Height="0.5cm" Left="0in" Top="0in" Value="= Parameters.P_TO_RECV_DATE.Value" Format="{0:dd-MMM-yy}" Name="FRecvto" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="4.99999916711835cm" />
+              <Column Width="2.0000005273894cm" />
+              <Column Width="2.99999929165475cm" />
+              <Column Width="2.99999929165475cm" />
+              <Column Width="2.0000005273894cm" />
+              <Column Width="2.99999929165475cm" />
+              <Column Width="3.00000033473603cm" />
+              <Column Width="4.00000027246783cm" />
+              <Column Width="3.00000033473603cm" />
+              <Column Width="4.00000027246783cm" />
+              <Column Width="3.00000033473603cm" />
+            </Columns>
+            <Rows>
+              <Row Height="0.5cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="detailTableGroup">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="tableGroup" />
+            <TableGroup Name="tableGroup1" />
+            <TableGroup Name="tableGroup2" />
+            <TableGroup Name="group" />
+            <TableGroup Name="group1" />
+            <TableGroup Name="group2" />
+            <TableGroup Name="group3" />
+            <TableGroup Name="group4" />
+            <TableGroup Name="group5" />
+            <TableGroup Name="group6" />
+            <TableGroup Name="group7" />
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+  </Items>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="Black">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="Normal.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style>
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style VerticalAlign="Middle">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="10pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <PageSettings>
+    <PageSettings PaperKind="Letter" Landscape="False" ColumnCount="1" ColumnSpacing="0in">
+      <Margins>
+        <MarginsU Left="1in" Right="1in" Top="1in" Bottom="1in" />
+      </Margins>
+    </PageSettings>
+  </PageSettings>
+  <ReportParameters>
+    <ReportParameter Name="P_FOR_EXCEL">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_FROM_RECV_DATE" Type="DateTime">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_GROUP_NUM" AllowNull="True" />
+    <ReportParameter Name="P_TO_RECV_DATE" Type="DateTime" AllowNull="True" />
+    <ReportParameter Name="P_TREATY_ID" Type="Integer" AllowNull="True" />
+    <ReportParameter Name="P_REP_TYPE">
+      <Value>
+        <String>D</String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

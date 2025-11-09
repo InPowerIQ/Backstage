@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report DataSourceName="sdsHeader" Width="20.9999998990695cm" Name="ERA_report" xmlns="http://schemas.telerik.com/reporting/2017/3.0">
+  <Style>
+    <Font Size="9pt" />
+    <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+  </Style>
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;ee.edi_era_id&#x9;&#x9;&#x9;&#x9;payment_number&#xD;&#xA;&#x9;, ee.payer_id&#xD;&#xA;&#x9;, ee.payer_name&#xD;&#xA;&#x9;, ee.check_date&#x9;&#x9;&#x9;&#x9;payment_date&#xD;&#xA;&#x9;, TO_NUMBER(ee.total_payment_amt)&#x9;payment_amount&#xD;&#xA;FROM&#xD;&#xA;&#x9;edi_eras&#x9;ee&#xD;&#xA;WHERE&#xD;&#xA;&#x9;ee.edi_era_id = :P_EDI_ERA_ID" Name="sdsHeader">
+      <Parameters>
+        <SqlDataSourceParameter DbType="String" Name="P_EDI_ERA_ID">
+          <Value>
+            <String>= Parameters.P_EDI_ERA_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;eech.amd_clm_hdr_id&#xD;&#xA;&#x9;, pm_pkg.get_student_name( ach.stu_id ) || ' / ' || pty.fid_ssn&#x9;pat_name&#xD;&#xA;&#x9;, pty.fid_ssn&#x9;sub_id&#xD;&#xA;&#x9;, pm_pkg.get_resource_name( ach.rend_pm_res_id )&#x9;rend_prov&#xD;&#xA;&#x9;, ach.dos&#xD;&#xA;&#x9;, eecd.proc_code&#x9;serv_desc&#xD;&#xA;&#x9;, TO_NUMBER(eecd.charged_amount)&#xD;&#xA;&#x9;, TO_NUMBER(eecd.payment_amount)&#x9;paid_to_prov&#xD;&#xA;&#x9;, ( &#x9;SELECT&#xD;&#xA;  &#x9;&#x9;&#x9;'$'|| LISTAGG( eecda.adj_amount, '/' )&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;WITHIN GROUP (ORDER BY eecda.adj_reason_code)&#xD;&#xA;&#x9;&#x9;FROM &#xD;&#xA;&#x9;&#x9;&#x9;edi_era_clm_dtl_adjustments eecda &#xD;&#xA;&#x9;&#x9;WHERE &#xD;&#xA;&#x9;&#x9;&#x9;eecda.edi_era_clm_det_id = eecd.edi_era_clm_det_id&#xD;&#xA;&#x9;&#x9;&#x9;AND eecda.adj_reason_code IN ('1', '2', '3') &#xD;&#xA;&#x9;) ded_coins_copay&#x9;&#xD;&#xA;FROM&#xD;&#xA;&#x9;edi_eras&#x9;&#x9;ee&#xD;&#xA;&#x9;JOIN edi_era_claim_hdrs&#x9;eech&#x9;ON ( eech.edi_era_id = ee.edi_era_id )&#xD;&#xA;&#x9;JOIN amd_claim_hdrs&#x9;ach&#x9;ON ( ach.amd_clm_hdr_id = eech.amd_clm_hdr_id )&#xD;&#xA;&#x9;JOIN students&#x9;&#x9;stu&#x9;ON ( stu.stu_id = ach.stu_id )&#xD;&#xA;&#x9;JOIN parties&#x9;&#x9;pty&#x9;ON ( pty.pty_id = stu.pty_id )&#xD;&#xA;&#x9;JOIN edi_era_claim_dtls&#x9;eecd&#x9;ON ( eecd.edi_era_clm_hdr_id = eech.edi_era_clm_hdr_id )&#xD;&#xA;WHERE&#xD;&#xA;&#x9;ee.edi_era_id =:P_EDI_ERA_ID" Name="EraClaimDetails">
+      <Parameters>
+        <SqlDataSourceParameter DbType="String" Name="P_EDI_ERA_ID">
+          <Value>
+            <String>= Parameters.P_EDI_ERA_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <PageHeaderSection Height="4.60000010093053cm" Name="pageHeaderSection1">
+      <Style TextAlign="Right">
+        <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+      </Style>
+      <Items>
+        <TextBox Width="7.68428203825165cm" Height="0.499999949534735cm" Left="5.50000005046526cm" Top="3.6646716401867cm" Value="Electronic Provider Remittance Advice" Name="textBox1">
+          <Style TextAlign="Center">
+            <Font Size="11pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="3.00000010093053cm" Height="0.399800157552556cm" Left="0.298609631497592cm" Top="1.20049940425755cm" Value="600 S College" Name="textBox2">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="4.70000005046526cm" Height="0.4cm" Left="0.298609631497592cm" Top="0.800299561810108cm" Value="UCM Student Health Center" Name="textBox13">
+          <Style TextAlign="Left">
+            <Font Size="9pt" />
+          </Style>
+        </TextBox>
+        <TextBox Width="6.59989977598469cm" Height="0.499900230172071cm" Left="0.29860983335865cm" Top="0cm" Value="Electronic Payments and Statements" Name="textBox14">
+          <Style TextAlign="Left">
+            <Font Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="4.9cm" Height="0.4cm" Left="0.298609631497592cm" Top="1.60049940425755cm" Value="Warrensburg MO 640930000" Name="textBox15">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="3.24cm" Height="0.4cm" Left="14.4999995458126cm" Top="0cm" Value="= Fields.PAYER_NAME" Name="textBox16">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="4.52395848525481cm" Height="0.4cm" Left="14.4999995458126cm" Top="0.400199842447444cm" Value="TRICARE WEST REGION" Name="textBox17">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="2.52cm" Height="0.4cm" Left="14.4999995458126cm" Top="0.800299561810108cm" Value="P.O.BOX 7065" Name="textBox18">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="3.9cm" Height="0.4cm" Left="14.5000027755895cm" Top="1.20049940425755cm" KeepTogether="True" Value="Camden SC 29020705 " Name="textBox19">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="3.92395848525481cm" Height="0.4cm" Left="14.4999995458126cm" Top="1.600699246705cm" Value="Phone: (877) 988-9378" Name="textBox20">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="2.7cm" Height="0.4cm" Left="14.4999995458126cm" Top="3.6646716401867cm" Value="Payment Amount: " Angle="0" Name="textBox21">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="2.7cm" Height="0.4cm" Left="14.4999995458126cm" Top="3.20149942393901cm" Value="Payment Number:" Name="textBox22">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="3.02395848525481cm" Height="0.4cm" Left="14.4999995458126cm" Top="2.8012993796305cm" Value="NPI: 1770599581" Name="textBox23">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="2.62395732455373cm" Height="0.4cm" Left="14.4999995458126cm" Top="2.401099335322cm" Value="TIN: *****0293" Name="textBox24">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="2.3cm" Height="0.4cm" Left="14.4999995458126cm" Top="2.0008992910135cm" Value="Payment Date: " Name="textBox25">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="3.00000090837476cm" Height="0.4cm" Left="16.8001998424474cm" Top="2.0008992910135cm" Value="= Fields.PAYMENT_DATE" Format="{0:d}" Name="textBox6">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="3.00000090837476cm" Height="0.400899089152441cm" Left="17.2001996405864cm" Top="3.20149942393901cm" Value="= Fields.PAYMENT_NUMBER" Name="textBox7">
+          <Style TextAlign="Left" />
+        </TextBox>
+        <TextBox Width="3.00000090837476cm" Height="0.400798966067661cm" Left="17.2001996405864cm" Top="3.66387267411904cm" Value="= Fields.PAYMENT_AMOUNT" Format="{0:C2}" Culture="en-US" Name="textBox8">
+          <Style TextAlign="Left" />
+        </TextBox>
+      </Items>
+    </PageHeaderSection>
+    <DetailSection Height="6.59999909162523cm" Name="detailSection1">
+      <Style TextAlign="Right">
+        <BorderStyle Default="None" />
+      </Style>
+      <Items>
+        <Table Width="20.3278473019487cm" Height="2.83104112839457cm" Left="0.298609631497592cm" Top="0.399999798138942cm" Name="table2">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.16268041931851cm" Height="1.26999980268924cm" Left="0cm" Top="0cm" Value="Date(s) Of Service" Name="textBox29">
+                    <Style TextAlign="Center">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.95771130474954cm" Height="1.26999980268924cm" Left="0cm" Top="0cm" Value="Description of Service" Name="textBox31">
+                    <Style TextAlign="Center">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.51586393385641cm" Height="1.26999980268924cm" Left="0cm" Top="0cm" Value="AmountCharged" Name="textBox33">
+                    <Style TextAlign="Center">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.41604996962111cm" Height="1.26999980268924cm" Left="0cm" Top="0cm" Value="Not covered" Name="textBox5" StyleName="">
+                    <Style TextAlign="Center">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.54950495512827cm" Height="1.26999980268924cm" Left="0cm" Top="0cm" Value="Adj Reason Code" Name="textBox49" StyleName="">
+                    <Style TextAlign="Center">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="10" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.48295852594812cm" Height="1.26999980268924cm" Left="0cm" Top="0cm" Value="Patient Resp" Name="textBox12" StyleName="">
+                    <Style TextAlign="Center">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.17752154335608cm" Height="1.26999980268924cm" Left="0cm" Top="0cm" Value="RMK Code" Name="textBox36" StyleName="">
+                    <Style TextAlign="Center">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="11" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.70165999869609cm" Height="1.26999980268924cm" Left="0cm" Top="0cm" Name="textBox37" StyleName="">
+                    <Style TextAlign="Center">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.14905438203332cm" Height="1.26999980268924cm" Left="0cm" Top="0cm" Value="Prov Adj Discount" Name="textBox53" StyleName="">
+                    <Style TextAlign="Center">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.43569601101901cm" Height="1.26999980268924cm" Left="0cm" Top="0cm" Value="Amount Allowed" Name="textBox9" StyleName="">
+                    <Style TextAlign="Center">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.25294640379952cm" Height="1.26999980268924cm" Left="0cm" Top="0cm" Value="Deduct/Coins/Copay" Name="textBox41" StyleName="">
+                    <Style TextAlign="Center">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.52619902142425cm" Height="1.26999980268924cm" Left="0cm" Top="0cm" Value="Paid to Provider" Name="textBox4" StyleName="">
+                    <Style TextAlign="Center">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="2.16268057077278cm" />
+              <Column Width="1.9577114562038cm" />
+              <Column Width="1.51586393385641cm" />
+              <Column Width="1.41604996962111cm" />
+              <Column Width="2.14905453348759cm" />
+              <Column Width="1.43569601101901cm" />
+              <Column Width="2.25294655525379cm" />
+              <Column Width="1.52619902142426cm" />
+              <Column Width="1.54950495512827cm" />
+              <Column Width="1.17752161908321cm" />
+              <Column Width="1.48295852594812cm" />
+              <Column Width="1.7016599986961cm" />
+            </Columns>
+            <Rows>
+              <Row Height="1.26999980268924cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <Style>
+            <BorderStyle Default="Solid" />
+          </Style>
+          <RowGroups>
+            <TableGroup Name="detailTableGroup1">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="group8">
+              <ReportItem>
+                <TextBox Width="2.16268040320529cm" Height="1.56104119604097cm" Left="0cm" Top="0cm" Value="Account Number" Name="textBox28">
+                  <Style TextAlign="Center">
+                    <Font Bold="True" />
+                    <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group9">
+              <ReportItem>
+                <TextBox Width="4.88962517179652cm" Height="1.56104119604097cm" Left="0cm" Top="0cm" Value="Patient Name/ Patient ID" Name="textBox30">
+                  <Style TextAlign="Center">
+                    <Font Bold="True" />
+                    <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="group58" />
+                <TableGroup Name="group10" />
+                <TableGroup Name="group11" />
+              </ChildGroups>
+            </TableGroup>
+            <TableGroup Name="group14">
+              <ReportItem>
+                <TextBox Width="3.58475036634386cm" Height="1.56104119604097cm" Left="0cm" Top="0cm" Value="Subscirber ID / Corrected ID" Name="textBox52" StyleName="">
+                  <Style TextAlign="Center">
+                    <Font Bold="True" />
+                    <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="group" />
+                <TableGroup Name="group12" />
+              </ChildGroups>
+            </TableGroup>
+            <TableGroup Name="group16">
+              <ReportItem>
+                <TextBox Width="3.77914539706696cm" Height="1.56104119604097cm" Left="0cm" Top="0cm" Value="Rendering Provider" Name="textBox40" StyleName="">
+                  <Style TextAlign="Center">
+                    <Font Bold="True" />
+                    <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="group3" />
+                <TableGroup Name="group19" />
+              </ChildGroups>
+            </TableGroup>
+            <TableGroup Name="group22">
+              <ReportItem>
+                <TextBox Width="4.20998499306564cm" Height="1.56104119604097cm" Left="0cm" Top="0cm" Value="Claim # / Claim Type" Name="textBox48" StyleName="">
+                  <Style TextAlign="Center">
+                    <Font Bold="True" />
+                    <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="group5" />
+                <TableGroup Name="group4" />
+                <TableGroup Name="group2" />
+              </ChildGroups>
+            </TableGroup>
+            <TableGroup Name="group1">
+              <ReportItem>
+                <TextBox Width="1.70165998601774cm" Height="1.56104119604097cm" Left="0cm" Top="0cm" Value="Group Policy Number / Product Name" Name="textBox26" StyleName="">
+                  <Style TextAlign="Center">
+                    <Font Bold="True" />
+                    <BorderStyle Default="Solid" Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+        <TextBox Width="7.95263933575145cm" Height="0.400000005960464cm" Left="0.247360540503169cm" Top="5.89999984860421cm" Value="&quot;--&quot; indicates payer has not supplied this information." Name="textBox172">
+          <Style TextAlign="Left" VerticalAlign="Top">
+            <Font Size="9pt" />
+          </Style>
+        </TextBox>
+        <TextBox Width="3.62947797216437cm" Height="0.4cm" Left="13.7887477599731cm" Top="5.89999984860421cm" Value="Total Paid to Provider :" Name="textBox173">
+          <Style TextAlign="Left" VerticalAlign="Top">
+            <Font Size="9pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.54566627017791cm" Height="0.4cm" Left="17.4782915085632cm" Top="5.89999984860421cm" Value="= Fields.PAYMENT_AMOUNT" Format="{0:C2}" Name="textBox11">
+          <Style TextAlign="Left" VerticalAlign="Top" />
+        </TextBox>
+        <Table DataSourceName="EraClaimDetails" Width="20.3656189969143cm" Height="2.14000017876959cm" Left="0.291501901783493cm" Top="3.49999944488209cm" Name="table4">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.09020795714681cm" Height="0.689999995145136cm" Left="0cm" Top="0cm" Value="= Fields.DOS.Date.Date" Format="{0:d}" Name="textBox68">
+                    <Style VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.03729196072629cm" Height="0.689999995145136cm" Left="0cm" Top="0cm" Value="= Fields.SERV_DESC" Name="textBox70">
+                    <Style VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.61395670604968cm" Height="0.689999995145136cm" Left="0cm" Top="0cm" Value="= Fields.[TO_NUMBER(EECD.CHARGED_AMOUNT)]" Format="{0:C2}" Name="textBox74">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.29645784454872cm" Height="0.689999995145136cm" Left="0cm" Top="0cm" Format="{0:C2}" Name="textBox79" StyleName="">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.15875151438187cm" Height="0.689999995145136cm" Left="0cm" Top="0cm" Format="{0:C2}" Name="textBox86" StyleName="">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.09020798050671cm" Height="0.62999997273084cm" Left="0cm" Top="0cm" Value="= Fields.AMD_CLM_HDR_ID" Name="textBox87" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" Bottom="Solid" Right="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="3">
+                <ReportItem>
+                  <TextBox Width="4.94770656661962cm" Height="0.62999997273084cm" Left="0cm" Top="0cm" Value="= Fields.PAT_NAME" Name="textBox90" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.5237509084021cm" Height="0.689999995145136cm" Left="0cm" Top="0cm" Format="{0:C2}" Name="textBox69" StyleName="">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <TextBox Width="3.68250246393914cm" Height="0.62999997273084cm" Left="0cm" Top="0cm" Value="= Fields.SUB_ID" Name="textBox95" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.15874847966834cm" Height="0.689999995145136cm" Left="0cm" Top="0cm" Value="= Fields.DED_COINS_COPAY" Format="{0:C2}" Name="textBox71" StyleName="">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.60312384088313cm" Height="0.689999995145136cm" Left="0cm" Top="0cm" Value="= Fields.PAID_TO_PROV" Format="{0:C2}" Name="textBox83" StyleName="">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <TextBox Width="3.76187236259367cm" Height="0.62999997273084cm" Left="0cm" Top="0cm" Value="= Fields.REND_PROV" Name="textBox51" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.60312384088313cm" Height="0.689999995145136cm" Left="0cm" Top="0cm" Name="textBox91" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.10041542612196cm" Height="0.689999995145136cm" Left="0cm" Top="0cm" Name="textBox96" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="10" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.49729017894966cm" Height="0.689999995145136cm" Left="0cm" Top="0cm" Format="{0:C2}" Name="textBox98" StyleName="">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="11" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.68249891646704cm" Height="0.62999997273084cm" Left="0cm" Top="0cm" Name="textBox99" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="11" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.68249889766365cm" Height="0.689999995145136cm" Left="0cm" Top="0cm" Name="textBox100" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="3">
+                <ReportItem>
+                  <TextBox Width="4.20082949290268cm" Height="0.62999997273084cm" Left="0cm" Top="0cm" Value="= Fields.AMD_CLM_HDR_ID" Name="textBox75" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.09020792999723cm" Height="0.820000022604917cm" Left="0cm" Top="0cm" Value="Subtotal" Name="textBox94" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.03729208215836cm" Height="0.820000022604917cm" Left="0cm" Top="0cm" Name="textBox97" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.61395665051331cm" Height="0.820000022604917cm" Left="0cm" Top="0cm" Value="= Sum(Fields.[TO_NUMBER(EECD.CHARGED_AMOUNT)])" Format="{0:C2}" Name="textBox101" StyleName="">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.29645807355931cm" Height="0.820000022604917cm" Left="0cm" Top="0cm" Format="{0:C2}" Name="textBox102" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.15875209826055cm" Height="0.820000022604917cm" Left="0cm" Top="0cm" Format="{0:C2}" Name="textBox103" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.52375099922473cm" Height="0.820000022604917cm" Left="0cm" Top="0cm" Format="{0:C2}" Name="textBox104" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.15874845660409cm" Height="0.820000022604917cm" Left="0cm" Top="0cm" Format="{0:C2}" Name="textBox105" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.60312378470108cm" Height="0.820000022604917cm" Left="0cm" Top="0cm" Format="{0:C2}" Name="textBox106" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.60312378470108cm" Height="0.820000022604917cm" Left="0cm" Top="0cm" Name="textBox107" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.10041541584399cm" Height="0.820000022604917cm" Left="0cm" Top="0cm" Name="textBox108" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="10" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.49729057166648cm" Height="0.820000022604917cm" Left="0cm" Top="0cm" Format="{0:C2}" Name="textBox109" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="11" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.68249930141977cm" Height="0.820000022604917cm" Left="0cm" Top="0cm" Name="textBox110" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Bold="True" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="2.09020792999723cm" />
+              <Column Width="2.03729208215836cm" />
+              <Column Width="1.61395665051331cm" />
+              <Column Width="1.29645807355932cm" />
+              <Column Width="2.15875209826055cm" />
+              <Column Width="1.52375099922473cm" />
+              <Column Width="2.15874845660409cm" />
+              <Column Width="1.60312378470108cm" />
+              <Column Width="1.60312378470108cm" />
+              <Column Width="1.10041541584399cm" />
+              <Column Width="1.49729057166648cm" />
+              <Column Width="1.68249930141977cm" />
+            </Columns>
+            <Rows>
+              <Row Height="0.62999999481192cm" />
+              <Row Height="0.690000097575778cm" />
+              <Row Height="0.820000086381892cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <BorderStyle Default="Solid" />
+          </Style>
+          <RowGroups>
+            <TableGroup Name="detailTableGroup2">
+              <ChildGroups>
+                <TableGroup Name="group29" />
+                <TableGroup Name="group23" />
+                <TableGroup Name="group44" />
+              </ChildGroups>
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="tableGroup5" />
+            <TableGroup Name="tableGroup6" />
+            <TableGroup Name="tableGroup7" />
+            <TableGroup Name="group18" />
+            <TableGroup Name="group21" />
+            <TableGroup Name="group30" />
+            <TableGroup Name="group32" />
+            <TableGroup Name="group33" />
+            <TableGroup Name="group36" />
+            <TableGroup Name="group39" />
+            <TableGroup Name="group41" />
+            <TableGroup Name="group42" />
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+    <PageFooterSection Height="0.999999697208413cm" Name="pageFooterSection1">
+      <Items>
+        <TextBox Width="5.10750786879636cm" Height="0.600000504652645cm" Left="13.7887477599731cm" Top="0cm" Value="='Page ' + PageNumber + ' of ' + PageCount" Name="textBox180">
+          <Style TextAlign="Right" VerticalAlign="Middle" />
+        </TextBox>
+      </Items>
+    </PageFooterSection>
+  </Items>
+  <PageSettings PaperKind="A4" Landscape="False">
+    <Margins>
+      <MarginsU Left="0cm" Right="0cm" Top="2cm" Bottom="2cm" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <ReportParameters>
+    <ReportParameter Name="P_EDI_ERA_ID" Type="Integer" AllowBlank="False">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

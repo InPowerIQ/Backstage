@@ -1,0 +1,310 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="AdminUnderWritingModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="AdminUnderWritingModelStoreContainer">
+          <EntitySet Name="DIAGNOSIS_CODES" EntityType="AdminUnderWritingModel.Store.DIAGNOSIS_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PROCEDURE_CODES" EntityType="AdminUnderWritingModel.Store.PROCEDURE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="UW_DX_CODES" EntityType="AdminUnderWritingModel.Store.UW_DX_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="UW_PRC_CODES" EntityType="AdminUnderWritingModel.Store.UW_PRC_CODES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="UDE_DX_FK" Association="AdminUnderWritingModel.Store.UDE_DX_FK">
+            <End Role="DIAGNOSIS_CODES" EntitySet="DIAGNOSIS_CODES" />
+            <End Role="UW_DX_CODES" EntitySet="UW_DX_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="UPE_PRC_CODE_FK" Association="AdminUnderWritingModel.Store.UPE_PRC_CODE_FK">
+            <End Role="PROCEDURE_CODES" EntitySet="PROCEDURE_CODES" />
+            <End Role="UW_PRC_CODES" EntitySet="UW_PRC_CODES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="DIAGNOSIS_CODES">
+          <Key>
+            <PropertyRef Name="DX_ID" />
+          </Key>
+          <Property Name="DX_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DX_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CHECK_PRE_EX" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="LONG_DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="1024" />
+          <Property Name="DISPLAY_DX_CODE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="ICD_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="PROCEDURE_CODES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Name="PRC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="PRC_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UW_DX_CODES">
+          <Key>
+            <PropertyRef Name="UW_DX_CD_ID" />
+          </Key>
+          <Property Name="UW_DX_CD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="UW_DX_CODE" Type="varchar2" MaxLength="240" />
+          <Property Name="DX_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UW_PRC_CODES">
+          <Key>
+            <PropertyRef Name="UW_PRC_CD_ID" />
+          </Key>
+          <Property Name="UW_PRC_CD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="UW_PRC_CODE" Type="varchar2" MaxLength="240" />
+          <Property Name="PRC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="UDE_DX_FK">
+          <End Role="DIAGNOSIS_CODES" Type="AdminUnderWritingModel.Store.DIAGNOSIS_CODES" Multiplicity="1" />
+          <End Role="UW_DX_CODES" Type="AdminUnderWritingModel.Store.UW_DX_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIAGNOSIS_CODES">
+              <PropertyRef Name="DX_ID" />
+            </Principal>
+            <Dependent Role="UW_DX_CODES">
+              <PropertyRef Name="DX_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UPE_PRC_CODE_FK">
+          <End Role="PROCEDURE_CODES" Type="AdminUnderWritingModel.Store.PROCEDURE_CODES" Multiplicity="1" />
+          <End Role="UW_PRC_CODES" Type="AdminUnderWritingModel.Store.UW_PRC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROCEDURE_CODES">
+              <PropertyRef Name="PRC_ID" />
+            </Principal>
+            <Dependent Role="UW_PRC_CODES">
+              <PropertyRef Name="PRC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AdminUnderWritingModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="AdminUnderWritingEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="DIAGNOSIS_CODES" EntityType="AdminUnderWritingModel.DIAGNOSIS_CODES" />
+          <EntitySet Name="PROCEDURE_CODES" EntityType="AdminUnderWritingModel.PROCEDURE_CODES" />
+          <EntitySet Name="UW_DX_CODES" EntityType="AdminUnderWritingModel.UW_DX_CODES" />
+          <EntitySet Name="UW_PRC_CODES" EntityType="AdminUnderWritingModel.UW_PRC_CODES" />
+          <AssociationSet Name="UDE_DX_FK" Association="AdminUnderWritingModel.UDE_DX_FK">
+            <End Role="DIAGNOSIS_CODES" EntitySet="DIAGNOSIS_CODES" />
+            <End Role="UW_DX_CODES" EntitySet="UW_DX_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="UPE_PRC_CODE_FK" Association="AdminUnderWritingModel.UPE_PRC_CODE_FK">
+            <End Role="PROCEDURE_CODES" EntitySet="PROCEDURE_CODES" />
+            <End Role="UW_PRC_CODES" EntitySet="UW_PRC_CODES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="DIAGNOSIS_CODES">
+          <Key>
+            <PropertyRef Name="DX_ID" />
+          </Key>
+          <Property Name="DX_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DX_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CHECK_PRE_EX" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="LONG_DESCRIPTION" Type="String" Nullable="false" MaxLength="1024" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_DX_CODE" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ICD_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="UW_DX_CODES" Relationship="AdminUnderWritingModel.UDE_DX_FK" FromRole="DIAGNOSIS_CODES" ToRole="UW_DX_CODES" />
+        </EntityType>
+        <EntityType Name="PROCEDURE_CODES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Name="PRC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="PRC_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="UW_PRC_CODES" Relationship="AdminUnderWritingModel.UPE_PRC_CODE_FK" FromRole="PROCEDURE_CODES" ToRole="UW_PRC_CODES" />
+        </EntityType>
+        <EntityType Name="UW_DX_CODES">
+          <Key>
+            <PropertyRef Name="UW_DX_CD_ID" />
+          </Key>
+          <Property Name="UW_DX_CD_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UW_DX_CODE" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <Property Name="DX_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="DIAGNOSIS_CODES" Relationship="AdminUnderWritingModel.UDE_DX_FK" FromRole="UW_DX_CODES" ToRole="DIAGNOSIS_CODES" />
+        </EntityType>
+        <EntityType Name="UW_PRC_CODES">
+          <Key>
+            <PropertyRef Name="UW_PRC_CD_ID" />
+          </Key>
+          <Property Name="UW_PRC_CD_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UW_PRC_CODE" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <Property Name="PRC_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PROCEDURE_CODES" Relationship="AdminUnderWritingModel.UPE_PRC_CODE_FK" FromRole="UW_PRC_CODES" ToRole="PROCEDURE_CODES" />
+        </EntityType>
+        <Association Name="UDE_DX_FK">
+          <End Role="DIAGNOSIS_CODES" Type="AdminUnderWritingModel.DIAGNOSIS_CODES" Multiplicity="1" />
+          <End Role="UW_DX_CODES" Type="AdminUnderWritingModel.UW_DX_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIAGNOSIS_CODES">
+              <PropertyRef Name="DX_ID" />
+            </Principal>
+            <Dependent Role="UW_DX_CODES">
+              <PropertyRef Name="DX_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UPE_PRC_CODE_FK">
+          <End Role="PROCEDURE_CODES" Type="AdminUnderWritingModel.PROCEDURE_CODES" Multiplicity="1" />
+          <End Role="UW_PRC_CODES" Type="AdminUnderWritingModel.UW_PRC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROCEDURE_CODES">
+              <PropertyRef Name="PRC_ID" />
+            </Principal>
+            <Dependent Role="UW_PRC_CODES">
+              <PropertyRef Name="PRC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AdminUnderWritingModelStoreContainer" CdmEntityContainer="AdminUnderWritingEntities">
+          <EntitySetMapping Name="DIAGNOSIS_CODES">
+            <EntityTypeMapping TypeName="AdminUnderWritingModel.DIAGNOSIS_CODES">
+              <MappingFragment StoreEntitySet="DIAGNOSIS_CODES">
+                <ScalarProperty Name="DX_ID" ColumnName="DX_ID" />
+                <ScalarProperty Name="DX_CODE" ColumnName="DX_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CHECK_PRE_EX" ColumnName="CHECK_PRE_EX" />
+                <ScalarProperty Name="LONG_DESCRIPTION" ColumnName="LONG_DESCRIPTION" />
+                <ScalarProperty Name="DISPLAY_DX_CODE" ColumnName="DISPLAY_DX_CODE" />
+                <ScalarProperty Name="ICD_TYPE" ColumnName="ICD_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PROCEDURE_CODES">
+            <EntityTypeMapping TypeName="AdminUnderWritingModel.PROCEDURE_CODES">
+              <MappingFragment StoreEntitySet="PROCEDURE_CODES">
+                <ScalarProperty Name="PRC_ID" ColumnName="PRC_ID" />
+                <ScalarProperty Name="PRC_CODE" ColumnName="PRC_CODE" />
+                <ScalarProperty Name="PRC_TYPE" ColumnName="PRC_TYPE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UW_DX_CODES">
+            <EntityTypeMapping TypeName="AdminUnderWritingModel.UW_DX_CODES">
+              <MappingFragment StoreEntitySet="UW_DX_CODES">
+                <ScalarProperty Name="UW_DX_CD_ID" ColumnName="UW_DX_CD_ID" />
+                <ScalarProperty Name="UW_DX_CODE" ColumnName="UW_DX_CODE" />
+                <ScalarProperty Name="DX_ID" ColumnName="DX_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UW_PRC_CODES">
+            <EntityTypeMapping TypeName="AdminUnderWritingModel.UW_PRC_CODES">
+              <MappingFragment StoreEntitySet="UW_PRC_CODES">
+                <ScalarProperty Name="UW_PRC_CD_ID" ColumnName="UW_PRC_CD_ID" />
+                <ScalarProperty Name="UW_PRC_CODE" ColumnName="UW_PRC_CODE" />
+                <ScalarProperty Name="PRC_ID" ColumnName="PRC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="AdminUnderWritingModel">
+        <EntityTypeShape EntityType="AdminUnderWritingModel.DIAGNOSIS_CODES" Width="1.5" PointX="0.75" PointY="5" Height="3.5186979166666674" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminUnderWritingModel.PROCEDURE_CODES" Width="1.5" PointX="0.75" PointY="1" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminUnderWritingModel.UW_DX_CODES" Width="1.5" PointX="3" PointY="5.375" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminUnderWritingModel.UW_PRC_CODES" Width="1.5" PointX="3" PointY="1.125" Height="2.7494921874999996" IsExpanded="true" />
+        <AssociationConnector Association="AdminUnderWritingModel.UDE_DX_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="6.74974609375" />
+          <ConnectorPoint PointX="3" PointY="6.74974609375" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminUnderWritingModel.UPE_PRC_CODE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="2.49974609375" />
+          <ConnectorPoint PointX="3" PointY="2.49974609375" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

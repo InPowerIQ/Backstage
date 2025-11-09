@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report DataSourceName="sdsInfo" Width="17.1000006560484cm" Name="ReferralRequest" xmlns="http://schemas.telerik.com/reporting/2012/3.8">
+  <DataSources>
+    <SqlDataSource ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;paqc.pm_ar_queue_txn_id&#xD;&#xA;&#x9;, (SELECT grp.name FROM groups grp WHERE grp.grp_id = ach.grp_id)&#x9;&#x9;&#x9;group_name&#xD;&#xA;&#x9;, (SELECT grp.grp_num FROM groups grp WHERE grp.grp_id = ach.grp_id)&#x9;&#x9;&#x9;group_num&#xD;&#xA;&#x9;, (SELECT hc.hc_name FROM health_centers hc WHERE hc.hc_id = ach.hc_id)&#x9;health_center_name&#xD;&#xA;&#x9;, pty_pkg.get_pty_name(stu.pty_id)&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;student_name&#xD;&#xA;&#x9;, (SELECT TO_CHAR(pty.birth_date, 'MM-DD-YYYY') FROM parties pty WHERE pty.pty_id = stu.pty_id) dob&#xD;&#xA;&#x9;, TO_CHAR(ach.dos, 'MM-DD-YYYY') dos&#xD;&#xA;&#x9;, (&#xD;&#xA;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;acdc.dx_code&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_2, ', ' || acdc.dx_code_2, acdc.dx_code_2)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_3, ', ' || acdc.dx_code_3, acdc.dx_code_3)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_4, ', ' || acdc.dx_code_4, acdc.dx_code_4)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_5, ', ' || acdc.dx_code_5, acdc.dx_code_5)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_6, ', ' || acdc.dx_code_6, acdc.dx_code_6)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_7, ', ' || acdc.dx_code_7, acdc.dx_code_7)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_8, ', ' || acdc.dx_code_8, acdc.dx_code_8)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_9, ', ' || acdc.dx_code_9, acdc.dx_code_9)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_10, ', ' || acdc.dx_code_10, acdc.dx_code_10)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_11, ', ' || acdc.dx_code_11, acdc.dx_code_11)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_12, ', ' || acdc.dx_code_12, acdc.dx_code_12)&#xD;&#xA;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;amd_claim_dx_codes acdc&#xD;&#xA;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;acdc.amd_clm_hdr_id = paqc.amd_clm_hdr_id&#xD;&#xA;&#x9;&#x9;) claim_dx_codes&#xD;&#xA;&#x9;, (&#xD;&#xA;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;LISTAGG(acd.entered_prc_code, ', ') WITHIN GROUP (ORDER BY acd.entered_prc_code)&#xD;&#xA;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;amd_claim_details acd&#xD;&#xA;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;acd.amd_clm_hdr_id = paqc.amd_clm_hdr_id&#xD;&#xA;&#x9; )&#x9;claim_prc_code&#xD;&#xA;&#x9;, pcp_pr.first_name|| NVL2(pcp_pr.middle_initial, ' ' || pcp_pr.middle_initial, pcp_pr.middle_initial)  || ' ' || pcp_pr.name || ' ' || pcp_pr.title PCP_name&#xD;&#xA;&#x9;, pcp_pr.phone&#x9;PCP_Office&#xD;&#xA;&#x9;, pcp_pr.fax&#x9;PCP_Fax&#xD;&#xA;&#x9;, pm_pkg.get_resource_name(ach.rend_pm_res_id) refer_physician&#xD;&#xA;&#x9;, (SELECT pr.npi FROM pm_resources pr WHERE pr.pm_res_id = ach.rend_pm_res_id) refer_physician_npi&#xD;&#xA;FROM&#xD;&#xA;&#x9;pm_ar_queue_claims&#x9;&#x9;paqc&#xD;&#xA;&#x9;JOIN amd_claim_hdrs&#x9;&#x9;ach&#x9;&#x9;ON (ach.amd_clm_hdr_id = paqc.amd_clm_hdr_id)&#xD;&#xA;&#x9;JOIN students&#x9;&#x9;&#x9;stu&#x9;&#x9;ON (stu.stu_id = ach.stu_id)&#x9;&#xD;&#xA;&#x9;LEFT JOIN pm_resources&#x9;pcp_pr&#x9;ON (pcp_pr.pm_res_id = stu.pm_res_id)&#xD;&#xA;WHERE&#xD;&#xA;&#x9;paqc.pm_ar_queue_txn_id = :P_PM_AR_QUEUE_TXN_ID&#xD;&#xA;&#x9;AND paqc.resolved_org_usr_id IS NULL&#xD;&#xA;ORDER BY ach.dos" Name="sdsInfo">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_PM_AR_QUEUE_TXN_ID">
+          <Value>
+            <String>= Parameters.P_PM_AR_QUEUE_TXN_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <PageHeaderSection Height="4cm" Name="pageHeaderSection1">
+      <Style TextAlign="Center" />
+      <Items>
+        <Panel Width="17.0000009083748cm" Height="3.9cm" Left="0.100000050465265cm" Top="0.0999999495347355cm" Name="pnlHeader">
+          <Items>
+            <Panel Width="4.99989977598469cm" Height="3.80000010093053cm" Left="0cm" Top="0cm" Name="PnlLogo">
+              <Items>
+                <PictureBox Url="= Parameters.P_GRP_LOGO.Value" Width="4.89979980429571cm" Height="3.49999976158142cm" Left="0.1cm" Top="0.0999999495347355cm" Sizing="Stretch" MimeType="" Name="pbGrpLogo" />
+              </Items>
+              <Bindings>
+                <Binding Path="Visible" Expression="=IIF(Parameters.P_GRP_LOGO.Value = '', false, true)" />
+              </Bindings>
+            </Panel>
+            <Panel Width="12cm" Height="3.1cm" Left="4.99999989906947cm" Top="0.400000201861058cm" Name="PnlGrpinfo">
+              <Style>
+                <Padding Left="1.36cm" />
+              </Style>
+              <Items>
+                <TextBox Width="11.6999998092651cm" Height="0.800000011920929cm" Left="0.0999999495347355cm" Top="0.400897070541861cm" Value="= Fields.GROUP_NAME" Name="tbGroup">
+                  <Style TextAlign="Center" VerticalAlign="Top">
+                    <Font Name="Times New Roman" Size="18pt" Bold="True" Underline="True" />
+                  </Style>
+                </TextBox>
+                <TextBox Width="11.6999998092651cm" Height="0.800000429153442cm" Left="0.0999999495347355cm" Top="1.20089707054186cm" Value="= Fields.HEALTH_CENTER_NAME" Name="tbHealthCenter">
+                  <Style TextAlign="Center" VerticalAlign="Top">
+                    <Font Name="Times New Roman" Size="16pt" Bold="True" Underline="True" />
+                  </Style>
+                </TextBox>
+                <TextBox Width="11.6999998092651cm" Height="0.700000047683716cm" Left="0.0999999495347355cm" Top="2.00089727240292cm" Value="Referral Request" Name="tbRefReq">
+                  <Style TextAlign="Center" VerticalAlign="Top">
+                    <Font Name="Times New Roman" Size="16pt" Bold="True" Underline="False" />
+                  </Style>
+                </TextBox>
+              </Items>
+              <Bindings>
+                <Binding Path="Style.Font.Style" Expression="= HorizontalAlign.Center" />
+              </Bindings>
+            </Panel>
+          </Items>
+        </Panel>
+      </Items>
+    </PageHeaderSection>
+    <DetailSection Height="16.399999798139cm" Name="detailSection1">
+      <Items>
+        <TextBox Width="16.6cm" Height="2.79999939441683cm" Left="0.2cm" Top="0.0999999495347355cm" Value="        The patient below is attending college and has been seen at our campus health centre. The patient has your facility/physician listed as their PCP. We ask if you could please provide a referral approval and/or approval code if needed from the patient’s insurance company.&#xD;&#xA;&#xD;&#xA;Please complete the bottom portion of this form and return by fax to: 972-367-3450. If any questions please call: 1-800-555-9073 ext: 4847" Name="tbContent">
+          <Style>
+            <Font Name="Calibri" Size="10.5pt" Bold="False" />
+          </Style>
+        </TextBox>
+        <Panel Width="16.5999988897642cm" Height="13.3999988897641cm" Left="0.2cm" Top="2.89999974767368cm" Name="pnlInfo">
+          <Style>
+            <Font Size="10.5pt" />
+          </Style>
+          <Items>
+            <TextBox Width="1.69999994953474cm" Height="0.599999697208413cm" Left="0cm" Top="0.300000252326323cm" Value="Patient: " Name="tbPatCaption">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="7.19999959627788cm" Height="0.599999697208413cm" Left="1.70000015139579cm" Top="0.300000252326323cm" Value="= Fields.STUDENT_NAME" Name="tbPatValue">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="10.5pt" Bold="False" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="4.10000035325685cm" Height="0.599999725818634cm" Left="12.3999993944168cm" Top="0.300000252326323cm" Value="= Fields.GROUP_NUM" Name="tbCampusValue">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="10.5pt" Bold="False" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="1.99999939441683cm" Height="0.599999725818634cm" Left="10.3999995962779cm" Top="0.300000252326323cm" Value="Campus:" Name="tbCampusCaption">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="1.29999934395156cm" Height="0.599999725818634cm" Left="10.4000004037221cm" Top="1.29999974767368cm" Value="DOS:" Name="tbDOSCaption">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="4.79999959627788cm" Height="0.599999725818634cm" Left="11.7000001513958cm" Top="1.29999974767368cm" Value="= Fields.DOS" Name="tbDOSValue">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="10.5pt" Bold="False" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="6.89999934395156cm" Height="0.599999725818634cm" Left="1.30000035325685cm" Top="1.29999974767368cm" Value="= Fields.DOB" Name="tbDOBValue">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="10.5pt" Bold="False" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="1.29270892997995cm" Height="0.599999725818634cm" Left="0.00729122141584337cm" Top="1.29999974767368cm" Value="DOB: " Name="tbDOBCaption">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="1.20000010093053cm" Height="0.599999725818634cm" Left="0cm" Top="4.33375021006166cm" Value="PCP: " Name="tbPCPCaption">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="6.60354134947145cm" Height="0.599999725818634cm" Left="1.50000025232632cm" Top="5.29999934395156cm" Value="= Fields.PCP_OFFICE" Name="tbOfficeValue">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="10.5pt" Bold="False" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="1.10000015139579cm" Height="0.599999747673677cm" Left="10.3000000504653cm" Top="5.29999934395156cm" Value="Fax:" Name="tbFaxCaption">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="2.4cm" Height="0.599999725818634cm" Left="0cm" Top="3.35708343068924cm" Value="Procedure: " Name="tbProcCaption">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="14.0999994277954cm" Height="0.599999725818634cm" Left="2.40000009536743cm" Top="3.35708332061768cm" Value="= Fields.CLAIM_PRC_CODE" Name="tbprocValue">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="10.5pt" Bold="False" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="2.19999989906947cm" Height="0.599999725818634cm" Left="0cm" Top="2.30000005046526cm" Value="Diagnosis:" Name="tbDxCaption">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="4.50000015139579cm" Height="0.59999967535337cm" Left="0cm" Top="6.2904265879274cm" Value="Requesting Physician:" Name="tbReqPhyCaption">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="5.60000040372212cm" Height="0.599999725818634cm" Left="4.50000015139579cm" Top="6.2904265879274cm" Value="= Fields.REFER_PHYSICIAN" Name="tbReqPhyValue">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="10.5pt" Bold="False" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="5.10000065604844cm" Height="0.599999725818634cm" Left="11.3999998990695cm" Top="6.2904265879274cm" Value="= Fields.REFER_PHYSICIAN_NPI" Name="tbNPIValue">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="10.5pt" Bold="False" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="1.10000095884003cm" Height="0.599999725818634cm" Left="10.3000000504653cm" Top="6.2904265879274cm" Value="NPI:" Name="tbNPICaption">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="5.09999904115997cm" Height="0.614989142398341cm" Left="11.3999998990695cm" Top="5.2850099492269cm" Value="= Fields.PCP_FAX" Name="tbFaxValue">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="10.5pt" Bold="False" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="15.2999991420905cm" Height="0.599999725818634cm" Left="1.2cm" Top="4.32959348715482cm" Value="= Fields.PCP_NAME" Name="tbPCPValue">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="10.5pt" Bold="False" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="1.50000005046526cm" Height="0.599999725818634cm" Left="0cm" Top="5.2850099492269cm" Value="Office: " Name="tbOfficeCaption">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="6.09270852625783cm" Height="2.30000005046526cm" Left="0.299999949534736cm" Top="7.09999924302103cm" Value="Approved&#xD;&#xA;Referral Number:&#xD;&#xA;Number of visits:&#xD;&#xA;Date Range:" Name="tbApprove">
+              <Style>
+                <Font Name="Calibri" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <Shape Width="0.300000050465265cm" Height="0.220834382590291cm" Left="0.00000010093052901cm" Top="7.29999994953474cm" Name="shape1">
+              <Style>
+                <Font Bold="True" />
+              </Style>
+              <ShapeType>
+                <EllipseShape />
+              </ShapeType>
+            </Shape>
+            <Shape Width="0.292708829049421cm" Height="0.220834389328957cm" Left="0.00729122141584337cm" Top="9.79999909162524cm" Name="shape2">
+              <Style>
+                <Font Bold="True" />
+              </Style>
+              <ShapeType>
+                <EllipseShape />
+              </ShapeType>
+            </Shape>
+            <TextBox Width="15.8999996467431cm" Height="3.70000006159146cm" Left="0.299999949534736cm" Top="9.6cm" Value="Denied&#xD;&#xA;Denial Reason:&#xD;&#xA;______________________________________________________________&#xD;&#xA;______________________________________________________________&#xD;&#xA;______________________________________________________________&#xD;&#xA;______________________________________________________________" Name="textBox1">
+              <Style>
+                <Font Name="Calibri" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="14.2999988392989cm" Height="0.599999725818634cm" Left="2.20000010093053cm" Top="2.30000005046526cm" Value="= Fields.CLAIM_DX_CODES" Name="tbDxValue">
+              <Style VerticalAlign="Middle">
+                <Font Name="Calibri" Size="10.5pt" Bold="False" Underline="True" />
+              </Style>
+            </TextBox>
+          </Items>
+        </Panel>
+      </Items>
+    </DetailSection>
+    <PageFooterSection Height="0.60000055511791cm" Name="pageFooterSection1">
+      <Style>
+        <Padding Right="0.05cm" />
+      </Style>
+      <Items>
+        <TextBox Width="2.6000007065137cm" Height="0.500000178813934cm" Left="14.3999991925558cm" Top="0.100000353256852cm" Value="='Page ' + PageNumber + ' of  ' + PageCount" Format="" Name="tbPageNo">
+          <Style TextAlign="Right" VerticalAlign="Middle">
+            <Font Name="Calibri" Size="10.5pt" />
+            <Padding Left="4cm" Right="0cm" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageFooterSection>
+  </Items>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <PageSettings>
+    <PageSettings PaperKind="Letter" Landscape="False">
+      <Margins>
+        <MarginsU Left="2cm" Right="0.5cm" Top="2cm" Bottom="0.5cm" />
+      </Margins>
+    </PageSettings>
+  </PageSettings>
+  <ReportParameters>
+    <ReportParameter Name="P_PM_AR_QUEUE_TXN_ID" Type="Integer">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_GRP_LOGO">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="10.55in" Name="AttReport" xmlns="http://schemas.telerik.com/reporting/2017/3.0">
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;DECODE(:P_REP_TYPE, 'R',  TO_CHAR(a.received_date, 'MM-dd-yyyy'),&#xD;&#xA;&#x9;&#x9; TO_CHAR(a.received_date, 'MM-dd-yyyy') || ' / ' || a.stage_bat_id || ' / ' || TO_CHAR(a.creation_date, 'MM-dd-yyyy')&#x9;&#xD;&#xA;&#x9;      )&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;row_value&#xD;&#xA;&#x9;, a.doc_type&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;doc_type&#xD;&#xA;&#x9;, a.stage_status&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;stage_status&#xD;&#xA;&#x9;, DECODE(a.stage_status, 'CANCEL', 'CANCEL',&#xD;&#xA;&#x9;&#x9;NVL2(a.clm_hdr_id, 'PRELOGGED', 'PENDING')&#xD;&#xA;&#x9;&#x9;)&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;prelog_type&#xD;&#xA;&#x9;, COUNT(*)&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;cnt&#x9;&#xD;&#xA;&#x9;, CASE &#xD;&#xA;&#x9;       WHEN :P_REP_TYPE = 'R' THEN 'Received Date' &#xD;&#xA;&#x9;       ELSE 'Received Date / Batch ID / Batch Date' &#xD;&#xA;&#x9;  END    &#x9;&#x9;row_Title&#xD;&#xA;FROM&#xD;&#xA;&#x9;attachments&#x9;a&#xD;&#xA;WHERE&#xD;&#xA;&#x9;a.stage_type = 'CLAIM'&#xD;&#xA;&#x9;AND a.received_date &gt;= :P_FROM_RECEIVED_DATE&#xD;&#xA;&#x9;AND a.received_date &lt;= :P_UPTO_RECEIVED_DATE&#xD;&#xA;GROUP BY&#x9;&#xD;&#xA;GROUPING SETS (&#xD;&#xA;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;DECODE(:P_REP_TYPE, 'R',  TO_CHAR(a.received_date, 'MM-dd-yyyy'),&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;TO_CHAR(a.received_date, 'MM-dd-yyyy') || ' / ' || &#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;a.stage_bat_id || ' / ' ||&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;TO_CHAR(a.creation_date, 'MM-dd-yyyy')&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;)&#xD;&#xA;&#x9;&#x9;&#x9;, a.doc_type&#xD;&#xA;&#x9;&#x9;&#x9;, DECODE(a.stage_status, 'CANCEL', 'CANCEL',&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;NVL2(a.clm_hdr_id, 'PRELOGGED', 'PENDING')&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;)&#xD;&#xA;&#x9;&#x9;&#x9;, a.stage_status&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;&#x9;, &#xD;&#xA;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;DECODE(:P_REP_TYPE, 'R',  TO_CHAR(a.received_date, 'MM-dd-yyyy'),&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;TO_CHAR(a.received_date, 'MM-dd-yyyy') || ' / ' || &#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;a.stage_bat_id || ' / ' ||&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;TO_CHAR(a.creation_date, 'MM-dd-yyyy')&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;)&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;, a.doc_type&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;, a.creation_date&#xD;&#xA;&#x9;, a.received_date&#xD;&#xA;HAVING LENGTH(a.stage_status) &gt; 0 &#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;creation_date&#xD;&#xA;&#x9;, received_date&#xD;&#xA;&#x9;, doc_type&#xD;&#xA;&#x9;&#xD;&#xA;" Name="sdsQMatrix">
+      <Parameters>
+        <SqlDataSourceParameter DbType="String" Name="P_REP_TYPE">
+          <Value>
+            <String>= Parameters.P_REP_TYPE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Date" Name="P_FROM_RECEIVED_DATE">
+          <Value>
+            <String>= Parameters.P_FROM_RECEIVED_DATE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Date" Name="P_UPTO_RECEIVED_DATE">
+          <Value>
+            <String>= Parameters.P_UPTO_RECEIVED_DATE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <DetailSection Height="1.07291336854299in" Name="dsAttReport">
+      <Items>
+        <Table DataSourceName="sdsQMatrix" Width="3.06499908218017in" Height="1.04083555471362in" Left="0in" Top="0in" Name="tblDocumentType">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.5799999799616in" Height="0.104166692671741in" Left="0in" Top="0in" Name="tbEmpty1" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <TextBox Width="0.804999570612481in" Height="0.104166696546059in" Left="0in" Top="0in" Value="" Name="tbEmpty2">
+                    <Style>
+                      <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                      <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                      <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.680000031065981in" Height="0.104166696546059in" Left="0cm" Top="0cm" Name="textBox5" StyleName="" />
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="1.57999974710522in" />
+              <Column Width="0.679999848377799in" />
+              <Column Width="0.124999592647307in" />
+              <Column Width="0.679999848377799in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.104166696546058in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <Style Visible="True">
+            <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+            <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+            <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+          </Style>
+          <RowGroups>
+            <TableGroup Name="detailTableGroup1">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="group">
+              <ChildGroups>
+                <TableGroup Name="group8">
+                  <ReportItem>
+                    <TextBox Width="1.5799999799616in" Height="0.54000009051472in" Left="-7.20000012715658in" Top="-1.56037775675456in" Value="= Fields.ROW_TITLE" Name="tbRowTitleHdr" StyleName="">
+                      <Style TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="8pt" />
+                        <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                        <BorderColor Bottom="Black" Right="Black" />
+                        <BorderWidth Default="0.5pt" Bottom="0.5pt" Right="0.5pt" />
+                      </Style>
+                      <Bindings>
+                        <Binding Path="Value" Expression="= IIf(Parameters.P_REP_TYPE = 'R' , 'Received Date' ,'Received Date / Batch ID /&#xD;&#xA;Batch Date')" />
+                      </Bindings>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group20">
+                      <ReportItem>
+                        <TextBox Width="1.5799999799616in" Height="0.207083337851039in" Left="0in" Top="0in" Value="= Fields.ROW_VALUE" Format="" Name="tbRowValueHdr" StyleName="">
+                          <Style TextAlign="Center">
+                            <Font Size="8pt" />
+                            <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                            <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                            <BorderWidth Default="0.5pt" Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                          </Style>
+                          <Bindings>
+                            <Binding Path="Visible" Expression="= IIf(Count(1)=0,false,true)" />
+                          </Bindings>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group25">
+                          <ReportItem>
+                            <TextBox Width="1.57999992370605in" Height="0.189585477113724in" Left="0in" Top="0in" Value="TOTALS" Name="tbTotals" StyleName="">
+                              <Style TextAlign="Center">
+                                <Font Size="8pt" Bold="True" />
+                                <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                <BorderWidth Default="0.5pt" Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group26" />
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+            <TableGroup Name="sTAGE_STATUS">
+              <ChildGroups>
+                <TableGroup Name="dOC_TYPE1">
+                  <ReportItem>
+                    <TextBox Width="1.48499967761529in" Height="0.18000002346605in" Left="0in" Top="0in" Value="= Fields.DOC_TYPE" Name="tbDocTypeHdr" StyleName="">
+                      <Style TextAlign="Center">
+                        <Font Size="8pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Default="0.5pt" Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group21">
+                      <ReportItem>
+                        <TextBox Width="0.804999570612481in" Height="0.18000002346605in" Left="0in" Top="0in" Value="= Fields.PRELOG_TYPE" Name="tbPrelogType" StyleName="">
+                          <Style TextAlign="Center">
+                            <Font Size="8pt" />
+                            <BorderStyle Bottom="Solid" Left="Solid" Right="Solid" />
+                            <BorderColor Bottom="Black" Left="Black" Right="Black" />
+                            <BorderWidth Default="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="sTAGE_STATUS1">
+                          <ChildGroups>
+                            <TableGroup Name="group17">
+                              <ChildGroups>
+                                <TableGroup Name="group7">
+                                  <ReportItem>
+                                    <TextBox Width="0.804999570612481in" Height="0.179999992446733in" Left="0in" Top="0in" Value="= Fields.STAGE_STATUS" Name="tbStageStatusHdr" StyleName="">
+                                      <Style TextAlign="Center">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Default="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                  </ReportItem>
+                                  <ChildGroups>
+                                    <TableGroup Name="group11">
+                                      <ReportItem>
+                                        <TextBox Width="0.804999570612481in" Height="0.207083330136583in" Left="0in" Top="0in" Value="= Fields.CNT" Name="tbStagestatusCnt" StyleName="">
+                                          <Style TextAlign="Center">
+                                            <Font Size="8pt" />
+                                            <BorderStyle Bottom="Solid" Left="Solid" Right="Solid" />
+                                            <BorderColor Bottom="Black" Left="Black" Right="Black" />
+                                            <BorderWidth Default="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                      <ChildGroups>
+                                        <TableGroup Name="group19">
+                                          <ReportItem>
+                                            <TextBox Width="0.804999570612481in" Height="0.18958548865215in" Left="0in" Top="0in" Value="= Fields.CNT" Name="tbTotal" StyleName="">
+                                              <Style TextAlign="Center">
+                                                <Font Size="8pt" />
+                                                <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                                                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                                <BorderWidth Default="0.5pt" Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                              </Style>
+                                            </TextBox>
+                                          </ReportItem>
+                                          <ChildGroups>
+                                            <TableGroup Name="tableGroup1" />
+                                            <TableGroup Name="group15" />
+                                          </ChildGroups>
+                                        </TableGroup>
+                                      </ChildGroups>
+                                    </TableGroup>
+                                  </ChildGroups>
+                                </TableGroup>
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                          <Groupings>
+                            <Grouping Expression="= Fields.STAGE_STATUS" />
+                          </Groupings>
+                          <Sortings>
+                            <Sorting Expression="= Fields.STAGE_STATUS" Direction="Asc" />
+                          </Sortings>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                    <TableGroup Name="group1">
+                      <ReportItem>
+                        <TextBox Width="0.680000031065981in" Height="0.18000002346605in" Left="0cm" Top="0cm" Value="TOTAL" Name="tbPrelogTotalHdr" StyleName="">
+                          <Style TextAlign="Center">
+                            <Font Size="8pt" />
+                            <BorderStyle Bottom="Solid" Left="Solid" Right="Solid" />
+                            <BorderWidth Default="0.5pt" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group2">
+                          <ChildGroups>
+                            <TableGroup Name="group3">
+                              <ChildGroups>
+                                <TableGroup Name="group4">
+                                  <ReportItem>
+                                    <TextBox Width="0.680000031065981in" Height="0.179999992446733in" Left="0cm" Top="0cm" Value="TOTAL" Name="tbStageStatusTotalHdr" StyleName="">
+                                      <Style TextAlign="Center">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderWidth Default="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                  </ReportItem>
+                                  <ChildGroups>
+                                    <TableGroup Name="group5">
+                                      <ReportItem>
+                                        <TextBox Width="0.680000031065981in" Height="0.207083330136583in" Left="0in" Top="0in" Value="= Sum(Fields.CNT)" Name="tbStagestatusSum" StyleName="">
+                                          <Style TextAlign="Center">
+                                            <Font Size="8pt" />
+                                            <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                                            <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                            <BorderWidth Default="0.5pt" Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                      <ChildGroups>
+                                        <TableGroup Name="group6">
+                                          <ReportItem>
+                                            <TextBox Width="0.680000031065981in" Height="0.18958548865215in" Left="0in" Top="0in" Value="= Sum(Fields.CNT)" Name="tbTotalCnt" StyleName="">
+                                              <Style TextAlign="Center">
+                                                <Font Size="8pt" />
+                                                <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                                                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                                <BorderWidth Default="0.5pt" Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                              </Style>
+                                            </TextBox>
+                                          </ReportItem>
+                                          <ChildGroups>
+                                            <TableGroup Name="group9" />
+                                          </ChildGroups>
+                                        </TableGroup>
+                                      </ChildGroups>
+                                    </TableGroup>
+                                  </ChildGroups>
+                                </TableGroup>
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                  <Groupings>
+                    <Grouping Expression="= Fields.DOC_TYPE" />
+                  </Groupings>
+                  <Sortings>
+                    <Sorting Expression="= Fields.DOC_TYPE" Direction="Asc" />
+                  </Sortings>
+                </TableGroup>
+              </ChildGroups>
+              <Sortings>
+                <Sorting Expression="= Fields.STAGE_STATUS" Direction="Asc" />
+              </Sortings>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+    <PageHeaderSection PrintOnLastPage="False" Height="0.62in" Name="phsAttReport">
+      <Items>
+        <TextBox Width="2.22000002861023in" Height="0.170000001788139in" Left="3.16000048319499in" Top="0.0999999841054281in" Value="Image Summary Report" Name="tbImageSummaryReportHdr">
+          <Style TextAlign="Center" VerticalAlign="Top">
+            <Font Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.20000004768372in" Height="0.170000001788139in" Left="0in" Top="0.0999999841054281in" Value="= Now()" Format="{0:MM-dd-yyyy}" Name="tbHdrDate">
+          <Style>
+            <Font Size="8pt" Bold="True" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageHeaderSection>
+    <PageFooterSection Height="2.63119954419773cm" Name="pfsImageSummaryReport">
+      <Items>
+        <TextBox Width="2.1in" Height="0.2in" Left="12.4000002018611cm" Top="2.12319963907243cm" Value="= 'Page ' +  PageNumber + ' of ' + PageCount" Name="tbPageCount">
+          <Style>
+            <Font Size="8pt" Bold="True" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageFooterSection>
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="True" ColumnCount="1" ColumnSpacing="0in" ContinuousPaper="False">
+    <Margins>
+      <MarginsU Left="0.25in" Right="0.200000002980232in" Top="0.400000005960464in" Bottom="0.25in" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <ReportParameters>
+    <ReportParameter Name="P_FROM_RECEIVED_DATE" Type="DateTime">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_UPTO_RECEIVED_DATE" Type="DateTime">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_REP_TYPE">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_REP_DETAIL_FLAG">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

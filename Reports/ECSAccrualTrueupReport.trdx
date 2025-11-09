@@ -1,0 +1,721 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="23.935422261556in" Name="ECSAccrualReport" xmlns="http://schemas.telerik.com/reporting/2012/3.9">
+  <DataSources>
+    <SqlDataSource ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;treaty_name&#x9;&#x9;&#x9;&#x9;&#x9;treaty_name&#xD;&#xA;&#x9;, state&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;state&#xD;&#xA;&#x9;, group_number&#x9;&#x9;&#x9;&#x9;&#x9;group_number&#xD;&#xA;&#x9;, plan_number&#x9;&#x9;&#x9;&#x9;&#x9;Plan_number&#xD;&#xA;&#x9;, policy_number&#x9;&#x9;&#x9;&#x9;&#x9;Policy_Number -- Added by Shankari on 09-01-2016&#xD;&#xA;&#x9;, SUM(NVL(premium_amount,0))&#x9;&#x9;&#x9;premium_amount&#xD;&#xA;&#x9;, SUM(NVL(TECH_fee,0))&#x9;&#x9;&#x9;&#x9;TECH_fee&#xD;&#xA;&#x9;, SUM(NVL(PPO_fee,0))&#x9;&#x9;&#x9;&#x9;PPO_fee&#xD;&#xA;&#x9;, SUM(NVL(gross_premium,0))&#x9;&#x9;&#x9;Gross_premium&#xD;&#xA;&#x9;, SUM(NVL(edh_allowance,0))&#x9;&#x9;&#x9;edh_allowance&#xD;&#xA;&#x9;, SUM(NVL(carrier_fee,0))&#x9;&#x9;&#x9;carrier_fee&#xD;&#xA;&#x9;, SUM(NVL(amc_allowance,0))&#x9;&#x9;&#x9;amc_allowance&#xD;&#xA;&#x9;, SUM(NVL(IAC_fee,0))&#x9;&#x9;&#x9;&#x9;IAC_fee&#xD;&#xA;&#x9;, SUM(NVL(Mgu_fee,0))&#x9;&#x9;&#x9;&#x9;Mgu_fee&#xD;&#xA;&#x9;, SUM(NVL(tax_amount,0))&#x9;&#x9;&#x9;tax_amount&#xD;&#xA;&#x9;, SUM(NVL(escrow_amount,0))&#x9;&#x9;&#x9;escrow_amount&#xD;&#xA;&#x9;, SUM(NVL(Reserve_amount,0))&#x9;&#x9;&#x9;Reserve_amount&#xD;&#xA;&#x9;, SUM(NVL(claim_paid_amount,0))&#x9;&#x9;&#x9;claim_paid_amount&#xD;&#xA;&#x9;, (SELECT name FROM groups WHERE grp_num = group_number)&#x9;&#x9;Group_Name&#xD;&#xA;&#x9;, CASE &#xD;&#xA;&#x9;&#x9;WHEN ABS (SUM(NVL(gross_premium,0)) - SUM(NVL(edh_allowance,0)) - SUM(NVL(carrier_fee,0)) - SUM(NVL(IAC_fee,0)) - SUM(NVL(tax_amount,0)) - SUM(NVL(amc_allowance,0)) - SUM(NVL(Mgu_fee,0)) - SUM(NVL(Reserve_amount,0)) ) &gt; 0.50 THEN&#xD;&#xA;&#x9;&#x9;&#x9;'**'&#xD;&#xA;&#x9;&#x9;ELSE&#xD;&#xA;&#x9;&#x9;&#x9;NULL&#xD;&#xA;&#x9;END &#x9;&#x9;&#x9;&#x9;&#x9;CalcNetPremFormula&#xD;&#xA;        , ee_count&#xD;&#xA;&#x9;, dep_count&#xD;&#xA;&#x9;, &#x9;(CASE &#xD;&#xA;    &#x9;&#x9;fee_code &#xD;&#xA;                &#x9;WHEN 'AGG PREM' THEN 'AGG'&#xD;&#xA;                &#x9;WHEN 'DEP-SPEC' THEN 'SPEC'&#xD;&#xA;                &#x9;WHEN 'EE-SPEC' THEN 'SPEC' &#xD;&#xA;                &#x9;ELSE NULL &#xD;&#xA;&#x9;&#x9;END) &#x9;agg_spec&#xD;&#xA;&#x9;&#xD;&#xA;FROM &#x9;&#xD;&#xA;&#x9;accrual_trueup_txns&#xD;&#xA;WHERE&#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;&#x9;( &#xD;&#xA;&#x9;&#x9;&#x9;:P_CARRIER IS NOT NULL &#xD;&#xA;&#x9;&#x9;AND&#xD;&#xA;&#x9;&#x9;&#x9;treaty_name LIKE '%' || RTRIM(LTRIM(:P_CARRIER)) || '%'&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;OR&#xD;&#xA;&#x9;&#x9;:P_CARRIER IS NULL&#x9;&#xD;&#xA;&#x9;)&#xD;&#xA;&#x9;AND report_month = :P_FROM_RECV_DATE&#xD;&#xA;&#x9;AND :P_REP_TYPE = 'S'&#xD;&#xA;GROUP BY&#xD;&#xA;&#x9;GROUPING SETS&#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;treaty_name&#xD;&#xA;&#x9;&#x9;&#x9;, state&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;, group_number&#xD;&#xA;&#x9;&#x9;&#x9;, plan_number&#xD;&#xA;&#x9;&#x9;&#x9;, policy_number&#xD;&#xA;&#x9;&#x9;&#x9;, ee_count&#xD;&#xA;&#x9;                , dep_count&#xD;&#xA;&#x9;&#x9;&#x9;, fee_code&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;&#x9;,&#xD;&#xA;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;treaty_name&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;&#x9;,&#xD;&#xA;&#x9;&#x9;()&#xD;&#xA;&#x9;)&#xD;&#xA;HAVING GROUPING (group_number) &gt; 0&#xD;&#xA;UNION ALL&#xD;&#xA;SELECT&#xD;&#xA;&#x9;treaty_name&#x9;&#x9;&#x9;&#x9;&#x9;treaty_name&#xD;&#xA;&#x9;, state&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;state&#xD;&#xA;&#x9;, group_number&#x9;&#x9;&#x9;&#x9;&#x9;group_number&#xD;&#xA;&#x9;, plan_number&#x9;&#x9;&#x9;&#x9;&#x9;Plan_number&#xD;&#xA;&#x9;, policy_number&#x9;&#x9;&#x9;&#x9;&#x9;Policy_Number  -- Added by Shankari on 09-01-2016&#xD;&#xA;&#x9;, SUM(NVL(premium_amount,0))&#x9;&#x9;&#x9;premium_amount&#xD;&#xA;&#x9;, SUM(NVL(TECH_fee,0))&#x9;&#x9;&#x9;&#x9;TECH_fee&#xD;&#xA;&#x9;, SUM(NVL(PPO_fee,0))&#x9;&#x9;&#x9;&#x9;PPO_fee&#xD;&#xA;&#x9;, SUM(NVL(gross_premium,0))&#x9;&#x9;&#x9;Gross_premium&#xD;&#xA;&#x9;, SUM(NVL(edh_allowance,0))&#x9;&#x9;&#x9;edh_allowance&#xD;&#xA;&#x9;, SUM(NVL(carrier_fee,0))&#x9;&#x9;&#x9;carrier_fee&#xD;&#xA;&#x9;, SUM(NVL(amc_allowance,0))&#x9;&#x9;&#x9;amc_allowance&#xD;&#xA;&#x9;, SUM(NVL(IAC_fee,0))&#x9;&#x9;&#x9;&#x9;IAC_fee&#xD;&#xA;&#x9;, SUM(NVL(Mgu_fee,0))&#x9;&#x9;&#x9;&#x9;Mgu_fee&#xD;&#xA;&#x9;, SUM(NVL(tax_amount,0))&#x9;&#x9;&#x9;tax_amount&#xD;&#xA;&#x9;, SUM(NVL(escrow_amount,0))&#x9;&#x9;&#x9;escrow_amount&#xD;&#xA;&#x9;, SUM(NVL(Reserve_amount,0))&#x9;&#x9;&#x9;Reserve_amount&#xD;&#xA;&#x9;, SUM(NVL(claim_paid_amount,0))&#x9;&#x9;&#x9;claim_paid_amount&#xD;&#xA;&#x9;, (SELECT name FROM groups WHERE grp_num = group_number)&#x9;&#x9;Group_Name&#xD;&#xA;&#x9;, CASE &#xD;&#xA;&#x9;&#x9;WHEN ABS ( SUM(NVL(gross_premium,0)) - SUM(NVL(edh_allowance,0)) - SUM(NVL(carrier_fee,0)) - SUM(NVL(IAC_fee,0)) - SUM(NVL(tax_amount,0)) - SUM(NVL(amc_allowance,0)) - SUM(NVL(Mgu_fee,0)) - SUM(NVL(Reserve_amount,0)) ) &gt; 0.50 THEN&#xD;&#xA;&#x9;&#x9;&#x9;'**'&#xD;&#xA;&#x9;&#x9;ELSE&#xD;&#xA;&#x9;&#x9;&#x9;NULL&#xD;&#xA;&#x9;END &#x9;&#x9;&#x9;&#x9;&#x9;CalcNetPremFormula&#xD;&#xA;&#x9;, ee_count&#xD;&#xA;&#x9;, dep_count&#xD;&#xA;&#x9;, &#x9;(CASE &#xD;&#xA;    &#x9;&#x9;fee_code &#xD;&#xA;                &#x9;WHEN 'AGG PREM' THEN 'AGG'&#xD;&#xA;                &#x9;WHEN 'DEP-SPEC' THEN 'SPEC'&#xD;&#xA;                &#x9;WHEN 'EE-SPEC' THEN 'SPEC' &#xD;&#xA;                &#x9;ELSE NULL &#xD;&#xA;&#x9;&#x9;END) &#x9;agg_spec&#xD;&#xA;FROM &#x9;&#xD;&#xA;&#x9;accrual_trueup_txns&#xD;&#xA;WHERE&#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;&#x9;( &#xD;&#xA;&#x9;&#x9;&#x9;:P_CARRIER IS NOT NULL &#xD;&#xA;&#x9;&#x9;AND&#xD;&#xA;&#x9;&#x9;&#x9;treaty_name LIKE '%' || RTRIM(LTRIM(:P_CARRIER)) || '%'&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;OR&#xD;&#xA;&#x9;&#x9;:P_CARRIER IS NULL&#x9;&#xD;&#xA;&#x9;)&#xD;&#xA;&#x9;AND report_month = :P_FROM_RECV_DATE&#xD;&#xA;&#x9;AND :P_REP_TYPE &lt;&gt; 'S'&#xD;&#xA;GROUP BY&#xD;&#xA;&#x9;GROUPING SETS&#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;treaty_name&#xD;&#xA;&#x9;&#x9;&#x9;, state&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;, group_number&#xD;&#xA;&#x9;&#x9;&#x9;, plan_number&#xD;&#xA;&#x9;&#x9;&#x9;, policy_number&#xD;&#xA;&#x9;&#x9;&#x9;, ee_count&#xD;&#xA;&#x9;                , dep_count&#xD;&#xA;&#x9;&#x9;&#x9;, fee_code&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;&#x9;,&#xD;&#xA;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;treaty_name&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;&#x9;,&#xD;&#xA;&#x9;&#x9;()&#xD;&#xA;&#x9;)&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;treaty_name&#xD;&#xA;&#x9;, group_number&#xD;&#xA;&#x9;, plan_number" Name="sdsECSAccrualTrueup" ParameterValues="{&quot;P_REP_TYPE&quot;:&quot;S&quot;}">
+      <Parameters>
+        <SqlDataSourceParameter DbType="String" Name="P_CARRIER">
+          <Value>
+            <String>= Parameters.P_CARRIER.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="DateTime" Name="P_FROM_RECV_DATE">
+          <Value>
+            <String>= Parameters.P_FROM_RECV_DATE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="String" Name="P_REP_TYPE">
+          <Value>
+            <String>= Parameters.P_REP_TYPE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <DetailSection Height="0.900000095367432in" Name="dtlECSAccrualTrueup">
+      <Items>
+        <Table DataSourceName="sdsECSAccrualTrueup" Width="23.935421279182in" Height="0.400000005960464in" Left="0in" Top="0.299999952316284in" Name="tblECSAccrualTrueup" StyleName="Normal.TableNormal">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.99999994399292in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.TREATY_NAME" TextWrap="False" Name="txtTreatyName" StyleName="Normal.TableBody">
+                    <Style TextAlign="Left">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000001671328in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.STATE" TextWrap="False" Name="txtState" StyleName="Normal.TableBody">
+                    <Style TextAlign="Left">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000000416456in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.GROUP_NUMBER" TextWrap="False" Name="txtGroupNum" StyleName="Normal.TableBody">
+                    <Style TextAlign="Left">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.999999971644246in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.GROUP_NAME" TextWrap="False" Name="txtGroupName" StyleName="Normal.TableBody">
+                    <Style TextAlign="Left">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.999999997512906in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.PLAN_NUMBER" TextWrap="False" Name="txtPlan" StyleName="Normal.TableBody">
+                    <Style TextAlign="Left">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.0000000301272in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.PREMIUM_AMOUNT" Format="{0:N2}" TextWrap="False" Name="txtTotPremium" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="10" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.999999969842378in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.TECH_FEE" Format="{0:N2}" TextWrap="False" Name="txtTechFee" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="11" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.999999953126457in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.PPO_FEE" Format="{0:N2}" TextWrap="False" Name="txtPPOFee" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="12" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.999999995266571in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.GROSS_PREMIUM" Format="{0:N2}" TextWrap="False" Name="txtGrossPremium" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="13" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.999999934753587in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.EDH_ALLOWANCE" Format="{0:N2}" TextWrap="False" Name="txtEDHAllow" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="14" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.9999999942166in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.CARRIER_FEE" Format="{0:N2}" TextWrap="False" Name="txtCarrierFee" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="15" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.999999989525798in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.TAX_AMOUNT" Format="{0:N2}" TextWrap="False" Name="txtTaxAmt" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="16" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000003533924in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.IAC_FEE" Format="{0:N2}" TextWrap="False" Name="txtIACFee" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="17" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.99999996488734in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.AMC_ALLOWANCE" Format="{0:N2}" TextWrap="False" Name="txtAMCAllow" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="18" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.999999998017287in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.MGU_FEE" Format="{0:N2}" TextWrap="False" Name="txtMGUFee" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="20" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000004058595in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.RESERVE_AMOUNT" Format="{0:N2}" TextWrap="False" Name="txtReserve" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="21" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000005385185in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.CALCNETPREMFORMULA" TextWrap="False" Name="txtCalc" StyleName="Normal.TableBody">
+                    <Style TextAlign="Left">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="22" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.935417313399589in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.CLAIM_PAID_AMOUNT" Format="{0:N2}" TextWrap="False" Name="txtClmPaidAmt" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="19" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000006425901in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.ESCROW_AMOUNT" Format="{0:N2}" TextWrap="False" Name="txtEscrowAmt" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" Size="10pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.POLICY_NUMBER" TextWrap="False" Name="txtPolicyNumber" StyleName="Normal.TableBody">
+                    <Style TextAlign="Left">
+                      <Font Name="Calibri" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.AGG_SPEC" TextWrap="False" Name="textBox2" StyleName="Normal.TableBody">
+                    <Style>
+                      <Font Name="Calibri" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.EE_COUNT" TextWrap="False" Name="textBox4" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.DEP_COUNT" TextWrap="False" Name="textBox6" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Calibri" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="2.00000058283832in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="0.999999845587195in" />
+              <Column Width="0.999999756420802in" />
+              <Column Width="0.999999756420802in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="0.999999756420802in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="1.00000029141916in" />
+              <Column Width="0.935417251533142in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.200000002980232in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <Style>
+            <Font Name="Times New Roman" />
+          </Style>
+          <RowGroups>
+            <TableGroup Name="Detail">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="1.99999994399292in" Height="0.200000002980232in" Left="0in" Top="0in" Value="TreatyName" TextWrap="False" Name="txtTreatyNameHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" Size="10pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="1.00000001671328in" Height="0.200000002980232in" Left="0in" Top="0in" Value="State" TextWrap="False" Name="txtStateHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" Size="10pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="1.00000000416456in" Height="0.200000002980232in" Left="0in" Top="0in" Value="Group" TextWrap="False" Name="txtGroupNumHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" Size="10pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="0.999999971644246in" Height="0.200000002980232in" Left="0in" Top="0in" Value="GroupName" TextWrap="False" Name="txtGroupNameHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" Size="10pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="0.999999997512906in" Height="0.200000002980232in" Left="0in" Top="0in" Value="Plan" TextWrap="False" Name="txtPlanHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group9">
+              <ReportItem>
+                <TextBox Width="1in" Height="0.2in" Left="0in" Top="0in" Value="Policy Number" Name="txtPolicyNumberHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group10">
+              <ReportItem>
+                <TextBox Width="1in" Height="0.2in" Left="0in" Top="0in" Value="Agg_spec" Name="textBox1" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group11">
+              <ReportItem>
+                <TextBox Width="1in" Height="0.2in" Left="0in" Top="0in" Value="Employees" Name="textBox3" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group12">
+              <ReportItem>
+                <TextBox Width="1in" Height="0.2in" Left="0in" Top="0in" Value="Dependents" Name="textBox5" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="1.0000000301272in" Height="0.200000002980232in" Left="0in" Top="0in" Value="Total Premium" CanGrow="False" TextWrap="False" Name="txtTotPremiumHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="0.999999969842378in" Height="0.200000002980232in" Left="0in" Top="0in" Value="TECHFee" TextWrap="False" Name="txtTechFeeHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="0.999999953126457in" Height="0.200000002980232in" Left="0in" Top="0in" Value="PPOFee" TextWrap="False" Name="txtPPOFeeHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="0.999999995266571in" Height="0.200000002980232in" Left="0in" Top="0in" Value="Total Premium" TextWrap="False" Name="txtGrossPremiumHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="0.999999934753587in" Height="0.200000002980232in" Left="0in" Top="0in" Value="EDHAllowance" TextWrap="False" Name="txtEDHAllowHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="0.9999999942166in" Height="0.200000002980232in" Left="0in" Top="0in" Value="Carrier Fee" TextWrap="False" Name="txtCarrierFeeHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="0.999999989525798in" Height="0.200000002980232in" Left="0in" Top="0in" Value="Carrier Tax" TextWrap="False" Name="txtTaxAmtHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="1.00000003533924in" Height="0.200000002980232in" Left="0in" Top="0in" Value="IAC Fee" TextWrap="False" Name="txtIACFeeHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="0.99999996488734in" Height="0.200000002980232in" Left="0in" Top="0in" Value="AMC Allowance" TextWrap="False" Name="txtAMCAllowHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="0.999999998017287in" Height="0.200000002980232in" Left="0in" Top="0in" Value="MGU Fee" TextWrap="False" Name="txtMGUFeeHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group">
+              <ReportItem>
+                <TextBox Width="1.00000006425901in" Height="0.200000002980232in" Left="0in" Top="0in" Value="Escrow Amount" Name="txtEscrowAmtHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="1.00000004058595in" Height="0.200000002980232in" Left="0in" Top="0in" Value="Reserve" TextWrap="False" Name="txtReserveHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="1.00000005385185in" Height="0.200000002980232in" Left="0in" Top="0in" Value="Calc**" TextWrap="False" Name="txtCalcHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="0.935417313399589in" Height="0.200000002980232in" Left="0in" Top="0in" Value="Paid Claims" TextWrap="False" Name="txtClmPaidAmtHdr" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+        <Table Width="15.0020621442683in" Height="0.299921274185181in" Left="0.00003941853841146in" Top="0in" Name="tblReportParams">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.99999995583345in" Height="0.299921274185181in" Left="0in" Top="0in" Value="REPORT PARAMETERS" Name="txtReportParamHdr">
+                    <Style>
+                      <Font Name="Calibri" Size="12pt" Bold="False" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.999999993913481in" Height="0.299921274185181in" Left="0in" Top="0in" Value="FOR EXCEL" Name="txtForExcelHdr">
+                    <Style>
+                      <Font Name="Calibri" Size="12pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00206587934222in" Height="0.299921274185181in" Left="0in" Top="0in" Value="= Parameters.P_FOR_EXCEL.Value" Name="txtExcelFlag">
+                    <Style>
+                      <Font Name="Calibri" Size="12pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000002001555in" Height="0.299921274185181in" Left="0in" Top="0in" Value="TREATY ID" Name="txtTreatyIDHdr" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="12pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000006833466in" Height="0.299921274185181in" Left="0in" Top="0in" Value="" Name="txtTreatyID" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="12pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.999998049241359in" Height="0.299921274185181in" Left="0in" Top="0in" Value="GROUP" Name="txtGroupHdr" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="12pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000002421025in" Height="0.299921274185181in" Left="0in" Top="0in" Name="txtGroup" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="12pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.99999843471854in" Height="0.299921274185181in" Left="0in" Top="0in" Value="RECEIVED DATE FROM" Name="txtRecvFromDtHdr" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="12pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.00000002419122in" Height="0.299921274185181in" Left="0in" Top="0in" Value="=  Format(&quot;{0:dd-MMM-yy}&quot;, CDate(Parameters.P_FROM_RECV_DATE.Value))" Name="txtRecvdFromDt" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="12pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.00000007898624in" Height="0.299921274185181in" Left="0in" Top="0in" Value="RECEIVED DATE UPTO" Name="txtRecvdToDtHdr" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="12pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="10" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.99999986912353in" Height="0.299921274185181in" Left="0in" Top="0in" Value="= Format(&quot;{0:dd-MMM-yy}&quot;, CDate(Parameters.P_TO_RECV_DATE.Value))" Name="txtRecvToDt" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="12pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="1.99999986912354in" />
+              <Column Width="0.99999993456177in" />
+              <Column Width="1.00206585475536in" />
+              <Column Width="0.99999993456177in" />
+              <Column Width="0.99999993456177in" />
+              <Column Width="0.999998369724746in" />
+              <Column Width="0.99999993456177in" />
+              <Column Width="1.99999763364208in" />
+              <Column Width="0.99999993456177in" />
+              <Column Width="1.99999986912354in" />
+              <Column Width="1.99999986912354in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.299921274185181in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="detailTableGroup">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="tableGroup" />
+            <TableGroup Name="tableGroup1" />
+            <TableGroup Name="tableGroup2" />
+            <TableGroup Name="group1" />
+            <TableGroup Name="group2" />
+            <TableGroup Name="group3" />
+            <TableGroup Name="group4" />
+            <TableGroup Name="group5" />
+            <TableGroup Name="group6" />
+            <TableGroup Name="group7" />
+            <TableGroup Name="group8" />
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+  </Items>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="Black">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="Normal.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style VerticalAlign="Middle">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="10pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style>
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <PageSettings>
+    <PageSettings PaperKind="Letter" Landscape="False" ColumnCount="1" ColumnSpacing="0in">
+      <Margins>
+        <MarginsU Left="1in" Right="1in" Top="1in" Bottom="1in" />
+      </Margins>
+    </PageSettings>
+  </PageSettings>
+  <ReportParameters>
+    <ReportParameter Name="P_CARRIER" AllowNull="True">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_FOR_EXCEL">
+      <Value>
+        <String>N</String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_FROM_RECV_DATE" Type="DateTime">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_REP_TYPE">
+      <Value>
+        <String>S</String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_TO_RECV_DATE" Type="DateTime">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

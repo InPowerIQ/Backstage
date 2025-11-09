@@ -1,0 +1,1121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PMContractSetupModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="PMContractSetupModelStoreContainer">
+          <EntitySet Name="INTERFACE_ACCOUNTS" EntityType="PMContractSetupModel.Store.INTERFACE_ACCOUNTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="PMContractSetupModel.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_CONTRACTS" EntityType="PMContractSetupModel.Store.PM_CONTRACTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_HC_MISC_CHARGES" EntityType="PMContractSetupModel.Store.PM_HC_MISC_CHARGES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_MISC_CHARGE_TYPES" EntityType="PMContractSetupModel.Store.PM_MISC_CHARGE_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_MISC_CHARGES" EntityType="PMContractSetupModel.Store.PM_MISC_CHARGES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_PROC_GROUP_RANGES" EntityType="PMContractSetupModel.Store.PM_PROC_GROUP_RANGES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_PROC_GROUPS" EntityType="PMContractSetupModel.Store.PM_PROC_GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_PROC_GRP_PER_MET_VAL" EntityType="PMContractSetupModel.Store.PM_PROC_GRP_PER_MET_VAL" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_REV_SHARE_COMMISSIONS" EntityType="PMContractSetupModel.Store.PM_REV_SHARE_COMMISSIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_REVENUE_SHARES" EntityType="PMContractSetupModel.Store.PM_REVENUE_SHARES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="PHMC_PMC_FK" Association="PMContractSetupModel.Store.PHMC_PMC_FK">
+            <End Role="PM_MISC_CHARGES" EntitySet="PM_MISC_CHARGES" />
+            <End Role="PM_HC_MISC_CHARGES" EntitySet="PM_HC_MISC_CHARGES" />
+          </AssociationSet>
+          <AssociationSet Name="PMC_PMCT_FK" Association="PMContractSetupModel.Store.PMC_PMCT_FK">
+            <End Role="PM_MISC_CHARGE_TYPES" EntitySet="PM_MISC_CHARGE_TYPES" />
+            <End Role="PM_MISC_CHARGES" EntitySet="PM_MISC_CHARGES" />
+          </AssociationSet>
+          <AssociationSet Name="PMCT_INT_ACC_FK" Association="PMContractSetupModel.Store.PMCT_INT_ACC_FK">
+            <End Role="INTERFACE_ACCOUNTS" EntitySet="INTERFACE_ACCOUNTS" />
+            <End Role="PM_MISC_CHARGE_TYPES" EntitySet="PM_MISC_CHARGE_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PPG_PC2_FK" Association="PMContractSetupModel.Store.PPG_PC2_FK">
+            <End Role="PM_CONTRACTS" EntitySet="PM_CONTRACTS" />
+            <End Role="PM_PROC_GROUPS" EntitySet="PM_PROC_GROUPS" />
+          </AssociationSet>
+          <AssociationSet Name="PPGPMV_PPG_FK" Association="PMContractSetupModel.Store.PPGPMV_PPG_FK">
+            <End Role="PM_PROC_GROUPS" EntitySet="PM_PROC_GROUPS" />
+            <End Role="PM_PROC_GRP_PER_MET_VAL" EntitySet="PM_PROC_GRP_PER_MET_VAL" />
+          </AssociationSet>
+          <AssociationSet Name="PPGR_PPG_FK" Association="PMContractSetupModel.Store.PPGR_PPG_FK">
+            <End Role="PM_PROC_GROUPS" EntitySet="PM_PROC_GROUPS" />
+            <End Role="PM_PROC_GROUP_RANGES" EntitySet="PM_PROC_GROUP_RANGES" />
+          </AssociationSet>
+          <AssociationSet Name="PRS1_PPG_FK" Association="PMContractSetupModel.Store.PRS1_PPG_FK">
+            <End Role="PM_PROC_GROUPS" EntitySet="PM_PROC_GROUPS" />
+            <End Role="PM_REVENUE_SHARES" EntitySet="PM_REVENUE_SHARES" />
+          </AssociationSet>
+          <AssociationSet Name="PRSC_INT_ACC_FK" Association="PMContractSetupModel.Store.PRSC_INT_ACC_FK">
+            <End Role="INTERFACE_ACCOUNTS" EntitySet="INTERFACE_ACCOUNTS" />
+            <End Role="PM_REV_SHARE_COMMISSIONS" EntitySet="PM_REV_SHARE_COMMISSIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PRSC_PC2_FK" Association="PMContractSetupModel.Store.PRSC_PC2_FK">
+            <End Role="PM_CONTRACTS" EntitySet="PM_CONTRACTS" />
+            <End Role="PM_REV_SHARE_COMMISSIONS" EntitySet="PM_REV_SHARE_COMMISSIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PRSC_PTY_FK" Association="PMContractSetupModel.Store.PRSC_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PM_REV_SHARE_COMMISSIONS" EntitySet="PM_REV_SHARE_COMMISSIONS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="INTERFACE_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="INT_ACC_ID" />
+          </Key>
+          <Property Name="INT_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GL_ACCOUNT" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ADJUST_PENNY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="IRS_5500_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="IRS_5500_AGG_SPEC" Type="varchar2" MaxLength="10" />
+          <Property Name="IRS_5500_COMMISSION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EDH_ALLOWANCE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CARRIER_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="AMC_ALLOWANCE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MGU_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="RESERVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COBRA_ADMIN_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="TAX_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PPO_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="TECH_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="IAC_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ESCROW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="PM_CONTRACTS">
+          <Key>
+            <PropertyRef Name="PM_CONTRACT_ID" />
+          </Key>
+          <Property Name="PM_CONTRACT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="TIER_TYPE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="INVOICING_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" Nullable="false" />
+          <Property Name="MAILING_INSTRUCTIONS" Type="varchar2" MaxLength="4000" />
+          <Property Name="HC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="PAYEE_NAME" Type="varchar2" MaxLength="255" />
+          <Property Name="PAYEE_ADDRESS" Type="varchar2" MaxLength="4000" />
+        </EntityType>
+        <EntityType Name="PM_HC_MISC_CHARGES">
+          <Key>
+            <PropertyRef Name="PM_HC_MISC_CHARGE_ID" />
+          </Key>
+          <Property Name="INV_DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="TOTAL_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="BILLED_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="MONTHLY_CHARGE_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="FROM_DATE" Type="date" Nullable="false" />
+          <Property Name="TO_DATE" Type="date" Nullable="false" />
+          <Property Name="INCLUDE_IN_REV_SHARE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="HC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PM_MISC_CHARGE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="PM_HC_MISC_CHARGE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LAST_BILLED_DATE" Type="date" />
+        </EntityType>
+        <EntityType Name="PM_MISC_CHARGE_TYPES">
+          <Key>
+            <PropertyRef Name="PM_MISC_CHRG_TYP_ID" />
+          </Key>
+          <Property Name="PM_MISC_CHRG_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="MISC_CHARGE_TYPE" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="INT_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="DISPLAY_SEQ" Type="number" Nullable="false" Precision="3" />
+          <Property Name="EXCLUDE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PM_MISC_CHARGES">
+          <Key>
+            <PropertyRef Name="PM_MISC_CHARGE_ID" />
+          </Key>
+          <Property Name="PM_MISC_CHARGE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PM_MISC_CHARGE_CODE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="DISPLAY_SEQ" Type="number" Nullable="false" Precision="3" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PM_MISC_CHRG_TYP_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="PM_PROC_GROUP_RANGES">
+          <Key>
+            <PropertyRef Name="PM_PROC_GRP_RANGE_ID" />
+          </Key>
+          <Property Name="PM_PROC_GRP_RANGE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PROC_CODE_FROM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="PROC_CODE_TO" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="PROC_COST" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PM_PROC_GROUP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PM_PROC_GROUPS">
+          <Key>
+            <PropertyRef Name="PM_PROC_GROUP_ID" />
+          </Key>
+          <Property Name="PM_PROC_GROUP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PM_PROC_GROUP_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="DEFAULT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="NOTES" Type="varchar2" MaxLength="4000" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PM_CONTRACT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="PM_PROC_GRP_PER_MET_VAL">
+          <Key>
+            <PropertyRef Name="PM_PROC_GRP_PER_MET_VAL_ID" />
+          </Key>
+          <Property Name="PM_PROC_GRP_PER_MET_VAL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PERIOD_MET_VALUE" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="PM_PROC_GROUP_ID" Type="number" Nullable="false" Precision="10" />
+        </EntityType>
+        <EntityType Name="PM_REV_SHARE_COMMISSIONS">
+          <Key>
+            <PropertyRef Name="PM_REV_SHARE_COMM_ID" />
+          </Key>
+          <Property Name="PM_REV_SHARE_COMM_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="COMM_PERCENTAGE" Type="number" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PM_CONTRACT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INT_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PM_REVENUE_SHARES">
+          <Key>
+            <PropertyRef Name="PM_REV_SHARE_ID" />
+          </Key>
+          <Property Name="PM_REV_SHARE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="TIER_FROM_VALUE" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="TIER_TO_VALUE" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="SCHOOL_PERCENTAGE" Type="number" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="OUR_PERCENTAGE" Type="number" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PM_PROC_GROUP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="PHMC_PMC_FK">
+          <End Role="PM_MISC_CHARGES" Type="PMContractSetupModel.Store.PM_MISC_CHARGES" Multiplicity="1" />
+          <End Role="PM_HC_MISC_CHARGES" Type="PMContractSetupModel.Store.PM_HC_MISC_CHARGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_MISC_CHARGES">
+              <PropertyRef Name="PM_MISC_CHARGE_ID" />
+            </Principal>
+            <Dependent Role="PM_HC_MISC_CHARGES">
+              <PropertyRef Name="PM_MISC_CHARGE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PMC_PMCT_FK">
+          <End Role="PM_MISC_CHARGE_TYPES" Type="PMContractSetupModel.Store.PM_MISC_CHARGE_TYPES" Multiplicity="0..1" />
+          <End Role="PM_MISC_CHARGES" Type="PMContractSetupModel.Store.PM_MISC_CHARGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_MISC_CHARGE_TYPES">
+              <PropertyRef Name="PM_MISC_CHRG_TYP_ID" />
+            </Principal>
+            <Dependent Role="PM_MISC_CHARGES">
+              <PropertyRef Name="PM_MISC_CHRG_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PMCT_INT_ACC_FK">
+          <End Role="INTERFACE_ACCOUNTS" Type="PMContractSetupModel.Store.INTERFACE_ACCOUNTS" Multiplicity="1" />
+          <End Role="PM_MISC_CHARGE_TYPES" Type="PMContractSetupModel.Store.PM_MISC_CHARGE_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INTERFACE_ACCOUNTS">
+              <PropertyRef Name="INT_ACC_ID" />
+            </Principal>
+            <Dependent Role="PM_MISC_CHARGE_TYPES">
+              <PropertyRef Name="INT_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PPG_PC2_FK">
+          <End Role="PM_CONTRACTS" Type="PMContractSetupModel.Store.PM_CONTRACTS" Multiplicity="1" />
+          <End Role="PM_PROC_GROUPS" Type="PMContractSetupModel.Store.PM_PROC_GROUPS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_CONTRACTS">
+              <PropertyRef Name="PM_CONTRACT_ID" />
+            </Principal>
+            <Dependent Role="PM_PROC_GROUPS">
+              <PropertyRef Name="PM_CONTRACT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PPGPMV_PPG_FK">
+          <End Role="PM_PROC_GROUPS" Type="PMContractSetupModel.Store.PM_PROC_GROUPS" Multiplicity="1" />
+          <End Role="PM_PROC_GRP_PER_MET_VAL" Type="PMContractSetupModel.Store.PM_PROC_GRP_PER_MET_VAL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_PROC_GROUPS">
+              <PropertyRef Name="PM_PROC_GROUP_ID" />
+            </Principal>
+            <Dependent Role="PM_PROC_GRP_PER_MET_VAL">
+              <PropertyRef Name="PM_PROC_GROUP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PPGR_PPG_FK">
+          <End Role="PM_PROC_GROUPS" Type="PMContractSetupModel.Store.PM_PROC_GROUPS" Multiplicity="1" />
+          <End Role="PM_PROC_GROUP_RANGES" Type="PMContractSetupModel.Store.PM_PROC_GROUP_RANGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_PROC_GROUPS">
+              <PropertyRef Name="PM_PROC_GROUP_ID" />
+            </Principal>
+            <Dependent Role="PM_PROC_GROUP_RANGES">
+              <PropertyRef Name="PM_PROC_GROUP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRS1_PPG_FK">
+          <End Role="PM_PROC_GROUPS" Type="PMContractSetupModel.Store.PM_PROC_GROUPS" Multiplicity="1" />
+          <End Role="PM_REVENUE_SHARES" Type="PMContractSetupModel.Store.PM_REVENUE_SHARES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_PROC_GROUPS">
+              <PropertyRef Name="PM_PROC_GROUP_ID" />
+            </Principal>
+            <Dependent Role="PM_REVENUE_SHARES">
+              <PropertyRef Name="PM_PROC_GROUP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRSC_INT_ACC_FK">
+          <End Role="INTERFACE_ACCOUNTS" Type="PMContractSetupModel.Store.INTERFACE_ACCOUNTS" Multiplicity="1" />
+          <End Role="PM_REV_SHARE_COMMISSIONS" Type="PMContractSetupModel.Store.PM_REV_SHARE_COMMISSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INTERFACE_ACCOUNTS">
+              <PropertyRef Name="INT_ACC_ID" />
+            </Principal>
+            <Dependent Role="PM_REV_SHARE_COMMISSIONS">
+              <PropertyRef Name="INT_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRSC_PC2_FK">
+          <End Role="PM_CONTRACTS" Type="PMContractSetupModel.Store.PM_CONTRACTS" Multiplicity="1" />
+          <End Role="PM_REV_SHARE_COMMISSIONS" Type="PMContractSetupModel.Store.PM_REV_SHARE_COMMISSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_CONTRACTS">
+              <PropertyRef Name="PM_CONTRACT_ID" />
+            </Principal>
+            <Dependent Role="PM_REV_SHARE_COMMISSIONS">
+              <PropertyRef Name="PM_CONTRACT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRSC_PTY_FK">
+          <End Role="PARTIES" Type="PMContractSetupModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PM_REV_SHARE_COMMISSIONS" Type="PMContractSetupModel.Store.PM_REV_SHARE_COMMISSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PM_REV_SHARE_COMMISSIONS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PMContractSetupModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="PMContractSetup" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="INTERFACE_ACCOUNTS" EntityType="PMContractSetupModel.INTERFACE_ACCOUNTS" />
+          <EntitySet Name="PARTIES" EntityType="PMContractSetupModel.PARTIES" />
+          <EntitySet Name="PM_CONTRACTS" EntityType="PMContractSetupModel.PM_CONTRACTS" />
+          <EntitySet Name="PM_PROC_GROUPS" EntityType="PMContractSetupModel.PM_PROC_GROUPS" />
+          <EntitySet Name="PM_PROC_GRP_PER_MET_VAL" EntityType="PMContractSetupModel.PM_PROC_GRP_PER_MET_VAL" />
+          <EntitySet Name="PM_REV_SHARE_COMMISSIONS" EntityType="PMContractSetupModel.PM_REV_SHARE_COMMISSIONS" />
+          <AssociationSet Name="PRSC_INT_ACC_FK" Association="PMContractSetupModel.PRSC_INT_ACC_FK">
+            <End Role="INTERFACE_ACCOUNTS" EntitySet="INTERFACE_ACCOUNTS" />
+            <End Role="PM_REV_SHARE_COMMISSIONS" EntitySet="PM_REV_SHARE_COMMISSIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PRSC_PTY_FK" Association="PMContractSetupModel.PRSC_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PM_REV_SHARE_COMMISSIONS" EntitySet="PM_REV_SHARE_COMMISSIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PPG_PC2_FK" Association="PMContractSetupModel.PPG_PC2_FK">
+            <End Role="PM_CONTRACTS" EntitySet="PM_CONTRACTS" />
+            <End Role="PM_PROC_GROUPS" EntitySet="PM_PROC_GROUPS" />
+          </AssociationSet>
+          <AssociationSet Name="PRSC_PC2_FK" Association="PMContractSetupModel.PRSC_PC2_FK">
+            <End Role="PM_CONTRACTS" EntitySet="PM_CONTRACTS" />
+            <End Role="PM_REV_SHARE_COMMISSIONS" EntitySet="PM_REV_SHARE_COMMISSIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PPGPMV_PPG_FK" Association="PMContractSetupModel.PPGPMV_PPG_FK">
+            <End Role="PM_PROC_GROUPS" EntitySet="PM_PROC_GROUPS" />
+            <End Role="PM_PROC_GRP_PER_MET_VAL" EntitySet="PM_PROC_GRP_PER_MET_VAL" />
+          </AssociationSet>
+          <EntitySet Name="PM_PROC_GROUP_RANGES" EntityType="PMContractSetupModel.PM_PROC_GROUP_RANGES" />
+          <AssociationSet Name="PPGR_PPG_FK" Association="PMContractSetupModel.PPGR_PPG_FK">
+            <End Role="PM_PROC_GROUPS" EntitySet="PM_PROC_GROUPS" />
+            <End Role="PM_PROC_GROUP_RANGES" EntitySet="PM_PROC_GROUP_RANGES" />
+          </AssociationSet>
+          <EntitySet Name="PM_REVENUE_SHARES" EntityType="PMContractSetupModel.PM_REVENUE_SHARES" />
+          <AssociationSet Name="PRS1_PPG_FK" Association="PMContractSetupModel.PRS1_PPG_FK">
+            <End Role="PM_PROC_GROUPS" EntitySet="PM_PROC_GROUPS" />
+            <End Role="PM_REVENUE_SHARES" EntitySet="PM_REVENUE_SHARES" />
+          </AssociationSet>
+          <EntitySet Name="PM_MISC_CHARGES" EntityType="PMContractSetupModel.PM_MISC_CHARGES" />
+          <EntitySet Name="PM_HC_MISC_CHARGES" EntityType="PMContractSetupModel.PM_HC_MISC_CHARGES" />
+          <AssociationSet Name="PHMC_PMC_FK" Association="PMContractSetupModel.PHMC_PMC_FK">
+            <End Role="PM_MISC_CHARGES" EntitySet="PM_MISC_CHARGES" />
+            <End Role="PM_HC_MISC_CHARGES" EntitySet="PM_HC_MISC_CHARGES" />
+          </AssociationSet>
+          <EntitySet Name="PM_MISC_CHARGE_TYPES" EntityType="PMContractSetupModel.PM_MISC_CHARGE_TYPES" />
+          <AssociationSet Name="PMCT_INT_ACC_FK" Association="PMContractSetupModel.PMCT_INT_ACC_FK">
+            <End Role="INTERFACE_ACCOUNTS" EntitySet="INTERFACE_ACCOUNTS" />
+            <End Role="PM_MISC_CHARGE_TYPES" EntitySet="PM_MISC_CHARGE_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PMC_PMCT_FK" Association="PMContractSetupModel.PMC_PMCT_FK">
+            <End Role="PM_MISC_CHARGE_TYPES" EntitySet="PM_MISC_CHARGE_TYPES" />
+            <End Role="PM_MISC_CHARGES" EntitySet="PM_MISC_CHARGES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="INTERFACE_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="INT_ACC_ID" />
+          </Key>
+          <Property Name="INT_ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GL_ACCOUNT" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ADJUST_PENNY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="IRS_5500_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="IRS_5500_AGG_SPEC" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="IRS_5500_COMMISSION_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EDH_ALLOWANCE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CARRIER_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="AMC_ALLOWANCE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MGU_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="RESERVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="COBRA_ADMIN_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PPO_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="TECH_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="IAC_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ESCROW_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PM_REV_SHARE_COMMISSIONS" Relationship="PMContractSetupModel.PRSC_INT_ACC_FK" FromRole="INTERFACE_ACCOUNTS" ToRole="PM_REV_SHARE_COMMISSIONS" />
+          <NavigationProperty Name="PM_MISC_CHARGE_TYPES" Relationship="PMContractSetupModel.PMCT_INT_ACC_FK" FromRole="INTERFACE_ACCOUNTS" ToRole="PM_MISC_CHARGE_TYPES" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="FID_SSN" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PAYMENT_METHOD" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ABA_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ROUTING_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_INITIAL" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BIRTH_DATE" Type="DateTime" />
+          <Property Name="GENDER" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MARITAL_STATUS" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATE_OF_DEATH" Type="DateTime" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="DateTime" />
+          <Property Name="INTERFACE_PTY_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="Decimal" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_CATEGORY" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="SUFFIX" Type="String" MaxLength="4" Unicode="false" FixedLength="false" />
+          <Property Name="DEPENDENT_SSN" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NPI" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PM_REV_SHARE_COMMISSIONS" Relationship="PMContractSetupModel.PRSC_PTY_FK" FromRole="PARTIES" ToRole="PM_REV_SHARE_COMMISSIONS" />
+        </EntityType>
+        <EntityType Name="PM_CONTRACTS">
+          <Key>
+            <PropertyRef Name="PM_CONTRACT_ID" />
+          </Key>
+          <Property Name="PM_CONTRACT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TIER_TYPE" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="INVOICING_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="MAILING_INSTRUCTIONS" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="HC_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="PAYEE_NAME" Type="String" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="PAYEE_ADDRESS" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PM_PROC_GROUPS" Relationship="PMContractSetupModel.PPG_PC2_FK" FromRole="PM_CONTRACTS" ToRole="PM_PROC_GROUPS" />
+          <NavigationProperty Name="PM_REV_SHARE_COMMISSIONS" Relationship="PMContractSetupModel.PRSC_PC2_FK" FromRole="PM_CONTRACTS" ToRole="PM_REV_SHARE_COMMISSIONS" />
+        </EntityType>
+        <EntityType Name="PM_PROC_GROUPS">
+          <Key>
+            <PropertyRef Name="PM_PROC_GROUP_ID" />
+          </Key>
+          <Property Name="PM_PROC_GROUP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PM_PROC_GROUP_NAME" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="DEFAULT_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="NOTES" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PM_CONTRACT_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PM_CONTRACTS" Relationship="PMContractSetupModel.PPG_PC2_FK" FromRole="PM_PROC_GROUPS" ToRole="PM_CONTRACTS" />
+          <NavigationProperty Name="PM_PROC_GRP_PER_MET_VAL" Relationship="PMContractSetupModel.PPGPMV_PPG_FK" FromRole="PM_PROC_GROUPS" ToRole="PM_PROC_GRP_PER_MET_VAL" />
+          <NavigationProperty Name="PM_PROC_GROUP_RANGES" Relationship="PMContractSetupModel.PPGR_PPG_FK" FromRole="PM_PROC_GROUPS" ToRole="PM_PROC_GROUP_RANGES" />
+          <NavigationProperty Name="PM_REVENUE_SHARES" Relationship="PMContractSetupModel.PRS1_PPG_FK" FromRole="PM_PROC_GROUPS" ToRole="PM_REVENUE_SHARES" />
+        </EntityType>
+        <EntityType Name="PM_PROC_GRP_PER_MET_VAL">
+          <Key>
+            <PropertyRef Name="PM_PROC_GRP_PER_MET_VAL_ID" />
+          </Key>
+          <Property Name="PM_PROC_GRP_PER_MET_VAL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PERIOD_MET_VALUE" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="PM_PROC_GROUP_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="PM_PROC_GROUPS" Relationship="PMContractSetupModel.PPGPMV_PPG_FK" FromRole="PM_PROC_GRP_PER_MET_VAL" ToRole="PM_PROC_GROUPS" />
+        </EntityType>
+        <EntityType Name="PM_REV_SHARE_COMMISSIONS">
+          <Key>
+            <PropertyRef Name="PM_REV_SHARE_COMM_ID" />
+          </Key>
+          <Property Name="PM_REV_SHARE_COMM_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="COMM_PERCENTAGE" Type="Decimal" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="MEMO" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="PM_CONTRACT_ID" Type="Int32" Nullable="false" />
+          <Property Name="INT_ACC_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="INTERFACE_ACCOUNTS" Relationship="PMContractSetupModel.PRSC_INT_ACC_FK" FromRole="PM_REV_SHARE_COMMISSIONS" ToRole="INTERFACE_ACCOUNTS" />
+          <NavigationProperty Name="PARTIES" Relationship="PMContractSetupModel.PRSC_PTY_FK" FromRole="PM_REV_SHARE_COMMISSIONS" ToRole="PARTIES" />
+          <NavigationProperty Name="PM_CONTRACTS" Relationship="PMContractSetupModel.PRSC_PC2_FK" FromRole="PM_REV_SHARE_COMMISSIONS" ToRole="PM_CONTRACTS" />
+        </EntityType>
+        <Association Name="PRSC_INT_ACC_FK">
+          <End Role="INTERFACE_ACCOUNTS" Type="PMContractSetupModel.INTERFACE_ACCOUNTS" Multiplicity="1" />
+          <End Role="PM_REV_SHARE_COMMISSIONS" Type="PMContractSetupModel.PM_REV_SHARE_COMMISSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INTERFACE_ACCOUNTS">
+              <PropertyRef Name="INT_ACC_ID" />
+            </Principal>
+            <Dependent Role="PM_REV_SHARE_COMMISSIONS">
+              <PropertyRef Name="INT_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRSC_PTY_FK">
+          <End Role="PARTIES" Type="PMContractSetupModel.PARTIES" Multiplicity="1" />
+          <End Role="PM_REV_SHARE_COMMISSIONS" Type="PMContractSetupModel.PM_REV_SHARE_COMMISSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PM_REV_SHARE_COMMISSIONS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PPG_PC2_FK">
+          <End Role="PM_CONTRACTS" Type="PMContractSetupModel.PM_CONTRACTS" Multiplicity="1" />
+          <End Role="PM_PROC_GROUPS" Type="PMContractSetupModel.PM_PROC_GROUPS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_CONTRACTS">
+              <PropertyRef Name="PM_CONTRACT_ID" />
+            </Principal>
+            <Dependent Role="PM_PROC_GROUPS">
+              <PropertyRef Name="PM_CONTRACT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRSC_PC2_FK">
+          <End Role="PM_CONTRACTS" Type="PMContractSetupModel.PM_CONTRACTS" Multiplicity="1" />
+          <End Role="PM_REV_SHARE_COMMISSIONS" Type="PMContractSetupModel.PM_REV_SHARE_COMMISSIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_CONTRACTS">
+              <PropertyRef Name="PM_CONTRACT_ID" />
+            </Principal>
+            <Dependent Role="PM_REV_SHARE_COMMISSIONS">
+              <PropertyRef Name="PM_CONTRACT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PPGPMV_PPG_FK">
+          <End Role="PM_PROC_GROUPS" Type="PMContractSetupModel.PM_PROC_GROUPS" Multiplicity="1" />
+          <End Role="PM_PROC_GRP_PER_MET_VAL" Type="PMContractSetupModel.PM_PROC_GRP_PER_MET_VAL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_PROC_GROUPS">
+              <PropertyRef Name="PM_PROC_GROUP_ID" />
+            </Principal>
+            <Dependent Role="PM_PROC_GRP_PER_MET_VAL">
+              <PropertyRef Name="PM_PROC_GROUP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PM_PROC_GROUP_RANGES">
+          <Key>
+            <PropertyRef Name="PM_PROC_GRP_RANGE_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_PROC_GRP_RANGE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PROC_CODE_FROM" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROC_CODE_TO" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="PROC_COST" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PM_PROC_GROUP_ID" Nullable="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PM_PROC_GROUPS" Relationship="PMContractSetupModel.PPGR_PPG_FK" FromRole="PM_PROC_GROUP_RANGES" ToRole="PM_PROC_GROUPS" />
+        </EntityType>
+        <Association Name="PPGR_PPG_FK">
+          <End Type="PMContractSetupModel.PM_PROC_GROUPS" Role="PM_PROC_GROUPS" Multiplicity="1" />
+          <End Type="PMContractSetupModel.PM_PROC_GROUP_RANGES" Role="PM_PROC_GROUP_RANGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_PROC_GROUPS">
+              <PropertyRef Name="PM_PROC_GROUP_ID" />
+            </Principal>
+            <Dependent Role="PM_PROC_GROUP_RANGES">
+              <PropertyRef Name="PM_PROC_GROUP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PM_REVENUE_SHARES">
+          <Key>
+            <PropertyRef Name="PM_REV_SHARE_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_REV_SHARE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Decimal" Name="TIER_FROM_VALUE" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Decimal" Name="TIER_TO_VALUE" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Decimal" Name="SCHOOL_PERCENTAGE" Nullable="false" Precision="6" Scale="3" />
+          <Property Type="Decimal" Name="OUR_PERCENTAGE" Nullable="false" Precision="6" Scale="3" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PM_PROC_GROUP_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="PM_PROC_GROUPS" Relationship="PMContractSetupModel.PRS1_PPG_FK" FromRole="PM_REVENUE_SHARES" ToRole="PM_PROC_GROUPS" />
+        </EntityType>
+        <Association Name="PRS1_PPG_FK">
+          <End Type="PMContractSetupModel.PM_PROC_GROUPS" Role="PM_PROC_GROUPS" Multiplicity="1" />
+          <End Type="PMContractSetupModel.PM_REVENUE_SHARES" Role="PM_REVENUE_SHARES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_PROC_GROUPS">
+              <PropertyRef Name="PM_PROC_GROUP_ID" />
+            </Principal>
+            <Dependent Role="PM_REVENUE_SHARES">
+              <PropertyRef Name="PM_PROC_GROUP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PM_MISC_CHARGES">
+          <Key>
+            <PropertyRef Name="PM_MISC_CHARGE_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_MISC_CHARGE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PM_MISC_CHARGE_CODE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PM_MISC_CHRG_TYP_ID" />
+          <NavigationProperty Name="PM_HC_MISC_CHARGES" Relationship="PMContractSetupModel.PHMC_PMC_FK" FromRole="PM_MISC_CHARGES" ToRole="PM_HC_MISC_CHARGES" />
+          <NavigationProperty Name="PM_MISC_CHARGE_TYPES" Relationship="PMContractSetupModel.PMC_PMCT_FK" FromRole="PM_MISC_CHARGES" ToRole="PM_MISC_CHARGE_TYPES" />
+        </EntityType>
+        <EntityType Name="PM_HC_MISC_CHARGES">
+          <Key>
+            <PropertyRef Name="PM_HC_MISC_CHARGE_ID" />
+          </Key>
+          <Property Type="String" Name="INV_DESCRIPTION" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="TOTAL_AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Decimal" Name="BILLED_AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Decimal" Name="MONTHLY_CHARGE_AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="DateTime" Name="FROM_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TO_DATE" Nullable="false" />
+          <Property Type="String" Name="INCLUDE_IN_REV_SHARE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="HC_ID" Nullable="false" />
+          <Property Type="Int32" Name="PM_MISC_CHARGE_ID" Nullable="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PM_HC_MISC_CHARGE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="LAST_BILLED_DATE" />
+          <NavigationProperty Name="PM_MISC_CHARGES" Relationship="PMContractSetupModel.PHMC_PMC_FK" FromRole="PM_HC_MISC_CHARGES" ToRole="PM_MISC_CHARGES" />
+        </EntityType>
+        <Association Name="PHMC_PMC_FK">
+          <End Type="PMContractSetupModel.PM_MISC_CHARGES" Role="PM_MISC_CHARGES" Multiplicity="1" />
+          <End Type="PMContractSetupModel.PM_HC_MISC_CHARGES" Role="PM_HC_MISC_CHARGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_MISC_CHARGES">
+              <PropertyRef Name="PM_MISC_CHARGE_ID" />
+            </Principal>
+            <Dependent Role="PM_HC_MISC_CHARGES">
+              <PropertyRef Name="PM_MISC_CHARGE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PM_MISC_CHARGE_TYPES">
+          <Key>
+            <PropertyRef Name="PM_MISC_CHRG_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_MISC_CHRG_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="MISC_CHARGE_TYPE" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="INT_ACC_ID" Nullable="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+          <Property Type="String" Name="EXCLUDE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="INTERFACE_ACCOUNTS" Relationship="PMContractSetupModel.PMCT_INT_ACC_FK" FromRole="PM_MISC_CHARGE_TYPES" ToRole="INTERFACE_ACCOUNTS" />
+          <NavigationProperty Name="PM_MISC_CHARGES" Relationship="PMContractSetupModel.PMC_PMCT_FK" FromRole="PM_MISC_CHARGE_TYPES" ToRole="PM_MISC_CHARGES" />
+        </EntityType>
+        <Association Name="PMCT_INT_ACC_FK">
+          <End Type="PMContractSetupModel.INTERFACE_ACCOUNTS" Role="INTERFACE_ACCOUNTS" Multiplicity="1" />
+          <End Type="PMContractSetupModel.PM_MISC_CHARGE_TYPES" Role="PM_MISC_CHARGE_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INTERFACE_ACCOUNTS">
+              <PropertyRef Name="INT_ACC_ID" />
+            </Principal>
+            <Dependent Role="PM_MISC_CHARGE_TYPES">
+              <PropertyRef Name="INT_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PMC_PMCT_FK">
+          <End Type="PMContractSetupModel.PM_MISC_CHARGE_TYPES" Role="PM_MISC_CHARGE_TYPES" Multiplicity="0..1" />
+          <End Type="PMContractSetupModel.PM_MISC_CHARGES" Role="PM_MISC_CHARGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_MISC_CHARGE_TYPES">
+              <PropertyRef Name="PM_MISC_CHRG_TYP_ID" />
+            </Principal>
+            <Dependent Role="PM_MISC_CHARGES">
+              <PropertyRef Name="PM_MISC_CHRG_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PMContractSetupModelStoreContainer" CdmEntityContainer="PMContractSetup">
+          <EntitySetMapping Name="INTERFACE_ACCOUNTS">
+            <EntityTypeMapping TypeName="PMContractSetupModel.INTERFACE_ACCOUNTS">
+              <MappingFragment StoreEntitySet="INTERFACE_ACCOUNTS">
+                <ScalarProperty Name="INT_ACC_ID" ColumnName="INT_ACC_ID" />
+                <ScalarProperty Name="GL_ACCOUNT" ColumnName="GL_ACCOUNT" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ADJUST_PENNY_FLAG" ColumnName="ADJUST_PENNY_FLAG" />
+                <ScalarProperty Name="IRS_5500_FEE_FLAG" ColumnName="IRS_5500_FEE_FLAG" />
+                <ScalarProperty Name="IRS_5500_AGG_SPEC" ColumnName="IRS_5500_AGG_SPEC" />
+                <ScalarProperty Name="IRS_5500_COMMISSION_FLAG" ColumnName="IRS_5500_COMMISSION_FLAG" />
+                <ScalarProperty Name="EDH_ALLOWANCE_FLAG" ColumnName="EDH_ALLOWANCE_FLAG" />
+                <ScalarProperty Name="CARRIER_FEE_FLAG" ColumnName="CARRIER_FEE_FLAG" />
+                <ScalarProperty Name="AMC_ALLOWANCE_FLAG" ColumnName="AMC_ALLOWANCE_FLAG" />
+                <ScalarProperty Name="MGU_FEE_FLAG" ColumnName="MGU_FEE_FLAG" />
+                <ScalarProperty Name="RESERVE_FLAG" ColumnName="RESERVE_FLAG" />
+                <ScalarProperty Name="COBRA_ADMIN_FEE_FLAG" ColumnName="COBRA_ADMIN_FEE_FLAG" />
+                <ScalarProperty Name="TAX_FLAG" ColumnName="TAX_FLAG" />
+                <ScalarProperty Name="PPO_FEE_FLAG" ColumnName="PPO_FEE_FLAG" />
+                <ScalarProperty Name="TECH_FEE_FLAG" ColumnName="TECH_FEE_FLAG" />
+                <ScalarProperty Name="IAC_FEE_FLAG" ColumnName="IAC_FEE_FLAG" />
+                <ScalarProperty Name="ESCROW_FLAG" ColumnName="ESCROW_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="PMContractSetupModel.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_CONTRACTS">
+            <EntityTypeMapping TypeName="PMContractSetupModel.PM_CONTRACTS">
+              <MappingFragment StoreEntitySet="PM_CONTRACTS">
+                <ScalarProperty Name="PM_CONTRACT_ID" ColumnName="PM_CONTRACT_ID" />
+                <ScalarProperty Name="TIER_TYPE" ColumnName="TIER_TYPE" />
+                <ScalarProperty Name="INVOICING_TYPE" ColumnName="INVOICING_TYPE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="MAILING_INSTRUCTIONS" ColumnName="MAILING_INSTRUCTIONS" />
+                <ScalarProperty Name="HC_ID" ColumnName="HC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="PAYEE_NAME" ColumnName="PAYEE_NAME" />
+                <ScalarProperty Name="PAYEE_ADDRESS" ColumnName="PAYEE_ADDRESS" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_PROC_GROUPS">
+            <EntityTypeMapping TypeName="PMContractSetupModel.PM_PROC_GROUPS">
+              <MappingFragment StoreEntitySet="PM_PROC_GROUPS">
+                <ScalarProperty Name="PM_PROC_GROUP_ID" ColumnName="PM_PROC_GROUP_ID" />
+                <ScalarProperty Name="PM_PROC_GROUP_NAME" ColumnName="PM_PROC_GROUP_NAME" />
+                <ScalarProperty Name="DEFAULT_FLAG" ColumnName="DEFAULT_FLAG" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PM_CONTRACT_ID" ColumnName="PM_CONTRACT_ID" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_PROC_GRP_PER_MET_VAL">
+            <EntityTypeMapping TypeName="PMContractSetupModel.PM_PROC_GRP_PER_MET_VAL">
+              <MappingFragment StoreEntitySet="PM_PROC_GRP_PER_MET_VAL">
+                <ScalarProperty Name="PM_PROC_GRP_PER_MET_VAL_ID" ColumnName="PM_PROC_GRP_PER_MET_VAL_ID" />
+                <ScalarProperty Name="PERIOD_MET_VALUE" ColumnName="PERIOD_MET_VALUE" />
+                <ScalarProperty Name="PM_PROC_GROUP_ID" ColumnName="PM_PROC_GROUP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_REV_SHARE_COMMISSIONS">
+            <EntityTypeMapping TypeName="PMContractSetupModel.PM_REV_SHARE_COMMISSIONS">
+              <MappingFragment StoreEntitySet="PM_REV_SHARE_COMMISSIONS">
+                <ScalarProperty Name="PM_REV_SHARE_COMM_ID" ColumnName="PM_REV_SHARE_COMM_ID" />
+                <ScalarProperty Name="COMM_PERCENTAGE" ColumnName="COMM_PERCENTAGE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PM_CONTRACT_ID" ColumnName="PM_CONTRACT_ID" />
+                <ScalarProperty Name="INT_ACC_ID" ColumnName="INT_ACC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_PROC_GROUP_RANGES">
+            <EntityTypeMapping TypeName="PMContractSetupModel.PM_PROC_GROUP_RANGES">
+              <MappingFragment StoreEntitySet="PM_PROC_GROUP_RANGES">
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="PM_PROC_GROUP_ID" ColumnName="PM_PROC_GROUP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PROC_COST" ColumnName="PROC_COST" />
+                <ScalarProperty Name="PROC_CODE_TO" ColumnName="PROC_CODE_TO" />
+                <ScalarProperty Name="PROC_CODE_FROM" ColumnName="PROC_CODE_FROM" />
+                <ScalarProperty Name="PM_PROC_GRP_RANGE_ID" ColumnName="PM_PROC_GRP_RANGE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_REVENUE_SHARES">
+            <EntityTypeMapping TypeName="PMContractSetupModel.PM_REVENUE_SHARES">
+              <MappingFragment StoreEntitySet="PM_REVENUE_SHARES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PM_PROC_GROUP_ID" ColumnName="PM_PROC_GROUP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="OUR_PERCENTAGE" ColumnName="OUR_PERCENTAGE" />
+                <ScalarProperty Name="SCHOOL_PERCENTAGE" ColumnName="SCHOOL_PERCENTAGE" />
+                <ScalarProperty Name="TIER_TO_VALUE" ColumnName="TIER_TO_VALUE" />
+                <ScalarProperty Name="TIER_FROM_VALUE" ColumnName="TIER_FROM_VALUE" />
+                <ScalarProperty Name="PM_REV_SHARE_ID" ColumnName="PM_REV_SHARE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_MISC_CHARGES">
+            <EntityTypeMapping TypeName="PMContractSetupModel.PM_MISC_CHARGES">
+              <MappingFragment StoreEntitySet="PM_MISC_CHARGES">
+                <ScalarProperty Name="PM_MISC_CHRG_TYP_ID" ColumnName="PM_MISC_CHRG_TYP_ID" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PM_MISC_CHARGE_CODE" ColumnName="PM_MISC_CHARGE_CODE" />
+                <ScalarProperty Name="PM_MISC_CHARGE_ID" ColumnName="PM_MISC_CHARGE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_HC_MISC_CHARGES">
+            <EntityTypeMapping TypeName="PMContractSetupModel.PM_HC_MISC_CHARGES">
+              <MappingFragment StoreEntitySet="PM_HC_MISC_CHARGES">
+                <ScalarProperty Name="LAST_BILLED_DATE" ColumnName="LAST_BILLED_DATE" />
+                <ScalarProperty Name="PM_HC_MISC_CHARGE_ID" ColumnName="PM_HC_MISC_CHARGE_ID" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="PM_MISC_CHARGE_ID" ColumnName="PM_MISC_CHARGE_ID" />
+                <ScalarProperty Name="HC_ID" ColumnName="HC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="INCLUDE_IN_REV_SHARE_FLAG" ColumnName="INCLUDE_IN_REV_SHARE_FLAG" />
+                <ScalarProperty Name="TO_DATE" ColumnName="TO_DATE" />
+                <ScalarProperty Name="FROM_DATE" ColumnName="FROM_DATE" />
+                <ScalarProperty Name="MONTHLY_CHARGE_AMOUNT" ColumnName="MONTHLY_CHARGE_AMOUNT" />
+                <ScalarProperty Name="BILLED_AMOUNT" ColumnName="BILLED_AMOUNT" />
+                <ScalarProperty Name="TOTAL_AMOUNT" ColumnName="TOTAL_AMOUNT" />
+                <ScalarProperty Name="INV_DESCRIPTION" ColumnName="INV_DESCRIPTION" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_MISC_CHARGE_TYPES">
+            <EntityTypeMapping TypeName="PMContractSetupModel.PM_MISC_CHARGE_TYPES">
+              <MappingFragment StoreEntitySet="PM_MISC_CHARGE_TYPES">
+                <ScalarProperty Name="EXCLUDE_FLAG" ColumnName="EXCLUDE_FLAG" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="INT_ACC_ID" ColumnName="INT_ACC_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="MISC_CHARGE_TYPE" ColumnName="MISC_CHARGE_TYPE" />
+                <ScalarProperty Name="PM_MISC_CHRG_TYP_ID" ColumnName="PM_MISC_CHRG_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="PMContractSetup" ZoomLevel="90">
+        <EntityTypeShape EntityType="PMContractSetupModel.INTERFACE_ACCOUNTS" Width="1.5" PointX="0.75" PointY="4.875" Height="5.8263151041666665" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMContractSetupModel.PARTIES" Width="1.5" PointX="0.75" PointY="16.5" Height="7.1724251302083317" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMContractSetupModel.PM_CONTRACTS" Width="1.5" PointX="0.75" PointY="11.625" Height="4.0956022135416639" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMContractSetupModel.PM_PROC_GROUPS" Width="1.5" PointX="3" PointY="12" Height="3.3263964843749996" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMContractSetupModel.PM_PROC_GRP_PER_MET_VAL" Width="1.5" PointX="5.25" PointY="12.75" Height="1.7879850260416674" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMContractSetupModel.PM_REV_SHARE_COMMISSIONS" Width="1.5" PointX="3" PointY="0.75" Height="4.0956022135416674" IsExpanded="true" />
+        <AssociationConnector Association="PMContractSetupModel.PRSC_INT_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.5" PointY="4.875" />
+          <ConnectorPoint PointX="1.5" PointY="2.7978011067708337" />
+          <ConnectorPoint PointX="2.6041666666666665" PointY="2.7978011067708333" />
+          <ConnectorPoint PointX="2.7708333333333335" PointY="2.7978011067708337" />
+          <ConnectorPoint PointX="3" PointY="2.7978011067708337" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMContractSetupModel.PRSC_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="16.501152846153843" />
+          <ConnectorPoint PointX="2.625" PointY="16.126152846153843" />
+          <ConnectorPoint PointX="2.625" PointY="3.8529536601562513" />
+          <ConnectorPoint PointX="3" PointY="3.8529536601562513" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMContractSetupModel.PPG_PC2_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="13.855499674479166" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="13.855499674479166" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="13.855499674479166" />
+          <ConnectorPoint PointX="3" PointY="13.855499674479166" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMContractSetupModel.PRSC_PC2_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="11.688460538461539" />
+          <ConnectorPoint PointX="2.5660744349011204" PointY="11.372386103560418" />
+          <ConnectorPoint PointX="2.6839255650988791" PointY="11.254534973362661" />
+          <ConnectorPoint PointX="2.6875" PointY="11.250960538461539" />
+          <ConnectorPoint PointX="2.6875" PointY="1.7426485533854161" />
+          <ConnectorPoint PointX="3" PointY="1.7426485533854161" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMContractSetupModel.PPGPMV_PPG_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="13.643992513020834" />
+          <ConnectorPoint PointX="4.791666666666667" PointY="13.643992513020834" />
+          <ConnectorPoint PointX="4.958333333333333" PointY="13.643992513020834" />
+          <ConnectorPoint PointX="5.25" PointY="13.643992513020834" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMContractSetupModel.PM_PROC_GROUP_RANGES" Width="1.5" PointX="5.25" PointY="16.125" Height="3.326396484374996" />
+        <AssociationConnector Association="PMContractSetupModel.PPGR_PPG_FK" >
+          <ConnectorPoint PointX="4.5" PointY="15.685613733573717" />
+          <ConnectorPoint PointX="4.8160744349011217" PointY="16.001688168474839" />
+          <ConnectorPoint PointX="4.9339255650988791" PointY="16.119539298672596" />
+          <ConnectorPoint PointX="5.0625" PointY="16.248113733573717" />
+          <ConnectorPoint PointX="5.0625" PointY="15.936347153846153" />
+          <ConnectorPoint PointX="5.2511528461538459" PointY="16.125" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMContractSetupModel.PM_REVENUE_SHARES" Width="1.5" PointX="5.25" PointY="21.25" Height="3.3263964843750031" />
+        <AssociationConnector Association="PMContractSetupModel.PRS1_PPG_FK" >
+          <ConnectorPoint PointX="3.75" PointY="15.710999348958332" />
+          <ConnectorPoint PointX="3.75" PointY="22.9131982421875" />
+          <ConnectorPoint PointX="4.791666666666667" PointY="22.9131982421875" />
+          <ConnectorPoint PointX="4.958333333333333" PointY="22.9131982421875" />
+          <ConnectorPoint PointX="5.25" PointY="22.9131982421875" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMContractSetupModel.PM_MISC_CHARGES" Width="1.5" PointX="5.25" PointY="26.25" Height="3.5186979166666674" />
+        <EntityTypeShape EntityType="PMContractSetupModel.PM_HC_MISC_CHARGES" Width="1.5" PointX="7.5" PointY="25.875" Height="4.2879036458333317" />
+        <AssociationConnector Association="PMContractSetupModel.PHMC_PMC_FK" >
+          <ConnectorPoint PointX="6.75" PointY="28.009348958333334" />
+          <ConnectorPoint PointX="7.5" PointY="28.009348958333334" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMContractSetupModel.PM_MISC_CHARGE_TYPES" Width="1.5" PointX="3" PointY="6" Height="3.5186979166666683" />
+        <AssociationConnector Association="PMContractSetupModel.PMCT_INT_ACC_FK" >
+          <ConnectorPoint PointX="2.25" PointY="7.7593489583333337" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="7.7593489583333328" />
+          <ConnectorPoint PointX="2.7708333333333335" PointY="7.7593489583333337" />
+          <ConnectorPoint PointX="3" PointY="7.7593489583333337" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMContractSetupModel.PMC_PMCT_FK" >
+          <ConnectorPoint PointX="4.5000000000000009" PointY="9.5186979166666674" />
+          <ConnectorPoint PointX="4.875" PointY="9.8936979166666674" />
+          <ConnectorPoint PointX="4.875" PointY="28.009348958333334" />
+          <ConnectorPoint PointX="5.25" PointY="28.009348958333334" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

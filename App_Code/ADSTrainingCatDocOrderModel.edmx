@@ -1,0 +1,727 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ADSTrainingCatDocOrderModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ADSTrainingCatDocOrderModelStoreContainer">
+          <EntitySet Name="ACADEMIC_REPORTING_PERIODS" EntityType="ADSTrainingCatDocOrderModel.Store.ACADEMIC_REPORTING_PERIODS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ALLERGY_TYPES" EntityType="ADSTrainingCatDocOrderModel.Store.ALLERGY_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ATTACHMENT_TYPES" EntityType="ADSTrainingCatDocOrderModel.Store.ATTACHMENT_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="COMPLIANCE_DOC_REP_PERIODS" EntityType="ADSTrainingCatDocOrderModel.Store.COMPLIANCE_DOC_REP_PERIODS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="DOC_ORDER_TEMPLATES" EntityType="ADSTrainingCatDocOrderModel.Store.DOC_ORDER_TEMPLATES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FILL_IN_DOCS" EntityType="ADSTrainingCatDocOrderModel.Store.FILL_IN_DOCS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUP_COMPLIANCE_DOCS" EntityType="ADSTrainingCatDocOrderModel.Store.GROUP_COMPLIANCE_DOCS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUP_FILL_IN_DOCS" EntityType="ADSTrainingCatDocOrderModel.Store.GROUP_FILL_IN_DOCS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="STUDENT_TRAINING_CATEGORIES" EntityType="ADSTrainingCatDocOrderModel.Store.STUDENT_TRAINING_CATEGORIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="STUDENT_VIRTUAL_FILE_SETUP" EntityType="ADSTrainingCatDocOrderModel.Store.STUDENT_VIRTUAL_FILE_SETUP" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="CDP1_ARP_FK" Association="ADSTrainingCatDocOrderModel.Store.CDP1_ARP_FK">
+            <End Role="ACADEMIC_REPORTING_PERIODS" EntitySet="ACADEMIC_REPORTING_PERIODS" />
+            <End Role="COMPLIANCE_DOC_REP_PERIODS" EntitySet="COMPLIANCE_DOC_REP_PERIODS" />
+          </AssociationSet>
+          <AssociationSet Name="CDP1_GCD_FK" Association="ADSTrainingCatDocOrderModel.Store.CDP1_GCD_FK">
+            <End Role="GROUP_COMPLIANCE_DOCS" EntitySet="GROUP_COMPLIANCE_DOCS" />
+            <End Role="COMPLIANCE_DOC_REP_PERIODS" EntitySet="COMPLIANCE_DOC_REP_PERIODS" />
+          </AssociationSet>
+          <AssociationSet Name="GFID_FID_FK" Association="ADSTrainingCatDocOrderModel.Store.GFID_FID_FK">
+            <End Role="FILL_IN_DOCS" EntitySet="FILL_IN_DOCS" />
+            <End Role="GROUP_FILL_IN_DOCS" EntitySet="GROUP_FILL_IN_DOCS" />
+          </AssociationSet>
+          <AssociationSet Name="SVFS_ATT_TYP_FK" Association="ADSTrainingCatDocOrderModel.Store.SVFS_ATT_TYP_FK">
+            <End Role="ATTACHMENT_TYPES" EntitySet="ATTACHMENT_TYPES" />
+            <End Role="STUDENT_VIRTUAL_FILE_SETUP" EntitySet="STUDENT_VIRTUAL_FILE_SETUP" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACADEMIC_REPORTING_PERIODS">
+          <Key>
+            <PropertyRef Name="RPT_PER_ID" />
+          </Key>
+          <Property Name="RPT_PER_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REPORTING_PERIOD_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ALLERGY_TYPES">
+          <Key>
+            <PropertyRef Name="ALLERGY_ID" />
+          </Key>
+          <Property Name="ALLERGY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ALLERGY_TYPE" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="APPLICATION_NAME" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DISPLAY_SEQ" Type="number" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="ATTACHMENT_TYPES">
+          <Key>
+            <PropertyRef Name="ATT_TYP_ID" />
+          </Key>
+          <Property Name="ATT_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ATT_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SHOW_IN_HIERARCHY" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SECURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="COMPLIANCE_DOC_REP_PERIODS">
+          <Key>
+            <PropertyRef Name="COMP_DOC_PER_ID" />
+          </Key>
+          <Property Name="COMP_DOC_PER_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_COMP_DOC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="RPT_PER_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DUE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DOC_ORDER_TEMPLATES">
+          <Key>
+            <PropertyRef Name="DOC_ORDER_TEMP_ID" />
+          </Key>
+          <Property Name="DOC_ORDER_TEMP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="TEMPLATE_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="DURATION" Type="number" Nullable="false" Precision="3" />
+          <Property Name="DURATION_PERIOD" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="FREQUENCY" Type="varchar2" MaxLength="30" />
+          <Property Name="DX_CODE_1" Type="varchar2" MaxLength="20" />
+          <Property Name="DX_CODE_2" Type="varchar2" MaxLength="20" />
+          <Property Name="DX_CODE_3" Type="varchar2" MaxLength="20" />
+          <Property Name="DX_CODE_4" Type="varchar2" MaxLength="20" />
+          <Property Name="COMMENTS" Type="varchar2" MaxLength="2000" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+        </EntityType>
+        <EntityType Name="FILL_IN_DOCS">
+          <Key>
+            <PropertyRef Name="FILL_IN_DOC_ID" />
+          </Key>
+          <Property Name="FILL_IN_DOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="FILL_IN_DOC_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="SCREEN_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GROUP_COMPLIANCE_DOCS">
+          <Key>
+            <PropertyRef Name="GRP_COMP_DOC_ID" />
+          </Key>
+          <Property Name="GRP_COMP_DOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="128" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GROUP_FILL_IN_DOCS">
+          <Key>
+            <PropertyRef Name="GRP_FILL_IN_DOC_ID" />
+          </Key>
+          <Property Name="GRP_FILL_IN_DOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="FILL_IN_DOC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="GROUP_DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+        </EntityType>
+        <EntityType Name="STUDENT_TRAINING_CATEGORIES">
+          <Key>
+            <PropertyRef Name="STU_TRN_CAT_ID" />
+          </Key>
+          <Property Name="STU_TRN_CAT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="STUDENT_VIRTUAL_FILE_SETUP">
+          <Key>
+            <PropertyRef Name="STU_VIR_FILE_ID" />
+          </Key>
+          <Property Name="STU_VIR_FILE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="STUDENT_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="TRAINER_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CONFIDENTIAL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ATT_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="CDP1_ARP_FK">
+          <End Role="ACADEMIC_REPORTING_PERIODS" Type="ADSTrainingCatDocOrderModel.Store.ACADEMIC_REPORTING_PERIODS" Multiplicity="1" />
+          <End Role="COMPLIANCE_DOC_REP_PERIODS" Type="ADSTrainingCatDocOrderModel.Store.COMPLIANCE_DOC_REP_PERIODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACADEMIC_REPORTING_PERIODS">
+              <PropertyRef Name="RPT_PER_ID" />
+            </Principal>
+            <Dependent Role="COMPLIANCE_DOC_REP_PERIODS">
+              <PropertyRef Name="RPT_PER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CDP1_GCD_FK">
+          <End Role="GROUP_COMPLIANCE_DOCS" Type="ADSTrainingCatDocOrderModel.Store.GROUP_COMPLIANCE_DOCS" Multiplicity="1" />
+          <End Role="COMPLIANCE_DOC_REP_PERIODS" Type="ADSTrainingCatDocOrderModel.Store.COMPLIANCE_DOC_REP_PERIODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUP_COMPLIANCE_DOCS">
+              <PropertyRef Name="GRP_COMP_DOC_ID" />
+            </Principal>
+            <Dependent Role="COMPLIANCE_DOC_REP_PERIODS">
+              <PropertyRef Name="GRP_COMP_DOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GFID_FID_FK">
+          <End Role="FILL_IN_DOCS" Type="ADSTrainingCatDocOrderModel.Store.FILL_IN_DOCS" Multiplicity="1" />
+          <End Role="GROUP_FILL_IN_DOCS" Type="ADSTrainingCatDocOrderModel.Store.GROUP_FILL_IN_DOCS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FILL_IN_DOCS">
+              <PropertyRef Name="FILL_IN_DOC_ID" />
+            </Principal>
+            <Dependent Role="GROUP_FILL_IN_DOCS">
+              <PropertyRef Name="FILL_IN_DOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SVFS_ATT_TYP_FK">
+          <End Role="ATTACHMENT_TYPES" Type="ADSTrainingCatDocOrderModel.Store.ATTACHMENT_TYPES" Multiplicity="1" />
+          <End Role="STUDENT_VIRTUAL_FILE_SETUP" Type="ADSTrainingCatDocOrderModel.Store.STUDENT_VIRTUAL_FILE_SETUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ATTACHMENT_TYPES">
+              <PropertyRef Name="ATT_TYP_ID" />
+            </Principal>
+            <Dependent Role="STUDENT_VIRTUAL_FILE_SETUP">
+              <PropertyRef Name="ATT_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ADSTrainingCatDocOrderModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ADSTrainingCatDocOrderEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ALLERGY_TYPES" EntityType="ADSTrainingCatDocOrderModel.ALLERGY_TYPES" />
+          <EntitySet Name="ATTACHMENT_TYPES" EntityType="ADSTrainingCatDocOrderModel.ATTACHMENT_TYPES" />
+          <EntitySet Name="COMPLIANCE_DOC_REP_PERIODS" EntityType="ADSTrainingCatDocOrderModel.COMPLIANCE_DOC_REP_PERIODS" />
+          <EntitySet Name="DOC_ORDER_TEMPLATES" EntityType="ADSTrainingCatDocOrderModel.DOC_ORDER_TEMPLATES" />
+          <EntitySet Name="FILL_IN_DOCS" EntityType="ADSTrainingCatDocOrderModel.FILL_IN_DOCS" />
+          <EntitySet Name="GROUP_COMPLIANCE_DOCS" EntityType="ADSTrainingCatDocOrderModel.GROUP_COMPLIANCE_DOCS" />
+          <EntitySet Name="GROUP_FILL_IN_DOCS" EntityType="ADSTrainingCatDocOrderModel.GROUP_FILL_IN_DOCS" />
+          <EntitySet Name="STUDENT_TRAINING_CATEGORIES" EntityType="ADSTrainingCatDocOrderModel.STUDENT_TRAINING_CATEGORIES" />
+          <EntitySet Name="STUDENT_VIRTUAL_FILE_SETUP" EntityType="ADSTrainingCatDocOrderModel.STUDENT_VIRTUAL_FILE_SETUP" />
+          <AssociationSet Name="SVFS_ATT_TYP_FK" Association="ADSTrainingCatDocOrderModel.SVFS_ATT_TYP_FK">
+            <End Role="ATTACHMENT_TYPES" EntitySet="ATTACHMENT_TYPES" />
+            <End Role="STUDENT_VIRTUAL_FILE_SETUP" EntitySet="STUDENT_VIRTUAL_FILE_SETUP" />
+          </AssociationSet>
+          <AssociationSet Name="CDP1_GCD_FK" Association="ADSTrainingCatDocOrderModel.CDP1_GCD_FK">
+            <End Role="GROUP_COMPLIANCE_DOCS" EntitySet="GROUP_COMPLIANCE_DOCS" />
+            <End Role="COMPLIANCE_DOC_REP_PERIODS" EntitySet="COMPLIANCE_DOC_REP_PERIODS" />
+          </AssociationSet>
+          <AssociationSet Name="GFID_FID_FK" Association="ADSTrainingCatDocOrderModel.GFID_FID_FK">
+            <End Role="FILL_IN_DOCS" EntitySet="FILL_IN_DOCS" />
+            <End Role="GROUP_FILL_IN_DOCS" EntitySet="GROUP_FILL_IN_DOCS" />
+          </AssociationSet>
+          <EntitySet Name="ACADEMIC_REPORTING_PERIODS" EntityType="ADSTrainingCatDocOrderModel.ACADEMIC_REPORTING_PERIODS" />
+          <AssociationSet Name="CDP1_ARP_FK" Association="ADSTrainingCatDocOrderModel.CDP1_ARP_FK">
+            <End Role="ACADEMIC_REPORTING_PERIODS" EntitySet="ACADEMIC_REPORTING_PERIODS" />
+            <End Role="COMPLIANCE_DOC_REP_PERIODS" EntitySet="COMPLIANCE_DOC_REP_PERIODS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ALLERGY_TYPES">
+          <Key>
+            <PropertyRef Name="ALLERGY_ID" />
+          </Key>
+          <Property Name="ALLERGY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ALLERGY_TYPE" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="APPLICATION_NAME" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_SEQ" Type="Int16" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ATTACHMENT_TYPES">
+          <Key>
+            <PropertyRef Name="ATT_TYP_ID" />
+          </Key>
+          <Property Name="ATT_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ATT_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="SHOW_IN_HIERARCHY" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SECURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="STUDENT_VIRTUAL_FILE_SETUP" Relationship="ADSTrainingCatDocOrderModel.SVFS_ATT_TYP_FK" FromRole="ATTACHMENT_TYPES" ToRole="STUDENT_VIRTUAL_FILE_SETUP" />
+        </EntityType>
+        <EntityType Name="COMPLIANCE_DOC_REP_PERIODS">
+          <Key>
+            <PropertyRef Name="COMP_DOC_PER_ID" />
+          </Key>
+          <Property Name="COMP_DOC_PER_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_COMP_DOC_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RPT_PER_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DUE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="GROUP_COMPLIANCE_DOCS" Relationship="ADSTrainingCatDocOrderModel.CDP1_GCD_FK" FromRole="COMPLIANCE_DOC_REP_PERIODS" ToRole="GROUP_COMPLIANCE_DOCS" />
+          <NavigationProperty Name="ACADEMIC_REPORTING_PERIODS" Relationship="ADSTrainingCatDocOrderModel.CDP1_ARP_FK" FromRole="COMPLIANCE_DOC_REP_PERIODS" ToRole="ACADEMIC_REPORTING_PERIODS" />
+        </EntityType>
+        <EntityType Name="DOC_ORDER_TEMPLATES">
+          <Key>
+            <PropertyRef Name="DOC_ORDER_TEMP_ID" />
+          </Key>
+          <Property Name="DOC_ORDER_TEMP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TEMPLATE_NAME" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="DURATION" Type="Int16" Nullable="false" />
+          <Property Name="DURATION_PERIOD" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="FREQUENCY" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="DX_CODE_1" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DX_CODE_2" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DX_CODE_3" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DX_CODE_4" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="COMMENTS" Type="String" MaxLength="2000" Unicode="false" FixedLength="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FILL_IN_DOCS">
+          <Key>
+            <PropertyRef Name="FILL_IN_DOC_ID" />
+          </Key>
+          <Property Name="FILL_IN_DOC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FILL_IN_DOC_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SCREEN_NAME" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="GROUP_FILL_IN_DOCS" Relationship="ADSTrainingCatDocOrderModel.GFID_FID_FK" FromRole="FILL_IN_DOCS" ToRole="GROUP_FILL_IN_DOCS" />
+        </EntityType>
+        <EntityType Name="GROUP_COMPLIANCE_DOCS">
+          <Key>
+            <PropertyRef Name="GRP_COMP_DOC_ID" />
+          </Key>
+          <Property Name="GRP_COMP_DOC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="128" Unicode="false" FixedLength="false" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="COMPLIANCE_DOC_REP_PERIODS" Relationship="ADSTrainingCatDocOrderModel.CDP1_GCD_FK" FromRole="GROUP_COMPLIANCE_DOCS" ToRole="COMPLIANCE_DOC_REP_PERIODS" />
+        </EntityType>
+        <EntityType Name="GROUP_FILL_IN_DOCS">
+          <Key>
+            <PropertyRef Name="GRP_FILL_IN_DOC_ID" />
+          </Key>
+          <Property Name="GRP_FILL_IN_DOC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="FILL_IN_DOC_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="GROUP_DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="FILL_IN_DOCS" Relationship="ADSTrainingCatDocOrderModel.GFID_FID_FK" FromRole="GROUP_FILL_IN_DOCS" ToRole="FILL_IN_DOCS" />
+        </EntityType>
+        <EntityType Name="STUDENT_TRAINING_CATEGORIES">
+          <Key>
+            <PropertyRef Name="STU_TRN_CAT_ID" />
+          </Key>
+          <Property Name="STU_TRN_CAT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+        </EntityType>
+        <EntityType Name="STUDENT_VIRTUAL_FILE_SETUP">
+          <Key>
+            <PropertyRef Name="STU_VIR_FILE_ID" />
+          </Key>
+          <Property Name="STU_VIR_FILE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="STUDENT_VIEW_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="TRAINER_VIEW_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CONFIDENTIAL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ATT_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ATTACHMENT_TYPES" Relationship="ADSTrainingCatDocOrderModel.SVFS_ATT_TYP_FK" FromRole="STUDENT_VIRTUAL_FILE_SETUP" ToRole="ATTACHMENT_TYPES" />
+        </EntityType>
+        <Association Name="SVFS_ATT_TYP_FK">
+          <End Role="ATTACHMENT_TYPES" Type="ADSTrainingCatDocOrderModel.ATTACHMENT_TYPES" Multiplicity="1" />
+          <End Role="STUDENT_VIRTUAL_FILE_SETUP" Type="ADSTrainingCatDocOrderModel.STUDENT_VIRTUAL_FILE_SETUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ATTACHMENT_TYPES">
+              <PropertyRef Name="ATT_TYP_ID" />
+            </Principal>
+            <Dependent Role="STUDENT_VIRTUAL_FILE_SETUP">
+              <PropertyRef Name="ATT_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CDP1_GCD_FK">
+          <End Role="GROUP_COMPLIANCE_DOCS" Type="ADSTrainingCatDocOrderModel.GROUP_COMPLIANCE_DOCS" Multiplicity="1" />
+          <End Role="COMPLIANCE_DOC_REP_PERIODS" Type="ADSTrainingCatDocOrderModel.COMPLIANCE_DOC_REP_PERIODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUP_COMPLIANCE_DOCS">
+              <PropertyRef Name="GRP_COMP_DOC_ID" />
+            </Principal>
+            <Dependent Role="COMPLIANCE_DOC_REP_PERIODS">
+              <PropertyRef Name="GRP_COMP_DOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GFID_FID_FK">
+          <End Role="FILL_IN_DOCS" Type="ADSTrainingCatDocOrderModel.FILL_IN_DOCS" Multiplicity="1" />
+          <End Role="GROUP_FILL_IN_DOCS" Type="ADSTrainingCatDocOrderModel.GROUP_FILL_IN_DOCS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FILL_IN_DOCS">
+              <PropertyRef Name="FILL_IN_DOC_ID" />
+            </Principal>
+            <Dependent Role="GROUP_FILL_IN_DOCS">
+              <PropertyRef Name="FILL_IN_DOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ACADEMIC_REPORTING_PERIODS">
+          <Key>
+            <PropertyRef Name="RPT_PER_ID" />
+          </Key>
+          <Property Type="Int32" Name="RPT_PER_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="REPORTING_PERIOD_NAME" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="COMPLIANCE_DOC_REP_PERIODS" Relationship="ADSTrainingCatDocOrderModel.CDP1_ARP_FK" FromRole="ACADEMIC_REPORTING_PERIODS" ToRole="COMPLIANCE_DOC_REP_PERIODS" />
+        </EntityType>
+        <Association Name="CDP1_ARP_FK">
+          <End Type="ADSTrainingCatDocOrderModel.ACADEMIC_REPORTING_PERIODS" Role="ACADEMIC_REPORTING_PERIODS" Multiplicity="1" />
+          <End Type="ADSTrainingCatDocOrderModel.COMPLIANCE_DOC_REP_PERIODS" Role="COMPLIANCE_DOC_REP_PERIODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACADEMIC_REPORTING_PERIODS">
+              <PropertyRef Name="RPT_PER_ID" />
+            </Principal>
+            <Dependent Role="COMPLIANCE_DOC_REP_PERIODS">
+              <PropertyRef Name="RPT_PER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ADSTrainingCatDocOrderModelStoreContainer" CdmEntityContainer="ADSTrainingCatDocOrderEntities">
+          <EntitySetMapping Name="ALLERGY_TYPES">
+            <EntityTypeMapping TypeName="ADSTrainingCatDocOrderModel.ALLERGY_TYPES">
+              <MappingFragment StoreEntitySet="ALLERGY_TYPES">
+                <ScalarProperty Name="ALLERGY_ID" ColumnName="ALLERGY_ID" />
+                <ScalarProperty Name="ALLERGY_TYPE" ColumnName="ALLERGY_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="APPLICATION_NAME" ColumnName="APPLICATION_NAME" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ATTACHMENT_TYPES">
+            <EntityTypeMapping TypeName="ADSTrainingCatDocOrderModel.ATTACHMENT_TYPES">
+              <MappingFragment StoreEntitySet="ATTACHMENT_TYPES">
+                <ScalarProperty Name="ATT_TYP_ID" ColumnName="ATT_TYP_ID" />
+                <ScalarProperty Name="ATT_TYP_CODE" ColumnName="ATT_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="SHOW_IN_HIERARCHY" ColumnName="SHOW_IN_HIERARCHY" />
+                <ScalarProperty Name="SECURE_FLAG" ColumnName="SECURE_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COMPLIANCE_DOC_REP_PERIODS">
+            <EntityTypeMapping TypeName="ADSTrainingCatDocOrderModel.COMPLIANCE_DOC_REP_PERIODS">
+              <MappingFragment StoreEntitySet="COMPLIANCE_DOC_REP_PERIODS">
+                <ScalarProperty Name="COMP_DOC_PER_ID" ColumnName="COMP_DOC_PER_ID" />
+                <ScalarProperty Name="GRP_COMP_DOC_ID" ColumnName="GRP_COMP_DOC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="RPT_PER_ID" ColumnName="RPT_PER_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DUE_DATE" ColumnName="DUE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DOC_ORDER_TEMPLATES">
+            <EntityTypeMapping TypeName="ADSTrainingCatDocOrderModel.DOC_ORDER_TEMPLATES">
+              <MappingFragment StoreEntitySet="DOC_ORDER_TEMPLATES">
+                <ScalarProperty Name="DOC_ORDER_TEMP_ID" ColumnName="DOC_ORDER_TEMP_ID" />
+                <ScalarProperty Name="TEMPLATE_NAME" ColumnName="TEMPLATE_NAME" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="DURATION" ColumnName="DURATION" />
+                <ScalarProperty Name="DURATION_PERIOD" ColumnName="DURATION_PERIOD" />
+                <ScalarProperty Name="FREQUENCY" ColumnName="FREQUENCY" />
+                <ScalarProperty Name="DX_CODE_1" ColumnName="DX_CODE_1" />
+                <ScalarProperty Name="DX_CODE_2" ColumnName="DX_CODE_2" />
+                <ScalarProperty Name="DX_CODE_3" ColumnName="DX_CODE_3" />
+                <ScalarProperty Name="DX_CODE_4" ColumnName="DX_CODE_4" />
+                <ScalarProperty Name="COMMENTS" ColumnName="COMMENTS" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FILL_IN_DOCS">
+            <EntityTypeMapping TypeName="ADSTrainingCatDocOrderModel.FILL_IN_DOCS">
+              <MappingFragment StoreEntitySet="FILL_IN_DOCS">
+                <ScalarProperty Name="FILL_IN_DOC_ID" ColumnName="FILL_IN_DOC_ID" />
+                <ScalarProperty Name="FILL_IN_DOC_TYPE" ColumnName="FILL_IN_DOC_TYPE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="SCREEN_NAME" ColumnName="SCREEN_NAME" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUP_COMPLIANCE_DOCS">
+            <EntityTypeMapping TypeName="ADSTrainingCatDocOrderModel.GROUP_COMPLIANCE_DOCS">
+              <MappingFragment StoreEntitySet="GROUP_COMPLIANCE_DOCS">
+                <ScalarProperty Name="GRP_COMP_DOC_ID" ColumnName="GRP_COMP_DOC_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUP_FILL_IN_DOCS">
+            <EntityTypeMapping TypeName="ADSTrainingCatDocOrderModel.GROUP_FILL_IN_DOCS">
+              <MappingFragment StoreEntitySet="GROUP_FILL_IN_DOCS">
+                <ScalarProperty Name="GRP_FILL_IN_DOC_ID" ColumnName="GRP_FILL_IN_DOC_ID" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="FILL_IN_DOC_ID" ColumnName="FILL_IN_DOC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="GROUP_DESCRIPTION" ColumnName="GROUP_DESCRIPTION" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STUDENT_TRAINING_CATEGORIES">
+            <EntityTypeMapping TypeName="ADSTrainingCatDocOrderModel.STUDENT_TRAINING_CATEGORIES">
+              <MappingFragment StoreEntitySet="STUDENT_TRAINING_CATEGORIES">
+                <ScalarProperty Name="STU_TRN_CAT_ID" ColumnName="STU_TRN_CAT_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STUDENT_VIRTUAL_FILE_SETUP">
+            <EntityTypeMapping TypeName="ADSTrainingCatDocOrderModel.STUDENT_VIRTUAL_FILE_SETUP">
+              <MappingFragment StoreEntitySet="STUDENT_VIRTUAL_FILE_SETUP">
+                <ScalarProperty Name="STU_VIR_FILE_ID" ColumnName="STU_VIR_FILE_ID" />
+                <ScalarProperty Name="STUDENT_VIEW_FLAG" ColumnName="STUDENT_VIEW_FLAG" />
+                <ScalarProperty Name="TRAINER_VIEW_FLAG" ColumnName="TRAINER_VIEW_FLAG" />
+                <ScalarProperty Name="CONFIDENTIAL_FLAG" ColumnName="CONFIDENTIAL_FLAG" />
+                <ScalarProperty Name="ATT_TYP_ID" ColumnName="ATT_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACADEMIC_REPORTING_PERIODS">
+            <EntityTypeMapping TypeName="ADSTrainingCatDocOrderModel.ACADEMIC_REPORTING_PERIODS">
+              <MappingFragment StoreEntitySet="ACADEMIC_REPORTING_PERIODS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="REPORTING_PERIOD_NAME" ColumnName="REPORTING_PERIOD_NAME" />
+                <ScalarProperty Name="RPT_PER_ID" ColumnName="RPT_PER_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ADSTrainingCatDocOrderModel">
+        <EntityTypeShape EntityType="ADSTrainingCatDocOrderModel.ALLERGY_TYPES" Width="1.5" PointX="5.75" PointY="5.75" Height="3.5186979166666674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSTrainingCatDocOrderModel.ATTACHMENT_TYPES" Width="1.5" PointX="0.75" PointY="1.125" Height="3.1340950520833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSTrainingCatDocOrderModel.COMPLIANCE_DOC_REP_PERIODS" Width="1.5" PointX="3" PointY="6.125" Height="2.9417936197916665" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSTrainingCatDocOrderModel.DOC_ORDER_TEMPLATES" Width="1.5" PointX="7.75" PointY="5.75" Height="4.8648079427083326" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSTrainingCatDocOrderModel.FILL_IN_DOCS" Width="1.5" PointX="5.75" PointY="1.125" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSTrainingCatDocOrderModel.GROUP_COMPLIANCE_DOCS" Width="1.5" PointX="0.75" PointY="6" Height="3.1340950520833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSTrainingCatDocOrderModel.GROUP_FILL_IN_DOCS" Width="1.5" PointX="8" PointY="1" Height="3.3263964843749996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSTrainingCatDocOrderModel.STUDENT_TRAINING_CATEGORIES" Width="1.5" PointX="9.75" PointY="5.75" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSTrainingCatDocOrderModel.STUDENT_VIRTUAL_FILE_SETUP" Width="1.5" PointX="3" PointY="1" Height="3.3263964843749996" IsExpanded="true" />
+        <AssociationConnector Association="ADSTrainingCatDocOrderModel.SVFS_ATT_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="2.6920475260416659" />
+          <ConnectorPoint PointX="3" PointY="2.6920475260416659" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSTrainingCatDocOrderModel.CDP1_GCD_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="7.6295475260416659" />
+          <ConnectorPoint PointX="3" PointY="7.6295475260416659" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSTrainingCatDocOrderModel.GFID_FID_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.25" PointY="2.5958968098958328" />
+          <ConnectorPoint PointX="8" PointY="2.5958968098958328" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="ADSTrainingCatDocOrderModel.ACADEMIC_REPORTING_PERIODS" Width="1.5" PointX="10.375" PointY="1" Height="3.1340950520833317" />
+        <AssociationConnector Association="ADSTrainingCatDocOrderModel.CDP1_ARP_FK" >
+          <ConnectorPoint PointX="10.375" PointY="2.5670475260416659" />
+          <ConnectorPoint PointX="9.75" PointY="2.5670475260416659" />
+          <ConnectorPoint PointX="9.75" PointY="4.576396484375" />
+          <ConnectorPoint PointX="3.75" PointY="4.576396484375" />
+          <ConnectorPoint PointX="3.75" PointY="6.125" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

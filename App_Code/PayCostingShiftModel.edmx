@@ -1,0 +1,1528 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PayCostingShiftModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="PayCostingShiftModelStoreContainer">
+          <EntitySet Name="CLIENT_COST_CENTERS" EntityType="PayCostingShiftModel.Store.CLIENT_COST_CENTERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_PAYROLL_GL" EntityType="PayCostingShiftModel.Store.CLIENT_PAYROLL_GL" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_PAYROLL_INFO" EntityType="PayCostingShiftModel.Store.CLIENT_PAYROLL_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_SHIFT_CODES" EntityType="PayCostingShiftModel.Store.CLIENT_SHIFT_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_TAX_INFO" EntityType="PayCostingShiftModel.Store.CLIENT_TAX_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUPS" EntityType="PayCostingShiftModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="MASTER_TAX_CODES" EntityType="PayCostingShiftModel.Store.MASTER_TAX_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="MASTER_TAX_INFO" EntityType="PayCostingShiftModel.Store.MASTER_TAX_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PAYROLL_STATES" EntityType="PayCostingShiftModel.Store.PAYROLL_STATES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="TAX_PAYMENT_FREQUENCIES" EntityType="PayCostingShiftModel.Store.TAX_PAYMENT_FREQUENCIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="TAX_TYPE_CODES" EntityType="PayCostingShiftModel.Store.TAX_TYPE_CODES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="CCC_CPI_FK" Association="PayCostingShiftModel.Store.CCC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_COST_CENTERS" EntitySet="CLIENT_COST_CENTERS" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_GRP_FK" Association="PayCostingShiftModel.Store.CPI_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_PS_FK" Association="PayCostingShiftModel.Store.CPI_PS_FK">
+            <End Role="PAYROLL_STATES" EntitySet="PAYROLL_STATES" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CSC1_CPI_FK" Association="PayCostingShiftModel.Store.CSC1_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_SHIFT_CODES" EntitySet="CLIENT_SHIFT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_CPI_FK" Association="PayCostingShiftModel.Store.CTI_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_MTC_EE_FK" Association="PayCostingShiftModel.Store.CTI_MTC_EE_FK">
+            <End Role="MASTER_TAX_CODES" EntitySet="MASTER_TAX_CODES" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_MTC_FK" Association="PayCostingShiftModel.Store.CTI_MTC_FK">
+            <End Role="MASTER_TAX_CODES" EntitySet="MASTER_TAX_CODES" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_PG_EMPLOYEE_FK" Association="PayCostingShiftModel.Store.CTI_PG_EMPLOYEE_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_PG_FK" Association="PayCostingShiftModel.Store.CTI_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_PS_FK" Association="PayCostingShiftModel.Store.CTI_PS_FK">
+            <End Role="PAYROLL_STATES" EntitySet="PAYROLL_STATES" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_TPF_FK" Association="PayCostingShiftModel.Store.CTI_TPF_FK">
+            <End Role="TAX_PAYMENT_FREQUENCIES" EntitySet="TAX_PAYMENT_FREQUENCIES" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_TTC_FK" Association="PayCostingShiftModel.Store.CTI_TTC_FK">
+            <End Role="TAX_TYPE_CODES" EntitySet="TAX_TYPE_CODES" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="MTI_CPI_FK" Association="PayCostingShiftModel.Store.MTI_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="MASTER_TAX_INFO" EntitySet="MASTER_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="PG_CPI_FK" Association="PayCostingShiftModel.Store.PG_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="PG_PG_FK" Association="PayCostingShiftModel.Store.PG_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_PAYROLL_GL1" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="TTC_TTC_FK" Association="PayCostingShiftModel.Store.TTC_TTC_FK">
+            <End Role="TAX_TYPE_CODES" EntitySet="TAX_TYPE_CODES" />
+            <End Role="TAX_TYPE_CODES1" EntitySet="TAX_TYPE_CODES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CLIENT_COST_CENTERS">
+          <Key>
+            <PropertyRef Name="CLIENT_COST_CENTER_ID" />
+          </Key>
+          <Property Name="CLIENT_COST_CENTER_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="COST_CENTER_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PROJECT_INFO" Type="varchar2" MaxLength="60" />
+          <Property Name="DAY_NUM" Type="varchar2" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_GL">
+          <Key>
+            <PropertyRef Name="PAY_GL_ID" />
+          </Key>
+          <Property Name="PAY_GL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GL_NUMBER" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="GL_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GL_CATEGORY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ER_LIABILITY_PAY_GL_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+          </Key>
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PAYROLL_PROCESS_LEVEL" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="LEGAL_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="LEGAL_ADDRESS1" Type="varchar2" MaxLength="60" />
+          <Property Name="LEGAL_ADDRESS2" Type="varchar2" MaxLength="60" />
+          <Property Name="LEGAL_CITY" Type="varchar2" MaxLength="30" />
+          <Property Name="LEGAL_ZIP" Type="varchar2" MaxLength="8" />
+          <Property Name="BUSINESS_PHONE" Type="varchar2" MaxLength="15" />
+          <Property Name="BUSINESS_FAX" Type="varchar2" MaxLength="15" />
+          <Property Name="CONTACT_FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_LAST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_MIDDLE_INITIAL" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_TITLE" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_PHONE" Type="varchar2" MaxLength="10" />
+          <Property Name="CONTACT_FAX" Type="varchar2" MaxLength="10" />
+          <Property Name="CONTACT_EMAIL" Type="varchar2" MaxLength="60" />
+          <Property Name="PAYROLL_STATE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SERVICE_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NO_OF_RATES" Type="number" Nullable="false" Precision="3" />
+          <Property Name="EEOC_INFO_REQUIRED" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="WORK_HOURS_PER_YEAR" Type="number" Nullable="false" Precision="4" />
+          <Property Name="INCLUDE_DATA_IN_MT_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="CONTACT_PHONE_EXT" Type="varchar2" MaxLength="10" />
+          <Property Name="BUSINESS_PHONE_EXT" Type="varchar2" MaxLength="10" />
+          <Property Name="ALLOWED_IP_ADDRESS" Type="varchar2" MaxLength="15" />
+          <Property Name="IP_ADDRESS_CHECK_METHOD" Type="varchar2" MaxLength="10" />
+          <Property Name="HOLD_CLIENT_PAYROLL_GEN_REQ" Type="varchar2" MaxLength="1" />
+          <Property Name="MANUAL_EXAMINE_NEEDED" Type="varchar2" MaxLength="1" />
+          <Property Name="PRINT_ACH_STUB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CHECK_HANDLING_INSTRUCTION" Type="varchar2" MaxLength="512" />
+          <Property Name="TIMESHEET_IMPORT_FORMAT" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="SHIP_TO_ADDRESS" Type="varchar2" MaxLength="500" />
+          <Property Name="SHIP_TO_CONTACT_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="SHIP_TO_CONTACT_EMAIL" Type="varchar2" MaxLength="200" />
+          <Property Name="SHIP_TO_CONTACT_PHONE" Type="varchar2" MaxLength="60" />
+          <Property Name="TERM_BUSINESS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="W2_EMPLOYMENT_CODE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACH_THROUGH" Type="varchar2" MaxLength="20" />
+          <Property Name="HOLD_REASON" Type="varchar2" MaxLength="4000" />
+          <Property Name="WEB_KEY" Type="varchar2" MaxLength="60" />
+          <Property Name="NETTIME_DATA_EXCHG_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FTP_SITE_NAME" Type="varchar2" MaxLength="128" />
+          <Property Name="FTP_USERNAME" Type="varchar2" MaxLength="60" />
+          <Property Name="FTP_PASSWORD" Type="varchar2" MaxLength="60" />
+          <Property Name="USE_CLIENT_BANK_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACH_METHOD_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="BLOCK_DIRECT_DEPOSIT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="WEBSERVICE_KEY" Type="varchar2" MaxLength="80" />
+          <Property Name="SSO_WEBKEY" Type="varchar2" MaxLength="80" />
+          <Property Name="CLIENT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="USERNAME" Type="varchar2" MaxLength="20" />
+          <Property Name="PASSWORD" Type="varchar2" MaxLength="20" />
+          <Property Name="LABOUR_LVL_COST_CEN_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="LABOUR_LVL_DEPART_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="LABOUR_LVL_WORKSITE_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="PSD_CODE" Type="varchar2" MaxLength="6" />
+          <Property Name="BUSINESS_DESC" Type="varchar2" MaxLength="40" />
+          <Property Name="NAICS_CODE" Type="varchar2" MaxLength="6" />
+        </EntityType>
+        <EntityType Name="CLIENT_SHIFT_CODES">
+          <Key>
+            <PropertyRef Name="CLI_SHIFT_ID" />
+          </Key>
+          <Property Name="CLI_SHIFT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_SHIFT_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLIENT_TAX_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_TAX_INFO_ID" />
+          </Key>
+          <Property Name="PAYROLL_STATE_ID" Type="number" Precision="10" />
+          <Property Name="CLIENT_TAX_INFO_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="TAX_EIN_NO" Type="varchar2" Nullable="false" MaxLength="25" />
+          <Property Name="EFFECTIVE_DATE" Type="date" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="TAX_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="EMPLOYER_PAY_GL_ID" Type="number" Precision="10" />
+          <Property Name="EMPLOYEE_PAY_GL_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="TAX_RATE" Type="number" Nullable="false" Precision="8" Scale="4" />
+          <Property Name="TAX_PAY_FREQ_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="COMPANY_TAX_STATUS" Type="varchar2" MaxLength="1" />
+          <Property Name="TAX_EIN_TYPE" Type="varchar2" MaxLength="1" />
+          <Property Name="TAX_RATE_FOR_MASTER_TAX" Type="number" Precision="8" Scale="4" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="240" />
+          <Property Name="EFT_PASSWORD" Type="varchar2" MaxLength="20" />
+          <Property Name="EIN_REFERENNCE" Type="varchar2" MaxLength="25" />
+          <Property Name="MASTER_TAX_ID" Type="number" Precision="10" />
+          <Property Name="EE_MASTER_TAX_ID" Type="number" Precision="10" />
+          <Property Name="LOCAL_STE_CODE" Type="varchar2" MaxLength="12" />
+          <Property Name="COUNTY_CODE" Type="varchar2" MaxLength="5" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="MASTER_TAX_CODES">
+          <Key>
+            <PropertyRef Name="MASTER_TAX_ID" />
+          </Key>
+          <Property Name="MASTER_TAX_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="TAX_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="100" />
+          <Property Name="SHORT_DESC" Type="varchar2" MaxLength="50" />
+          <Property Name="STATUS" Type="varchar2" MaxLength="1" />
+          <Property Name="PTS_INPUT" Type="varchar2" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MASTER_TAX_INFO">
+          <Key>
+            <PropertyRef Name="MASTER_TAX_INFO_ID" />
+          </Key>
+          <Property Name="MASTER_TAX_INFO_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="COMPANY_START_DATE" Type="date" Nullable="false" />
+          <Property Name="COMPANY_TERM_DATE" Type="date" />
+          <Property Name="COMPANY_STATUS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SERVICE_LEVEL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="NAME_CONTROL" Type="varchar2" MaxLength="4" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="FILER_944" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PAYROLL_STATES">
+          <Key>
+            <PropertyRef Name="PAYROLL_STATE_ID" />
+          </Key>
+          <Property Name="PAYROLL_STATE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="STATE_CODE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="SCHOOL_TAX_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="STATE_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="INCOME_TAX_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="UNEMPLOYMENT_TAX_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MUNICIPAL_TAX_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="STATE_NUMBER" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="DISABILITY_TAX_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="WORKERS_COMP_TAX" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_125_SIT" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_125_SUI" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_125_SDI" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_125_LOCAL" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_SAV_SIT" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_SAV_SUI" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_SAV_SDI" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_SAV_LOCAL" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SUTA_TAX_LIMIT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="SUPP_CALC_METHOD" Type="varchar2" Nullable="false" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="TAX_PAYMENT_FREQUENCIES">
+          <Key>
+            <PropertyRef Name="TAX_PAY_FREQ_ID" />
+          </Key>
+          <Property Name="TAX_PAY_FREQ_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="TAX_PAY_FREQ_CODE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TAX_TYPE_CODES">
+          <Key>
+            <PropertyRef Name="TAX_TYP_ID" />
+          </Key>
+          <Property Name="TAX_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="SORT_ORDER" Type="number" Nullable="false" Precision="3" />
+          <Property Name="TAX_AUTHORITY" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="TAX_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_INT_GL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="TAX_DEDUCTION_ORDER" Type="number" Nullable="false" Precision="3" />
+          <Property Name="ALLOW_OVERRIDE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="OFFSET_TAX_TYP_ID" Type="number" Precision="10" />
+        </EntityType>
+        <Association Name="CCC_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayCostingShiftModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_COST_CENTERS" Type="PayCostingShiftModel.Store.CLIENT_COST_CENTERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_COST_CENTERS">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_GRP_FK">
+          <End Role="GROUPS" Type="PayCostingShiftModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayCostingShiftModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_PS_FK">
+          <End Role="PAYROLL_STATES" Type="PayCostingShiftModel.Store.PAYROLL_STATES" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayCostingShiftModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_STATES">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSC1_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayCostingShiftModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_SHIFT_CODES" Type="PayCostingShiftModel.Store.CLIENT_SHIFT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_SHIFT_CODES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayCostingShiftModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_TAX_INFO" Type="PayCostingShiftModel.Store.CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_MTC_EE_FK">
+          <End Role="MASTER_TAX_CODES" Type="PayCostingShiftModel.Store.MASTER_TAX_CODES" Multiplicity="0..1" />
+          <End Role="CLIENT_TAX_INFO" Type="PayCostingShiftModel.Store.CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MASTER_TAX_CODES">
+              <PropertyRef Name="MASTER_TAX_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="EE_MASTER_TAX_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_MTC_FK">
+          <End Role="MASTER_TAX_CODES" Type="PayCostingShiftModel.Store.MASTER_TAX_CODES" Multiplicity="0..1" />
+          <End Role="CLIENT_TAX_INFO" Type="PayCostingShiftModel.Store.CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MASTER_TAX_CODES">
+              <PropertyRef Name="MASTER_TAX_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="MASTER_TAX_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_PG_EMPLOYEE_FK">
+          <End Role="CLIENT_PAYROLL_GL" Type="PayCostingShiftModel.Store.CLIENT_PAYROLL_GL" Multiplicity="0..1" />
+          <End Role="CLIENT_TAX_INFO" Type="PayCostingShiftModel.Store.CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="EMPLOYEE_PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_PG_FK">
+          <End Role="CLIENT_PAYROLL_GL" Type="PayCostingShiftModel.Store.CLIENT_PAYROLL_GL" Multiplicity="0..1" />
+          <End Role="CLIENT_TAX_INFO" Type="PayCostingShiftModel.Store.CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="EMPLOYER_PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_PS_FK">
+          <End Role="PAYROLL_STATES" Type="PayCostingShiftModel.Store.PAYROLL_STATES" Multiplicity="0..1" />
+          <End Role="CLIENT_TAX_INFO" Type="PayCostingShiftModel.Store.CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_STATES">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_TPF_FK">
+          <End Role="TAX_PAYMENT_FREQUENCIES" Type="PayCostingShiftModel.Store.TAX_PAYMENT_FREQUENCIES" Multiplicity="1" />
+          <End Role="CLIENT_TAX_INFO" Type="PayCostingShiftModel.Store.CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAX_PAYMENT_FREQUENCIES">
+              <PropertyRef Name="TAX_PAY_FREQ_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="TAX_PAY_FREQ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_TTC_FK">
+          <End Role="TAX_TYPE_CODES" Type="PayCostingShiftModel.Store.TAX_TYPE_CODES" Multiplicity="1" />
+          <End Role="CLIENT_TAX_INFO" Type="PayCostingShiftModel.Store.CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAX_TYPE_CODES">
+              <PropertyRef Name="TAX_TYP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="TAX_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="MTI_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayCostingShiftModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="MASTER_TAX_INFO" Type="PayCostingShiftModel.Store.MASTER_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="MASTER_TAX_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PG_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayCostingShiftModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_GL" Type="PayCostingShiftModel.Store.CLIENT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PG_PG_FK">
+          <End Role="CLIENT_PAYROLL_GL" Type="PayCostingShiftModel.Store.CLIENT_PAYROLL_GL" Multiplicity="0..1" />
+          <End Role="CLIENT_PAYROLL_GL1" Type="PayCostingShiftModel.Store.CLIENT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL1">
+              <PropertyRef Name="ER_LIABILITY_PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="TTC_TTC_FK">
+          <End Role="TAX_TYPE_CODES" Type="PayCostingShiftModel.Store.TAX_TYPE_CODES" Multiplicity="0..1" />
+          <End Role="TAX_TYPE_CODES1" Type="PayCostingShiftModel.Store.TAX_TYPE_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAX_TYPE_CODES">
+              <PropertyRef Name="TAX_TYP_ID" />
+            </Principal>
+            <Dependent Role="TAX_TYPE_CODES1">
+              <PropertyRef Name="OFFSET_TAX_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PayCostingShiftModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="PayCostingShiftEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CLIENT_PAYROLL_GL" EntityType="PayCostingShiftModel.CLIENT_PAYROLL_GL" />
+          <EntitySet Name="CLIENT_SHIFT_CODES" EntityType="PayCostingShiftModel.CLIENT_SHIFT_CODES" />
+          <EntitySet Name="GROUPS" EntityType="PayCostingShiftModel.GROUPS" />
+          <EntitySet Name="MASTER_TAX_CODES" EntityType="PayCostingShiftModel.MASTER_TAX_CODES" />
+          <EntitySet Name="PAYROLL_STATES" EntityType="PayCostingShiftModel.PAYROLL_STATES" />
+          <EntitySet Name="TAX_PAYMENT_FREQUENCIES" EntityType="PayCostingShiftModel.TAX_PAYMENT_FREQUENCIES" />
+          <EntitySet Name="TAX_TYPE_CODES" EntityType="PayCostingShiftModel.TAX_TYPE_CODES" />
+          <AssociationSet Name="PG_PG_FK" Association="PayCostingShiftModel.PG_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_PAYROLL_GL1" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="TTC_TTC_FK" Association="PayCostingShiftModel.TTC_TTC_FK">
+            <End Role="TAX_TYPE_CODES" EntitySet="TAX_TYPE_CODES" />
+            <End Role="TAX_TYPE_CODES1" EntitySet="TAX_TYPE_CODES" />
+          </AssociationSet>
+          <EntitySet Name="CLIENT_PAYROLL_INFO" EntityType="PayCostingShiftModel.CLIENT_PAYROLL_INFO" />
+          <EntitySet Name="CLIENT_TAX_INFO" EntityType="PayCostingShiftModel.CLIENT_TAX_INFO" />
+          <EntitySet Name="MASTER_TAX_INFO" EntityType="PayCostingShiftModel.MASTER_TAX_INFO" />
+          <AssociationSet Name="CTI_PG_EMPLOYEE_FK" Association="PayCostingShiftModel.CTI_PG_EMPLOYEE_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_PG_FK" Association="PayCostingShiftModel.CTI_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="PG_CPI_FK" Association="PayCostingShiftModel.PG_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_GRP_FK" Association="PayCostingShiftModel.CPI_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_PS_FK" Association="PayCostingShiftModel.CPI_PS_FK">
+            <End Role="PAYROLL_STATES" EntitySet="PAYROLL_STATES" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CSC1_CPI_FK" Association="PayCostingShiftModel.CSC1_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_SHIFT_CODES" EntitySet="CLIENT_SHIFT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_CPI_FK" Association="PayCostingShiftModel.CTI_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="MTI_CPI_FK" Association="PayCostingShiftModel.MTI_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="MASTER_TAX_INFO" EntitySet="MASTER_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_MTC_EE_FK" Association="PayCostingShiftModel.CTI_MTC_EE_FK">
+            <End Role="MASTER_TAX_CODES" EntitySet="MASTER_TAX_CODES" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_MTC_FK" Association="PayCostingShiftModel.CTI_MTC_FK">
+            <End Role="MASTER_TAX_CODES" EntitySet="MASTER_TAX_CODES" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_PS_FK" Association="PayCostingShiftModel.CTI_PS_FK">
+            <End Role="PAYROLL_STATES" EntitySet="PAYROLL_STATES" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_TPF_FK" Association="PayCostingShiftModel.CTI_TPF_FK">
+            <End Role="TAX_PAYMENT_FREQUENCIES" EntitySet="TAX_PAYMENT_FREQUENCIES" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI_TTC_FK" Association="PayCostingShiftModel.CTI_TTC_FK">
+            <End Role="TAX_TYPE_CODES" EntitySet="TAX_TYPE_CODES" />
+            <End Role="CLIENT_TAX_INFO" EntitySet="CLIENT_TAX_INFO" />
+          </AssociationSet>
+          <EntitySet Name="CLIENT_COST_CENTERS" EntityType="PayCostingShiftModel.CLIENT_COST_CENTERS" />
+          <AssociationSet Name="CCC_CPI_FK" Association="PayCostingShiftModel.CCC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_COST_CENTERS" EntitySet="CLIENT_COST_CENTERS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CLIENT_PAYROLL_GL">
+          <Key>
+            <PropertyRef Name="PAY_GL_ID" />
+          </Key>
+          <Property Name="PAY_GL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GL_NUMBER" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="GL_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="GL_CATEGORY_ID" Type="Int32" Nullable="false" />
+          <Property Name="ER_LIABILITY_PAY_GL_ID" Type="Int32" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL1" Relationship="PayCostingShiftModel.PG_PG_FK" FromRole="CLIENT_PAYROLL_GL" ToRole="CLIENT_PAYROLL_GL1" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL2" Relationship="PayCostingShiftModel.PG_PG_FK" FromRole="CLIENT_PAYROLL_GL1" ToRole="CLIENT_PAYROLL_GL" />
+          <NavigationProperty Name="CLIENT_TAX_INFO" Relationship="PayCostingShiftModel.CTI_PG_EMPLOYEE_FK" FromRole="CLIENT_PAYROLL_GL" ToRole="CLIENT_TAX_INFO" />
+          <NavigationProperty Name="CLIENT_TAX_INFO1" Relationship="PayCostingShiftModel.CTI_PG_FK" FromRole="CLIENT_PAYROLL_GL" ToRole="CLIENT_TAX_INFO" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayCostingShiftModel.PG_CPI_FK" FromRole="CLIENT_PAYROLL_GL" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="CLIENT_SHIFT_CODES">
+          <Key>
+            <PropertyRef Name="CLI_SHIFT_ID" />
+          </Key>
+          <Property Name="CLI_SHIFT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_SHIFT_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayCostingShiftModel.CSC1_CPI_FK" FromRole="CLIENT_SHIFT_CODES" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_ID" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_GRP_NUM" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="MPI_C_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_OFFICE_KEY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="K_12_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CORPORATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_REPORT_BASIS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayCostingShiftModel.CPI_GRP_FK" FromRole="GROUPS" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="MASTER_TAX_CODES">
+          <Key>
+            <PropertyRef Name="MASTER_TAX_ID" />
+          </Key>
+          <Property Name="MASTER_TAX_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TAX_CODE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="SHORT_DESC" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PTS_INPUT" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CLIENT_TAX_INFO" Relationship="PayCostingShiftModel.CTI_MTC_EE_FK" FromRole="MASTER_TAX_CODES" ToRole="CLIENT_TAX_INFO" />
+          <NavigationProperty Name="CLIENT_TAX_INFO1" Relationship="PayCostingShiftModel.CTI_MTC_FK" FromRole="MASTER_TAX_CODES" ToRole="CLIENT_TAX_INFO" />
+        </EntityType>
+        <EntityType Name="PAYROLL_STATES">
+          <Key>
+            <PropertyRef Name="PAYROLL_STATE_ID" />
+          </Key>
+          <Property Name="PAYROLL_STATE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="STATE_CODE" Type="String" Nullable="false" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_TAX_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="STATE_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="INCOME_TAX_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="UNEMPLOYMENT_TAX_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MUNICIPAL_TAX_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="STATE_NUMBER" Type="String" Nullable="false" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="DISABILITY_TAX_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="WORKERS_COMP_TAX" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_TAX_125_SIT" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_TAX_125_SUI" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_TAX_125_SDI" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_TAX_125_LOCAL" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_TAX_SAV_SIT" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_TAX_SAV_SUI" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_TAX_SAV_SDI" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_TAX_SAV_LOCAL" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="SUTA_TAX_LIMIT" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="SUPP_CALC_METHOD" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayCostingShiftModel.CPI_PS_FK" FromRole="PAYROLL_STATES" ToRole="CLIENT_PAYROLL_INFO" />
+          <NavigationProperty Name="CLIENT_TAX_INFO" Relationship="PayCostingShiftModel.CTI_PS_FK" FromRole="PAYROLL_STATES" ToRole="CLIENT_TAX_INFO" />
+        </EntityType>
+        <EntityType Name="TAX_PAYMENT_FREQUENCIES">
+          <Key>
+            <PropertyRef Name="TAX_PAY_FREQ_ID" />
+          </Key>
+          <Property Name="TAX_PAY_FREQ_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TAX_PAY_FREQ_CODE" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CLIENT_TAX_INFO" Relationship="PayCostingShiftModel.CTI_TPF_FK" FromRole="TAX_PAYMENT_FREQUENCIES" ToRole="CLIENT_TAX_INFO" />
+        </EntityType>
+        <EntityType Name="TAX_TYPE_CODES">
+          <Key>
+            <PropertyRef Name="TAX_TYP_ID" />
+          </Key>
+          <Property Name="TAX_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SORT_ORDER" Type="Int16" Nullable="false" />
+          <Property Name="TAX_AUTHORITY" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PAY_INT_GL_ID" Type="Int32" Nullable="false" />
+          <Property Name="TAX_DEDUCTION_ORDER" Type="Int16" Nullable="false" />
+          <Property Name="ALLOW_OVERRIDE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="OFFSET_TAX_TYP_ID" Type="Int32" />
+          <NavigationProperty Name="TAX_TYPE_CODES1" Relationship="PayCostingShiftModel.TTC_TTC_FK" FromRole="TAX_TYPE_CODES" ToRole="TAX_TYPE_CODES1" />
+          <NavigationProperty Name="TAX_TYPE_CODES2" Relationship="PayCostingShiftModel.TTC_TTC_FK" FromRole="TAX_TYPE_CODES1" ToRole="TAX_TYPE_CODES" />
+          <NavigationProperty Name="CLIENT_TAX_INFO" Relationship="PayCostingShiftModel.CTI_TTC_FK" FromRole="TAX_TYPE_CODES" ToRole="CLIENT_TAX_INFO" />
+        </EntityType>
+        <Association Name="PG_PG_FK">
+          <End Role="CLIENT_PAYROLL_GL" Type="PayCostingShiftModel.CLIENT_PAYROLL_GL" Multiplicity="0..1" />
+          <End Role="CLIENT_PAYROLL_GL1" Type="PayCostingShiftModel.CLIENT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL1">
+              <PropertyRef Name="ER_LIABILITY_PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="TTC_TTC_FK">
+          <End Role="TAX_TYPE_CODES" Type="PayCostingShiftModel.TAX_TYPE_CODES" Multiplicity="0..1" />
+          <End Role="TAX_TYPE_CODES1" Type="PayCostingShiftModel.TAX_TYPE_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAX_TYPE_CODES">
+              <PropertyRef Name="TAX_TYP_ID" />
+            </Principal>
+            <Dependent Role="TAX_TYPE_CODES1">
+              <PropertyRef Name="OFFSET_TAX_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CLIENT_PAYROLL_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PAYROLL_PROCESS_LEVEL" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ADDRESS1" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ADDRESS2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_CITY" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ZIP" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_PHONE" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_FAX" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_FIRST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_LAST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_MIDDLE_INITIAL" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_TITLE" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_PHONE" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_FAX" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_EMAIL" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PAYROLL_STATE_ID" Nullable="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="SERVICE_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="NO_OF_RATES" Nullable="false" />
+          <Property Type="String" Name="EEOC_INFO_REQUIRED" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="WORK_HOURS_PER_YEAR" Nullable="false" />
+          <Property Type="String" Name="INCLUDE_DATA_IN_MT_FLAG" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_PHONE_EXT" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_PHONE_EXT" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ALLOWED_IP_ADDRESS" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="IP_ADDRESS_CHECK_METHOD" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HOLD_CLIENT_PAYROLL_GEN_REQ" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MANUAL_EXAMINE_NEEDED" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRINT_ACH_STUB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CHECK_HANDLING_INSTRUCTION" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TIMESHEET_IMPORT_FORMAT" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_ADDRESS" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_EMAIL" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_PHONE" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TERM_BUSINESS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="W2_EMPLOYMENT_CODE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACH_THROUGH" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HOLD_REASON" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEB_KEY" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NETTIME_DATA_EXCHG_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_SITE_NAME" MaxLength="128" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_USERNAME" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_PASSWORD" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="USE_CLIENT_BANK_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ACH_METHOD_ID" Nullable="false" />
+          <Property Type="String" Name="BLOCK_DIRECT_DEPOSIT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEBSERVICE_KEY" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SSO_WEBKEY" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CLIENT_ID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="USERNAME" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PASSWORD" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_COST_CEN_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_DEPART_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_WORKSITE_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PSD_CODE" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_DESC" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAICS_CODE" MaxLength="6" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL" Relationship="PayCostingShiftModel.PG_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_PAYROLL_GL" />
+          <NavigationProperty Name="GROUPS" Relationship="PayCostingShiftModel.CPI_GRP_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="GROUPS" />
+          <NavigationProperty Name="PAYROLL_STATES" Relationship="PayCostingShiftModel.CPI_PS_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="PAYROLL_STATES" />
+          <NavigationProperty Name="CLIENT_SHIFT_CODES" Relationship="PayCostingShiftModel.CSC1_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_SHIFT_CODES" />
+          <NavigationProperty Name="CLIENT_TAX_INFO" Relationship="PayCostingShiftModel.CTI_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_TAX_INFO" />
+          <NavigationProperty Name="MASTER_TAX_INFO" Relationship="PayCostingShiftModel.MTI_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="MASTER_TAX_INFO" />
+          <NavigationProperty Name="CLIENT_COST_CENTERS" Relationship="PayCostingShiftModel.CCC_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_COST_CENTERS" />
+        </EntityType>
+        <EntityType Name="CLIENT_TAX_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_TAX_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="PAYROLL_STATE_ID" />
+          <Property Type="Int32" Name="CLIENT_TAX_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="TAX_EIN_NO" Nullable="false" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="TAX_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="EMPLOYER_PAY_GL_ID" />
+          <Property Type="Int32" Name="EMPLOYEE_PAY_GL_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="EMPLOYEE_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYER_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="TAX_RATE" Nullable="false" Precision="8" Scale="4" />
+          <Property Type="Int32" Name="TAX_PAY_FREQ_ID" Nullable="false" />
+          <Property Type="String" Name="COMPANY_TAX_STATUS" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TAX_EIN_TYPE" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="TAX_RATE_FOR_MASTER_TAX" Precision="8" Scale="4" />
+          <Property Type="String" Name="PAYMENT_METHOD" MaxLength="240" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EFT_PASSWORD" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EIN_REFERENNCE" MaxLength="25" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="MASTER_TAX_ID" />
+          <Property Type="Int32" Name="EE_MASTER_TAX_ID" />
+          <Property Type="String" Name="LOCAL_STE_CODE" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="COUNTY_CODE" MaxLength="5" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL" Relationship="PayCostingShiftModel.CTI_PG_EMPLOYEE_FK" FromRole="CLIENT_TAX_INFO" ToRole="CLIENT_PAYROLL_GL" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL1" Relationship="PayCostingShiftModel.CTI_PG_FK" FromRole="CLIENT_TAX_INFO" ToRole="CLIENT_PAYROLL_GL" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayCostingShiftModel.CTI_CPI_FK" FromRole="CLIENT_TAX_INFO" ToRole="CLIENT_PAYROLL_INFO" />
+          <NavigationProperty Name="MASTER_TAX_CODES" Relationship="PayCostingShiftModel.CTI_MTC_EE_FK" FromRole="CLIENT_TAX_INFO" ToRole="MASTER_TAX_CODES" />
+          <NavigationProperty Name="MASTER_TAX_CODES1" Relationship="PayCostingShiftModel.CTI_MTC_FK" FromRole="CLIENT_TAX_INFO" ToRole="MASTER_TAX_CODES" />
+          <NavigationProperty Name="PAYROLL_STATES" Relationship="PayCostingShiftModel.CTI_PS_FK" FromRole="CLIENT_TAX_INFO" ToRole="PAYROLL_STATES" />
+          <NavigationProperty Name="TAX_PAYMENT_FREQUENCIES" Relationship="PayCostingShiftModel.CTI_TPF_FK" FromRole="CLIENT_TAX_INFO" ToRole="TAX_PAYMENT_FREQUENCIES" />
+          <NavigationProperty Name="TAX_TYPE_CODES" Relationship="PayCostingShiftModel.CTI_TTC_FK" FromRole="CLIENT_TAX_INFO" ToRole="TAX_TYPE_CODES" />
+        </EntityType>
+        <EntityType Name="MASTER_TAX_INFO">
+          <Key>
+            <PropertyRef Name="MASTER_TAX_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="MASTER_TAX_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="COMPANY_START_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="COMPANY_TERM_DATE" />
+          <Property Type="String" Name="COMPANY_STATUS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SERVICE_LEVEL_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME_CONTROL" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="FILER_944" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayCostingShiftModel.MTI_CPI_FK" FromRole="MASTER_TAX_INFO" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <Association Name="CTI_PG_EMPLOYEE_FK">
+          <End Type="PayCostingShiftModel.CLIENT_PAYROLL_GL" Role="CLIENT_PAYROLL_GL" Multiplicity="0..1" />
+          <End Type="PayCostingShiftModel.CLIENT_TAX_INFO" Role="CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="EMPLOYEE_PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_PG_FK">
+          <End Type="PayCostingShiftModel.CLIENT_PAYROLL_GL" Role="CLIENT_PAYROLL_GL" Multiplicity="0..1" />
+          <End Type="PayCostingShiftModel.CLIENT_TAX_INFO" Role="CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="EMPLOYER_PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PG_CPI_FK">
+          <End Type="PayCostingShiftModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayCostingShiftModel.CLIENT_PAYROLL_GL" Role="CLIENT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_GRP_FK">
+          <End Type="PayCostingShiftModel.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="PayCostingShiftModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_PS_FK">
+          <End Type="PayCostingShiftModel.PAYROLL_STATES" Role="PAYROLL_STATES" Multiplicity="1" />
+          <End Type="PayCostingShiftModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_STATES">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSC1_CPI_FK">
+          <End Type="PayCostingShiftModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayCostingShiftModel.CLIENT_SHIFT_CODES" Role="CLIENT_SHIFT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_SHIFT_CODES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_CPI_FK">
+          <End Type="PayCostingShiftModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayCostingShiftModel.CLIENT_TAX_INFO" Role="CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="MTI_CPI_FK">
+          <End Type="PayCostingShiftModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayCostingShiftModel.MASTER_TAX_INFO" Role="MASTER_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="MASTER_TAX_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_MTC_EE_FK">
+          <End Type="PayCostingShiftModel.MASTER_TAX_CODES" Role="MASTER_TAX_CODES" Multiplicity="0..1" />
+          <End Type="PayCostingShiftModel.CLIENT_TAX_INFO" Role="CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MASTER_TAX_CODES">
+              <PropertyRef Name="MASTER_TAX_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="EE_MASTER_TAX_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_MTC_FK">
+          <End Type="PayCostingShiftModel.MASTER_TAX_CODES" Role="MASTER_TAX_CODES" Multiplicity="0..1" />
+          <End Type="PayCostingShiftModel.CLIENT_TAX_INFO" Role="CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MASTER_TAX_CODES">
+              <PropertyRef Name="MASTER_TAX_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="MASTER_TAX_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_PS_FK">
+          <End Type="PayCostingShiftModel.PAYROLL_STATES" Role="PAYROLL_STATES" Multiplicity="0..1" />
+          <End Type="PayCostingShiftModel.CLIENT_TAX_INFO" Role="CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_STATES">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_TPF_FK">
+          <End Type="PayCostingShiftModel.TAX_PAYMENT_FREQUENCIES" Role="TAX_PAYMENT_FREQUENCIES" Multiplicity="1" />
+          <End Type="PayCostingShiftModel.CLIENT_TAX_INFO" Role="CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAX_PAYMENT_FREQUENCIES">
+              <PropertyRef Name="TAX_PAY_FREQ_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="TAX_PAY_FREQ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI_TTC_FK">
+          <End Type="PayCostingShiftModel.TAX_TYPE_CODES" Role="TAX_TYPE_CODES" Multiplicity="1" />
+          <End Type="PayCostingShiftModel.CLIENT_TAX_INFO" Role="CLIENT_TAX_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAX_TYPE_CODES">
+              <PropertyRef Name="TAX_TYP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TAX_INFO">
+              <PropertyRef Name="TAX_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CLIENT_COST_CENTERS">
+          <Key>
+            <PropertyRef Name="CLIENT_COST_CENTER_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLIENT_COST_CENTER_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="COST_CENTER_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROJECT_INFO" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DAY_NUM" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayCostingShiftModel.CCC_CPI_FK" FromRole="CLIENT_COST_CENTERS" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <Association Name="CCC_CPI_FK">
+          <End Type="PayCostingShiftModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayCostingShiftModel.CLIENT_COST_CENTERS" Role="CLIENT_COST_CENTERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_COST_CENTERS">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PayCostingShiftModelStoreContainer" CdmEntityContainer="PayCostingShiftEntities">
+          <EntitySetMapping Name="CLIENT_PAYROLL_GL">
+            <EntityTypeMapping TypeName="PayCostingShiftModel.CLIENT_PAYROLL_GL">
+              <MappingFragment StoreEntitySet="CLIENT_PAYROLL_GL">
+                <ScalarProperty Name="PAY_GL_ID" ColumnName="PAY_GL_ID" />
+                <ScalarProperty Name="GL_NUMBER" ColumnName="GL_NUMBER" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="GL_TYPE" ColumnName="GL_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="GL_CATEGORY_ID" ColumnName="GL_CATEGORY_ID" />
+                <ScalarProperty Name="ER_LIABILITY_PAY_GL_ID" ColumnName="ER_LIABILITY_PAY_GL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_SHIFT_CODES">
+            <EntityTypeMapping TypeName="PayCostingShiftModel.CLIENT_SHIFT_CODES">
+              <MappingFragment StoreEntitySet="CLIENT_SHIFT_CODES">
+                <ScalarProperty Name="CLI_SHIFT_ID" ColumnName="CLI_SHIFT_ID" />
+                <ScalarProperty Name="CLIENT_SHIFT_CODE" ColumnName="CLIENT_SHIFT_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="PayCostingShiftModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MASTER_TAX_CODES">
+            <EntityTypeMapping TypeName="PayCostingShiftModel.MASTER_TAX_CODES">
+              <MappingFragment StoreEntitySet="MASTER_TAX_CODES">
+                <ScalarProperty Name="MASTER_TAX_ID" ColumnName="MASTER_TAX_ID" />
+                <ScalarProperty Name="TAX_CODE" ColumnName="TAX_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="SHORT_DESC" ColumnName="SHORT_DESC" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="PTS_INPUT" ColumnName="PTS_INPUT" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYROLL_STATES">
+            <EntityTypeMapping TypeName="PayCostingShiftModel.PAYROLL_STATES">
+              <MappingFragment StoreEntitySet="PAYROLL_STATES">
+                <ScalarProperty Name="PAYROLL_STATE_ID" ColumnName="PAYROLL_STATE_ID" />
+                <ScalarProperty Name="STATE_CODE" ColumnName="STATE_CODE" />
+                <ScalarProperty Name="SCHOOL_TAX_FLAG" ColumnName="SCHOOL_TAX_FLAG" />
+                <ScalarProperty Name="STATE_NAME" ColumnName="STATE_NAME" />
+                <ScalarProperty Name="INCOME_TAX_FLAG" ColumnName="INCOME_TAX_FLAG" />
+                <ScalarProperty Name="UNEMPLOYMENT_TAX_FLAG" ColumnName="UNEMPLOYMENT_TAX_FLAG" />
+                <ScalarProperty Name="MUNICIPAL_TAX_FLAG" ColumnName="MUNICIPAL_TAX_FLAG" />
+                <ScalarProperty Name="STATE_NUMBER" ColumnName="STATE_NUMBER" />
+                <ScalarProperty Name="DISABILITY_TAX_FLAG" ColumnName="DISABILITY_TAX_FLAG" />
+                <ScalarProperty Name="WORKERS_COMP_TAX" ColumnName="WORKERS_COMP_TAX" />
+                <ScalarProperty Name="PRE_TAX_125_SIT" ColumnName="PRE_TAX_125_SIT" />
+                <ScalarProperty Name="PRE_TAX_125_SUI" ColumnName="PRE_TAX_125_SUI" />
+                <ScalarProperty Name="PRE_TAX_125_SDI" ColumnName="PRE_TAX_125_SDI" />
+                <ScalarProperty Name="PRE_TAX_125_LOCAL" ColumnName="PRE_TAX_125_LOCAL" />
+                <ScalarProperty Name="PRE_TAX_SAV_SIT" ColumnName="PRE_TAX_SAV_SIT" />
+                <ScalarProperty Name="PRE_TAX_SAV_SUI" ColumnName="PRE_TAX_SAV_SUI" />
+                <ScalarProperty Name="PRE_TAX_SAV_SDI" ColumnName="PRE_TAX_SAV_SDI" />
+                <ScalarProperty Name="PRE_TAX_SAV_LOCAL" ColumnName="PRE_TAX_SAV_LOCAL" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="SUTA_TAX_LIMIT" ColumnName="SUTA_TAX_LIMIT" />
+                <ScalarProperty Name="SUPP_CALC_METHOD" ColumnName="SUPP_CALC_METHOD" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TAX_PAYMENT_FREQUENCIES">
+            <EntityTypeMapping TypeName="PayCostingShiftModel.TAX_PAYMENT_FREQUENCIES">
+              <MappingFragment StoreEntitySet="TAX_PAYMENT_FREQUENCIES">
+                <ScalarProperty Name="TAX_PAY_FREQ_ID" ColumnName="TAX_PAY_FREQ_ID" />
+                <ScalarProperty Name="TAX_PAY_FREQ_CODE" ColumnName="TAX_PAY_FREQ_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TAX_TYPE_CODES">
+            <EntityTypeMapping TypeName="PayCostingShiftModel.TAX_TYPE_CODES">
+              <MappingFragment StoreEntitySet="TAX_TYPE_CODES">
+                <ScalarProperty Name="TAX_TYP_ID" ColumnName="TAX_TYP_ID" />
+                <ScalarProperty Name="SORT_ORDER" ColumnName="SORT_ORDER" />
+                <ScalarProperty Name="TAX_AUTHORITY" ColumnName="TAX_AUTHORITY" />
+                <ScalarProperty Name="TAX_TYP_CODE" ColumnName="TAX_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="EMPLOYEE_CONTRIB_FLAG" ColumnName="EMPLOYEE_CONTRIB_FLAG" />
+                <ScalarProperty Name="EMPLOYER_CONTRIB_FLAG" ColumnName="EMPLOYER_CONTRIB_FLAG" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PAY_INT_GL_ID" ColumnName="PAY_INT_GL_ID" />
+                <ScalarProperty Name="TAX_DEDUCTION_ORDER" ColumnName="TAX_DEDUCTION_ORDER" />
+                <ScalarProperty Name="ALLOW_OVERRIDE_FLAG" ColumnName="ALLOW_OVERRIDE_FLAG" />
+                <ScalarProperty Name="OFFSET_TAX_TYP_ID" ColumnName="OFFSET_TAX_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_PAYROLL_INFO">
+            <EntityTypeMapping TypeName="PayCostingShiftModel.CLIENT_PAYROLL_INFO">
+              <MappingFragment StoreEntitySet="CLIENT_PAYROLL_INFO">
+                <ScalarProperty Name="NAICS_CODE" ColumnName="NAICS_CODE" />
+                <ScalarProperty Name="BUSINESS_DESC" ColumnName="BUSINESS_DESC" />
+                <ScalarProperty Name="PSD_CODE" ColumnName="PSD_CODE" />
+                <ScalarProperty Name="LABOUR_LVL_WORKSITE_STRATUS" ColumnName="LABOUR_LVL_WORKSITE_STRATUS" />
+                <ScalarProperty Name="LABOUR_LVL_DEPART_STRATUS" ColumnName="LABOUR_LVL_DEPART_STRATUS" />
+                <ScalarProperty Name="LABOUR_LVL_COST_CEN_STRATUS" ColumnName="LABOUR_LVL_COST_CEN_STRATUS" />
+                <ScalarProperty Name="PASSWORD" ColumnName="PASSWORD" />
+                <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+                <ScalarProperty Name="CLIENT_ID" ColumnName="CLIENT_ID" />
+                <ScalarProperty Name="SSO_WEBKEY" ColumnName="SSO_WEBKEY" />
+                <ScalarProperty Name="WEBSERVICE_KEY" ColumnName="WEBSERVICE_KEY" />
+                <ScalarProperty Name="BLOCK_DIRECT_DEPOSIT_FLAG" ColumnName="BLOCK_DIRECT_DEPOSIT_FLAG" />
+                <ScalarProperty Name="ACH_METHOD_ID" ColumnName="ACH_METHOD_ID" />
+                <ScalarProperty Name="USE_CLIENT_BANK_FLAG" ColumnName="USE_CLIENT_BANK_FLAG" />
+                <ScalarProperty Name="FTP_PASSWORD" ColumnName="FTP_PASSWORD" />
+                <ScalarProperty Name="FTP_USERNAME" ColumnName="FTP_USERNAME" />
+                <ScalarProperty Name="FTP_SITE_NAME" ColumnName="FTP_SITE_NAME" />
+                <ScalarProperty Name="NETTIME_DATA_EXCHG_FLAG" ColumnName="NETTIME_DATA_EXCHG_FLAG" />
+                <ScalarProperty Name="WEB_KEY" ColumnName="WEB_KEY" />
+                <ScalarProperty Name="HOLD_REASON" ColumnName="HOLD_REASON" />
+                <ScalarProperty Name="ACH_THROUGH" ColumnName="ACH_THROUGH" />
+                <ScalarProperty Name="W2_EMPLOYMENT_CODE" ColumnName="W2_EMPLOYMENT_CODE" />
+                <ScalarProperty Name="TERM_BUSINESS_FLAG" ColumnName="TERM_BUSINESS_FLAG" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_PHONE" ColumnName="SHIP_TO_CONTACT_PHONE" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_EMAIL" ColumnName="SHIP_TO_CONTACT_EMAIL" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_NAME" ColumnName="SHIP_TO_CONTACT_NAME" />
+                <ScalarProperty Name="SHIP_TO_ADDRESS" ColumnName="SHIP_TO_ADDRESS" />
+                <ScalarProperty Name="TIMESHEET_IMPORT_FORMAT" ColumnName="TIMESHEET_IMPORT_FORMAT" />
+                <ScalarProperty Name="CHECK_HANDLING_INSTRUCTION" ColumnName="CHECK_HANDLING_INSTRUCTION" />
+                <ScalarProperty Name="PRINT_ACH_STUB_FLAG" ColumnName="PRINT_ACH_STUB_FLAG" />
+                <ScalarProperty Name="MANUAL_EXAMINE_NEEDED" ColumnName="MANUAL_EXAMINE_NEEDED" />
+                <ScalarProperty Name="HOLD_CLIENT_PAYROLL_GEN_REQ" ColumnName="HOLD_CLIENT_PAYROLL_GEN_REQ" />
+                <ScalarProperty Name="IP_ADDRESS_CHECK_METHOD" ColumnName="IP_ADDRESS_CHECK_METHOD" />
+                <ScalarProperty Name="ALLOWED_IP_ADDRESS" ColumnName="ALLOWED_IP_ADDRESS" />
+                <ScalarProperty Name="BUSINESS_PHONE_EXT" ColumnName="BUSINESS_PHONE_EXT" />
+                <ScalarProperty Name="CONTACT_PHONE_EXT" ColumnName="CONTACT_PHONE_EXT" />
+                <ScalarProperty Name="INCLUDE_DATA_IN_MT_FLAG" ColumnName="INCLUDE_DATA_IN_MT_FLAG" />
+                <ScalarProperty Name="WORK_HOURS_PER_YEAR" ColumnName="WORK_HOURS_PER_YEAR" />
+                <ScalarProperty Name="EEOC_INFO_REQUIRED" ColumnName="EEOC_INFO_REQUIRED" />
+                <ScalarProperty Name="NO_OF_RATES" ColumnName="NO_OF_RATES" />
+                <ScalarProperty Name="SERVICE_TYPE" ColumnName="SERVICE_TYPE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PAYROLL_STATE_ID" ColumnName="PAYROLL_STATE_ID" />
+                <ScalarProperty Name="CONTACT_EMAIL" ColumnName="CONTACT_EMAIL" />
+                <ScalarProperty Name="CONTACT_FAX" ColumnName="CONTACT_FAX" />
+                <ScalarProperty Name="CONTACT_PHONE" ColumnName="CONTACT_PHONE" />
+                <ScalarProperty Name="CONTACT_TITLE" ColumnName="CONTACT_TITLE" />
+                <ScalarProperty Name="CONTACT_MIDDLE_INITIAL" ColumnName="CONTACT_MIDDLE_INITIAL" />
+                <ScalarProperty Name="CONTACT_LAST_NAME" ColumnName="CONTACT_LAST_NAME" />
+                <ScalarProperty Name="CONTACT_FIRST_NAME" ColumnName="CONTACT_FIRST_NAME" />
+                <ScalarProperty Name="BUSINESS_FAX" ColumnName="BUSINESS_FAX" />
+                <ScalarProperty Name="BUSINESS_PHONE" ColumnName="BUSINESS_PHONE" />
+                <ScalarProperty Name="LEGAL_ZIP" ColumnName="LEGAL_ZIP" />
+                <ScalarProperty Name="LEGAL_CITY" ColumnName="LEGAL_CITY" />
+                <ScalarProperty Name="LEGAL_ADDRESS2" ColumnName="LEGAL_ADDRESS2" />
+                <ScalarProperty Name="LEGAL_ADDRESS1" ColumnName="LEGAL_ADDRESS1" />
+                <ScalarProperty Name="LEGAL_NAME" ColumnName="LEGAL_NAME" />
+                <ScalarProperty Name="PAYROLL_PROCESS_LEVEL" ColumnName="PAYROLL_PROCESS_LEVEL" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_TAX_INFO">
+            <EntityTypeMapping TypeName="PayCostingShiftModel.CLIENT_TAX_INFO">
+              <MappingFragment StoreEntitySet="CLIENT_TAX_INFO">
+                <ScalarProperty Name="COUNTY_CODE" ColumnName="COUNTY_CODE" />
+                <ScalarProperty Name="LOCAL_STE_CODE" ColumnName="LOCAL_STE_CODE" />
+                <ScalarProperty Name="EE_MASTER_TAX_ID" ColumnName="EE_MASTER_TAX_ID" />
+                <ScalarProperty Name="MASTER_TAX_ID" ColumnName="MASTER_TAX_ID" />
+                <ScalarProperty Name="EIN_REFERENNCE" ColumnName="EIN_REFERENNCE" />
+                <ScalarProperty Name="EFT_PASSWORD" ColumnName="EFT_PASSWORD" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="TAX_RATE_FOR_MASTER_TAX" ColumnName="TAX_RATE_FOR_MASTER_TAX" />
+                <ScalarProperty Name="TAX_EIN_TYPE" ColumnName="TAX_EIN_TYPE" />
+                <ScalarProperty Name="COMPANY_TAX_STATUS" ColumnName="COMPANY_TAX_STATUS" />
+                <ScalarProperty Name="TAX_PAY_FREQ_ID" ColumnName="TAX_PAY_FREQ_ID" />
+                <ScalarProperty Name="TAX_RATE" ColumnName="TAX_RATE" />
+                <ScalarProperty Name="EMPLOYER_CONTRIB_FLAG" ColumnName="EMPLOYER_CONTRIB_FLAG" />
+                <ScalarProperty Name="EMPLOYEE_CONTRIB_FLAG" ColumnName="EMPLOYEE_CONTRIB_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="EMPLOYEE_PAY_GL_ID" ColumnName="EMPLOYEE_PAY_GL_ID" />
+                <ScalarProperty Name="EMPLOYER_PAY_GL_ID" ColumnName="EMPLOYER_PAY_GL_ID" />
+                <ScalarProperty Name="TAX_TYP_ID" ColumnName="TAX_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TAX_EIN_NO" ColumnName="TAX_EIN_NO" />
+                <ScalarProperty Name="CLIENT_TAX_INFO_ID" ColumnName="CLIENT_TAX_INFO_ID" />
+                <ScalarProperty Name="PAYROLL_STATE_ID" ColumnName="PAYROLL_STATE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MASTER_TAX_INFO">
+            <EntityTypeMapping TypeName="PayCostingShiftModel.MASTER_TAX_INFO">
+              <MappingFragment StoreEntitySet="MASTER_TAX_INFO">
+                <ScalarProperty Name="FILER_944" ColumnName="FILER_944" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="NAME_CONTROL" ColumnName="NAME_CONTROL" />
+                <ScalarProperty Name="SERVICE_LEVEL_FLAG" ColumnName="SERVICE_LEVEL_FLAG" />
+                <ScalarProperty Name="COMPANY_STATUS_FLAG" ColumnName="COMPANY_STATUS_FLAG" />
+                <ScalarProperty Name="COMPANY_TERM_DATE" ColumnName="COMPANY_TERM_DATE" />
+                <ScalarProperty Name="COMPANY_START_DATE" ColumnName="COMPANY_START_DATE" />
+                <ScalarProperty Name="MASTER_TAX_INFO_ID" ColumnName="MASTER_TAX_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_COST_CENTERS">
+            <EntityTypeMapping TypeName="PayCostingShiftModel.CLIENT_COST_CENTERS">
+              <MappingFragment StoreEntitySet="CLIENT_COST_CENTERS">
+                <ScalarProperty Name="DAY_NUM" ColumnName="DAY_NUM" />
+                <ScalarProperty Name="PROJECT_INFO" ColumnName="PROJECT_INFO" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="COST_CENTER_CODE" ColumnName="COST_CENTER_CODE" />
+                <ScalarProperty Name="CLIENT_COST_CENTER_ID" ColumnName="CLIENT_COST_CENTER_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="PayCostingShiftModel" ZoomLevel="95">
+        <EntityTypeShape EntityType="PayCostingShiftModel.CLIENT_PAYROLL_GL" Width="1.5" PointX="5.25" PointY="9.75" Height="4.2879036458333317" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayCostingShiftModel.CLIENT_SHIFT_CODES" Width="1.5" PointX="5.25" PointY="14.875" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayCostingShiftModel.GROUPS" Width="1.5" PointX="0.75" PointY="4.5" Height="5.0571093750000031" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayCostingShiftModel.MASTER_TAX_CODES" Width="1.5" PointX="5.25" PointY="0.75" Height="3.5186979166666674" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayCostingShiftModel.PAYROLL_STATES" Width="1.5" PointX="0.75" PointY="10.875" Height="6.2109179687500014" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayCostingShiftModel.TAX_PAYMENT_FREQUENCIES" Width="1.5" PointX="5.25" PointY="24" Height="2.7494921875000031" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayCostingShiftModel.TAX_TYPE_CODES" Width="1.5" PointX="5.25" PointY="27.5" Height="4.6725065104166674" IsExpanded="true" />
+        <AssociationConnector Association="PayCostingShiftModel.PG_PG_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="5.7819230769230767" PointY="14.037903645833334" />
+          <ConnectorPoint PointX="5.7819230769230767" PointY="14.287903645833332" />
+          <ConnectorPoint PointX="6.2284615384615378" PointY="14.287903645833332" />
+          <ConnectorPoint PointX="6.2284615384615378" PointY="14.037903645833334" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayCostingShiftModel.TTC_TTC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="5.7819230769230767" PointY="32.172506510416667" />
+          <ConnectorPoint PointX="5.7819230769230767" PointY="32.422506510416667" />
+          <ConnectorPoint PointX="6.2284615384615378" PointY="32.422506510416667" />
+          <ConnectorPoint PointX="6.2284615384615378" PointY="32.172506510416667" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PayCostingShiftModel.CLIENT_PAYROLL_INFO" Width="1.5" PointX="3" PointY="3.5" Height="14.672180989583334" />
+        <EntityTypeShape EntityType="PayCostingShiftModel.CLIENT_TAX_INFO" Width="1.5" PointX="7.5" PointY="12.625" Height="7.7493294270833317" />
+        <EntityTypeShape EntityType="PayCostingShiftModel.MASTER_TAX_INFO" Width="1.5" PointX="5.25" PointY="18.875" Height="3.7109993489583317" />
+        <AssociationConnector Association="PayCostingShiftModel.CTI_PG_EMPLOYEE_FK" >
+          <ConnectorPoint PointX="6.75" PointY="13.331451822916666" />
+          <ConnectorPoint PointX="7.5" PointY="13.331451822916666" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayCostingShiftModel.CTI_PG_FK" >
+          <ConnectorPoint PointX="6.75" PointY="12.915725911458333" />
+          <ConnectorPoint PointX="7.5" PointY="12.915725911458333" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayCostingShiftModel.PG_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="11.893951822916666" />
+          <ConnectorPoint PointX="5.25" PointY="11.893951822916666" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayCostingShiftModel.CPI_GRP_FK" >
+          <ConnectorPoint PointX="2.25" PointY="7.0285546875000016" />
+          <ConnectorPoint PointX="3" PointY="7.0285546875000016" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayCostingShiftModel.CPI_PS_FK" >
+          <ConnectorPoint PointX="2.25" PointY="13.980458984375002" />
+          <ConnectorPoint PointX="3" PointY="13.980458984375002" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayCostingShiftModel.CSC1_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="16.345896809895834" />
+          <ConnectorPoint PointX="5.25" PointY="16.345896809895834" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayCostingShiftModel.CTI_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="14.612701822916666" />
+          <ConnectorPoint PointX="7.5" PointY="14.612701822916666" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayCostingShiftModel.MTI_CPI_FK" >
+          <ConnectorPoint PointX="3.75" PointY="18.172180989583332" />
+          <ConnectorPoint PointX="3.75" PointY="20.730499674479166" />
+          <ConnectorPoint PointX="5.25" PointY="20.730499674479166" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayCostingShiftModel.CTI_MTC_EE_FK" >
+          <ConnectorPoint PointX="6.75" PointY="2.5093489583333328" />
+          <ConnectorPoint PointX="8.25" PointY="2.5093489583333328" />
+          <ConnectorPoint PointX="8.25" PointY="12.625" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayCostingShiftModel.CTI_MTC_FK" >
+          <ConnectorPoint PointX="6.75" PointY="3.4202759374999991" />
+          <ConnectorPoint PointX="7.8437475" PointY="3.4202759374999991" />
+          <ConnectorPoint PointX="7.8437475" PointY="12.625" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayCostingShiftModel.CTI_PS_FK" >
+          <ConnectorPoint PointX="1.5" PointY="17.085917968750003" />
+          <ConnectorPoint PointX="1.5" PointY="18.427439778645834" />
+          <ConnectorPoint PointX="3.6666666666666665" PointY="18.427439778645834" />
+          <ConnectorPoint PointX="3.8333333333333335" PointY="18.427439778645834" />
+          <ConnectorPoint PointX="7.5" PointY="18.427439778645834" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayCostingShiftModel.CTI_TPF_FK" >
+          <ConnectorPoint PointX="6.75" PointY="25.37474609375" />
+          <ConnectorPoint PointX="7.7604141666666671" PointY="25.37474609375" />
+          <ConnectorPoint PointX="7.9270808333333331" PointY="25.37474609375" />
+          <ConnectorPoint PointX="8.25" PointY="25.37474609375" />
+          <ConnectorPoint PointX="8.25" PointY="20.374329427083332" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayCostingShiftModel.CTI_TTC_FK" >
+          <ConnectorPoint PointX="6.75" PointY="29.836253255208334" />
+          <ConnectorPoint PointX="7.8437475" PointY="29.836253255208334" />
+          <ConnectorPoint PointX="7.8437475" PointY="20.374329427083332" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PayCostingShiftModel.CLIENT_COST_CENTERS" Width="1.5" PointX="5.25" PointY="5.125" Height="3.5186979166666745" />
+        <AssociationConnector Association="PayCostingShiftModel.CCC_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="6.8843489583333373" />
+          <ConnectorPoint PointX="5.25" PointY="6.8843489583333373" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

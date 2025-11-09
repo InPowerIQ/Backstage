@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report DataSourceName="sdsInfo" Width="17.5cm" Name="StudentAccidentInfo" xmlns="http://schemas.telerik.com/reporting/2012/3.9">
+  <DataSources>
+    <SqlDataSource ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;paqc.pm_ar_queue_txn_id&#xD;&#xA;&#x9;, (SELECT grp.name FROM groups grp WHERE grp.grp_id = ach.grp_id)&#x9;&#x9;&#x9;group_name&#xD;&#xA;&#x9;, (SELECT grp.grp_num FROM groups grp WHERE grp.grp_id = ach.grp_id)&#x9;&#x9;&#x9;group_num&#xD;&#xA;&#x9;, (SELECT hc.hc_name FROM health_centers hc WHERE hc.hc_id = ach.hc_id)&#x9;health_center_name&#xD;&#xA;&#x9;, pty_pkg.get_pty_name(stu.pty_id)&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;student_name&#xD;&#xA;&#x9;, (SELECT TO_CHAR(pty.birth_date, 'MM-DD-YYYY') FROM parties pty WHERE pty.pty_id = stu.pty_id) dob&#xD;&#xA;&#x9;, TO_CHAR(ach.dos, 'MM-DD-YYYY') dos&#xD;&#xA;&#x9;, (&#xD;&#xA;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;acdc.dx_code&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_2, ', ' || acdc.dx_code_2, acdc.dx_code_2)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_3, ', ' || acdc.dx_code_3, acdc.dx_code_3)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_4, ', ' || acdc.dx_code_4, acdc.dx_code_4)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_5, ', ' || acdc.dx_code_5, acdc.dx_code_5)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_6, ', ' || acdc.dx_code_6, acdc.dx_code_6)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_7, ', ' || acdc.dx_code_7, acdc.dx_code_7)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_8, ', ' || acdc.dx_code_8, acdc.dx_code_8)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_9, ', ' || acdc.dx_code_9, acdc.dx_code_9)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_10, ', ' || acdc.dx_code_10, acdc.dx_code_10)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_11, ', ' || acdc.dx_code_11, acdc.dx_code_11)&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(acdc.dx_code_12, ', ' || acdc.dx_code_12, acdc.dx_code_12)&#xD;&#xA;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;amd_claim_dx_codes acdc&#xD;&#xA;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;acdc.amd_clm_hdr_id = paqc.amd_clm_hdr_id&#xD;&#xA;&#x9;&#x9;) claim_dx_codes&#xD;&#xA;&#x9;, (&#xD;&#xA;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;LISTAGG(acd.entered_prc_code, ', ') WITHIN GROUP (ORDER BY acd.entered_prc_code)&#xD;&#xA;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;amd_claim_details acd&#xD;&#xA;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;acd.amd_clm_hdr_id = paqc.amd_clm_hdr_id&#xD;&#xA;&#x9; )&#x9;claim_prc_code&#xD;&#xA;&#x9;, pcp_pr.first_name|| NVL2(pcp_pr.middle_initial, ' ' || pcp_pr.middle_initial, pcp_pr.middle_initial)  || ' ' || pcp_pr.name || ' ' || pcp_pr.title PCP_name&#xD;&#xA;&#x9;, pcp_pr.phone&#x9;PCP_Office&#xD;&#xA;&#x9;, pcp_pr.fax&#x9;PCP_Fax&#xD;&#xA;&#x9;, pm_pkg.get_resource_name(ach.rend_pm_res_id) refer_physician&#xD;&#xA;&#x9;, (SELECT pr.npi FROM pm_resources pr WHERE pr.pm_res_id = ach.rend_pm_res_id) refer_physician_npi&#xD;&#xA;FROM&#xD;&#xA;&#x9;pm_ar_queue_claims&#x9;&#x9;paqc&#xD;&#xA;&#x9;JOIN amd_claim_hdrs&#x9;&#x9;ach&#x9;&#x9;ON (ach.amd_clm_hdr_id = paqc.amd_clm_hdr_id)&#xD;&#xA;&#x9;JOIN students&#x9;&#x9;&#x9;stu&#x9;&#x9;ON (stu.stu_id = ach.stu_id)&#x9;&#xD;&#xA;&#x9;LEFT JOIN pm_resources&#x9;pcp_pr&#x9;ON (pcp_pr.pm_res_id = stu.pm_res_id)&#xD;&#xA;WHERE&#xD;&#xA;&#x9;paqc.pm_ar_queue_txn_id = :P_PM_AR_QUEUE_TXN_ID&#xD;&#xA;&#x9;AND paqc.resolved_org_usr_id IS NULL&#xD;&#xA;ORDER BY &#xD;&#xA;&#x9;ach.dos" Name="sdsInfo">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_PM_AR_QUEUE_TXN_ID">
+          <Value>
+            <String>= Parameters.P_PM_AR_QUEUE_TXN_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <PageHeaderSection Height="0.132291662986911cm" Name="pageHeaderSection1">
+      <Bindings>
+        <Binding Path="Visible" Expression="=IIF(Parameters.P_GRP_LOGO.Value = '', false, true)" />
+      </Bindings>
+    </PageHeaderSection>
+    <DetailSection Height="9.00000030279159cm" Name="detailSection1">
+      <Items>
+        <Panel Width="17.0699992581606cm" Height="2.90000015139579cm" Left="0.100000050465265cm" Top="6.10000015139579cm" Name="panel1">
+          <Items>
+            <TextBox Width="1.29270887374878cm" Height="0.599999725818634cm" Left="0.132291662986908cm" Top="1.99999939441683cm" Value="DOB: " Name="tbDOBCaption">
+              <Style>
+                <Font Name="Times New Roman" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="6.89999914169312cm" Height="0.599999725818634cm" Left="1.79989977598469cm" Top="1.99999939441683cm" Value="= Fields.DOB" Name="tbDOBValue">
+              <Style>
+                <Font Name="Times New Roman" Size="13pt" Bold="True" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="4.10010220884992cm" Height="0.599999725818634cm" Left="12.5998983629573cm" Top="1.99999939441683cm" Value="= Fields.DOS" Name="tbDOSValue">
+              <Style>
+                <Font Name="Times New Roman" Size="13pt" Bold="True" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="1.29999935626984cm" Height="0.599999725818634cm" Left="10.3998994731931cm" Top="1.99999939441683cm" Value="DOS:" Name="tbDOSCaption">
+              <Style>
+                <Font Name="Times New Roman" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="1.99999940395355cm" Height="0.599999725818634cm" Left="10.3998994731931cm" Top="0.994582755716327cm" Value="Campus:" Name="tbCampusCaption">
+              <Style>
+                <Font Name="Times New Roman" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="4.10000038146973cm" Height="0.599999725818634cm" Left="12.5999992934863cm" Top="0.994582755716327cm" Value="= Fields.GROUP_NUM" Name="tbCampusValue">
+              <Style>
+                <Font Name="Times New Roman" Size="13pt" Bold="True" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="7.19999980926514cm" Height="0.599999725818634cm" Left="1.99989987691522cm" Top="0.994582755716327cm" Value="= Fields.STUDENT_NAME" Name="tbPatValue">
+              <Style>
+                <Font Name="Times New Roman" Size="13pt" Bold="True" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="1.69999992847443cm" Height="0.599999725818634cm" Left="0.132291662986908cm" Top="0.994582755716327cm" Value="Patient: " Name="tbPatCaption">
+              <Style>
+                <Font Name="Times New Roman" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="10.2000005046526cm" Height="0.599999697208413cm" Left="3.29989982644996cm" Top="0.0999999495347355cm" Value="This is Accident Information of following student" Name="textBox1">
+              <Style TextAlign="Center" VerticalAlign="Top">
+                <Font Name="Times New Roman" Size="13pt" Bold="True" />
+              </Style>
+            </TextBox>
+          </Items>
+        </Panel>
+        <Panel Width="12cm" Height="2.5cm" Left="2.48708326415387cm" Top="3.40000030279159cm" Name="pnlHeader">
+          <Items>
+            <TextBox Width="11.6999998092651cm" Height="0.800000011920929cm" Left="0.0999999493360519cm" Top="0.10000005364418cm" Value="= Fields.GROUP_NAME" Name="tbGroup">
+              <Style TextAlign="Center" VerticalAlign="Top">
+                <Font Name="Times New Roman" Size="18pt" Bold="True" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="11.6999998092651cm" Height="0.800000429153442cm" Left="0.0999999493360519cm" Top="0.899999737739563cm" Value="= Fields.HEALTH_CENTER_NAME" Name="tbHealthCenter">
+              <Style TextAlign="Center" VerticalAlign="Top">
+                <Font Name="Times New Roman" Size="16pt" Bold="True" Underline="True" />
+              </Style>
+            </TextBox>
+            <TextBox Width="11.6999998092651cm" Height="0.700000047683716cm" Left="0.0999999493360519cm" Top="1.69999957084656cm" Value="Accident Document" Name="tbRefReq">
+              <Style TextAlign="Center" VerticalAlign="Top">
+                <Font Name="Times New Roman" Size="16pt" Bold="True" Underline="False" />
+              </Style>
+            </TextBox>
+          </Items>
+        </Panel>
+        <Panel Width="5.30000015139579cm" Height="3.29959986091773cm" Left="5.99999939441683cm" Top="0cm" Name="PnlLogo">
+          <Items>
+            <PictureBox Url="= Parameters.P_GRP_LOGO.Value" Width="4.99999989906947cm" Height="3.19970003446778cm" Left="0.200000706513703cm" Top="0.0998998264499554cm" Sizing="Stretch" MimeType="" Name="pbGrpLogo" />
+          </Items>
+          <Bindings>
+            <Binding Path="Visible" Expression="= IIF(Parameters.P_GRP_LOGO.Value = '' , false, true)" />
+          </Bindings>
+        </Panel>
+      </Items>
+    </DetailSection>
+    <PageFooterSection Height="0.765708297650186cm" Name="pageFooterSection1">
+      <Style>
+        <Padding Right="0.05cm" />
+      </Style>
+      <Items>
+        <TextBox Width="2.44990002811232cm" Height="0.500000178813934cm" Left="15cm" Top="0.09cm" Value="='Page ' + PageNumber + ' of  ' + PageCount" Format="{0:f}" Name="tbPageNo">
+          <Style TextAlign="Right">
+            <Font Name="Calibri" Size="10.5pt" />
+            <Padding Left="0in" Right="0in" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageFooterSection>
+  </Items>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <PageSettings>
+    <PageSettings PaperKind="Letter" Landscape="False">
+      <Margins>
+        <MarginsU Left="2cm" Right="0.5cm" Top="0.5cm" Bottom="0.5cm" />
+      </Margins>
+    </PageSettings>
+  </PageSettings>
+  <ReportParameters>
+    <ReportParameter Name="P_PM_AR_QUEUE_TXN_ID" Type="Integer">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_GRP_LOGO">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

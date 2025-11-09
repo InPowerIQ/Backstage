@@ -1,0 +1,565 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="UserAccess.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="UserAccessStoreContainer">
+          <EntitySet Name="PORTAL_ROLES" EntityType="UserAccess.Store.PORTAL_ROLES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PORTAL_USER_LOCATIONS" EntityType="UserAccess.Store.PORTAL_USER_LOCATIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PORTAL_USER_ROLES" EntityType="UserAccess.Store.PORTAL_USER_ROLES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PORTAL_USERS" EntityType="UserAccess.Store.PORTAL_USERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="REPORTING_LOCATIONS" EntityType="UserAccess.Store.REPORTING_LOCATIONS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="PUL_PU_FK" Association="UserAccess.Store.PUL_PU_FK">
+            <End Role="PORTAL_USERS" EntitySet="PORTAL_USERS" />
+            <End Role="PORTAL_USER_LOCATIONS" EntitySet="PORTAL_USER_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PUL_REP_LOC_FK" Association="UserAccess.Store.PUL_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="PORTAL_USER_LOCATIONS" EntitySet="PORTAL_USER_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PUR_PR_FK" Association="UserAccess.Store.PUR_PR_FK">
+            <End Role="PORTAL_ROLES" EntitySet="PORTAL_ROLES" />
+            <End Role="PORTAL_USER_ROLES" EntitySet="PORTAL_USER_ROLES" />
+          </AssociationSet>
+          <AssociationSet Name="PUR_PU_FK" Association="UserAccess.Store.PUR_PU_FK">
+            <End Role="PORTAL_USERS" EntitySet="PORTAL_USERS" />
+            <End Role="PORTAL_USER_ROLES" EntitySet="PORTAL_USER_ROLES" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_COBRA_FK" Association="UserAccess.Store.REP_LOC_REP_LOC_COBRA_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_FK" Association="UserAccess.Store.REP_LOC_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="PORTAL_ROLES">
+          <Key>
+            <PropertyRef Name="PORT_ROLE_ID" />
+          </Key>
+          <Property Name="PORT_ROLE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_ROLE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="APPLICATION_NAME" Type="varchar2" Nullable="false" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="PORTAL_USER_LOCATIONS">
+          <Key>
+            <PropertyRef Name="PORT_USER_LOC_ID" />
+          </Key>
+          <Property Name="PORT_USER_LOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_USER_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PORTAL_USER_ROLES">
+          <Key>
+            <PropertyRef Name="PORT_USER_ROLE_ID" />
+          </Key>
+          <Property Name="PORT_USER_ROLE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_USER_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PORT_ROLE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PORTAL_USERS">
+          <Key>
+            <PropertyRef Name="PORT_USER_ID" />
+          </Key>
+          <Property Name="PORT_USER_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="USERNAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PASSWORD" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PASSWORD_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="NO_OF_ATTEMPTS" Type="number" Nullable="false" Precision="3" />
+          <Property Name="RESET_PWD_ON_LOGIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PTY_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="INTERNAL_USER" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="FAILED_ANSWERS_COUNT" Type="number" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="REP_LOC_ID" />
+          </Key>
+          <Property Name="REP_LOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REP_LOC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PARENT_REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="BIL_RATE_BREAK" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BIL_CENSUS_BREAK" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COBRA_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BILL_REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="BALANCE_FORWARD_DATE" Type="date" />
+          <Property Name="BALANCE_FORWARD_ADJ_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="BAL_FWD_CURR_MONTH_DAY" Type="number" />
+          <Property Name="REP_LOC_SUMMARY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_ADJ_DETAILS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="PUL_PU_FK">
+          <End Role="PORTAL_USERS" Type="UserAccess.Store.PORTAL_USERS" Multiplicity="1" />
+          <End Role="PORTAL_USER_LOCATIONS" Type="UserAccess.Store.PORTAL_USER_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PORTAL_USERS">
+              <PropertyRef Name="PORT_USER_ID" />
+            </Principal>
+            <Dependent Role="PORTAL_USER_LOCATIONS">
+              <PropertyRef Name="PORT_USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PUL_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="UserAccess.Store.REPORTING_LOCATIONS" Multiplicity="1" />
+          <End Role="PORTAL_USER_LOCATIONS" Type="UserAccess.Store.PORTAL_USER_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="PORTAL_USER_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PUR_PR_FK">
+          <End Role="PORTAL_ROLES" Type="UserAccess.Store.PORTAL_ROLES" Multiplicity="1" />
+          <End Role="PORTAL_USER_ROLES" Type="UserAccess.Store.PORTAL_USER_ROLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PORTAL_ROLES">
+              <PropertyRef Name="PORT_ROLE_ID" />
+            </Principal>
+            <Dependent Role="PORTAL_USER_ROLES">
+              <PropertyRef Name="PORT_ROLE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PUR_PU_FK">
+          <End Role="PORTAL_USERS" Type="UserAccess.Store.PORTAL_USERS" Multiplicity="1" />
+          <End Role="PORTAL_USER_ROLES" Type="UserAccess.Store.PORTAL_USER_ROLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PORTAL_USERS">
+              <PropertyRef Name="PORT_USER_ID" />
+            </Principal>
+            <Dependent Role="PORTAL_USER_ROLES">
+              <PropertyRef Name="PORT_USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_COBRA_FK">
+          <End Role="REPORTING_LOCATIONS" Type="UserAccess.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="UserAccess.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="BILL_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="UserAccess.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="UserAccess.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="PARENT_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="UserAccess" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="EntitiesUserAccess" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="PORTAL_USER_LOCATIONS" EntityType="UserAccess.PORTAL_USER_LOCATIONS" />
+          <EntitySet Name="PORTAL_USERS" EntityType="UserAccess.PORTAL_USERS" />
+          <EntitySet Name="REPORTING_LOCATIONS" EntityType="UserAccess.REPORTING_LOCATIONS" />
+          <AssociationSet Name="PUL_PU_FK" Association="UserAccess.PUL_PU_FK">
+            <End Role="PORTAL_USERS" EntitySet="PORTAL_USERS" />
+            <End Role="PORTAL_USER_LOCATIONS" EntitySet="PORTAL_USER_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PUL_REP_LOC_FK" Association="UserAccess.PUL_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="PORTAL_USER_LOCATIONS" EntitySet="PORTAL_USER_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_COBRA_FK" Association="UserAccess.REP_LOC_REP_LOC_COBRA_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_FK" Association="UserAccess.REP_LOC_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <EntitySet Name="PORTAL_USER_ROLES" EntityType="UserAccess.PORTAL_USER_ROLES" />
+          <AssociationSet Name="PUR_PU_FK" Association="UserAccess.PUR_PU_FK">
+            <End Role="PORTAL_USERS" EntitySet="PORTAL_USERS" />
+            <End Role="PORTAL_USER_ROLES" EntitySet="PORTAL_USER_ROLES" />
+          </AssociationSet>
+          <EntitySet Name="PORTAL_ROLES" EntityType="UserAccess.PORTAL_ROLES" />
+          <AssociationSet Name="PUR_PR_FK" Association="UserAccess.PUR_PR_FK">
+            <End Role="PORTAL_ROLES" EntitySet="PORTAL_ROLES" />
+            <End Role="PORTAL_USER_ROLES" EntitySet="PORTAL_USER_ROLES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="PORTAL_USER_LOCATIONS">
+          <Key>
+            <PropertyRef Name="PORT_USER_LOC_ID" />
+          </Key>
+          <Property Name="PORT_USER_LOC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_USER_ID" Type="Int32" Nullable="false" />
+          <Property Name="REP_LOC_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PORTAL_USERS" Relationship="UserAccess.PUL_PU_FK" FromRole="PORTAL_USER_LOCATIONS" ToRole="PORTAL_USERS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS" Relationship="UserAccess.PUL_REP_LOC_FK" FromRole="PORTAL_USER_LOCATIONS" ToRole="REPORTING_LOCATIONS" />
+        </EntityType>
+        <EntityType Name="PORTAL_USERS">
+          <Key>
+            <PropertyRef Name="PORT_USER_ID" />
+          </Key>
+          <Property Name="PORT_USER_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USERNAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PASSWORD" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PASSWORD_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="NO_OF_ATTEMPTS" Type="Int16" Nullable="false" />
+          <Property Name="RESET_PWD_ON_LOGIN" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="INTERNAL_USER" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="FAILED_ANSWERS_COUNT" Type="Int16" Nullable="false" />
+          <NavigationProperty Name="PORTAL_USER_LOCATIONS" Relationship="UserAccess.PUL_PU_FK" FromRole="PORTAL_USERS" ToRole="PORTAL_USER_LOCATIONS" />
+          <NavigationProperty Name="PORTAL_USER_ROLES" Relationship="UserAccess.PUR_PU_FK" FromRole="PORTAL_USERS" ToRole="PORTAL_USER_ROLES" />
+        </EntityType>
+        <EntityType Name="REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="REP_LOC_ID" />
+          </Key>
+          <Property Name="REP_LOC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="REP_LOC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="BILLABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="INTERFACE_PTY_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PARENT_REP_LOC_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="BIL_RATE_BREAK" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="BIL_CENSUS_BREAK" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="COBRA_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="BILL_REP_LOC_ID" Type="Int32" />
+          <Property Name="BALANCE_FORWARD_DATE" Type="DateTime" />
+          <Property Name="BALANCE_FORWARD_ADJ_AMT" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="BAL_FWD_CURR_MONTH_DAY" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="REP_LOC_SUMMARY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SHOW_ADJ_DETAILS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PORTAL_USER_LOCATIONS" Relationship="UserAccess.PUL_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="PORTAL_USER_LOCATIONS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS1" Relationship="UserAccess.REP_LOC_REP_LOC_COBRA_FK" FromRole="REPORTING_LOCATIONS" ToRole="REPORTING_LOCATIONS1" />
+          <NavigationProperty Name="REPORTING_LOCATIONS2" Relationship="UserAccess.REP_LOC_REP_LOC_COBRA_FK" FromRole="REPORTING_LOCATIONS1" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS11" Relationship="UserAccess.REP_LOC_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="REPORTING_LOCATIONS1" />
+          <NavigationProperty Name="REPORTING_LOCATIONS3" Relationship="UserAccess.REP_LOC_REP_LOC_FK" FromRole="REPORTING_LOCATIONS1" ToRole="REPORTING_LOCATIONS" />
+        </EntityType>
+        <Association Name="PUL_PU_FK">
+          <End Role="PORTAL_USERS" Type="UserAccess.PORTAL_USERS" Multiplicity="1" />
+          <End Role="PORTAL_USER_LOCATIONS" Type="UserAccess.PORTAL_USER_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PORTAL_USERS">
+              <PropertyRef Name="PORT_USER_ID" />
+            </Principal>
+            <Dependent Role="PORTAL_USER_LOCATIONS">
+              <PropertyRef Name="PORT_USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PUL_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="UserAccess.REPORTING_LOCATIONS" Multiplicity="1" />
+          <End Role="PORTAL_USER_LOCATIONS" Type="UserAccess.PORTAL_USER_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="PORTAL_USER_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_COBRA_FK">
+          <End Role="REPORTING_LOCATIONS" Type="UserAccess.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="UserAccess.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="BILL_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="UserAccess.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="UserAccess.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="PARENT_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PORTAL_USER_ROLES">
+          <Key>
+            <PropertyRef Name="PORT_USER_ROLE_ID" />
+          </Key>
+          <Property Type="Int32" Name="PORT_USER_ROLE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PORT_USER_ID" Nullable="false" />
+          <Property Type="Int32" Name="PORT_ROLE_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="PORTAL_USERS" Relationship="UserAccess.PUR_PU_FK" FromRole="PORTAL_USER_ROLES" ToRole="PORTAL_USERS" />
+          <NavigationProperty Name="PORTAL_ROLES" Relationship="UserAccess.PUR_PR_FK" FromRole="PORTAL_USER_ROLES" ToRole="PORTAL_ROLES" />
+        </EntityType>
+        <Association Name="PUR_PU_FK">
+          <End Type="UserAccess.PORTAL_USERS" Role="PORTAL_USERS" Multiplicity="1" />
+          <End Type="UserAccess.PORTAL_USER_ROLES" Role="PORTAL_USER_ROLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PORTAL_USERS">
+              <PropertyRef Name="PORT_USER_ID" />
+            </Principal>
+            <Dependent Role="PORTAL_USER_ROLES">
+              <PropertyRef Name="PORT_USER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PORTAL_ROLES">
+          <Key>
+            <PropertyRef Name="PORT_ROLE_ID" />
+          </Key>
+          <Property Type="Int32" Name="PORT_ROLE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PORT_ROLE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="APPLICATION_NAME" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PORTAL_USER_ROLES" Relationship="UserAccess.PUR_PR_FK" FromRole="PORTAL_ROLES" ToRole="PORTAL_USER_ROLES" />
+        </EntityType>
+        <Association Name="PUR_PR_FK">
+          <End Type="UserAccess.PORTAL_ROLES" Role="PORTAL_ROLES" Multiplicity="1" />
+          <End Type="UserAccess.PORTAL_USER_ROLES" Role="PORTAL_USER_ROLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PORTAL_ROLES">
+              <PropertyRef Name="PORT_ROLE_ID" />
+            </Principal>
+            <Dependent Role="PORTAL_USER_ROLES">
+              <PropertyRef Name="PORT_ROLE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="UserAccessStoreContainer" CdmEntityContainer="EntitiesUserAccess">
+          <EntitySetMapping Name="PORTAL_USER_LOCATIONS">
+            <EntityTypeMapping TypeName="UserAccess.PORTAL_USER_LOCATIONS">
+              <MappingFragment StoreEntitySet="PORTAL_USER_LOCATIONS">
+                <ScalarProperty Name="PORT_USER_LOC_ID" ColumnName="PORT_USER_LOC_ID" />
+                <ScalarProperty Name="PORT_USER_ID" ColumnName="PORT_USER_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PORTAL_USERS">
+            <EntityTypeMapping TypeName="UserAccess.PORTAL_USERS">
+              <MappingFragment StoreEntitySet="PORTAL_USERS">
+                <ScalarProperty Name="PORT_USER_ID" ColumnName="PORT_USER_ID" />
+                <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+                <ScalarProperty Name="PASSWORD" ColumnName="PASSWORD" />
+                <ScalarProperty Name="PASSWORD_TYPE" ColumnName="PASSWORD_TYPE" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="NO_OF_ATTEMPTS" ColumnName="NO_OF_ATTEMPTS" />
+                <ScalarProperty Name="RESET_PWD_ON_LOGIN" ColumnName="RESET_PWD_ON_LOGIN" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="INTERNAL_USER" ColumnName="INTERNAL_USER" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="FAILED_ANSWERS_COUNT" ColumnName="FAILED_ANSWERS_COUNT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REPORTING_LOCATIONS">
+            <EntityTypeMapping TypeName="UserAccess.REPORTING_LOCATIONS">
+              <MappingFragment StoreEntitySet="REPORTING_LOCATIONS">
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="REP_LOC_CODE" ColumnName="REP_LOC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="PARENT_REP_LOC_ID" ColumnName="PARENT_REP_LOC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="BIL_RATE_BREAK" ColumnName="BIL_RATE_BREAK" />
+                <ScalarProperty Name="BIL_CENSUS_BREAK" ColumnName="BIL_CENSUS_BREAK" />
+                <ScalarProperty Name="COBRA_FLAG" ColumnName="COBRA_FLAG" />
+                <ScalarProperty Name="BILL_REP_LOC_ID" ColumnName="BILL_REP_LOC_ID" />
+                <ScalarProperty Name="BALANCE_FORWARD_DATE" ColumnName="BALANCE_FORWARD_DATE" />
+                <ScalarProperty Name="BALANCE_FORWARD_ADJ_AMT" ColumnName="BALANCE_FORWARD_ADJ_AMT" />
+                <ScalarProperty Name="BAL_FWD_CURR_MONTH_DAY" ColumnName="BAL_FWD_CURR_MONTH_DAY" />
+                <ScalarProperty Name="REP_LOC_SUMMARY_FLAG" ColumnName="REP_LOC_SUMMARY_FLAG" />
+                <ScalarProperty Name="PORTAL_VIEW_FLAG" ColumnName="PORTAL_VIEW_FLAG" />
+                <ScalarProperty Name="SHOW_ADJ_DETAILS_FLAG" ColumnName="SHOW_ADJ_DETAILS_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PORTAL_USER_ROLES">
+            <EntityTypeMapping TypeName="UserAccess.PORTAL_USER_ROLES">
+              <MappingFragment StoreEntitySet="PORTAL_USER_ROLES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PORT_ROLE_ID" ColumnName="PORT_ROLE_ID" />
+                <ScalarProperty Name="PORT_USER_ID" ColumnName="PORT_USER_ID" />
+                <ScalarProperty Name="PORT_USER_ROLE_ID" ColumnName="PORT_USER_ROLE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PORTAL_ROLES">
+            <EntityTypeMapping TypeName="UserAccess.PORTAL_ROLES">
+              <MappingFragment StoreEntitySet="PORTAL_ROLES">
+                <ScalarProperty Name="APPLICATION_NAME" ColumnName="APPLICATION_NAME" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PORT_ROLE" ColumnName="PORT_ROLE" />
+                <ScalarProperty Name="PORT_ROLE_ID" ColumnName="PORT_ROLE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="UserAccessModel" ZoomLevel="59">
+        <EntityTypeShape EntityType="UserAccess.PORTAL_USER_LOCATIONS" Width="1.5" PointX="3" PointY="2.75" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="UserAccess.PORTAL_USERS" Width="1.5" PointX="0.75" PointY="8.125" Height="4.2879036458333317" IsExpanded="true" />
+        <EntityTypeShape EntityType="UserAccess.REPORTING_LOCATIONS" Width="1.5" PointX="0.75" PointY="1.125" Height="6.2109179687499978" IsExpanded="true" />
+        <AssociationConnector Association="UserAccess.PUL_PU_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="8.1261528461538468" />
+          <ConnectorPoint PointX="2.625" PointY="7.7511528461538468" />
+          <ConnectorPoint PointX="2.625" PointY="4.2208968098958328" />
+          <ConnectorPoint PointX="3" PointY="4.2208968098958328" />
+        </AssociationConnector>
+        <AssociationConnector Association="UserAccess.PUL_REP_LOC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="4.2208968098958328" />
+          <ConnectorPoint PointX="3" PointY="4.2208968098958328" />
+        </AssociationConnector>
+        <AssociationConnector Association="UserAccess.REP_LOC_REP_LOC_COBRA_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.2819230769230767" PointY="7.3359179687499978" />
+          <ConnectorPoint PointX="1.2819230769230767" PointY="7.5859179687499978" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="7.5859179687499978" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="7.3359179687499978" />
+        </AssociationConnector>
+        <AssociationConnector Association="UserAccess.REP_LOC_REP_LOC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.2819230769230767" PointY="1.125" />
+          <ConnectorPoint PointX="1.2819230769230767" PointY="0.875" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="0.875" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="1.125" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="UserAccess.PORTAL_USER_ROLES" Width="1.5" PointX="3" PointY="9" Height="2.7494921874999996" />
+        <AssociationConnector Association="UserAccess.PUR_PU_FK" >
+          <ConnectorPoint PointX="2.25" PointY="10.470896809895834" />
+          <ConnectorPoint PointX="3" PointY="10.470896809895834" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="UserAccess.PORTAL_ROLES" Width="1.5" PointX="5.375" PointY="1" Height="2.9417936197916656" />
+        <AssociationConnector Association="UserAccess.PUR_PR_FK" >
+          <ConnectorPoint PointX="6.125" PointY="3.9417936197916656" />
+          <ConnectorPoint PointX="6.125" PointY="10.470896809895834" />
+          <ConnectorPoint PointX="4.5" PointY="10.470896809895834" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="29.5046872642326cm" Name="AltKeysList" SnapToGrid="False" SnapToSnapLines="False" ShowDimensions="False" xmlns="http://schemas.telerik.com/reporting/2012/3.9">
+  <DataSources>
+    <SqlDataSource ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;grp.grp_num&#xD;&#xA;&#x9;, grp.name grp_name&#xD;&#xA;&#x9;, oc.name alt_key&#xD;&#xA;&#x9;, ov.obj_cls_value &#xD;&#xA;&#x9;, TO_CHAR(oi.effective_date,'DD-Mon-YY')  eff_date&#xD;&#xA;        , TO_CHAR(oi.termination_date,'DD-Mon-YY')  term_date&#xD;&#xA;&#x9;, oi.notes&#xD;&#xA;FROM&#xD;&#xA;&#x9;groups grp&#xD;&#xA;&#x9;JOIN reporting_locations rl ON ( grp.grp_id = rl.grp_id )&#xD;&#xA;&#x9;JOIN object_class_instances oi ON ( rl.rep_loc_id = oi.rep_loc_id )&#xD;&#xA;&#x9;JOIN object_class_values ov ON ( oi.obj_val_id = ov.obj_val_id )&#xD;&#xA;&#x9;JOIN object_classifications oc ON ( ov.obj_cls_id = oc.obj_cls_id )&#xD;&#xA;&#x9;JOIN object_types ot ON ( oc.obj_typ_id = ot.obj_typ_id )&#xD;&#xA;WHERE&#xD;&#xA;&#x9;oc.obj_cls_id = :P_OBJ_CLS_ID &#xD;&#xA;&#x9;AND ov.obj_val_id = NVL(:P_OBJ_VAL_ID, ov.obj_val_id)&#xD;&#xA;&#x9;AND NVL(:P_AS_OF_DATE, oi.effective_date) BETWEEN oi.effective_date AND NVL(oi.termination_date, NVL(:P_AS_OF_DATE, oi.effective_date))&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;grp.name " Name="sdsAltkeysList">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_OBJ_CLS_ID">
+          <Value>
+            <String>= Parameters.P_OBJ_CLS_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Int32" Name="P_OBJ_VAL_ID">
+          <Value>
+            <String>= Parameters.P_OBJ_VAL_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="DateTime" Name="P_AS_OF_DATE">
+          <Value>
+            <String>= Parameters.P_AS_OF_DATE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <DetailSection Height="0.999999999999997cm" Name="detailSection1">
+      <Items>
+        <Table DataSourceName="sdsAltkeysList" Width="29.5045859900404cm" Height="1cm" Left="0.00009992122372211cm" Top="0cm" Name="tblAltKeysList" StyleName="Normal.TableNormal">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.66146060259024cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.GRP_NUM" Name="txtGrpNum" StyleName="Normal.TableBody">
+                    <Style TextAlign="Left" VerticalAlign="Top">
+                      <BorderStyle Default="Solid" />
+                      <Font Name="Calibri" Size="11pt" Bold="False" />
+                      <Padding Left="2pt" Right="2pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="6.60374954326887cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.GRP_NAME" TextWrap="False" Name="txtGrpName" StyleName="Normal.TableBody">
+                    <Style TextAlign="Left" VerticalAlign="Top">
+                      <BorderStyle Default="Solid" />
+                      <Font Name="Calibri" Size="11pt" Bold="False" />
+                      <Padding Left="2pt" Right="2pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.76729317832654cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.EFF_DATE" Format="{0:d}" Name="txtEffDate" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" VerticalAlign="Top">
+                      <BorderStyle Default="Solid" />
+                      <Font Name="Calibri" Size="11pt" Bold="False" />
+                      <Padding Left="2pt" Right="2pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="4.80458180115849cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.ALT_KEY" Format="" Name="txtAltKey" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Top">
+                      <BorderStyle Default="Solid" />
+                      <Font Name="Calibri" Size="11pt" />
+                      <Padding Left="2pt" Right="2pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.50812630067507cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.OBJ_CLS_VALUE" Name="txtObjClsValue" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Top">
+                      <BorderStyle Default="Solid" />
+                      <Font Name="Calibri" Size="11pt" />
+                      <Padding Left="2pt" Right="2pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.8995842006078cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.TERM_DATE" Format="{0:d}" Name="txtTermDate" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" VerticalAlign="Top">
+                      <BorderStyle Default="Solid" />
+                      <Font Name="Calibri" Size="11pt" Bold="False" />
+                      <Padding Left="2pt" Right="2pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="6.25979303838873cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.NOTES" Name="txtNotes" StyleName="Normal.TableBody">
+                    <Style TextAlign="Left" VerticalAlign="Top">
+                      <BorderStyle Default="Solid" />
+                      <Font Name="Calibri" Size="11pt" Bold="False" />
+                      <Padding Left="2pt" Right="2pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="2.66146136515188cm" />
+              <Column Width="6.6037520743189cm" />
+              <Column Width="2.76729387756997cm" />
+              <Column Width="2.89958314417822cm" />
+              <Column Width="6.25978942947523cm" />
+              <Column Width="4.80458067797631cm" />
+              <Column Width="3.50812652050136cm" />
+            </Columns>
+            <Rows>
+              <Row Height="0.5cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <Style>
+            <Font Name="Calibri" />
+          </Style>
+          <RowGroups>
+            <TableGroup Name="Detail">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="2.66146060259024cm" Height="0.5cm" Left="0cm" Top="0cm" Value="GRP_NUM" Name="txtGrpNumHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left" VerticalAlign="Middle">
+                    <BorderStyle Default="Solid" />
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                    <Padding Left="2pt" Right="2pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="6.60374954326887cm" Height="0.5cm" Left="0cm" Top="0cm" Value="GRP_NAME" Name="txtGrpNameHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left" VerticalAlign="Middle">
+                    <BorderStyle Default="Solid" />
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                    <Padding Left="2pt" Right="2pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="2.76729317832654cm" Height="0.5cm" Left="0cm" Top="0cm" Value="EFF_DATE" Format="{0:d}" Name="txtEffDatehdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left" VerticalAlign="Middle">
+                    <BorderStyle Default="Solid" />
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                    <Padding Left="2pt" Right="2pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group1">
+              <ReportItem>
+                <TextBox Width="2.8995842006078cm" Height="0.5cm" Left="0cm" Top="0cm" Value="TERM_DATE" Format="{0:d}" Name="txtTermDatehdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left" VerticalAlign="Middle">
+                    <BorderStyle Default="Solid" />
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                    <Padding Left="2pt" Right="2pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group">
+              <ReportItem>
+                <TextBox Width="6.25979303838873cm" Height="0.5cm" Left="0cm" Top="0cm" Value="NOTES" Name="txtNotesHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left" VerticalAlign="Middle">
+                    <BorderStyle Default="Solid" />
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                    <Padding Left="2pt" Right="2pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="4.80458180115849cm" Height="0.5cm" Left="0cm" Top="0cm" Value="ALT_KEY" Name="txtAltKeyHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left" VerticalAlign="Middle">
+                    <BorderStyle Default="Solid" />
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                    <Padding Left="2pt" Right="2pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="3.50812630067507cm" Height="0.5cm" Left="0cm" Top="0cm" Value="OBJ_CLS_VALUE" Name="txtObjClsValueHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left" VerticalAlign="Middle">
+                    <BorderStyle Default="Solid" />
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                    <Padding Left="2pt" Right="2pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+  </Items>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="Black">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="Normal.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style VerticalAlign="Middle">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="10pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style>
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <PageSettings>
+    <PageSettings PaperKind="A4" Landscape="False" ColumnCount="1" ColumnSpacing="0cm">
+      <Margins>
+        <MarginsU Left="2cm" Right="2cm" Top="2cm" Bottom="2cm" />
+      </Margins>
+    </PageSettings>
+  </PageSettings>
+  <ReportParameters>
+    <ReportParameter Name="P_AS_OF_DATE" Type="DateTime" AllowNull="True">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_OBJ_CLS_ID" Type="Integer">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_OBJ_VAL_ID" Type="Integer" AllowNull="True">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

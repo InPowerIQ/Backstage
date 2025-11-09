@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report DataSourceName="sdsPageCount" Width="17.5260001584609cm" Name="ACASummaryPage" xmlns="http://schemas.telerik.com/reporting/2017/3.0">
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;q.employer_name&#xD;&#xA;&#x9;, q.EIN&#xD;&#xA;&#x9;, q.grp_num&#xD;&#xA;&#x9;, q.name&#xD;&#xA;&#x9;, SUM(CASE WHEN report_year &lt;=2019 AND q.dep_cnt &gt; 6   THEN 1 &#xD;&#xA;&#x9;  WHEN report_year &gt;=2020 AND q.dep_cnt &gt; 13 THEN 1 ELSE 0 END  )multiple_cnt&#xD;&#xA;&#x9;, SUM(CASE WHEN report_year &lt;=2019 AND q.dep_cnt &lt;= 6   THEN 1 &#xD;&#xA;&#x9;  WHEN report_year&gt;=2020 AND  q.dep_cnt &lt;=13 THEN 1 ELSE 0 END )single_cnt&#xD;&#xA;&#x9;, report_year&#xD;&#xA;FROM (&#xD;&#xA;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;ari.employer_name&#xD;&#xA;&#x9;&#x9;, ari.EIN&#xD;&#xA;&#x9;&#x9;, g.grp_num&#xD;&#xA;&#x9;&#x9;, g.name&#xD;&#xA;&#x9;&#x9;, ( SELECT COUNT(*) FROM aca_1095c_part3 WHERE aca_1095c_part1_id = ap1.aca_1095c_part1_id ) dep_cnt&#xD;&#xA;&#x9;&#x9;, ary.report_year&#xD;&#xA;    &#x9;FROM&#xD;&#xA;&#x9;&#x9;aca_reporting_info      &#x9;ari&#xD;&#xA;&#x9;&#x9;JOIN aca_annual_reports &#x9;aar&#x9;ON (aar.aca_rep_info_id = ari.aca_rep_info_id)&#xD;&#xA;&#x9;&#x9;JOIN aca_reporting_year&#x9;&#x9;ary&#x9;ON (ary.aca_rep_year_id = aar.aca_rep_year_id)&#xD;&#xA;&#x9;&#x9;JOIN groups             &#x9;g   &#x9;ON ( g.grp_id = ari.grp_id)&#xD;&#xA;&#x9;&#x9;JOIN aca_1095c_part1  &#x9;ap1 &#x9;ON (ap1.aca_ann_rep_id = aar.aca_ann_rep_id )&#xD;&#xA;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;ap1.aca_ann_rep_id = :P_ANN_REP_ID&#xD;&#xA;&#x9;UNION ALL&#xD;&#xA;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;ari.employer_name&#xD;&#xA;&#x9;&#x9;, ari.EIN&#x9;&#xD;&#xA;&#x9;&#x9;, g.grp_num&#xD;&#xA;&#x9;&#x9;, g.name&#xD;&#xA;&#x9;&#x9;, ( SELECT COUNT(*) FROM aca_1095b_part4 WHERE aca_1095b_part_1_2_3_id = ap123.aca_1095b_part_1_2_3_id ) dep_cnt&#xD;&#xA;&#x9;&#x9;, ary.report_year&#xD;&#xA;&#x9;FROM&#xD;&#xA;&#x9;&#x9;aca_reporting_info      &#x9;ari&#xD;&#xA;&#x9;&#x9;JOIN aca_annual_reports &#x9;aar&#x9;ON (aar.aca_rep_info_id = ari.aca_rep_info_id)&#xD;&#xA;&#x9;&#x9;JOIN aca_reporting_year&#x9;&#x9;ary&#x9;ON (ary.aca_rep_year_id = aar.aca_rep_year_id)&#xD;&#xA;&#x9;&#x9;JOIN groups             &#x9;g   &#x9;ON ( g.grp_id = ari.grp_id)&#xD;&#xA;&#x9;&#x9;JOIN aca_1095b_part1_2_3  ap123 &#x9;ON (ap123.aca_ann_rep_id = aar.aca_ann_rep_id)&#xD;&#xA;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;ap123.aca_ann_rep_id = :P_ANN_REP_ID&#x9;&#xD;&#xA; ) q&#xD;&#xA;GROUP BY&#xD;&#xA;&#x9;&#x9;q.employer_name , q.EIN, q.grp_num , q.name , q.report_year" Name="sdsPageCount">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_ANN_REP_ID">
+          <Value>
+            <String>= Parameters.P_ANN_REP_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <PageHeaderSection Height="0.0520833333333334in" Name="pageHeaderSection1" />
+    <DetailSection Height="4.54791704813639in" Name="detailSection1">
+      <Items>
+        <TextBox Width="2.79999987284342in" Height="0.299999713897705in" Left="1.5in" Top="3.64791679382324in" Value="Single Page Forms" Name="textBox2">
+          <Style VerticalAlign="Middle">
+            <Font Size="18pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.10000038146973in" Height="0.299999713897705in" Left="4.60000022252401in" Top="3.64791679382324in" Value="= Fields.SINGLE_CNT" Name="textBox3">
+          <Style VerticalAlign="Middle">
+            <Font Size="18pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="2.7999999109904in" Height="0.300000349680583in" Left="1.5in" Top="4.1479164759318in" Value="Multiple Pages Forms" Name="textBox4">
+          <Style VerticalAlign="Middle">
+            <Font Size="18pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.10000038146973in" Height="0.300000349680583in" Left="4.60000022252401in" Top="4.1479164759318in" Value="= Fields.MULTIPLE_CNT" Name="textBox5">
+          <Style VerticalAlign="Middle">
+            <Font Size="18pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="0.100000063578288in" Height="0.309108098347982in" Left="4.40000009536743in" Top="3.64791679382324in" Value=":" Name="textBox6">
+          <Style>
+            <Font Size="18pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="0.100000061094761in" Height="0.30000018576781in" Left="4.40000009536743in" Top="4.1479164759318in" Value=":" Name="textBox7">
+          <Style>
+            <Font Size="18pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="6.70625040690104in" Height="0.4in" Left="0.09375in" Top="1.14791679382324in" Value="EIN :  {Fields.EIN} " Name="textBox9">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="20pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="6.70625040690104in" Height="0.4in" Left="0.09375in" Top="0.647916793823242in" Value="= Fields.GRP_NUM + ' - ' + Fields.NAME" Name="textBox8">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="20pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="6.7062505086263in" Height="0.400000095367432in" Left="0.09375in" Top="1.64791679382324in" Value="= Fields.EMPLOYER_NAME" Name="textBox10">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="20pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="6.7062505086263in" Height="0.399999936421712in" Left="0.09375in" Top="2.14791679382324in" Value="= 'Report Year : ' + Fields.REPORT_YEAR" Name="textBox1">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="20pt" Bold="True" />
+          </Style>
+        </TextBox>
+      </Items>
+    </DetailSection>
+    <PageFooterSection Height="0.0520833333333331in" Name="pageFooterSection1" />
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="False">
+    <Margins>
+      <MarginsU Left="0.5in" Right="0.5in" Top="0.5in" Bottom="0.5in" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <ReportParameters>
+    <ReportParameter Name="P_ANN_REP_ID" Type="Integer">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

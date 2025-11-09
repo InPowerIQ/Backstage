@@ -1,0 +1,1025 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ucFlexPlanModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ucFlexPlanModelStoreContainer">
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="ucFlexPlanModel.Store.BANK_ACCOUNTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CYCLE_TYPES" EntityType="ucFlexPlanModel.Store.CYCLE_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FLEX_BENEFIT_PLAN_TYPES" EntityType="ucFlexPlanModel.Store.FLEX_BENEFIT_PLAN_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FLEX_BENEFIT_TYPES" EntityType="ucFlexPlanModel.Store.FLEX_BENEFIT_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FLEX_PAYABLE_INEL_CODES" EntityType="ucFlexPlanModel.Store.FLEX_PAYABLE_INEL_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="INELIGIBLE_CODES" EntityType="ucFlexPlanModel.Store.INELIGIBLE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_CLAIM_INFO" EntityType="ucFlexPlanModel.Store.PLAN_CLAIM_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_FLEX_BENEFITS" EntityType="ucFlexPlanModel.Store.PLAN_FLEX_BENEFITS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_PAYROLL_CYCLES" EntityType="ucFlexPlanModel.Store.PLAN_PAYROLL_CYCLES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_TYPES" EntityType="ucFlexPlanModel.Store.PLAN_TYPES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="FLX_BEN_INE_FK" Association="ucFlexPlanModel.Store.FLX_BEN_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="FLEX_BENEFIT_TYPES" EntitySet="FLEX_BENEFIT_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="FLX_INE_INE_FK" Association="ucFlexPlanModel.Store.FLX_INE_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="FLEX_PAYABLE_INEL_CODES" EntitySet="FLEX_PAYABLE_INEL_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="FLX_INE_PLN_MAX_FK" Association="ucFlexPlanModel.Store.FLX_INE_PLN_MAX_FK">
+            <End Role="PLAN_FLEX_BENEFITS" EntitySet="PLAN_FLEX_BENEFITS" />
+            <End Role="FLEX_PAYABLE_INEL_CODES" EntitySet="FLEX_PAYABLE_INEL_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="FLX_PLN_TY_PLN_MAX_FK" Association="ucFlexPlanModel.Store.FLX_PLN_TY_PLN_MAX_FK">
+            <End Role="PLAN_FLEX_BENEFITS" EntitySet="PLAN_FLEX_BENEFITS" />
+            <End Role="FLEX_BENEFIT_PLAN_TYPES" EntitySet="FLEX_BENEFIT_PLAN_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="FLX_PLN_TY_PLN_TYP_FK" Association="ucFlexPlanModel.Store.FLX_PLN_TY_PLN_TYP_FK">
+            <End Role="PLAN_TYPES" EntitySet="PLAN_TYPES" />
+            <End Role="FLEX_BENEFIT_PLAN_TYPES" EntitySet="FLEX_BENEFIT_PLAN_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PLAN_CLAIM_BNK_ACC_FK" Association="ucFlexPlanModel.Store.PLAN_CLAIM_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="PLAN_CLAIM_INFO" EntitySet="PLAN_CLAIM_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="PLAN_CLAIM_CC_BNK_ACC_FK" Association="ucFlexPlanModel.Store.PLAN_CLAIM_CC_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="PLAN_CLAIM_INFO" EntitySet="PLAN_CLAIM_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_CYC_CYC_TYP_FK" Association="ucFlexPlanModel.Store.PLN_CYC_CYC_TYP_FK">
+            <End Role="CYCLE_TYPES" EntitySet="CYCLE_TYPES" />
+            <End Role="PLAN_PAYROLL_CYCLES" EntitySet="PLAN_PAYROLL_CYCLES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_MAX_FLX_BEN_FK" Association="ucFlexPlanModel.Store.PLN_MAX_FLX_BEN_FK">
+            <End Role="FLEX_BENEFIT_TYPES" EntitySet="FLEX_BENEFIT_TYPES" />
+            <End Role="PLAN_FLEX_BENEFITS" EntitySet="PLAN_FLEX_BENEFITS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="BNK_ACC_NUM" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="INTERFACE_BNK_ACC_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_CHK_NUM" Type="number" Nullable="false" Precision="20" />
+          <Property Name="CHK_HANDLER_ID" Type="number" Precision="10" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="40" />
+          <Property Name="BNK_ACC_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="BNK_ACC_DESC" Type="varchar2" MaxLength="40" />
+          <Property Name="THRESHOLD_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="SIG_ID_1" Type="number" Precision="10" />
+          <Property Name="SIG_ID_2" Type="number" Precision="10" />
+          <Property Name="PAYMENT_GROUPING_OPTION" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="CHECK_NUM_FORMAT_WIDTH" Type="number" Nullable="false" Precision="2" />
+          <Property Name="RECONCILIATION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACCOUNT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="CC_TYPE" Type="varchar2" MaxLength="240" />
+          <Property Name="CC_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="CC_NAME_ON_CARD" Type="varchar2" MaxLength="80" />
+          <Property Name="CC_EXPIRY_DATE" Type="date" />
+          <Property Name="CC_ZIP" Type="varchar2" MaxLength="5" />
+          <Property Name="CC_SECURITY_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="CC_BILLING_ADDRESS" Type="varchar2" MaxLength="80" />
+          <Property Name="POSITIVE_PAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DEFAULT_MAIL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="CYCLE_TYPES">
+          <Key>
+            <PropertyRef Name="CYC_TYP_ID" />
+          </Key>
+          <Property Name="CYC_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CYC_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FLEX_BENEFIT_PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="FLX_BEN_TYP_ID" />
+          </Key>
+          <Property Name="FLX_BEN_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ALLOW_COPAY" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ALLOW_DEDUCTIBLE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PLN_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_FLX_BEN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FLEX_BENEFIT_TYPES">
+          <Key>
+            <PropertyRef Name="FLX_BEN_ID" />
+          </Key>
+          <Property Name="FLX_BEN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="FLX_BEN_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="MBI_PLAN_TYPE" Type="varchar2" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="FLEX_PAYABLE_INEL_CODES">
+          <Key>
+            <PropertyRef Name="FLX_INE_ID" />
+          </Key>
+          <Property Name="FLX_INE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_FLX_BEN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="INELIGIBLE_CODES">
+          <Key>
+            <PropertyRef Name="INE_ID" />
+          </Key>
+          <Property Name="INE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INE_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="INE_COMMENT" Type="varchar2" Nullable="false" MaxLength="2000" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PRIMARY_PATIENT_RESP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="OTHER_CARR_PATIENT_RESP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SEND_EOB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CONSIDER_DUP_CHECK_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EDI_REASON_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="PLAN_CLAIM_INFO">
+          <Key>
+            <PropertyRef Name="PLN_CLM_INFO_ID" />
+          </Key>
+          <Property Name="PLN_CLM_INFO_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="COB_TYPE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="MEDICARE_COB_TYPE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="START_DAY_OF_WEEK" Type="number" Nullable="false" Precision="1" />
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="BNK_ACC_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_SCH_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CARRY_OVER_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CC_BNK_ACC_ID" Type="number" Precision="10" />
+          <Property Name="FLEX_MANUAL_PAY_TYPE" Type="varchar2" MaxLength="10" />
+          <Property Name="FLEX_DEBIT_PAY_TYPE" Type="varchar2" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="PLAN_FLEX_BENEFITS">
+          <Key>
+            <PropertyRef Name="PLN_FLX_BEN_ID" />
+          </Key>
+          <Property Name="PLN_FLX_BEN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="MAX_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="MAX_UNIT" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="FLEX_INTEGRATION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ALLOW_DIFF_CYCLE_TYPE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="AUTO_CONTRIBUTION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ALLOW_OVERDRAFT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="FLX_BEN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ALLOW_ROLLOVER_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXT_DOS_DAYS" Type="number" Precision="3" />
+          <Property Name="EXT_SUBMISSION_DAYS" Type="number" Precision="3" />
+          <Property Name="DEDUCTIBLE_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="RECONCILE_METHOD" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DEBIT_CARD_INTERFACE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_PLAN_ID" Type="varchar2" MaxLength="10" />
+          <Property Name="CREDIT_CARD_PAYMENT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_PLAN_TYPE" Type="varchar2" MaxLength="10" />
+          <Property Name="ACCEPT_ASSIGNMENT" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PROCESS_ORDER" Type="number" Nullable="false" Precision="1" />
+        </EntityType>
+        <EntityType Name="PLAN_PAYROLL_CYCLES">
+          <Key>
+            <PropertyRef Name="PLN_CYC_ID" />
+          </Key>
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="DAY_OF_WEEK" Type="varchar2" MaxLength="10" />
+          <Property Name="DAY_OF_MONTH" Type="number" Precision="2" />
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_CYC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="DAY_OF_MONTH_SEMI" Type="number" Precision="2" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CYC_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_TYP_ID" />
+          </Key>
+          <Property Name="PLN_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EDI_PLAN_TYPE" Type="varchar2" MaxLength="240" />
+        </EntityType>
+        <Association Name="FLX_BEN_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ucFlexPlanModel.Store.INELIGIBLE_CODES" Multiplicity="1" />
+          <End Role="FLEX_BENEFIT_TYPES" Type="ucFlexPlanModel.Store.FLEX_BENEFIT_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="FLEX_BENEFIT_TYPES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLX_INE_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ucFlexPlanModel.Store.INELIGIBLE_CODES" Multiplicity="1" />
+          <End Role="FLEX_PAYABLE_INEL_CODES" Type="ucFlexPlanModel.Store.FLEX_PAYABLE_INEL_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="FLEX_PAYABLE_INEL_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLX_INE_PLN_MAX_FK">
+          <End Role="PLAN_FLEX_BENEFITS" Type="ucFlexPlanModel.Store.PLAN_FLEX_BENEFITS" Multiplicity="1" />
+          <End Role="FLEX_PAYABLE_INEL_CODES" Type="ucFlexPlanModel.Store.FLEX_PAYABLE_INEL_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FLEX_BENEFITS">
+              <PropertyRef Name="PLN_FLX_BEN_ID" />
+            </Principal>
+            <Dependent Role="FLEX_PAYABLE_INEL_CODES">
+              <PropertyRef Name="PLN_FLX_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLX_PLN_TY_PLN_MAX_FK">
+          <End Role="PLAN_FLEX_BENEFITS" Type="ucFlexPlanModel.Store.PLAN_FLEX_BENEFITS" Multiplicity="1" />
+          <End Role="FLEX_BENEFIT_PLAN_TYPES" Type="ucFlexPlanModel.Store.FLEX_BENEFIT_PLAN_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FLEX_BENEFITS">
+              <PropertyRef Name="PLN_FLX_BEN_ID" />
+            </Principal>
+            <Dependent Role="FLEX_BENEFIT_PLAN_TYPES">
+              <PropertyRef Name="PLN_FLX_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLX_PLN_TY_PLN_TYP_FK">
+          <End Role="PLAN_TYPES" Type="ucFlexPlanModel.Store.PLAN_TYPES" Multiplicity="1" />
+          <End Role="FLEX_BENEFIT_PLAN_TYPES" Type="ucFlexPlanModel.Store.FLEX_BENEFIT_PLAN_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="FLEX_BENEFIT_PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLAN_CLAIM_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="ucFlexPlanModel.Store.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="PLAN_CLAIM_INFO" Type="ucFlexPlanModel.Store.PLAN_CLAIM_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CLAIM_INFO">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLAN_CLAIM_CC_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="ucFlexPlanModel.Store.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="PLAN_CLAIM_INFO" Type="ucFlexPlanModel.Store.PLAN_CLAIM_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CLAIM_INFO">
+              <PropertyRef Name="CC_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_CYC_CYC_TYP_FK">
+          <End Role="CYCLE_TYPES" Type="ucFlexPlanModel.Store.CYCLE_TYPES" Multiplicity="1" />
+          <End Role="PLAN_PAYROLL_CYCLES" Type="ucFlexPlanModel.Store.PLAN_PAYROLL_CYCLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CYCLE_TYPES">
+              <PropertyRef Name="CYC_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PAYROLL_CYCLES">
+              <PropertyRef Name="CYC_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_MAX_FLX_BEN_FK">
+          <End Role="FLEX_BENEFIT_TYPES" Type="ucFlexPlanModel.Store.FLEX_BENEFIT_TYPES" Multiplicity="1" />
+          <End Role="PLAN_FLEX_BENEFITS" Type="ucFlexPlanModel.Store.PLAN_FLEX_BENEFITS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_BENEFIT_TYPES">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_FLEX_BENEFITS">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ucFlexPlanModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ucFlexPlanEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="ucFlexPlanModel.BANK_ACCOUNTS" />
+          <EntitySet Name="CYCLE_TYPES" EntityType="ucFlexPlanModel.CYCLE_TYPES" />
+          <EntitySet Name="FLEX_BENEFIT_PLAN_TYPES" EntityType="ucFlexPlanModel.FLEX_BENEFIT_PLAN_TYPES" />
+          <EntitySet Name="FLEX_BENEFIT_TYPES" EntityType="ucFlexPlanModel.FLEX_BENEFIT_TYPES" />
+          <EntitySet Name="FLEX_PAYABLE_INEL_CODES" EntityType="ucFlexPlanModel.FLEX_PAYABLE_INEL_CODES" />
+          <EntitySet Name="INELIGIBLE_CODES" EntityType="ucFlexPlanModel.INELIGIBLE_CODES" />
+          <EntitySet Name="PLAN_CLAIM_INFO" EntityType="ucFlexPlanModel.PLAN_CLAIM_INFO" />
+          <EntitySet Name="PLAN_FLEX_BENEFITS" EntityType="ucFlexPlanModel.PLAN_FLEX_BENEFITS" />
+          <EntitySet Name="PLAN_PAYROLL_CYCLES" EntityType="ucFlexPlanModel.PLAN_PAYROLL_CYCLES" />
+          <EntitySet Name="PLAN_TYPES" EntityType="ucFlexPlanModel.PLAN_TYPES" />
+          <AssociationSet Name="PLAN_CLAIM_BNK_ACC_FK" Association="ucFlexPlanModel.PLAN_CLAIM_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="PLAN_CLAIM_INFO" EntitySet="PLAN_CLAIM_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="PLAN_CLAIM_CC_BNK_ACC_FK" Association="ucFlexPlanModel.PLAN_CLAIM_CC_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="PLAN_CLAIM_INFO" EntitySet="PLAN_CLAIM_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_CYC_CYC_TYP_FK" Association="ucFlexPlanModel.PLN_CYC_CYC_TYP_FK">
+            <End Role="CYCLE_TYPES" EntitySet="CYCLE_TYPES" />
+            <End Role="PLAN_PAYROLL_CYCLES" EntitySet="PLAN_PAYROLL_CYCLES" />
+          </AssociationSet>
+          <AssociationSet Name="FLX_PLN_TY_PLN_MAX_FK" Association="ucFlexPlanModel.FLX_PLN_TY_PLN_MAX_FK">
+            <End Role="PLAN_FLEX_BENEFITS" EntitySet="PLAN_FLEX_BENEFITS" />
+            <End Role="FLEX_BENEFIT_PLAN_TYPES" EntitySet="FLEX_BENEFIT_PLAN_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="FLX_PLN_TY_PLN_TYP_FK" Association="ucFlexPlanModel.FLX_PLN_TY_PLN_TYP_FK">
+            <End Role="PLAN_TYPES" EntitySet="PLAN_TYPES" />
+            <End Role="FLEX_BENEFIT_PLAN_TYPES" EntitySet="FLEX_BENEFIT_PLAN_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="FLX_BEN_INE_FK" Association="ucFlexPlanModel.FLX_BEN_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="FLEX_BENEFIT_TYPES" EntitySet="FLEX_BENEFIT_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_MAX_FLX_BEN_FK" Association="ucFlexPlanModel.PLN_MAX_FLX_BEN_FK">
+            <End Role="FLEX_BENEFIT_TYPES" EntitySet="FLEX_BENEFIT_TYPES" />
+            <End Role="PLAN_FLEX_BENEFITS" EntitySet="PLAN_FLEX_BENEFITS" />
+          </AssociationSet>
+          <AssociationSet Name="FLX_INE_INE_FK" Association="ucFlexPlanModel.FLX_INE_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="FLEX_PAYABLE_INEL_CODES" EntitySet="FLEX_PAYABLE_INEL_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="FLX_INE_PLN_MAX_FK" Association="ucFlexPlanModel.FLX_INE_PLN_MAX_FK">
+            <End Role="PLAN_FLEX_BENEFITS" EntitySet="PLAN_FLEX_BENEFITS" />
+            <End Role="FLEX_PAYABLE_INEL_CODES" EntitySet="FLEX_PAYABLE_INEL_CODES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_NUM" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="INTERFACE_BNK_ACC_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_CHK_NUM" Type="Decimal" Nullable="false" Precision="20" Scale="0" />
+          <Property Name="CHK_HANDLER_ID" Type="Int32" />
+          <Property Name="ROUTING_NUMBER" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ABA_NUMBER" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_DESC" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="THRESHOLD_AMT" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="SIG_ID_1" Type="Int32" />
+          <Property Name="SIG_ID_2" Type="Int32" />
+          <Property Name="PAYMENT_GROUPING_OPTION" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CHECK_NUM_FORMAT_WIDTH" Type="Int16" Nullable="false" />
+          <Property Name="RECONCILIATION_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CC_TYPE" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <Property Name="CC_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="CC_NAME_ON_CARD" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="CC_EXPIRY_DATE" Type="DateTime" />
+          <Property Name="CC_ZIP" Type="String" MaxLength="5" Unicode="false" FixedLength="false" />
+          <Property Name="CC_SECURITY_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CC_BILLING_ADDRESS" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="POSITIVE_PAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DEFAULT_MAIL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PLAN_CLAIM_INFO" Relationship="ucFlexPlanModel.PLAN_CLAIM_BNK_ACC_FK" FromRole="BANK_ACCOUNTS" ToRole="PLAN_CLAIM_INFO" />
+          <NavigationProperty Name="PLAN_CLAIM_INFO1" Relationship="ucFlexPlanModel.PLAN_CLAIM_CC_BNK_ACC_FK" FromRole="BANK_ACCOUNTS" ToRole="PLAN_CLAIM_INFO" />
+        </EntityType>
+        <EntityType Name="CYCLE_TYPES">
+          <Key>
+            <PropertyRef Name="CYC_TYP_ID" />
+          </Key>
+          <Property Name="CYC_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CYC_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PLAN_PAYROLL_CYCLES" Relationship="ucFlexPlanModel.PLN_CYC_CYC_TYP_FK" FromRole="CYCLE_TYPES" ToRole="PLAN_PAYROLL_CYCLES" />
+        </EntityType>
+        <EntityType Name="FLEX_BENEFIT_PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="FLX_BEN_TYP_ID" />
+          </Key>
+          <Property Name="FLX_BEN_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ALLOW_COPAY" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ALLOW_DEDUCTIBLE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PLN_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_FLX_BEN_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PLAN_FLEX_BENEFITS" Relationship="ucFlexPlanModel.FLX_PLN_TY_PLN_MAX_FK" FromRole="FLEX_BENEFIT_PLAN_TYPES" ToRole="PLAN_FLEX_BENEFITS" />
+          <NavigationProperty Name="PLAN_TYPES" Relationship="ucFlexPlanModel.FLX_PLN_TY_PLN_TYP_FK" FromRole="FLEX_BENEFIT_PLAN_TYPES" ToRole="PLAN_TYPES" />
+        </EntityType>
+        <EntityType Name="FLEX_BENEFIT_TYPES">
+          <Key>
+            <PropertyRef Name="FLX_BEN_ID" />
+          </Key>
+          <Property Name="FLX_BEN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FLX_BEN_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="MBI_PLAN_TYPE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="INELIGIBLE_CODES" Relationship="ucFlexPlanModel.FLX_BEN_INE_FK" FromRole="FLEX_BENEFIT_TYPES" ToRole="INELIGIBLE_CODES" />
+          <NavigationProperty Name="PLAN_FLEX_BENEFITS" Relationship="ucFlexPlanModel.PLN_MAX_FLX_BEN_FK" FromRole="FLEX_BENEFIT_TYPES" ToRole="PLAN_FLEX_BENEFITS" />
+        </EntityType>
+        <EntityType Name="FLEX_PAYABLE_INEL_CODES">
+          <Key>
+            <PropertyRef Name="FLX_INE_ID" />
+          </Key>
+          <Property Name="FLX_INE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_FLX_BEN_ID" Type="Int32" Nullable="false" />
+          <Property Name="INE_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="INELIGIBLE_CODES" Relationship="ucFlexPlanModel.FLX_INE_INE_FK" FromRole="FLEX_PAYABLE_INEL_CODES" ToRole="INELIGIBLE_CODES" />
+          <NavigationProperty Name="PLAN_FLEX_BENEFITS" Relationship="ucFlexPlanModel.FLX_INE_PLN_MAX_FK" FromRole="FLEX_PAYABLE_INEL_CODES" ToRole="PLAN_FLEX_BENEFITS" />
+        </EntityType>
+        <EntityType Name="INELIGIBLE_CODES">
+          <Key>
+            <PropertyRef Name="INE_ID" />
+          </Key>
+          <Property Name="INE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INE_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="INE_COMMENT" Type="String" Nullable="false" MaxLength="2000" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PRIMARY_PATIENT_RESP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="OTHER_CARR_PATIENT_RESP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SEND_EOB_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CONSIDER_DUP_CHECK_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EDI_REASON_ID" Type="Int32" />
+          <NavigationProperty Name="FLEX_BENEFIT_TYPES" Relationship="ucFlexPlanModel.FLX_BEN_INE_FK" FromRole="INELIGIBLE_CODES" ToRole="FLEX_BENEFIT_TYPES" />
+          <NavigationProperty Name="FLEX_PAYABLE_INEL_CODES" Relationship="ucFlexPlanModel.FLX_INE_INE_FK" FromRole="INELIGIBLE_CODES" ToRole="FLEX_PAYABLE_INEL_CODES" />
+        </EntityType>
+        <EntityType Name="PLAN_CLAIM_INFO">
+          <Key>
+            <PropertyRef Name="PLN_CLM_INFO_ID" />
+          </Key>
+          <Property Name="PLN_CLM_INFO_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="COB_TYPE" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="MEDICARE_COB_TYPE" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="START_DAY_OF_WEEK" Type="Int16" Nullable="false" />
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" />
+          <Property Name="BNK_ACC_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_SCH_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CARRY_OVER_TYPE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CC_BNK_ACC_ID" Type="Int32" />
+          <Property Name="FLEX_MANUAL_PAY_TYPE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="FLEX_DEBIT_PAY_TYPE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="BANK_ACCOUNTS" Relationship="ucFlexPlanModel.PLAN_CLAIM_BNK_ACC_FK" FromRole="PLAN_CLAIM_INFO" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="BANK_ACCOUNTS1" Relationship="ucFlexPlanModel.PLAN_CLAIM_CC_BNK_ACC_FK" FromRole="PLAN_CLAIM_INFO" ToRole="BANK_ACCOUNTS" />
+        </EntityType>
+        <EntityType Name="PLAN_FLEX_BENEFITS">
+          <Key>
+            <PropertyRef Name="PLN_FLX_BEN_ID" />
+          </Key>
+          <Property Name="PLN_FLX_BEN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MAX_AMOUNT" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="MAX_UNIT" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="FLEX_INTEGRATION_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ALLOW_DIFF_CYCLE_TYPE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="AUTO_CONTRIBUTION_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ALLOW_OVERDRAFT_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" />
+          <Property Name="FLX_BEN_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ALLOW_ROLLOVER_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXT_DOS_DAYS" Type="Int16" />
+          <Property Name="EXT_SUBMISSION_DAYS" Type="Int16" />
+          <Property Name="DEDUCTIBLE_AMOUNT" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="RECONCILE_METHOD" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DEBIT_CARD_INTERFACE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_PLAN_ID" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CREDIT_CARD_PAYMENT_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_PLAN_TYPE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ACCEPT_ASSIGNMENT" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PROCESS_ORDER" Type="Int16" Nullable="false" />
+          <NavigationProperty Name="FLEX_BENEFIT_PLAN_TYPES" Relationship="ucFlexPlanModel.FLX_PLN_TY_PLN_MAX_FK" FromRole="PLAN_FLEX_BENEFITS" ToRole="FLEX_BENEFIT_PLAN_TYPES" />
+          <NavigationProperty Name="FLEX_BENEFIT_TYPES" Relationship="ucFlexPlanModel.PLN_MAX_FLX_BEN_FK" FromRole="PLAN_FLEX_BENEFITS" ToRole="FLEX_BENEFIT_TYPES" />
+          <NavigationProperty Name="FLEX_PAYABLE_INEL_CODES" Relationship="ucFlexPlanModel.FLX_INE_PLN_MAX_FK" FromRole="PLAN_FLEX_BENEFITS" ToRole="FLEX_PAYABLE_INEL_CODES" />
+        </EntityType>
+        <EntityType Name="PLAN_PAYROLL_CYCLES">
+          <Key>
+            <PropertyRef Name="PLN_CYC_ID" />
+          </Key>
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="DAY_OF_WEEK" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DAY_OF_MONTH" Type="Int16" />
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_CYC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DAY_OF_MONTH_SEMI" Type="Int16" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CYC_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CYCLE_TYPES" Relationship="ucFlexPlanModel.PLN_CYC_CYC_TYP_FK" FromRole="PLAN_PAYROLL_CYCLES" ToRole="CYCLE_TYPES" />
+        </EntityType>
+        <EntityType Name="PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_TYP_ID" />
+          </Key>
+          <Property Name="PLN_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="EDI_PLAN_TYPE" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="FLEX_BENEFIT_PLAN_TYPES" Relationship="ucFlexPlanModel.FLX_PLN_TY_PLN_TYP_FK" FromRole="PLAN_TYPES" ToRole="FLEX_BENEFIT_PLAN_TYPES" />
+        </EntityType>
+        <Association Name="PLAN_CLAIM_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="ucFlexPlanModel.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="PLAN_CLAIM_INFO" Type="ucFlexPlanModel.PLAN_CLAIM_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CLAIM_INFO">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLAN_CLAIM_CC_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="ucFlexPlanModel.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="PLAN_CLAIM_INFO" Type="ucFlexPlanModel.PLAN_CLAIM_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CLAIM_INFO">
+              <PropertyRef Name="CC_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_CYC_CYC_TYP_FK">
+          <End Role="CYCLE_TYPES" Type="ucFlexPlanModel.CYCLE_TYPES" Multiplicity="1" />
+          <End Role="PLAN_PAYROLL_CYCLES" Type="ucFlexPlanModel.PLAN_PAYROLL_CYCLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CYCLE_TYPES">
+              <PropertyRef Name="CYC_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PAYROLL_CYCLES">
+              <PropertyRef Name="CYC_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLX_PLN_TY_PLN_MAX_FK">
+          <End Role="PLAN_FLEX_BENEFITS" Type="ucFlexPlanModel.PLAN_FLEX_BENEFITS" Multiplicity="1" />
+          <End Role="FLEX_BENEFIT_PLAN_TYPES" Type="ucFlexPlanModel.FLEX_BENEFIT_PLAN_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FLEX_BENEFITS">
+              <PropertyRef Name="PLN_FLX_BEN_ID" />
+            </Principal>
+            <Dependent Role="FLEX_BENEFIT_PLAN_TYPES">
+              <PropertyRef Name="PLN_FLX_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLX_PLN_TY_PLN_TYP_FK">
+          <End Role="PLAN_TYPES" Type="ucFlexPlanModel.PLAN_TYPES" Multiplicity="1" />
+          <End Role="FLEX_BENEFIT_PLAN_TYPES" Type="ucFlexPlanModel.FLEX_BENEFIT_PLAN_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="FLEX_BENEFIT_PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLX_BEN_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ucFlexPlanModel.INELIGIBLE_CODES" Multiplicity="1" />
+          <End Role="FLEX_BENEFIT_TYPES" Type="ucFlexPlanModel.FLEX_BENEFIT_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="FLEX_BENEFIT_TYPES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_MAX_FLX_BEN_FK">
+          <End Role="FLEX_BENEFIT_TYPES" Type="ucFlexPlanModel.FLEX_BENEFIT_TYPES" Multiplicity="1" />
+          <End Role="PLAN_FLEX_BENEFITS" Type="ucFlexPlanModel.PLAN_FLEX_BENEFITS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_BENEFIT_TYPES">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_FLEX_BENEFITS">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLX_INE_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ucFlexPlanModel.INELIGIBLE_CODES" Multiplicity="1" />
+          <End Role="FLEX_PAYABLE_INEL_CODES" Type="ucFlexPlanModel.FLEX_PAYABLE_INEL_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="FLEX_PAYABLE_INEL_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLX_INE_PLN_MAX_FK">
+          <End Role="PLAN_FLEX_BENEFITS" Type="ucFlexPlanModel.PLAN_FLEX_BENEFITS" Multiplicity="1" />
+          <End Role="FLEX_PAYABLE_INEL_CODES" Type="ucFlexPlanModel.FLEX_PAYABLE_INEL_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FLEX_BENEFITS">
+              <PropertyRef Name="PLN_FLX_BEN_ID" />
+            </Principal>
+            <Dependent Role="FLEX_PAYABLE_INEL_CODES">
+              <PropertyRef Name="PLN_FLX_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ucFlexPlanModelStoreContainer" CdmEntityContainer="ucFlexPlanEntities">
+          <EntitySetMapping Name="BANK_ACCOUNTS">
+            <EntityTypeMapping TypeName="ucFlexPlanModel.BANK_ACCOUNTS">
+              <MappingFragment StoreEntitySet="BANK_ACCOUNTS">
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="BNK_ACC_CODE" ColumnName="BNK_ACC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BNK_ACC_NUM" ColumnName="BNK_ACC_NUM" />
+                <ScalarProperty Name="INTERFACE_BNK_ACC_CODE" ColumnName="INTERFACE_BNK_ACC_CODE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_CHK_NUM" ColumnName="LAST_CHK_NUM" />
+                <ScalarProperty Name="CHK_HANDLER_ID" ColumnName="CHK_HANDLER_ID" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="BNK_ACC_NAME" ColumnName="BNK_ACC_NAME" />
+                <ScalarProperty Name="BNK_ACC_DESC" ColumnName="BNK_ACC_DESC" />
+                <ScalarProperty Name="THRESHOLD_AMT" ColumnName="THRESHOLD_AMT" />
+                <ScalarProperty Name="SIG_ID_1" ColumnName="SIG_ID_1" />
+                <ScalarProperty Name="SIG_ID_2" ColumnName="SIG_ID_2" />
+                <ScalarProperty Name="PAYMENT_GROUPING_OPTION" ColumnName="PAYMENT_GROUPING_OPTION" />
+                <ScalarProperty Name="CHECK_NUM_FORMAT_WIDTH" ColumnName="CHECK_NUM_FORMAT_WIDTH" />
+                <ScalarProperty Name="RECONCILIATION_FLAG" ColumnName="RECONCILIATION_FLAG" />
+                <ScalarProperty Name="ACCOUNT_TYPE" ColumnName="ACCOUNT_TYPE" />
+                <ScalarProperty Name="CC_TYPE" ColumnName="CC_TYPE" />
+                <ScalarProperty Name="CC_NUMBER" ColumnName="CC_NUMBER" />
+                <ScalarProperty Name="CC_NAME_ON_CARD" ColumnName="CC_NAME_ON_CARD" />
+                <ScalarProperty Name="CC_EXPIRY_DATE" ColumnName="CC_EXPIRY_DATE" />
+                <ScalarProperty Name="CC_ZIP" ColumnName="CC_ZIP" />
+                <ScalarProperty Name="CC_SECURITY_CODE" ColumnName="CC_SECURITY_CODE" />
+                <ScalarProperty Name="CC_BILLING_ADDRESS" ColumnName="CC_BILLING_ADDRESS" />
+                <ScalarProperty Name="POSITIVE_PAY_FLAG" ColumnName="POSITIVE_PAY_FLAG" />
+                <ScalarProperty Name="DEFAULT_MAIL_FLAG" ColumnName="DEFAULT_MAIL_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CYCLE_TYPES">
+            <EntityTypeMapping TypeName="ucFlexPlanModel.CYCLE_TYPES">
+              <MappingFragment StoreEntitySet="CYCLE_TYPES">
+                <ScalarProperty Name="CYC_TYP_ID" ColumnName="CYC_TYP_ID" />
+                <ScalarProperty Name="CYC_TYP_CODE" ColumnName="CYC_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FLEX_BENEFIT_PLAN_TYPES">
+            <EntityTypeMapping TypeName="ucFlexPlanModel.FLEX_BENEFIT_PLAN_TYPES">
+              <MappingFragment StoreEntitySet="FLEX_BENEFIT_PLAN_TYPES">
+                <ScalarProperty Name="FLX_BEN_TYP_ID" ColumnName="FLX_BEN_TYP_ID" />
+                <ScalarProperty Name="ALLOW_COPAY" ColumnName="ALLOW_COPAY" />
+                <ScalarProperty Name="ALLOW_DEDUCTIBLE" ColumnName="ALLOW_DEDUCTIBLE" />
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_FLX_BEN_ID" ColumnName="PLN_FLX_BEN_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FLEX_BENEFIT_TYPES">
+            <EntityTypeMapping TypeName="ucFlexPlanModel.FLEX_BENEFIT_TYPES">
+              <MappingFragment StoreEntitySet="FLEX_BENEFIT_TYPES">
+                <ScalarProperty Name="FLX_BEN_ID" ColumnName="FLX_BEN_ID" />
+                <ScalarProperty Name="FLX_BEN_TYPE" ColumnName="FLX_BEN_TYPE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="MBI_PLAN_TYPE" ColumnName="MBI_PLAN_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FLEX_PAYABLE_INEL_CODES">
+            <EntityTypeMapping TypeName="ucFlexPlanModel.FLEX_PAYABLE_INEL_CODES">
+              <MappingFragment StoreEntitySet="FLEX_PAYABLE_INEL_CODES">
+                <ScalarProperty Name="FLX_INE_ID" ColumnName="FLX_INE_ID" />
+                <ScalarProperty Name="PLN_FLX_BEN_ID" ColumnName="PLN_FLX_BEN_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="INELIGIBLE_CODES">
+            <EntityTypeMapping TypeName="ucFlexPlanModel.INELIGIBLE_CODES">
+              <MappingFragment StoreEntitySet="INELIGIBLE_CODES">
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="INE_CODE" ColumnName="INE_CODE" />
+                <ScalarProperty Name="INE_COMMENT" ColumnName="INE_COMMENT" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PRIMARY_PATIENT_RESP_FLAG" ColumnName="PRIMARY_PATIENT_RESP_FLAG" />
+                <ScalarProperty Name="OTHER_CARR_PATIENT_RESP_FLAG" ColumnName="OTHER_CARR_PATIENT_RESP_FLAG" />
+                <ScalarProperty Name="SEND_EOB_FLAG" ColumnName="SEND_EOB_FLAG" />
+                <ScalarProperty Name="CONSIDER_DUP_CHECK_FLAG" ColumnName="CONSIDER_DUP_CHECK_FLAG" />
+                <ScalarProperty Name="EDI_REASON_ID" ColumnName="EDI_REASON_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_CLAIM_INFO">
+            <EntityTypeMapping TypeName="ucFlexPlanModel.PLAN_CLAIM_INFO">
+              <MappingFragment StoreEntitySet="PLAN_CLAIM_INFO">
+                <ScalarProperty Name="PLN_CLM_INFO_ID" ColumnName="PLN_CLM_INFO_ID" />
+                <ScalarProperty Name="COB_TYPE" ColumnName="COB_TYPE" />
+                <ScalarProperty Name="MEDICARE_COB_TYPE" ColumnName="MEDICARE_COB_TYPE" />
+                <ScalarProperty Name="START_DAY_OF_WEEK" ColumnName="START_DAY_OF_WEEK" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="BEN_SCH_ID" ColumnName="BEN_SCH_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CARRY_OVER_TYPE" ColumnName="CARRY_OVER_TYPE" />
+                <ScalarProperty Name="CC_BNK_ACC_ID" ColumnName="CC_BNK_ACC_ID" />
+                <ScalarProperty Name="FLEX_MANUAL_PAY_TYPE" ColumnName="FLEX_MANUAL_PAY_TYPE" />
+                <ScalarProperty Name="FLEX_DEBIT_PAY_TYPE" ColumnName="FLEX_DEBIT_PAY_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_FLEX_BENEFITS">
+            <EntityTypeMapping TypeName="ucFlexPlanModel.PLAN_FLEX_BENEFITS">
+              <MappingFragment StoreEntitySet="PLAN_FLEX_BENEFITS">
+                <ScalarProperty Name="PLN_FLX_BEN_ID" ColumnName="PLN_FLX_BEN_ID" />
+                <ScalarProperty Name="MAX_AMOUNT" ColumnName="MAX_AMOUNT" />
+                <ScalarProperty Name="MAX_UNIT" ColumnName="MAX_UNIT" />
+                <ScalarProperty Name="FLEX_INTEGRATION_FLAG" ColumnName="FLEX_INTEGRATION_FLAG" />
+                <ScalarProperty Name="ALLOW_DIFF_CYCLE_TYPE_FLAG" ColumnName="ALLOW_DIFF_CYCLE_TYPE_FLAG" />
+                <ScalarProperty Name="AUTO_CONTRIBUTION_FLAG" ColumnName="AUTO_CONTRIBUTION_FLAG" />
+                <ScalarProperty Name="ALLOW_OVERDRAFT_FLAG" ColumnName="ALLOW_OVERDRAFT_FLAG" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="FLX_BEN_ID" ColumnName="FLX_BEN_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ALLOW_ROLLOVER_FLAG" ColumnName="ALLOW_ROLLOVER_FLAG" />
+                <ScalarProperty Name="EXT_DOS_DAYS" ColumnName="EXT_DOS_DAYS" />
+                <ScalarProperty Name="EXT_SUBMISSION_DAYS" ColumnName="EXT_SUBMISSION_DAYS" />
+                <ScalarProperty Name="DEDUCTIBLE_AMOUNT" ColumnName="DEDUCTIBLE_AMOUNT" />
+                <ScalarProperty Name="RECONCILE_METHOD" ColumnName="RECONCILE_METHOD" />
+                <ScalarProperty Name="DEBIT_CARD_INTERFACE_FLAG" ColumnName="DEBIT_CARD_INTERFACE_FLAG" />
+                <ScalarProperty Name="MBI_PLAN_ID" ColumnName="MBI_PLAN_ID" />
+                <ScalarProperty Name="CREDIT_CARD_PAYMENT_FLAG" ColumnName="CREDIT_CARD_PAYMENT_FLAG" />
+                <ScalarProperty Name="MBI_PLAN_TYPE" ColumnName="MBI_PLAN_TYPE" />
+                <ScalarProperty Name="ACCEPT_ASSIGNMENT" ColumnName="ACCEPT_ASSIGNMENT" />
+                <ScalarProperty Name="PROCESS_ORDER" ColumnName="PROCESS_ORDER" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_PAYROLL_CYCLES">
+            <EntityTypeMapping TypeName="ucFlexPlanModel.PLAN_PAYROLL_CYCLES">
+              <MappingFragment StoreEntitySet="PLAN_PAYROLL_CYCLES">
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="DAY_OF_WEEK" ColumnName="DAY_OF_WEEK" />
+                <ScalarProperty Name="DAY_OF_MONTH" ColumnName="DAY_OF_MONTH" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="PLN_CYC_ID" ColumnName="PLN_CYC_ID" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="DAY_OF_MONTH_SEMI" ColumnName="DAY_OF_MONTH_SEMI" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CYC_TYP_ID" ColumnName="CYC_TYP_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_TYPES">
+            <EntityTypeMapping TypeName="ucFlexPlanModel.PLAN_TYPES">
+              <MappingFragment StoreEntitySet="PLAN_TYPES">
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="PLN_TYP_CODE" ColumnName="PLN_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="EDI_PLAN_TYPE" ColumnName="EDI_PLAN_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ucFlexPlanModel">
+        <EntityTypeShape EntityType="ucFlexPlanModel.BANK_ACCOUNTS" Width="1.5" PointX="7.75" PointY="8.25" Height="7.5570279947916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucFlexPlanModel.CYCLE_TYPES" Width="1.5" PointX="12.75" PointY="1.5" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucFlexPlanModel.FLEX_BENEFIT_PLAN_TYPES" Width="1.5" PointX="7.5" PointY="3" Height="3.3263964843749996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucFlexPlanModel.FLEX_BENEFIT_TYPES" Width="1.5" PointX="3" PointY="3" Height="3.3263964843749996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucFlexPlanModel.FLEX_PAYABLE_INEL_CODES" Width="1.5" PointX="10.5" PointY="3.25" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucFlexPlanModel.INELIGIBLE_CODES" Width="1.5" PointX="0.75" PointY="2.75" Height="3.9033007812499996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucFlexPlanModel.PLAN_CLAIM_INFO" Width="1.5" PointX="10" PointY="9.75" Height="4.480205078125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucFlexPlanModel.PLAN_FLEX_BENEFITS" Width="1.5" PointX="5.25" PointY="1.5" Height="6.4032194010416674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucFlexPlanModel.PLAN_PAYROLL_CYCLES" Width="1.5" PointX="15" PointY="1" Height="3.7109993489583317" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucFlexPlanModel.PLAN_TYPES" Width="1.5" PointX="5.25" PointY="9.25" Height="2.9417936197916674" IsExpanded="true" />
+        <AssociationConnector Association="ucFlexPlanModel.PLAN_CLAIM_BNK_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="9.25" PointY="11.9901025390625" />
+          <ConnectorPoint PointX="10" PointY="11.9901025390625" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucFlexPlanModel.PLAN_CLAIM_CC_BNK_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="9.25" PointY="10.807551269531249" />
+          <ConnectorPoint PointX="10" PointY="10.807551269531249" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucFlexPlanModel.PLN_CYC_CYC_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="14.25" PointY="2.87474609375" />
+          <ConnectorPoint PointX="15" PointY="2.87474609375" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucFlexPlanModel.FLX_PLN_TY_PLN_MAX_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="4.6631982421875" />
+          <ConnectorPoint PointX="7.5" PointY="4.6631982421875" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucFlexPlanModel.FLX_PLN_TY_PLN_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="9.2511528461538468" />
+          <ConnectorPoint PointX="7.125" PointY="8.8761528461538468" />
+          <ConnectorPoint PointX="7.125" PointY="5.5260493632812508" />
+          <ConnectorPoint PointX="7.5" PointY="5.5260493632812508" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucFlexPlanModel.FLX_BEN_INE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="4.6631982421875" />
+          <ConnectorPoint PointX="3" PointY="4.6631982421875" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucFlexPlanModel.PLN_MAX_FLX_BEN_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="4.6631982421875" />
+          <ConnectorPoint PointX="5.25" PointY="4.6631982421875" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucFlexPlanModel.FLX_INE_INE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.5" PointY="6.65330078125" />
+          <ConnectorPoint PointX="1.5" PointY="8.1532194010416674" />
+          <ConnectorPoint PointX="7.041666666666667" PointY="8.1532194010416674" />
+          <ConnectorPoint PointX="7.208333333333333" PointY="8.1532194010416674" />
+          <ConnectorPoint PointX="7.5" PointY="8.1532194010416674" />
+          <ConnectorPoint PointX="7.5" PointY="8" />
+          <ConnectorPoint PointX="10.125" PointY="8" />
+          <ConnectorPoint PointX="10.125" PointY="4.7208968098958328" />
+          <ConnectorPoint PointX="10.5" PointY="4.7208968098958328" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucFlexPlanModel.FLX_INE_PLN_MAX_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="7.1460579427083335" />
+          <ConnectorPoint PointX="7.041666666666667" PointY="7.1460579427083326" />
+          <ConnectorPoint PointX="7.208333333333333" PointY="7.1460579427083335" />
+          <ConnectorPoint PointX="10.041666666666666" PointY="7.1460579427083326" />
+          <ConnectorPoint PointX="10.208333333333334" PointY="7.1460579427083335" />
+          <ConnectorPoint PointX="11.25" PointY="7.1460579427083335" />
+          <ConnectorPoint PointX="11.25" PointY="6.1917936197916656" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

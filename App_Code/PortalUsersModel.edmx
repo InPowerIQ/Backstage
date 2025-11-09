@@ -1,0 +1,174 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="PortalUsers.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="PortalUsersStoreContainer">
+          <EntitySet Name="PORTAL_ROLES" EntityType="PortalUsers.Store.PORTAL_ROLES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PORTAL_USER_ROLES" EntityType="PortalUsers.Store.PORTAL_USER_ROLES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="PUR_PR_FK" Association="PortalUsers.Store.PUR_PR_FK">
+            <End Role="PORTAL_ROLES" EntitySet="PORTAL_ROLES" />
+            <End Role="PORTAL_USER_ROLES" EntitySet="PORTAL_USER_ROLES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="PORTAL_ROLES">
+          <Key>
+            <PropertyRef Name="PORT_ROLE_ID" />
+          </Key>
+          <Property Name="PORT_ROLE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_ROLE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="APPLICATION_NAME" Type="varchar2" Nullable="false" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="PORTAL_USER_ROLES">
+          <Key>
+            <PropertyRef Name="PORT_USER_ROLE_ID" />
+          </Key>
+          <Property Name="PORT_USER_ROLE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_USER_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PORT_ROLE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="PUR_PR_FK">
+          <End Role="PORTAL_ROLES" Type="PortalUsers.Store.PORTAL_ROLES" Multiplicity="1" />
+          <End Role="PORTAL_USER_ROLES" Type="PortalUsers.Store.PORTAL_USER_ROLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PORTAL_ROLES">
+              <PropertyRef Name="PORT_ROLE_ID" />
+            </Principal>
+            <Dependent Role="PORTAL_USER_ROLES">
+              <PropertyRef Name="PORT_ROLE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PortalUsers" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="EntitiesPortalUsers" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="PORTAL_ROLES" EntityType="PortalUsers.PORTAL_ROLES" />
+          <EntitySet Name="PORTAL_USER_ROLES" EntityType="PortalUsers.PORTAL_USER_ROLES" />
+          <AssociationSet Name="PUR_PR_FK" Association="PortalUsers.PUR_PR_FK">
+            <End Role="PORTAL_ROLES" EntitySet="PORTAL_ROLES" />
+            <End Role="PORTAL_USER_ROLES" EntitySet="PORTAL_USER_ROLES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="PORTAL_ROLES">
+          <Key>
+            <PropertyRef Name="PORT_ROLE_ID" />
+          </Key>
+          <Property Name="PORT_ROLE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_ROLE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="APPLICATION_NAME" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PORTAL_USER_ROLES" Relationship="PortalUsers.PUR_PR_FK" FromRole="PORTAL_ROLES" ToRole="PORTAL_USER_ROLES" />
+        </EntityType>
+        <EntityType Name="PORTAL_USER_ROLES">
+          <Key>
+            <PropertyRef Name="PORT_USER_ROLE_ID" />
+          </Key>
+          <Property Name="PORT_USER_ROLE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_USER_ID" Type="Int32" Nullable="false" />
+          <Property Name="PORT_ROLE_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PORTAL_ROLES" Relationship="PortalUsers.PUR_PR_FK" FromRole="PORTAL_USER_ROLES" ToRole="PORTAL_ROLES" />
+        </EntityType>
+        <Association Name="PUR_PR_FK">
+          <End Role="PORTAL_ROLES" Type="PortalUsers.PORTAL_ROLES" Multiplicity="1" />
+          <End Role="PORTAL_USER_ROLES" Type="PortalUsers.PORTAL_USER_ROLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PORTAL_ROLES">
+              <PropertyRef Name="PORT_ROLE_ID" />
+            </Principal>
+            <Dependent Role="PORTAL_USER_ROLES">
+              <PropertyRef Name="PORT_ROLE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PortalUsersStoreContainer" CdmEntityContainer="EntitiesPortalUsers">
+          <EntitySetMapping Name="PORTAL_ROLES">
+            <EntityTypeMapping TypeName="PortalUsers.PORTAL_ROLES">
+              <MappingFragment StoreEntitySet="PORTAL_ROLES">
+                <ScalarProperty Name="PORT_ROLE_ID" ColumnName="PORT_ROLE_ID" />
+                <ScalarProperty Name="PORT_ROLE" ColumnName="PORT_ROLE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="APPLICATION_NAME" ColumnName="APPLICATION_NAME" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PORTAL_USER_ROLES">
+            <EntityTypeMapping TypeName="PortalUsers.PORTAL_USER_ROLES">
+              <MappingFragment StoreEntitySet="PORTAL_USER_ROLES">
+                <ScalarProperty Name="PORT_USER_ROLE_ID" ColumnName="PORT_USER_ROLE_ID" />
+                <ScalarProperty Name="PORT_USER_ID" ColumnName="PORT_USER_ID" />
+                <ScalarProperty Name="PORT_ROLE_ID" ColumnName="PORT_ROLE_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="PortalUsersModel">
+        <EntityTypeShape EntityType="PortalUsers.PORTAL_ROLES" Width="1.5" PointX="0.75" PointY="1" Height="2.9417936197916665" IsExpanded="true" />
+        <EntityTypeShape EntityType="PortalUsers.PORTAL_USER_ROLES" Width="1.5" PointX="3" PointY="1.125" Height="2.7494921874999996" IsExpanded="true" />
+        <AssociationConnector Association="PortalUsers.PUR_PR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="2.49974609375" />
+          <ConnectorPoint PointX="3" PointY="2.49974609375" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

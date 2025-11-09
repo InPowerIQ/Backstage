@@ -1,0 +1,2012 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ClaimSetUpPlanModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ClaimSetUpPlanModelStoreContainer">
+          <EntitySet Name="ACCRUAL_LEVELS" EntityType="ClaimSetUpPlanModel.Store.ACCRUAL_LEVELS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ACCUM_ACCRUAL_TYPES" EntityType="ClaimSetUpPlanModel.Store.ACCUM_ACCRUAL_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ACCUMULATOR_TYPES" EntityType="ClaimSetUpPlanModel.Store.ACCUMULATOR_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ACCUMULATORS" EntityType="ClaimSetUpPlanModel.Store.ACCUMULATORS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="BENEFIT_CODES" EntityType="ClaimSetUpPlanModel.Store.BENEFIT_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="BENEFIT_RULE_CODES" EntityType="ClaimSetUpPlanModel.Store.BENEFIT_RULE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="BENEFIT_RULES" EntityType="ClaimSetUpPlanModel.Store.BENEFIT_RULES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CUTBACK_MODIFIERS" EntityType="ClaimSetUpPlanModel.Store.CUTBACK_MODIFIERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="EOB_COMMENTS" EntityType="ClaimSetUpPlanModel.Store.EOB_COMMENTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="INELIGIBLE_CODES" EntityType="ClaimSetUpPlanModel.Store.INELIGIBLE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="MODIFIERS" EntityType="ClaimSetUpPlanModel.Store.MODIFIERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_ACCUM_OOP" EntityType="ClaimSetUpPlanModel.Store.PLAN_ACCUM_OOP" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_ACCUMULATOR_BENEFITS" EntityType="ClaimSetUpPlanModel.Store.PLAN_ACCUMULATOR_BENEFITS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_ACCUMULATORS" EntityType="ClaimSetUpPlanModel.Store.PLAN_ACCUMULATORS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_BENEFIT_CODES" EntityType="ClaimSetUpPlanModel.Store.PLAN_BENEFIT_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_COIN_PERCENTAGES" EntityType="ClaimSetUpPlanModel.Store.PLAN_COIN_PERCENTAGES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLANS" EntityType="ClaimSetUpPlanModel.Store.PLANS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="SCHEDULES" EntityType="ClaimSetUpPlanModel.Store.SCHEDULES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="ACC_ACC_TYP_FK" Association="ClaimSetUpPlanModel.Store.ACC_ACC_TYP_FK">
+            <End Role="ACCUMULATOR_TYPES" EntitySet="ACCUMULATOR_TYPES" />
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="ACC_EOB_COM_FK" Association="ClaimSetUpPlanModel.Store.ACC_EOB_COM_FK">
+            <End Role="EOB_COMMENTS" EntitySet="EOB_COMMENTS" />
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="ACC_EOB_COM_FOR_FAMILY_FK" Association="ClaimSetUpPlanModel.Store.ACC_EOB_COM_FOR_FAMILY_FK">
+            <End Role="EOB_COMMENTS" EntitySet="EOB_COMMENTS" />
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="ACC_INE_FK" Association="ClaimSetUpPlanModel.Store.ACC_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="ACC_OOP_PLN_ACC_FK" Association="ClaimSetUpPlanModel.Store.ACC_OOP_PLN_ACC_FK">
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+            <End Role="PLAN_ACCUM_OOP" EntitySet="PLAN_ACCUM_OOP" />
+          </AssociationSet>
+          <AssociationSet Name="ACC_OOP_PLN_ACC_OOP_FK" Association="ClaimSetUpPlanModel.Store.ACC_OOP_PLN_ACC_OOP_FK">
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+            <End Role="PLAN_ACCUM_OOP" EntitySet="PLAN_ACCUM_OOP" />
+          </AssociationSet>
+          <AssociationSet Name="BEN_INE_FK" Association="ClaimSetUpPlanModel.Store.BEN_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="BEN_RULCOD_BEN_FK" Association="ClaimSetUpPlanModel.Store.BEN_RULCOD_BEN_FK">
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+            <End Role="BENEFIT_RULE_CODES" EntitySet="BENEFIT_RULE_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="BEN_RULCOD_BEN_RUL_FK" Association="ClaimSetUpPlanModel.Store.BEN_RULCOD_BEN_RUL_FK">
+            <End Role="BENEFIT_RULES" EntitySet="BENEFIT_RULES" />
+            <End Role="BENEFIT_RULE_CODES" EntitySet="BENEFIT_RULE_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="COIN_PER_PLN_ACC_FK" Association="ClaimSetUpPlanModel.Store.COIN_PER_PLN_ACC_FK">
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+            <End Role="PLAN_COIN_PERCENTAGES" EntitySet="PLAN_COIN_PERCENTAGES" />
+          </AssociationSet>
+          <AssociationSet Name="CUT_MOD_ACCR_LVL_FK" Association="ClaimSetUpPlanModel.Store.CUT_MOD_ACCR_LVL_FK">
+            <End Role="ACCRUAL_LEVELS" EntitySet="ACCRUAL_LEVELS" />
+            <End Role="CUTBACK_MODIFIERS" EntitySet="CUTBACK_MODIFIERS" />
+          </AssociationSet>
+          <AssociationSet Name="CUT_MOD_INE_FK" Association="ClaimSetUpPlanModel.Store.CUT_MOD_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="CUTBACK_MODIFIERS" EntitySet="CUTBACK_MODIFIERS" />
+          </AssociationSet>
+          <AssociationSet Name="CUT_MOD_MOD_1_FK" Association="ClaimSetUpPlanModel.Store.CUT_MOD_MOD_1_FK">
+            <End Role="MODIFIERS" EntitySet="MODIFIERS" />
+            <End Role="CUTBACK_MODIFIERS" EntitySet="CUTBACK_MODIFIERS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_ACB_PLN_ACC_FK" Association="ClaimSetUpPlanModel.Store.PLN_ACB_PLN_ACC_FK">
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+            <End Role="PLAN_ACCUMULATOR_BENEFITS" EntitySet="PLAN_ACCUMULATOR_BENEFITS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_ACB_PLN_BEN_FK" Association="ClaimSetUpPlanModel.Store.PLN_ACB_PLN_BEN_FK">
+            <End Role="PLAN_BENEFIT_CODES" EntitySet="PLAN_BENEFIT_CODES" />
+            <End Role="PLAN_ACCUMULATOR_BENEFITS" EntitySet="PLAN_ACCUMULATOR_BENEFITS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_ACC_ACC_FK" Association="ClaimSetUpPlanModel.Store.PLN_ACC_ACC_FK">
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_ACC_ACCR_TYP_FK" Association="ClaimSetUpPlanModel.Store.PLN_ACC_ACCR_TYP_FK">
+            <End Role="ACCUM_ACCRUAL_TYPES" EntitySet="ACCUM_ACCRUAL_TYPES" />
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_ACC_EOB_COM_FK" Association="ClaimSetUpPlanModel.Store.PLN_ACC_EOB_COM_FK">
+            <End Role="EOB_COMMENTS" EntitySet="EOB_COMMENTS" />
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_ACC_EOB_COM_INDIV_FK" Association="ClaimSetUpPlanModel.Store.PLN_ACC_EOB_COM_INDIV_FK">
+            <End Role="EOB_COMMENTS" EntitySet="EOB_COMMENTS" />
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_ACC_INE_FK" Association="ClaimSetUpPlanModel.Store.PLN_ACC_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_BEN_ACCR_LVL_FK" Association="ClaimSetUpPlanModel.Store.PLN_BEN_ACCR_LVL_FK">
+            <End Role="ACCRUAL_LEVELS" EntitySet="ACCRUAL_LEVELS" />
+            <End Role="PLAN_BENEFIT_CODES" EntitySet="PLAN_BENEFIT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_BEN_BEN_FK" Association="ClaimSetUpPlanModel.Store.PLN_BEN_BEN_FK">
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+            <End Role="PLAN_BENEFIT_CODES" EntitySet="PLAN_BENEFIT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_BEN_INE_FK" Association="ClaimSetUpPlanModel.Store.PLN_BEN_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="PLAN_BENEFIT_CODES" EntitySet="PLAN_BENEFIT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_BEN_SCH_FK" Association="ClaimSetUpPlanModel.Store.PLN_BEN_SCH_FK">
+            <End Role="SCHEDULES" EntitySet="SCHEDULES" />
+            <End Role="PLAN_BENEFIT_CODES" EntitySet="PLAN_BENEFIT_CODES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACCRUAL_LEVELS">
+          <Key>
+            <PropertyRef Name="ACC_LVL_ID" />
+          </Key>
+          <Property Name="ACC_LVL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_LVL_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACCUM_ACCRUAL_TYPES">
+          <Key>
+            <PropertyRef Name="ACCR_TYP_ID" />
+          </Key>
+          <Property Name="ACCR_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACCR_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="ACCUMULATOR_TYPES">
+          <Key>
+            <PropertyRef Name="ACC_TYP_ID" />
+          </Key>
+          <Property Name="ACC_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACCUMULATORS">
+          <Key>
+            <PropertyRef Name="ACC_ID" />
+          </Key>
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="number" Precision="10" />
+          <Property Name="ACC_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="EOB_ID_FOR_FAMILY" Type="number" Precision="10" />
+          <Property Name="EOB_ID_FOR_INDIV" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CONSIDER_ALL_PAID_AMOUNTS" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="BENEFIT_CODES">
+          <Key>
+            <PropertyRef Name="BEN_ID" />
+          </Key>
+          <Property Name="BEN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BENEFIT_RULE_CODES">
+          <Key>
+            <PropertyRef Name="BEN_RUL_COD_ID" />
+          </Key>
+          <Property Name="BEN_RUL_COD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="BEN_RUL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BENEFIT_RULES">
+          <Key>
+            <PropertyRef Name="BEN_RUL_ID" />
+          </Key>
+          <Property Name="BEN_RUL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="RANGE_FROM" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="RANGE_TO" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="BEN_SCH_ID" Type="number" Precision="10" />
+          <Property Name="BEN_RUL_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_CLM_INFO_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CUTBACK_MODIFIERS">
+          <Key>
+            <PropertyRef Name="CUT_MOD_ID" />
+          </Key>
+          <Property Name="CUT_MOD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_CLM_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="MOD_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CUT_PERCENTAGE" Type="number" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="ACC_LVL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INE_ID" Type="number" Nullable="false" Precision="10" />
+        </EntityType>
+        <EntityType Name="EOB_COMMENTS">
+          <Key>
+            <PropertyRef Name="EOB_ID" />
+          </Key>
+          <Property Name="EOB_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EOB_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="EOB_COMMENT" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SEND_EOB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="INELIGIBLE_CODES">
+          <Key>
+            <PropertyRef Name="INE_ID" />
+          </Key>
+          <Property Name="INE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INE_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="INE_COMMENT" Type="varchar2" Nullable="false" MaxLength="2000" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PRIMARY_PATIENT_RESP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="OTHER_CARR_PATIENT_RESP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SEND_EOB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CONSIDER_DUP_CHECK_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EDI_REASON_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="MODIFIERS">
+          <Key>
+            <PropertyRef Name="MOD_ID" />
+          </Key>
+          <Property Name="MOD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="MOD_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_ACCUM_OOP">
+          <Key>
+            <PropertyRef Name="ACC_OOP_ID" />
+          </Key>
+          <Property Name="ACC_OOP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="OOP_PLN_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PROCESS_ORDER" Type="number" Nullable="false" Precision="3" />
+          <Property Name="ACCRUE_ONLY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PLAN_ACCUMULATOR_BENEFITS">
+          <Key>
+            <PropertyRef Name="PLN_ACB_ID" />
+          </Key>
+          <Property Name="PLN_ACB_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PROCESSING_ORDER" Type="number" Nullable="false" Precision="3" />
+          <Property Name="PLN_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_BEN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ACCRUE_ONLY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="GOTO_PROCESSING_ORDER_LINE" Type="number" Precision="3" />
+          <Property Name="GOTO_CONDITION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PLAN_ACCUMULATORS">
+          <Key>
+            <PropertyRef Name="PLN_ACC_ID" />
+          </Key>
+          <Property Name="PLN_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PERIOD" Type="number" Precision="5" />
+          <Property Name="INDIVIDUAL_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="FAMILY_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="NO_OF_FAMILY_MEMBERS" Type="number" Precision="2" />
+          <Property Name="CO_IN_TYPE" Type="varchar2" MaxLength="1" />
+          <Property Name="INDIVIDUAL_UNIT" Type="number" Precision="5" />
+          <Property Name="FAMILY_UNIT" Type="number" Precision="5" />
+          <Property Name="INE_ID" Type="number" Precision="10" />
+          <Property Name="INDIV_EOB_ID" Type="number" Precision="10" />
+          <Property Name="FAMILY_EOB_ID" Type="number" Precision="10" />
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACCR_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_CLM_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="PLAN_BENEFIT_CODES">
+          <Key>
+            <PropertyRef Name="PLN_BEN_ID" />
+          </Key>
+          <Property Name="ACC_LVL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="None" />
+          <Property Name="SCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="BEN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="number" Precision="10" />
+          <Property Name="PLN_CLM_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_BEN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="INEL_AMT_PAY_PERCENT" Type="number" Precision="6" Scale="3" />
+        </EntityType>
+        <EntityType Name="PLAN_COIN_PERCENTAGES">
+          <Key>
+            <PropertyRef Name="COIN_PER_ID" />
+          </Key>
+          <Property Name="COIN_PER_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PERIOD" Type="number" Precision="5" />
+          <Property Name="INDIVIDUAL_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="FAMILY_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="NO_OF_FAMILY_MEMBERS" Type="number" Precision="2" />
+          <Property Name="PLN_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PROCESS_ORDER" Type="number" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="PLANS">
+          <Key>
+            <PropertyRef Name="PLN_ID" />
+          </Key>
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="AGE_DETERMINATION_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_FND_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="NON_BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ID_CARD_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="RATE_SCHEDULE_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="POLICY_NUMBER" Type="varchar2" MaxLength="30" />
+          <Property Name="SALARY_REQUIRED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORTAL_DESCRIPTION" Type="varchar2" MaxLength="512" />
+          <Property Name="PORTAL_ENROLL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXTERNAL_PLN_NUM" Type="varchar2" MaxLength="10" />
+          <Property Name="GRAND_FATHERED_PLAN_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="HDHP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="SCHEDULES">
+          <Key>
+            <PropertyRef Name="SCH_ID" />
+          </Key>
+          <Property Name="SCH_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="SCH_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="PERCENTILE" Type="number" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="UCS_ID" Type="number" Nullable="false" Precision="10" />
+        </EntityType>
+        <Association Name="ACC_ACC_TYP_FK">
+          <End Role="ACCUMULATOR_TYPES" Type="ClaimSetUpPlanModel.Store.ACCUMULATOR_TYPES" Multiplicity="1" />
+          <End Role="ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUMULATOR_TYPES">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Principal>
+            <Dependent Role="ACCUMULATORS">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACC_EOB_COM_FK">
+          <End Role="EOB_COMMENTS" Type="ClaimSetUpPlanModel.Store.EOB_COMMENTS" Multiplicity="0..1" />
+          <End Role="ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EOB_COMMENTS">
+              <PropertyRef Name="EOB_ID" />
+            </Principal>
+            <Dependent Role="ACCUMULATORS">
+              <PropertyRef Name="EOB_ID_FOR_INDIV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACC_EOB_COM_FOR_FAMILY_FK">
+          <End Role="EOB_COMMENTS" Type="ClaimSetUpPlanModel.Store.EOB_COMMENTS" Multiplicity="0..1" />
+          <End Role="ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EOB_COMMENTS">
+              <PropertyRef Name="EOB_ID" />
+            </Principal>
+            <Dependent Role="ACCUMULATORS">
+              <PropertyRef Name="EOB_ID_FOR_FAMILY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACC_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimSetUpPlanModel.Store.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="ACCUMULATORS">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACC_OOP_PLN_ACC_FK">
+          <End Role="PLAN_ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.PLAN_ACCUMULATORS" Multiplicity="1" />
+          <End Role="PLAN_ACCUM_OOP" Type="ClaimSetUpPlanModel.Store.PLAN_ACCUM_OOP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUM_OOP">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACC_OOP_PLN_ACC_OOP_FK">
+          <End Role="PLAN_ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.PLAN_ACCUMULATORS" Multiplicity="1" />
+          <End Role="PLAN_ACCUM_OOP" Type="ClaimSetUpPlanModel.Store.PLAN_ACCUM_OOP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUM_OOP">
+              <PropertyRef Name="OOP_PLN_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BEN_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimSetUpPlanModel.Store.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="BENEFIT_CODES" Type="ClaimSetUpPlanModel.Store.BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="BENEFIT_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BEN_RULCOD_BEN_FK">
+          <End Role="BENEFIT_CODES" Type="ClaimSetUpPlanModel.Store.BENEFIT_CODES" Multiplicity="1" />
+          <End Role="BENEFIT_RULE_CODES" Type="ClaimSetUpPlanModel.Store.BENEFIT_RULE_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BENEFIT_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Principal>
+            <Dependent Role="BENEFIT_RULE_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BEN_RULCOD_BEN_RUL_FK">
+          <End Role="BENEFIT_RULES" Type="ClaimSetUpPlanModel.Store.BENEFIT_RULES" Multiplicity="1" />
+          <End Role="BENEFIT_RULE_CODES" Type="ClaimSetUpPlanModel.Store.BENEFIT_RULE_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BENEFIT_RULES">
+              <PropertyRef Name="BEN_RUL_ID" />
+            </Principal>
+            <Dependent Role="BENEFIT_RULE_CODES">
+              <PropertyRef Name="BEN_RUL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="COIN_PER_PLN_ACC_FK">
+          <End Role="PLAN_ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.PLAN_ACCUMULATORS" Multiplicity="1" />
+          <End Role="PLAN_COIN_PERCENTAGES" Type="ClaimSetUpPlanModel.Store.PLAN_COIN_PERCENTAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_COIN_PERCENTAGES">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CUT_MOD_ACCR_LVL_FK">
+          <End Role="ACCRUAL_LEVELS" Type="ClaimSetUpPlanModel.Store.ACCRUAL_LEVELS" Multiplicity="1" />
+          <End Role="CUTBACK_MODIFIERS" Type="ClaimSetUpPlanModel.Store.CUTBACK_MODIFIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCRUAL_LEVELS">
+              <PropertyRef Name="ACC_LVL_ID" />
+            </Principal>
+            <Dependent Role="CUTBACK_MODIFIERS">
+              <PropertyRef Name="ACC_LVL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CUT_MOD_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimSetUpPlanModel.Store.INELIGIBLE_CODES" Multiplicity="1" />
+          <End Role="CUTBACK_MODIFIERS" Type="ClaimSetUpPlanModel.Store.CUTBACK_MODIFIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="CUTBACK_MODIFIERS">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CUT_MOD_MOD_1_FK">
+          <End Role="MODIFIERS" Type="ClaimSetUpPlanModel.Store.MODIFIERS" Multiplicity="1" />
+          <End Role="CUTBACK_MODIFIERS" Type="ClaimSetUpPlanModel.Store.CUTBACK_MODIFIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MODIFIERS">
+              <PropertyRef Name="MOD_ID" />
+            </Principal>
+            <Dependent Role="CUTBACK_MODIFIERS">
+              <PropertyRef Name="MOD_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_ACB_PLN_ACC_FK">
+          <End Role="PLAN_ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.PLAN_ACCUMULATORS" Multiplicity="1" />
+          <End Role="PLAN_ACCUMULATOR_BENEFITS" Type="ClaimSetUpPlanModel.Store.PLAN_ACCUMULATOR_BENEFITS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATOR_BENEFITS">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_ACB_PLN_BEN_FK">
+          <End Role="PLAN_BENEFIT_CODES" Type="ClaimSetUpPlanModel.Store.PLAN_BENEFIT_CODES" Multiplicity="1" />
+          <End Role="PLAN_ACCUMULATOR_BENEFITS" Type="ClaimSetUpPlanModel.Store.PLAN_ACCUMULATOR_BENEFITS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_BENEFIT_CODES">
+              <PropertyRef Name="PLN_BEN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATOR_BENEFITS">
+              <PropertyRef Name="PLN_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_ACC_ACC_FK">
+          <End Role="ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.ACCUMULATORS" Multiplicity="1" />
+          <End Role="PLAN_ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.PLAN_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUMULATORS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_ACC_ACCR_TYP_FK">
+          <End Role="ACCUM_ACCRUAL_TYPES" Type="ClaimSetUpPlanModel.Store.ACCUM_ACCRUAL_TYPES" Multiplicity="1" />
+          <End Role="PLAN_ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.PLAN_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUM_ACCRUAL_TYPES">
+              <PropertyRef Name="ACCR_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="ACCR_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_ACC_EOB_COM_FK">
+          <End Role="EOB_COMMENTS" Type="ClaimSetUpPlanModel.Store.EOB_COMMENTS" Multiplicity="0..1" />
+          <End Role="PLAN_ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.PLAN_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EOB_COMMENTS">
+              <PropertyRef Name="EOB_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="FAMILY_EOB_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_ACC_EOB_COM_INDIV_FK">
+          <End Role="EOB_COMMENTS" Type="ClaimSetUpPlanModel.Store.EOB_COMMENTS" Multiplicity="0..1" />
+          <End Role="PLAN_ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.PLAN_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EOB_COMMENTS">
+              <PropertyRef Name="EOB_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="INDIV_EOB_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_ACC_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimSetUpPlanModel.Store.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="PLAN_ACCUMULATORS" Type="ClaimSetUpPlanModel.Store.PLAN_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_BEN_ACCR_LVL_FK">
+          <End Role="ACCRUAL_LEVELS" Type="ClaimSetUpPlanModel.Store.ACCRUAL_LEVELS" Multiplicity="1" />
+          <End Role="PLAN_BENEFIT_CODES" Type="ClaimSetUpPlanModel.Store.PLAN_BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCRUAL_LEVELS">
+              <PropertyRef Name="ACC_LVL_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CODES">
+              <PropertyRef Name="ACC_LVL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_BEN_BEN_FK">
+          <End Role="BENEFIT_CODES" Type="ClaimSetUpPlanModel.Store.BENEFIT_CODES" Multiplicity="1" />
+          <End Role="PLAN_BENEFIT_CODES" Type="ClaimSetUpPlanModel.Store.PLAN_BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BENEFIT_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_BEN_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimSetUpPlanModel.Store.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="PLAN_BENEFIT_CODES" Type="ClaimSetUpPlanModel.Store.PLAN_BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_BEN_SCH_FK">
+          <End Role="SCHEDULES" Type="ClaimSetUpPlanModel.Store.SCHEDULES" Multiplicity="1" />
+          <End Role="PLAN_BENEFIT_CODES" Type="ClaimSetUpPlanModel.Store.PLAN_BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SCHEDULES">
+              <PropertyRef Name="SCH_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CODES">
+              <PropertyRef Name="SCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ClaimSetUpPlanModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ClaimSetUpPlanEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ACCUM_ACCRUAL_TYPES" EntityType="ClaimSetUpPlanModel.ACCUM_ACCRUAL_TYPES" />
+          <EntitySet Name="ACCUMULATOR_TYPES" EntityType="ClaimSetUpPlanModel.ACCUMULATOR_TYPES" />
+          <EntitySet Name="ACCUMULATORS" EntityType="ClaimSetUpPlanModel.ACCUMULATORS" />
+          <EntitySet Name="BENEFIT_CODES" EntityType="ClaimSetUpPlanModel.BENEFIT_CODES" />
+          <EntitySet Name="BENEFIT_RULE_CODES" EntityType="ClaimSetUpPlanModel.BENEFIT_RULE_CODES" />
+          <EntitySet Name="BENEFIT_RULES" EntityType="ClaimSetUpPlanModel.BENEFIT_RULES" />
+          <EntitySet Name="CUTBACK_MODIFIERS" EntityType="ClaimSetUpPlanModel.CUTBACK_MODIFIERS" />
+          <EntitySet Name="INELIGIBLE_CODES" EntityType="ClaimSetUpPlanModel.INELIGIBLE_CODES" />
+          <EntitySet Name="MODIFIERS" EntityType="ClaimSetUpPlanModel.MODIFIERS" />
+          <EntitySet Name="PLAN_ACCUMULATOR_BENEFITS" EntityType="ClaimSetUpPlanModel.PLAN_ACCUMULATOR_BENEFITS" />
+          <EntitySet Name="PLAN_ACCUMULATORS" EntityType="ClaimSetUpPlanModel.PLAN_ACCUMULATORS" />
+          <EntitySet Name="PLAN_BENEFIT_CODES" EntityType="ClaimSetUpPlanModel.PLAN_BENEFIT_CODES" />
+          <EntitySet Name="SCHEDULES" EntityType="ClaimSetUpPlanModel.SCHEDULES" />
+          <AssociationSet Name="PLN_ACC_ACCR_TYP_FK" Association="ClaimSetUpPlanModel.PLN_ACC_ACCR_TYP_FK">
+            <End Role="ACCUM_ACCRUAL_TYPES" EntitySet="ACCUM_ACCRUAL_TYPES" />
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="ACC_ACC_TYP_FK" Association="ClaimSetUpPlanModel.ACC_ACC_TYP_FK">
+            <End Role="ACCUMULATOR_TYPES" EntitySet="ACCUMULATOR_TYPES" />
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="ACC_INE_FK" Association="ClaimSetUpPlanModel.ACC_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_ACC_ACC_FK" Association="ClaimSetUpPlanModel.PLN_ACC_ACC_FK">
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="BEN_INE_FK" Association="ClaimSetUpPlanModel.BEN_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="BEN_RULCOD_BEN_FK" Association="ClaimSetUpPlanModel.BEN_RULCOD_BEN_FK">
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+            <End Role="BENEFIT_RULE_CODES" EntitySet="BENEFIT_RULE_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_BEN_BEN_FK" Association="ClaimSetUpPlanModel.PLN_BEN_BEN_FK">
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+            <End Role="PLAN_BENEFIT_CODES" EntitySet="PLAN_BENEFIT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="BEN_RULCOD_BEN_RUL_FK" Association="ClaimSetUpPlanModel.BEN_RULCOD_BEN_RUL_FK">
+            <End Role="BENEFIT_RULES" EntitySet="BENEFIT_RULES" />
+            <End Role="BENEFIT_RULE_CODES" EntitySet="BENEFIT_RULE_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="CUT_MOD_INE_FK" Association="ClaimSetUpPlanModel.CUT_MOD_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="CUTBACK_MODIFIERS" EntitySet="CUTBACK_MODIFIERS" />
+          </AssociationSet>
+          <AssociationSet Name="CUT_MOD_MOD_1_FK" Association="ClaimSetUpPlanModel.CUT_MOD_MOD_1_FK">
+            <End Role="MODIFIERS" EntitySet="MODIFIERS" />
+            <End Role="CUTBACK_MODIFIERS" EntitySet="CUTBACK_MODIFIERS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_ACC_INE_FK" Association="ClaimSetUpPlanModel.PLN_ACC_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_BEN_INE_FK" Association="ClaimSetUpPlanModel.PLN_BEN_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="PLAN_BENEFIT_CODES" EntitySet="PLAN_BENEFIT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_ACB_PLN_ACC_FK" Association="ClaimSetUpPlanModel.PLN_ACB_PLN_ACC_FK">
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+            <End Role="PLAN_ACCUMULATOR_BENEFITS" EntitySet="PLAN_ACCUMULATOR_BENEFITS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_ACB_PLN_BEN_FK" Association="ClaimSetUpPlanModel.PLN_ACB_PLN_BEN_FK">
+            <End Role="PLAN_BENEFIT_CODES" EntitySet="PLAN_BENEFIT_CODES" />
+            <End Role="PLAN_ACCUMULATOR_BENEFITS" EntitySet="PLAN_ACCUMULATOR_BENEFITS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_BEN_SCH_FK" Association="ClaimSetUpPlanModel.PLN_BEN_SCH_FK">
+            <End Role="SCHEDULES" EntitySet="SCHEDULES" />
+            <End Role="PLAN_BENEFIT_CODES" EntitySet="PLAN_BENEFIT_CODES" />
+          </AssociationSet>
+          <EntitySet Name="ACCRUAL_LEVELS" EntityType="ClaimSetUpPlanModel.ACCRUAL_LEVELS" />
+          <EntitySet Name="EOB_COMMENTS" EntityType="ClaimSetUpPlanModel.EOB_COMMENTS" />
+          <EntitySet Name="PLAN_ACCUM_OOP" EntityType="ClaimSetUpPlanModel.PLAN_ACCUM_OOP" />
+          <EntitySet Name="PLAN_COIN_PERCENTAGES" EntityType="ClaimSetUpPlanModel.PLAN_COIN_PERCENTAGES" />
+          <EntitySet Name="PLANS" EntityType="ClaimSetUpPlanModel.PLANS" />
+          <AssociationSet Name="CUT_MOD_ACCR_LVL_FK" Association="ClaimSetUpPlanModel.CUT_MOD_ACCR_LVL_FK">
+            <End Role="ACCRUAL_LEVELS" EntitySet="ACCRUAL_LEVELS" />
+            <End Role="CUTBACK_MODIFIERS" EntitySet="CUTBACK_MODIFIERS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_BEN_ACCR_LVL_FK" Association="ClaimSetUpPlanModel.PLN_BEN_ACCR_LVL_FK">
+            <End Role="ACCRUAL_LEVELS" EntitySet="ACCRUAL_LEVELS" />
+            <End Role="PLAN_BENEFIT_CODES" EntitySet="PLAN_BENEFIT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="ACC_EOB_COM_FK" Association="ClaimSetUpPlanModel.ACC_EOB_COM_FK">
+            <End Role="EOB_COMMENTS" EntitySet="EOB_COMMENTS" />
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="ACC_EOB_COM_FOR_FAMILY_FK" Association="ClaimSetUpPlanModel.ACC_EOB_COM_FOR_FAMILY_FK">
+            <End Role="EOB_COMMENTS" EntitySet="EOB_COMMENTS" />
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_ACC_EOB_COM_FK" Association="ClaimSetUpPlanModel.PLN_ACC_EOB_COM_FK">
+            <End Role="EOB_COMMENTS" EntitySet="EOB_COMMENTS" />
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_ACC_EOB_COM_INDIV_FK" Association="ClaimSetUpPlanModel.PLN_ACC_EOB_COM_INDIV_FK">
+            <End Role="EOB_COMMENTS" EntitySet="EOB_COMMENTS" />
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="ACC_OOP_PLN_ACC_FK" Association="ClaimSetUpPlanModel.ACC_OOP_PLN_ACC_FK">
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+            <End Role="PLAN_ACCUM_OOP" EntitySet="PLAN_ACCUM_OOP" />
+          </AssociationSet>
+          <AssociationSet Name="ACC_OOP_PLN_ACC_OOP_FK" Association="ClaimSetUpPlanModel.ACC_OOP_PLN_ACC_OOP_FK">
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+            <End Role="PLAN_ACCUM_OOP" EntitySet="PLAN_ACCUM_OOP" />
+          </AssociationSet>
+          <AssociationSet Name="COIN_PER_PLN_ACC_FK" Association="ClaimSetUpPlanModel.COIN_PER_PLN_ACC_FK">
+            <End Role="PLAN_ACCUMULATORS" EntitySet="PLAN_ACCUMULATORS" />
+            <End Role="PLAN_COIN_PERCENTAGES" EntitySet="PLAN_COIN_PERCENTAGES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACCUM_ACCRUAL_TYPES">
+          <Key>
+            <PropertyRef Name="ACCR_TYP_ID" />
+          </Key>
+          <Property Name="ACCR_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACCR_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PLAN_ACCUMULATORS" Relationship="ClaimSetUpPlanModel.PLN_ACC_ACCR_TYP_FK" FromRole="ACCUM_ACCRUAL_TYPES" ToRole="PLAN_ACCUMULATORS" />
+        </EntityType>
+        <EntityType Name="ACCUMULATOR_TYPES">
+          <Key>
+            <PropertyRef Name="ACC_TYP_ID" />
+          </Key>
+          <Property Name="ACC_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ACCUMULATORS" Relationship="ClaimSetUpPlanModel.ACC_ACC_TYP_FK" FromRole="ACCUMULATOR_TYPES" ToRole="ACCUMULATORS" />
+        </EntityType>
+        <EntityType Name="ACCUMULATORS">
+          <Key>
+            <PropertyRef Name="ACC_ID" />
+          </Key>
+          <Property Name="ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="Int32" />
+          <Property Name="ACC_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="EOB_ID_FOR_FAMILY" Type="Int32" />
+          <Property Name="EOB_ID_FOR_INDIV" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CONSIDER_ALL_PAID_AMOUNTS" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="ACCUMULATOR_TYPES" Relationship="ClaimSetUpPlanModel.ACC_ACC_TYP_FK" FromRole="ACCUMULATORS" ToRole="ACCUMULATOR_TYPES" />
+          <NavigationProperty Name="INELIGIBLE_CODES" Relationship="ClaimSetUpPlanModel.ACC_INE_FK" FromRole="ACCUMULATORS" ToRole="INELIGIBLE_CODES" />
+          <NavigationProperty Name="PLAN_ACCUMULATORS" Relationship="ClaimSetUpPlanModel.PLN_ACC_ACC_FK" FromRole="ACCUMULATORS" ToRole="PLAN_ACCUMULATORS" />
+          <NavigationProperty Name="EOB_COMMENTS" Relationship="ClaimSetUpPlanModel.ACC_EOB_COM_FK" FromRole="ACCUMULATORS" ToRole="EOB_COMMENTS" />
+          <NavigationProperty Name="EOB_COMMENTS1" Relationship="ClaimSetUpPlanModel.ACC_EOB_COM_FOR_FAMILY_FK" FromRole="ACCUMULATORS" ToRole="EOB_COMMENTS" />
+        </EntityType>
+        <EntityType Name="BENEFIT_CODES">
+          <Key>
+            <PropertyRef Name="BEN_ID" />
+          </Key>
+          <Property Name="BEN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="INELIGIBLE_CODES" Relationship="ClaimSetUpPlanModel.BEN_INE_FK" FromRole="BENEFIT_CODES" ToRole="INELIGIBLE_CODES" />
+          <NavigationProperty Name="BENEFIT_RULE_CODES" Relationship="ClaimSetUpPlanModel.BEN_RULCOD_BEN_FK" FromRole="BENEFIT_CODES" ToRole="BENEFIT_RULE_CODES" />
+          <NavigationProperty Name="PLAN_BENEFIT_CODES" Relationship="ClaimSetUpPlanModel.PLN_BEN_BEN_FK" FromRole="BENEFIT_CODES" ToRole="PLAN_BENEFIT_CODES" />
+        </EntityType>
+        <EntityType Name="BENEFIT_RULE_CODES">
+          <Key>
+            <PropertyRef Name="BEN_RUL_COD_ID" />
+          </Key>
+          <Property Name="BEN_RUL_COD_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_ID" Type="Int32" Nullable="false" />
+          <Property Name="BEN_RUL_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="BENEFIT_CODES" Relationship="ClaimSetUpPlanModel.BEN_RULCOD_BEN_FK" FromRole="BENEFIT_RULE_CODES" ToRole="BENEFIT_CODES" />
+          <NavigationProperty Name="BENEFIT_RULES" Relationship="ClaimSetUpPlanModel.BEN_RULCOD_BEN_RUL_FK" FromRole="BENEFIT_RULE_CODES" ToRole="BENEFIT_RULES" />
+        </EntityType>
+        <EntityType Name="BENEFIT_RULES">
+          <Key>
+            <PropertyRef Name="BEN_RUL_ID" />
+          </Key>
+          <Property Name="BEN_RUL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RANGE_FROM" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="RANGE_TO" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="BEN_SCH_ID" Type="Int32" />
+          <Property Name="BEN_RUL_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_CLM_INFO_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="BENEFIT_RULE_CODES" Relationship="ClaimSetUpPlanModel.BEN_RULCOD_BEN_RUL_FK" FromRole="BENEFIT_RULES" ToRole="BENEFIT_RULE_CODES" />
+        </EntityType>
+        <EntityType Name="CUTBACK_MODIFIERS">
+          <Key>
+            <PropertyRef Name="CUT_MOD_ID" />
+          </Key>
+          <Property Name="CUT_MOD_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_CLM_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="MOD_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CUT_PERCENTAGE" Type="Decimal" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="ACC_LVL_ID" Type="Int32" Nullable="false" />
+          <Property Name="INE_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="INELIGIBLE_CODES" Relationship="ClaimSetUpPlanModel.CUT_MOD_INE_FK" FromRole="CUTBACK_MODIFIERS" ToRole="INELIGIBLE_CODES" />
+          <NavigationProperty Name="MODIFIERS" Relationship="ClaimSetUpPlanModel.CUT_MOD_MOD_1_FK" FromRole="CUTBACK_MODIFIERS" ToRole="MODIFIERS" />
+          <NavigationProperty Name="ACCRUAL_LEVELS" Relationship="ClaimSetUpPlanModel.CUT_MOD_ACCR_LVL_FK" FromRole="CUTBACK_MODIFIERS" ToRole="ACCRUAL_LEVELS" />
+        </EntityType>
+        <EntityType Name="INELIGIBLE_CODES">
+          <Key>
+            <PropertyRef Name="INE_ID" />
+          </Key>
+          <Property Name="INE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INE_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="INE_COMMENT" Type="String" Nullable="false" MaxLength="2000" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PRIMARY_PATIENT_RESP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="OTHER_CARR_PATIENT_RESP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SEND_EOB_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CONSIDER_DUP_CHECK_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EDI_REASON_ID" Type="Int32" />
+          <NavigationProperty Name="ACCUMULATORS" Relationship="ClaimSetUpPlanModel.ACC_INE_FK" FromRole="INELIGIBLE_CODES" ToRole="ACCUMULATORS" />
+          <NavigationProperty Name="BENEFIT_CODES" Relationship="ClaimSetUpPlanModel.BEN_INE_FK" FromRole="INELIGIBLE_CODES" ToRole="BENEFIT_CODES" />
+          <NavigationProperty Name="CUTBACK_MODIFIERS" Relationship="ClaimSetUpPlanModel.CUT_MOD_INE_FK" FromRole="INELIGIBLE_CODES" ToRole="CUTBACK_MODIFIERS" />
+          <NavigationProperty Name="PLAN_ACCUMULATORS" Relationship="ClaimSetUpPlanModel.PLN_ACC_INE_FK" FromRole="INELIGIBLE_CODES" ToRole="PLAN_ACCUMULATORS" />
+          <NavigationProperty Name="PLAN_BENEFIT_CODES" Relationship="ClaimSetUpPlanModel.PLN_BEN_INE_FK" FromRole="INELIGIBLE_CODES" ToRole="PLAN_BENEFIT_CODES" />
+        </EntityType>
+        <EntityType Name="MODIFIERS">
+          <Key>
+            <PropertyRef Name="MOD_ID" />
+          </Key>
+          <Property Name="MOD_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MOD_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CUTBACK_MODIFIERS" Relationship="ClaimSetUpPlanModel.CUT_MOD_MOD_1_FK" FromRole="MODIFIERS" ToRole="CUTBACK_MODIFIERS" />
+        </EntityType>
+        <EntityType Name="PLAN_ACCUMULATOR_BENEFITS">
+          <Key>
+            <PropertyRef Name="PLN_ACB_ID" />
+          </Key>
+          <Property Name="PLN_ACB_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PROCESSING_ORDER" Type="Int16" Nullable="false" />
+          <Property Name="PLN_ACC_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_BEN_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ACCRUE_ONLY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="GOTO_PROCESSING_ORDER_LINE" Type="Int16" />
+          <Property Name="GOTO_CONDITION_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PLAN_ACCUMULATORS" Relationship="ClaimSetUpPlanModel.PLN_ACB_PLN_ACC_FK" FromRole="PLAN_ACCUMULATOR_BENEFITS" ToRole="PLAN_ACCUMULATORS" />
+          <NavigationProperty Name="PLAN_BENEFIT_CODES" Relationship="ClaimSetUpPlanModel.PLN_ACB_PLN_BEN_FK" FromRole="PLAN_ACCUMULATOR_BENEFITS" ToRole="PLAN_BENEFIT_CODES" />
+        </EntityType>
+        <EntityType Name="PLAN_ACCUMULATORS">
+          <Key>
+            <PropertyRef Name="PLN_ACC_ID" />
+          </Key>
+          <Property Name="PLN_ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PERIOD" Type="Int16" />
+          <Property Name="INDIVIDUAL_AMT" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="FAMILY_AMT" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="PERCENT" Type="Decimal" Precision="6" Scale="3" />
+          <Property Name="NO_OF_FAMILY_MEMBERS" Type="Int16" />
+          <Property Name="CO_IN_TYPE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="INDIVIDUAL_UNIT" Type="Int16" />
+          <Property Name="FAMILY_UNIT" Type="Int16" />
+          <Property Name="INE_ID" Type="Int32" />
+          <Property Name="INDIV_EOB_ID" Type="Int32" />
+          <Property Name="FAMILY_EOB_ID" Type="Int32" />
+          <Property Name="ACC_ID" Type="Int32" Nullable="false" />
+          <Property Name="ACCR_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_CLM_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="ACCUM_ACCRUAL_TYPES" Relationship="ClaimSetUpPlanModel.PLN_ACC_ACCR_TYP_FK" FromRole="PLAN_ACCUMULATORS" ToRole="ACCUM_ACCRUAL_TYPES" />
+          <NavigationProperty Name="ACCUMULATORS" Relationship="ClaimSetUpPlanModel.PLN_ACC_ACC_FK" FromRole="PLAN_ACCUMULATORS" ToRole="ACCUMULATORS" />
+          <NavigationProperty Name="INELIGIBLE_CODES" Relationship="ClaimSetUpPlanModel.PLN_ACC_INE_FK" FromRole="PLAN_ACCUMULATORS" ToRole="INELIGIBLE_CODES" />
+          <NavigationProperty Name="PLAN_ACCUMULATOR_BENEFITS" Relationship="ClaimSetUpPlanModel.PLN_ACB_PLN_ACC_FK" FromRole="PLAN_ACCUMULATORS" ToRole="PLAN_ACCUMULATOR_BENEFITS" />
+          <NavigationProperty Name="EOB_COMMENTS" Relationship="ClaimSetUpPlanModel.PLN_ACC_EOB_COM_FK" FromRole="PLAN_ACCUMULATORS" ToRole="EOB_COMMENTS" />
+          <NavigationProperty Name="EOB_COMMENTS1" Relationship="ClaimSetUpPlanModel.PLN_ACC_EOB_COM_INDIV_FK" FromRole="PLAN_ACCUMULATORS" ToRole="EOB_COMMENTS" />
+          <NavigationProperty Name="PLAN_ACCUM_OOP" Relationship="ClaimSetUpPlanModel.ACC_OOP_PLN_ACC_FK" FromRole="PLAN_ACCUMULATORS" ToRole="PLAN_ACCUM_OOP" />
+          <NavigationProperty Name="PLAN_ACCUM_OOP1" Relationship="ClaimSetUpPlanModel.ACC_OOP_PLN_ACC_OOP_FK" FromRole="PLAN_ACCUMULATORS" ToRole="PLAN_ACCUM_OOP" />
+          <NavigationProperty Name="PLAN_COIN_PERCENTAGES" Relationship="ClaimSetUpPlanModel.COIN_PER_PLN_ACC_FK" FromRole="PLAN_ACCUMULATORS" ToRole="PLAN_COIN_PERCENTAGES" />
+        </EntityType>
+        <EntityType Name="PLAN_BENEFIT_CODES">
+          <Key>
+            <PropertyRef Name="PLN_BEN_ID" />
+          </Key>
+          <Property Name="ACC_LVL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="None" />
+          <Property Name="SCH_ID" Type="Int32" Nullable="false" />
+          <Property Name="BEN_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="Int32" />
+          <Property Name="PLN_CLM_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_BEN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="INEL_AMT_PAY_PERCENT" Type="Decimal" Precision="6" Scale="3" />
+          <NavigationProperty Name="BENEFIT_CODES" Relationship="ClaimSetUpPlanModel.PLN_BEN_BEN_FK" FromRole="PLAN_BENEFIT_CODES" ToRole="BENEFIT_CODES" />
+          <NavigationProperty Name="INELIGIBLE_CODES" Relationship="ClaimSetUpPlanModel.PLN_BEN_INE_FK" FromRole="PLAN_BENEFIT_CODES" ToRole="INELIGIBLE_CODES" />
+          <NavigationProperty Name="PLAN_ACCUMULATOR_BENEFITS" Relationship="ClaimSetUpPlanModel.PLN_ACB_PLN_BEN_FK" FromRole="PLAN_BENEFIT_CODES" ToRole="PLAN_ACCUMULATOR_BENEFITS" />
+          <NavigationProperty Name="SCHEDULES" Relationship="ClaimSetUpPlanModel.PLN_BEN_SCH_FK" FromRole="PLAN_BENEFIT_CODES" ToRole="SCHEDULES" />
+          <NavigationProperty Name="ACCRUAL_LEVELS" Relationship="ClaimSetUpPlanModel.PLN_BEN_ACCR_LVL_FK" FromRole="PLAN_BENEFIT_CODES" ToRole="ACCRUAL_LEVELS" />
+        </EntityType>
+        <EntityType Name="SCHEDULES">
+          <Key>
+            <PropertyRef Name="SCH_ID" />
+          </Key>
+          <Property Name="SCH_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SCH_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="PERCENTILE" Type="Decimal" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="UCS_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="PLAN_BENEFIT_CODES" Relationship="ClaimSetUpPlanModel.PLN_BEN_SCH_FK" FromRole="SCHEDULES" ToRole="PLAN_BENEFIT_CODES" />
+        </EntityType>
+        <Association Name="PLN_ACC_ACCR_TYP_FK">
+          <End Role="ACCUM_ACCRUAL_TYPES" Type="ClaimSetUpPlanModel.ACCUM_ACCRUAL_TYPES" Multiplicity="1" />
+          <End Role="PLAN_ACCUMULATORS" Type="ClaimSetUpPlanModel.PLAN_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUM_ACCRUAL_TYPES">
+              <PropertyRef Name="ACCR_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="ACCR_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACC_ACC_TYP_FK">
+          <End Role="ACCUMULATOR_TYPES" Type="ClaimSetUpPlanModel.ACCUMULATOR_TYPES" Multiplicity="1" />
+          <End Role="ACCUMULATORS" Type="ClaimSetUpPlanModel.ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUMULATOR_TYPES">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Principal>
+            <Dependent Role="ACCUMULATORS">
+              <PropertyRef Name="ACC_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACC_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimSetUpPlanModel.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="ACCUMULATORS" Type="ClaimSetUpPlanModel.ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="ACCUMULATORS">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_ACC_ACC_FK">
+          <End Role="ACCUMULATORS" Type="ClaimSetUpPlanModel.ACCUMULATORS" Multiplicity="1" />
+          <End Role="PLAN_ACCUMULATORS" Type="ClaimSetUpPlanModel.PLAN_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUMULATORS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BEN_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimSetUpPlanModel.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="BENEFIT_CODES" Type="ClaimSetUpPlanModel.BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="BENEFIT_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BEN_RULCOD_BEN_FK">
+          <End Role="BENEFIT_CODES" Type="ClaimSetUpPlanModel.BENEFIT_CODES" Multiplicity="1" />
+          <End Role="BENEFIT_RULE_CODES" Type="ClaimSetUpPlanModel.BENEFIT_RULE_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BENEFIT_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Principal>
+            <Dependent Role="BENEFIT_RULE_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_BEN_BEN_FK">
+          <End Role="BENEFIT_CODES" Type="ClaimSetUpPlanModel.BENEFIT_CODES" Multiplicity="1" />
+          <End Role="PLAN_BENEFIT_CODES" Type="ClaimSetUpPlanModel.PLAN_BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BENEFIT_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BEN_RULCOD_BEN_RUL_FK">
+          <End Role="BENEFIT_RULES" Type="ClaimSetUpPlanModel.BENEFIT_RULES" Multiplicity="1" />
+          <End Role="BENEFIT_RULE_CODES" Type="ClaimSetUpPlanModel.BENEFIT_RULE_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BENEFIT_RULES">
+              <PropertyRef Name="BEN_RUL_ID" />
+            </Principal>
+            <Dependent Role="BENEFIT_RULE_CODES">
+              <PropertyRef Name="BEN_RUL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CUT_MOD_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimSetUpPlanModel.INELIGIBLE_CODES" Multiplicity="1" />
+          <End Role="CUTBACK_MODIFIERS" Type="ClaimSetUpPlanModel.CUTBACK_MODIFIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="CUTBACK_MODIFIERS">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CUT_MOD_MOD_1_FK">
+          <End Role="MODIFIERS" Type="ClaimSetUpPlanModel.MODIFIERS" Multiplicity="1" />
+          <End Role="CUTBACK_MODIFIERS" Type="ClaimSetUpPlanModel.CUTBACK_MODIFIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MODIFIERS">
+              <PropertyRef Name="MOD_ID" />
+            </Principal>
+            <Dependent Role="CUTBACK_MODIFIERS">
+              <PropertyRef Name="MOD_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_ACC_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimSetUpPlanModel.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="PLAN_ACCUMULATORS" Type="ClaimSetUpPlanModel.PLAN_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_BEN_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimSetUpPlanModel.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="PLAN_BENEFIT_CODES" Type="ClaimSetUpPlanModel.PLAN_BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_ACB_PLN_ACC_FK">
+          <End Role="PLAN_ACCUMULATORS" Type="ClaimSetUpPlanModel.PLAN_ACCUMULATORS" Multiplicity="1" />
+          <End Role="PLAN_ACCUMULATOR_BENEFITS" Type="ClaimSetUpPlanModel.PLAN_ACCUMULATOR_BENEFITS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATOR_BENEFITS">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_ACB_PLN_BEN_FK">
+          <End Role="PLAN_BENEFIT_CODES" Type="ClaimSetUpPlanModel.PLAN_BENEFIT_CODES" Multiplicity="1" />
+          <End Role="PLAN_ACCUMULATOR_BENEFITS" Type="ClaimSetUpPlanModel.PLAN_ACCUMULATOR_BENEFITS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_BENEFIT_CODES">
+              <PropertyRef Name="PLN_BEN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATOR_BENEFITS">
+              <PropertyRef Name="PLN_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_BEN_SCH_FK">
+          <End Role="SCHEDULES" Type="ClaimSetUpPlanModel.SCHEDULES" Multiplicity="1" />
+          <End Role="PLAN_BENEFIT_CODES" Type="ClaimSetUpPlanModel.PLAN_BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SCHEDULES">
+              <PropertyRef Name="SCH_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CODES">
+              <PropertyRef Name="SCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ACCRUAL_LEVELS">
+          <Key>
+            <PropertyRef Name="ACC_LVL_ID" />
+          </Key>
+          <Property Type="Int32" Name="ACC_LVL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="ACC_LVL_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="CUTBACK_MODIFIERS" Relationship="ClaimSetUpPlanModel.CUT_MOD_ACCR_LVL_FK" FromRole="ACCRUAL_LEVELS" ToRole="CUTBACK_MODIFIERS" />
+          <NavigationProperty Name="PLAN_BENEFIT_CODES" Relationship="ClaimSetUpPlanModel.PLN_BEN_ACCR_LVL_FK" FromRole="ACCRUAL_LEVELS" ToRole="PLAN_BENEFIT_CODES" />
+        </EntityType>
+        <EntityType Name="EOB_COMMENTS">
+          <Key>
+            <PropertyRef Name="EOB_ID" />
+          </Key>
+          <Property Type="Int32" Name="EOB_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="EOB_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EOB_COMMENT" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="SEND_EOB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ACCUMULATORS" Relationship="ClaimSetUpPlanModel.ACC_EOB_COM_FK" FromRole="EOB_COMMENTS" ToRole="ACCUMULATORS" />
+          <NavigationProperty Name="ACCUMULATORS1" Relationship="ClaimSetUpPlanModel.ACC_EOB_COM_FOR_FAMILY_FK" FromRole="EOB_COMMENTS" ToRole="ACCUMULATORS" />
+          <NavigationProperty Name="PLAN_ACCUMULATORS" Relationship="ClaimSetUpPlanModel.PLN_ACC_EOB_COM_FK" FromRole="EOB_COMMENTS" ToRole="PLAN_ACCUMULATORS" />
+          <NavigationProperty Name="PLAN_ACCUMULATORS1" Relationship="ClaimSetUpPlanModel.PLN_ACC_EOB_COM_INDIV_FK" FromRole="EOB_COMMENTS" ToRole="PLAN_ACCUMULATORS" />
+        </EntityType>
+        <EntityType Name="PLAN_ACCUM_OOP">
+          <Key>
+            <PropertyRef Name="ACC_OOP_ID" />
+          </Key>
+          <Property Type="Int32" Name="ACC_OOP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PLN_ACC_ID" Nullable="false" />
+          <Property Type="Int32" Name="OOP_PLN_ACC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="PROCESS_ORDER" Nullable="false" />
+          <Property Type="String" Name="ACCRUE_ONLY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PLAN_ACCUMULATORS" Relationship="ClaimSetUpPlanModel.ACC_OOP_PLN_ACC_FK" FromRole="PLAN_ACCUM_OOP" ToRole="PLAN_ACCUMULATORS" />
+          <NavigationProperty Name="PLAN_ACCUMULATORS1" Relationship="ClaimSetUpPlanModel.ACC_OOP_PLN_ACC_OOP_FK" FromRole="PLAN_ACCUM_OOP" ToRole="PLAN_ACCUMULATORS" />
+        </EntityType>
+        <EntityType Name="PLAN_COIN_PERCENTAGES">
+          <Key>
+            <PropertyRef Name="COIN_PER_ID" />
+          </Key>
+          <Property Type="Int32" Name="COIN_PER_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int16" Name="PERIOD" />
+          <Property Type="Decimal" Name="INDIVIDUAL_AMT" Precision="12" Scale="2" />
+          <Property Type="Decimal" Name="FAMILY_AMT" Precision="12" Scale="2" />
+          <Property Type="Decimal" Name="PERCENT" Precision="6" Scale="3" />
+          <Property Type="Int16" Name="NO_OF_FAMILY_MEMBERS" />
+          <Property Type="Int32" Name="PLN_ACC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="PROCESS_ORDER" Nullable="false" />
+          <NavigationProperty Name="PLAN_ACCUMULATORS" Relationship="ClaimSetUpPlanModel.COIN_PER_PLN_ACC_FK" FromRole="PLAN_COIN_PERCENTAGES" ToRole="PLAN_ACCUMULATORS" />
+        </EntityType>
+        <EntityType Name="PLANS">
+          <Key>
+            <PropertyRef Name="PLN_ID" />
+          </Key>
+          <Property Type="Int32" Name="PLN_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PLN_NUM" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AGE_DETERMINATION_TYPE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PLN_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="PLN_FND_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="NON_BILLABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ID_CARD_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RATE_SCHEDULE_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="POLICY_NUMBER" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SALARY_REQUIRED_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PORTAL_DESCRIPTION" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PORTAL_ENROLL_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EXTERNAL_PLN_NUM" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="GRAND_FATHERED_PLAN_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HDHP_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="CUT_MOD_ACCR_LVL_FK">
+          <End Type="ClaimSetUpPlanModel.ACCRUAL_LEVELS" Role="ACCRUAL_LEVELS" Multiplicity="1" />
+          <End Type="ClaimSetUpPlanModel.CUTBACK_MODIFIERS" Role="CUTBACK_MODIFIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCRUAL_LEVELS">
+              <PropertyRef Name="ACC_LVL_ID" />
+            </Principal>
+            <Dependent Role="CUTBACK_MODIFIERS">
+              <PropertyRef Name="ACC_LVL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_BEN_ACCR_LVL_FK">
+          <End Type="ClaimSetUpPlanModel.ACCRUAL_LEVELS" Role="ACCRUAL_LEVELS" Multiplicity="1" />
+          <End Type="ClaimSetUpPlanModel.PLAN_BENEFIT_CODES" Role="PLAN_BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCRUAL_LEVELS">
+              <PropertyRef Name="ACC_LVL_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CODES">
+              <PropertyRef Name="ACC_LVL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACC_EOB_COM_FK">
+          <End Type="ClaimSetUpPlanModel.EOB_COMMENTS" Role="EOB_COMMENTS" Multiplicity="0..1" />
+          <End Type="ClaimSetUpPlanModel.ACCUMULATORS" Role="ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EOB_COMMENTS">
+              <PropertyRef Name="EOB_ID" />
+            </Principal>
+            <Dependent Role="ACCUMULATORS">
+              <PropertyRef Name="EOB_ID_FOR_INDIV" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACC_EOB_COM_FOR_FAMILY_FK">
+          <End Type="ClaimSetUpPlanModel.EOB_COMMENTS" Role="EOB_COMMENTS" Multiplicity="0..1" />
+          <End Type="ClaimSetUpPlanModel.ACCUMULATORS" Role="ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EOB_COMMENTS">
+              <PropertyRef Name="EOB_ID" />
+            </Principal>
+            <Dependent Role="ACCUMULATORS">
+              <PropertyRef Name="EOB_ID_FOR_FAMILY" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_ACC_EOB_COM_FK">
+          <End Type="ClaimSetUpPlanModel.EOB_COMMENTS" Role="EOB_COMMENTS" Multiplicity="0..1" />
+          <End Type="ClaimSetUpPlanModel.PLAN_ACCUMULATORS" Role="PLAN_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EOB_COMMENTS">
+              <PropertyRef Name="EOB_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="FAMILY_EOB_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_ACC_EOB_COM_INDIV_FK">
+          <End Type="ClaimSetUpPlanModel.EOB_COMMENTS" Role="EOB_COMMENTS" Multiplicity="0..1" />
+          <End Type="ClaimSetUpPlanModel.PLAN_ACCUMULATORS" Role="PLAN_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EOB_COMMENTS">
+              <PropertyRef Name="EOB_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="INDIV_EOB_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACC_OOP_PLN_ACC_FK">
+          <End Type="ClaimSetUpPlanModel.PLAN_ACCUMULATORS" Role="PLAN_ACCUMULATORS" Multiplicity="1" />
+          <End Type="ClaimSetUpPlanModel.PLAN_ACCUM_OOP" Role="PLAN_ACCUM_OOP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUM_OOP">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACC_OOP_PLN_ACC_OOP_FK">
+          <End Type="ClaimSetUpPlanModel.PLAN_ACCUMULATORS" Role="PLAN_ACCUMULATORS" Multiplicity="1" />
+          <End Type="ClaimSetUpPlanModel.PLAN_ACCUM_OOP" Role="PLAN_ACCUM_OOP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACCUM_OOP">
+              <PropertyRef Name="OOP_PLN_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="COIN_PER_PLN_ACC_FK">
+          <End Type="ClaimSetUpPlanModel.PLAN_ACCUMULATORS" Role="PLAN_ACCUMULATORS" Multiplicity="1" />
+          <End Type="ClaimSetUpPlanModel.PLAN_COIN_PERCENTAGES" Role="PLAN_COIN_PERCENTAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_ACCUMULATORS">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Principal>
+            <Dependent Role="PLAN_COIN_PERCENTAGES">
+              <PropertyRef Name="PLN_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ClaimSetUpPlanModelStoreContainer" CdmEntityContainer="ClaimSetUpPlanEntities">
+          <EntitySetMapping Name="ACCUM_ACCRUAL_TYPES">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.ACCUM_ACCRUAL_TYPES">
+              <MappingFragment StoreEntitySet="ACCUM_ACCRUAL_TYPES">
+                <ScalarProperty Name="ACCR_TYP_ID" ColumnName="ACCR_TYP_ID" />
+                <ScalarProperty Name="ACCR_TYP_CODE" ColumnName="ACCR_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACCUMULATOR_TYPES">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.ACCUMULATOR_TYPES">
+              <MappingFragment StoreEntitySet="ACCUMULATOR_TYPES">
+                <ScalarProperty Name="ACC_TYP_ID" ColumnName="ACC_TYP_ID" />
+                <ScalarProperty Name="ACC_TYP_CODE" ColumnName="ACC_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACCUMULATORS">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.ACCUMULATORS">
+              <MappingFragment StoreEntitySet="ACCUMULATORS">
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="ACC_CODE" ColumnName="ACC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="ACC_TYP_ID" ColumnName="ACC_TYP_ID" />
+                <ScalarProperty Name="EOB_ID_FOR_FAMILY" ColumnName="EOB_ID_FOR_FAMILY" />
+                <ScalarProperty Name="EOB_ID_FOR_INDIV" ColumnName="EOB_ID_FOR_INDIV" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CONSIDER_ALL_PAID_AMOUNTS" ColumnName="CONSIDER_ALL_PAID_AMOUNTS" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BENEFIT_CODES">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.BENEFIT_CODES">
+              <MappingFragment StoreEntitySet="BENEFIT_CODES">
+                <ScalarProperty Name="BEN_ID" ColumnName="BEN_ID" />
+                <ScalarProperty Name="BEN_CODE" ColumnName="BEN_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BENEFIT_RULE_CODES">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.BENEFIT_RULE_CODES">
+              <MappingFragment StoreEntitySet="BENEFIT_RULE_CODES">
+                <ScalarProperty Name="BEN_RUL_COD_ID" ColumnName="BEN_RUL_COD_ID" />
+                <ScalarProperty Name="BEN_ID" ColumnName="BEN_ID" />
+                <ScalarProperty Name="BEN_RUL_ID" ColumnName="BEN_RUL_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BENEFIT_RULES">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.BENEFIT_RULES">
+              <MappingFragment StoreEntitySet="BENEFIT_RULES">
+                <ScalarProperty Name="BEN_RUL_ID" ColumnName="BEN_RUL_ID" />
+                <ScalarProperty Name="RANGE_FROM" ColumnName="RANGE_FROM" />
+                <ScalarProperty Name="RANGE_TO" ColumnName="RANGE_TO" />
+                <ScalarProperty Name="BEN_SCH_ID" ColumnName="BEN_SCH_ID" />
+                <ScalarProperty Name="BEN_RUL_TYP_ID" ColumnName="BEN_RUL_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_CLM_INFO_ID" ColumnName="PLN_CLM_INFO_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CUTBACK_MODIFIERS">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.CUTBACK_MODIFIERS">
+              <MappingFragment StoreEntitySet="CUTBACK_MODIFIERS">
+                <ScalarProperty Name="CUT_MOD_ID" ColumnName="CUT_MOD_ID" />
+                <ScalarProperty Name="PLN_CLM_INFO_ID" ColumnName="PLN_CLM_INFO_ID" />
+                <ScalarProperty Name="MOD_ID" ColumnName="MOD_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CUT_PERCENTAGE" ColumnName="CUT_PERCENTAGE" />
+                <ScalarProperty Name="ACC_LVL_ID" ColumnName="ACC_LVL_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="INELIGIBLE_CODES">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.INELIGIBLE_CODES">
+              <MappingFragment StoreEntitySet="INELIGIBLE_CODES">
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="INE_CODE" ColumnName="INE_CODE" />
+                <ScalarProperty Name="INE_COMMENT" ColumnName="INE_COMMENT" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PRIMARY_PATIENT_RESP_FLAG" ColumnName="PRIMARY_PATIENT_RESP_FLAG" />
+                <ScalarProperty Name="OTHER_CARR_PATIENT_RESP_FLAG" ColumnName="OTHER_CARR_PATIENT_RESP_FLAG" />
+                <ScalarProperty Name="SEND_EOB_FLAG" ColumnName="SEND_EOB_FLAG" />
+                <ScalarProperty Name="CONSIDER_DUP_CHECK_FLAG" ColumnName="CONSIDER_DUP_CHECK_FLAG" />
+                <ScalarProperty Name="EDI_REASON_ID" ColumnName="EDI_REASON_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MODIFIERS">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.MODIFIERS">
+              <MappingFragment StoreEntitySet="MODIFIERS">
+                <ScalarProperty Name="MOD_ID" ColumnName="MOD_ID" />
+                <ScalarProperty Name="MOD_CODE" ColumnName="MOD_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_ACCUMULATOR_BENEFITS">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.PLAN_ACCUMULATOR_BENEFITS">
+              <MappingFragment StoreEntitySet="PLAN_ACCUMULATOR_BENEFITS">
+                <ScalarProperty Name="PLN_ACB_ID" ColumnName="PLN_ACB_ID" />
+                <ScalarProperty Name="PROCESSING_ORDER" ColumnName="PROCESSING_ORDER" />
+                <ScalarProperty Name="PLN_ACC_ID" ColumnName="PLN_ACC_ID" />
+                <ScalarProperty Name="PLN_BEN_ID" ColumnName="PLN_BEN_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ACCRUE_ONLY_FLAG" ColumnName="ACCRUE_ONLY_FLAG" />
+                <ScalarProperty Name="GOTO_PROCESSING_ORDER_LINE" ColumnName="GOTO_PROCESSING_ORDER_LINE" />
+                <ScalarProperty Name="GOTO_CONDITION_FLAG" ColumnName="GOTO_CONDITION_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_ACCUMULATORS">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.PLAN_ACCUMULATORS">
+              <MappingFragment StoreEntitySet="PLAN_ACCUMULATORS">
+                <ScalarProperty Name="PLN_ACC_ID" ColumnName="PLN_ACC_ID" />
+                <ScalarProperty Name="PERIOD" ColumnName="PERIOD" />
+                <ScalarProperty Name="INDIVIDUAL_AMT" ColumnName="INDIVIDUAL_AMT" />
+                <ScalarProperty Name="FAMILY_AMT" ColumnName="FAMILY_AMT" />
+                <ScalarProperty Name="PERCENT" ColumnName="PERCENT" />
+                <ScalarProperty Name="NO_OF_FAMILY_MEMBERS" ColumnName="NO_OF_FAMILY_MEMBERS" />
+                <ScalarProperty Name="CO_IN_TYPE" ColumnName="CO_IN_TYPE" />
+                <ScalarProperty Name="INDIVIDUAL_UNIT" ColumnName="INDIVIDUAL_UNIT" />
+                <ScalarProperty Name="FAMILY_UNIT" ColumnName="FAMILY_UNIT" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="INDIV_EOB_ID" ColumnName="INDIV_EOB_ID" />
+                <ScalarProperty Name="FAMILY_EOB_ID" ColumnName="FAMILY_EOB_ID" />
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="ACCR_TYP_ID" ColumnName="ACCR_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_CLM_INFO_ID" ColumnName="PLN_CLM_INFO_ID" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_BENEFIT_CODES">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.PLAN_BENEFIT_CODES">
+              <MappingFragment StoreEntitySet="PLAN_BENEFIT_CODES">
+                <ScalarProperty Name="ACC_LVL_ID" ColumnName="ACC_LVL_ID" />
+                <ScalarProperty Name="SCH_ID" ColumnName="SCH_ID" />
+                <ScalarProperty Name="BEN_ID" ColumnName="BEN_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="PLN_CLM_INFO_ID" ColumnName="PLN_CLM_INFO_ID" />
+                <ScalarProperty Name="PLN_BEN_ID" ColumnName="PLN_BEN_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="INEL_AMT_PAY_PERCENT" ColumnName="INEL_AMT_PAY_PERCENT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SCHEDULES">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.SCHEDULES">
+              <MappingFragment StoreEntitySet="SCHEDULES">
+                <ScalarProperty Name="SCH_ID" ColumnName="SCH_ID" />
+                <ScalarProperty Name="SCH_CODE" ColumnName="SCH_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PERCENTILE" ColumnName="PERCENTILE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="UCS_ID" ColumnName="UCS_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACCRUAL_LEVELS">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.ACCRUAL_LEVELS">
+              <MappingFragment StoreEntitySet="ACCRUAL_LEVELS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ACC_LVL_CODE" ColumnName="ACC_LVL_CODE" />
+                <ScalarProperty Name="ACC_LVL_ID" ColumnName="ACC_LVL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EOB_COMMENTS">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.EOB_COMMENTS">
+              <MappingFragment StoreEntitySet="EOB_COMMENTS">
+                <ScalarProperty Name="SEND_EOB_FLAG" ColumnName="SEND_EOB_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="EOB_COMMENT" ColumnName="EOB_COMMENT" />
+                <ScalarProperty Name="EOB_CODE" ColumnName="EOB_CODE" />
+                <ScalarProperty Name="EOB_ID" ColumnName="EOB_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_ACCUM_OOP">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.PLAN_ACCUM_OOP">
+              <MappingFragment StoreEntitySet="PLAN_ACCUM_OOP">
+                <ScalarProperty Name="ACCRUE_ONLY_FLAG" ColumnName="ACCRUE_ONLY_FLAG" />
+                <ScalarProperty Name="PROCESS_ORDER" ColumnName="PROCESS_ORDER" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="OOP_PLN_ACC_ID" ColumnName="OOP_PLN_ACC_ID" />
+                <ScalarProperty Name="PLN_ACC_ID" ColumnName="PLN_ACC_ID" />
+                <ScalarProperty Name="ACC_OOP_ID" ColumnName="ACC_OOP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_COIN_PERCENTAGES">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.PLAN_COIN_PERCENTAGES">
+              <MappingFragment StoreEntitySet="PLAN_COIN_PERCENTAGES">
+                <ScalarProperty Name="PROCESS_ORDER" ColumnName="PROCESS_ORDER" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_ACC_ID" ColumnName="PLN_ACC_ID" />
+                <ScalarProperty Name="NO_OF_FAMILY_MEMBERS" ColumnName="NO_OF_FAMILY_MEMBERS" />
+                <ScalarProperty Name="PERCENT" ColumnName="PERCENT" />
+                <ScalarProperty Name="FAMILY_AMT" ColumnName="FAMILY_AMT" />
+                <ScalarProperty Name="INDIVIDUAL_AMT" ColumnName="INDIVIDUAL_AMT" />
+                <ScalarProperty Name="PERIOD" ColumnName="PERIOD" />
+                <ScalarProperty Name="COIN_PER_ID" ColumnName="COIN_PER_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLANS">
+            <EntityTypeMapping TypeName="ClaimSetUpPlanModel.PLANS">
+              <MappingFragment StoreEntitySet="PLANS">
+                <ScalarProperty Name="HDHP_FLAG" ColumnName="HDHP_FLAG" />
+                <ScalarProperty Name="GRAND_FATHERED_PLAN_FLAG" ColumnName="GRAND_FATHERED_PLAN_FLAG" />
+                <ScalarProperty Name="EXTERNAL_PLN_NUM" ColumnName="EXTERNAL_PLN_NUM" />
+                <ScalarProperty Name="PORTAL_ENROLL_FLAG" ColumnName="PORTAL_ENROLL_FLAG" />
+                <ScalarProperty Name="PORTAL_DESCRIPTION" ColumnName="PORTAL_DESCRIPTION" />
+                <ScalarProperty Name="SALARY_REQUIRED_FLAG" ColumnName="SALARY_REQUIRED_FLAG" />
+                <ScalarProperty Name="POLICY_NUMBER" ColumnName="POLICY_NUMBER" />
+                <ScalarProperty Name="RATE_SCHEDULE_TYPE" ColumnName="RATE_SCHEDULE_TYPE" />
+                <ScalarProperty Name="ID_CARD_FLAG" ColumnName="ID_CARD_FLAG" />
+                <ScalarProperty Name="NON_BILLABLE_FLAG" ColumnName="NON_BILLABLE_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PLN_FND_ID" ColumnName="PLN_FND_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="AGE_DETERMINATION_TYPE" ColumnName="AGE_DETERMINATION_TYPE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="PLN_NUM" ColumnName="PLN_NUM" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ClaimSetUpPlanModel" ZoomLevel="71">
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.ACCUM_ACCRUAL_TYPES" Width="1.5" PointX="6" PointY="4.625" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.ACCUMULATOR_TYPES" Width="1.5" PointX="0.75" PointY="14.625" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.ACCUMULATORS" Width="1.5" PointX="3" PointY="8.875" Height="4.0956022135416639" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.BENEFIT_CODES" Width="1.5" PointX="3" PointY="14.125" Height="3.3263964843749978" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.BENEFIT_RULE_CODES" Width="1.5" PointX="5.25" PointY="14.375" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.BENEFIT_RULES" Width="1.5" PointX="3" PointY="23.125" Height="3.326396484374996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.CUTBACK_MODIFIERS" Width="1.5" PointX="3" PointY="4.25" Height="3.5186979166666674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.INELIGIBLE_CODES" Width="1.5" PointX="0.75" PointY="8.75" Height="4.480205078125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.MODIFIERS" Width="1.5" PointX="0.75" PointY="4.625" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.PLAN_ACCUMULATOR_BENEFITS" Width="1.5" PointX="10.5" PointY="9.125" Height="3.7109993489583353" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.PLAN_ACCUMULATORS" Width="1.5" PointX="8.25" PointY="8.125" Height="5.6340136718750031" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.PLAN_BENEFIT_CODES" Width="1.5" PointX="5.25" PointY="9" Height="4.0956022135416745" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.SCHEDULES" Width="1.5" PointX="3" PointY="18.5" Height="3.1340950520833388" IsExpanded="true" />
+        <AssociationConnector Association="ClaimSetUpPlanModel.PLN_ACC_ACCR_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.15625" PointY="7.3744921875" />
+          <ConnectorPoint PointX="7.15625" PointY="8.3106602150518" />
+          <ConnectorPoint PointX="8.25" PointY="8.3106602150518" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.ACC_ACC_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="14.626152846153847" />
+          <ConnectorPoint PointX="2.625" PointY="14.251152846153847" />
+          <ConnectorPoint PointX="2.625" PointY="11.450376383463542" />
+          <ConnectorPoint PointX="3" PointY="11.450376383463542" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.ACC_INE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="10.100188191731771" />
+          <ConnectorPoint PointX="3" PointY="10.100188191731771" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.PLN_ACC_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="8.90625" />
+          <ConnectorPoint PointX="4.729166666666667" PointY="8.90625" />
+          <ConnectorPoint PointX="4.958333333333333" PointY="8.90625" />
+          <ConnectorPoint PointX="5.510416666666667" PointY="8.90625" />
+          <ConnectorPoint PointX="5.677083333333333" PointY="8.90625" />
+          <ConnectorPoint PointX="5.916666666666667" PointY="8.90625" />
+          <ConnectorPoint PointX="6.083333333333333" PointY="8.90625" />
+          <ConnectorPoint PointX="8.25" PointY="8.90625" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.BEN_INE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="13.167896385817308" />
+          <ConnectorPoint PointX="2.5660744349011213" PointY="13.483970820718428" />
+          <ConnectorPoint PointX="2.6839255650988791" PointY="13.601821950916186" />
+          <ConnectorPoint PointX="2.8125" PointY="13.730396385817308" />
+          <ConnectorPoint PointX="2.8125" PointY="15.788198242187498" />
+          <ConnectorPoint PointX="3" PointY="15.788198242187498" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.BEN_RULCOD_BEN_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="15.845896809895834" />
+          <ConnectorPoint PointX="4.854166666666667" PointY="15.845896809895834" />
+          <ConnectorPoint PointX="5.020833333333333" PointY="15.845896809895834" />
+          <ConnectorPoint PointX="5.25" PointY="15.845896809895834" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.PLN_BEN_BEN_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="14.126152846153847" />
+          <ConnectorPoint PointX="4.875" PointY="13.751152846153847" />
+          <ConnectorPoint PointX="4.875" PointY="11.528500383463548" />
+          <ConnectorPoint PointX="5.25" PointY="11.528500383463548" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.BEN_RULCOD_BEN_RUL_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="24.788198242187498" />
+          <ConnectorPoint PointX="6" PointY="24.788198242187498" />
+          <ConnectorPoint PointX="6" PointY="17.316793619791667" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.CUT_MOD_INE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="8.7511528461538468" />
+          <ConnectorPoint PointX="2.625" PointY="8.3761528461538468" />
+          <ConnectorPoint PointX="2.625" PointY="6.6078364140624988" />
+          <ConnectorPoint PointX="3" PointY="6.6078364140624988" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.CUT_MOD_MOD_1_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="5.5539182070312494" />
+          <ConnectorPoint PointX="3" PointY="5.5539182070312494" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.PLN_ACC_INE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="8.765625" />
+          <ConnectorPoint PointX="4.729166666666667" PointY="8.765625" />
+          <ConnectorPoint PointX="4.958333333333333" PointY="8.765625" />
+          <ConnectorPoint PointX="5.510416666666667" PointY="8.765625" />
+          <ConnectorPoint PointX="5.677083333333333" PointY="8.765625" />
+          <ConnectorPoint PointX="5.916666666666667" PointY="8.765625" />
+          <ConnectorPoint PointX="6.083333333333333" PointY="8.765625" />
+          <ConnectorPoint PointX="8.25" PointY="8.765625" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.PLN_BEN_INE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="13.167896385817308" />
+          <ConnectorPoint PointX="2.5546860151669684" PointY="13.361702702700374" />
+          <ConnectorPoint PointX="2.6953139848330321" PointY="13.451154096906269" />
+          <ConnectorPoint PointX="2.9375" PointY="13.605205078125" />
+          <ConnectorPoint PointX="2.9375" PointY="13.662903645833332" />
+          <ConnectorPoint PointX="4.8761528461538468" PointY="13.662903645833332" />
+          <ConnectorPoint PointX="4.8785744349011209" PointY="13.660482057086055" />
+          <ConnectorPoint PointX="4.9964255650988791" PointY="13.542630926888299" />
+          <ConnectorPoint PointX="5.2511528461538441" PointY="13.287903645833334" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.PLN_ACB_PLN_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="9.75" PointY="11.491248593098959" />
+          <ConnectorPoint PointX="9.9166666666666661" PointY="11.491248593098959" />
+          <ConnectorPoint PointX="10.145833333333334" PointY="11.491248593098959" />
+          <ConnectorPoint PointX="10.5" PointY="11.491248593098959" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.PLN_ACB_PLN_BEN_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6" PointY="9" />
+          <ConnectorPoint PointX="6" PointY="7.875" />
+          <ConnectorPoint PointX="7.072916666666667" PointY="7.8749999999999991" />
+          <ConnectorPoint PointX="7.239583333333333" PointY="7.875" />
+          <ConnectorPoint PointX="8.9166666666666661" PointY="7.8749999999999991" />
+          <ConnectorPoint PointX="9.0833333333333339" PointY="7.875" />
+          <ConnectorPoint PointX="9.3229191666666669" PointY="7.8749999999999991" />
+          <ConnectorPoint PointX="9.4895858333333347" PointY="7.875" />
+          <ConnectorPoint PointX="10.125" PointY="7.875" />
+          <ConnectorPoint PointX="10.125" PointY="10.276872296549477" />
+          <ConnectorPoint PointX="10.5" PointY="10.276872296549477" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.PLN_BEN_SCH_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="18.563460538461534" />
+          <ConnectorPoint PointX="4.9375" PointY="18.125960538461534" />
+          <ConnectorPoint PointX="4.9375" PointY="10.232998191731781" />
+          <ConnectorPoint PointX="5.25" PointY="10.232998191731781" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.ACCRUAL_LEVELS" Width="1.5" PointX="3" PointY="0.75" Height="2.9417936197916674" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.EOB_COMMENTS" Width="1.5" PointX="13.375" PointY="4.375" Height="3.5186979166666674" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.PLAN_ACCUM_OOP" Width="1.5" PointX="10.5" PointY="5.625" Height="3.326396484374996" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.PLAN_COIN_PERCENTAGES" Width="1.5" PointX="10.5" PointY="14.625" Height="3.7109993489583388" />
+        <EntityTypeShape EntityType="ClaimSetUpPlanModel.PLANS" Width="1.5" PointX="13.375" PointY="8.875" Height="5.8263151041666674" />
+        <AssociationConnector Association="ClaimSetUpPlanModel.CUT_MOD_ACCR_LVL_FK" >
+          <ConnectorPoint PointX="3.75" PointY="3.6917936197916674" />
+          <ConnectorPoint PointX="3.75" PointY="4.25" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.PLN_BEN_ACCR_LVL_FK" >
+          <ConnectorPoint PointX="4.5" PointY="2.2208968098958337" />
+          <ConnectorPoint PointX="5.59375" PointY="2.2208968098958337" />
+          <ConnectorPoint PointX="5.59375" PointY="9" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.ACC_EOB_COM_FK" >
+          <ConnectorPoint PointX="14.125" PointY="7.8936979166666674" />
+          <ConnectorPoint PointX="14.125" PointY="8.625" />
+          <ConnectorPoint PointX="12.583333333333334" PointY="8.625" />
+          <ConnectorPoint PointX="12.416666666666666" PointY="8.625" />
+          <ConnectorPoint PointX="12.25" PointY="8.625" />
+          <ConnectorPoint PointX="12.25" PointY="13.085999348958335" />
+          <ConnectorPoint PointX="10" PointY="13.085999348958335" />
+          <ConnectorPoint PointX="10" PointY="8" />
+          <ConnectorPoint PointX="9.4895858333333347" PointY="7.9999999999999991" />
+          <ConnectorPoint PointX="9.3229191666666669" PointY="8" />
+          <ConnectorPoint PointX="9.0833333333333339" PointY="7.9999999999999991" />
+          <ConnectorPoint PointX="8.9166666666666661" PointY="8" />
+          <ConnectorPoint PointX="7.239583333333333" PointY="7.9999999999999991" />
+          <ConnectorPoint PointX="7.072916666666667" PointY="8" />
+          <ConnectorPoint PointX="6.083333333333333" PointY="7.9999999999999991" />
+          <ConnectorPoint PointX="5.916666666666667" PointY="8" />
+          <ConnectorPoint PointX="5.677083333333333" PointY="7.9999999999999991" />
+          <ConnectorPoint PointX="5.510416666666667" PointY="8" />
+          <ConnectorPoint PointX="4.875" PointY="8" />
+          <ConnectorPoint PointX="4.875" PointY="10.248627691731775" />
+          <ConnectorPoint PointX="4.5" PointY="10.248627691731775" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.ACC_EOB_COM_FOR_FAMILY_FK" >
+          <ConnectorPoint PointX="13.718748" PointY="7.8936979166666674" />
+          <ConnectorPoint PointX="13.718748" PointY="8.375" />
+          <ConnectorPoint PointX="12.5" PointY="8.375" />
+          <ConnectorPoint PointX="12.5" PointY="13.335999348958335" />
+          <ConnectorPoint PointX="10.0625" PointY="13.335999348958335" />
+          <ConnectorPoint PointX="10.0625" PointY="7.75" />
+          <ConnectorPoint PointX="9.4895858333333347" PointY="7.7499999999999991" />
+          <ConnectorPoint PointX="9.3229191666666669" PointY="7.75" />
+          <ConnectorPoint PointX="9.0833333333333339" PointY="7.7499999999999991" />
+          <ConnectorPoint PointX="8.9166666666666661" PointY="7.75" />
+          <ConnectorPoint PointX="7.239583333333333" PointY="7.7499999999999991" />
+          <ConnectorPoint PointX="7.072916666666667" PointY="7.75" />
+          <ConnectorPoint PointX="5.677083333333333" PointY="7.7499999999999991" />
+          <ConnectorPoint PointX="5.510416666666667" PointY="7.75" />
+          <ConnectorPoint PointX="4.8125" PointY="7.75" />
+          <ConnectorPoint PointX="4.8125" PointY="12.441852230794275" />
+          <ConnectorPoint PointX="4.5" PointY="12.441852230794275" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.PLN_ACC_EOB_COM_FK" >
+          <ConnectorPoint PointX="13.375" PointY="4.96875" />
+          <ConnectorPoint PointX="9" PointY="4.96875" />
+          <ConnectorPoint PointX="9" PointY="8.125" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.PLN_ACC_EOB_COM_INDIV_FK" >
+          <ConnectorPoint PointX="13.375" PointY="5.2968774999999937" />
+          <ConnectorPoint PointX="9.4062525" PointY="5.2968774999999937" />
+          <ConnectorPoint PointX="9.4062525" PointY="8.125" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.ACC_OOP_PLN_ACC_FK" >
+          <ConnectorPoint PointX="9.75" PointY="8.538198242187498" />
+          <ConnectorPoint PointX="9.9166666666666661" PointY="8.5381982421874962" />
+          <ConnectorPoint PointX="10.208333333333334" PointY="8.538198242187498" />
+          <ConnectorPoint PointX="10.5" PointY="8.538198242187498" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.ACC_OOP_PLN_ACC_OOP_FK" >
+          <ConnectorPoint PointX="9.75" PointY="8.269099121093749" />
+          <ConnectorPoint PointX="9.9166666666666661" PointY="8.2690991210937472" />
+          <ConnectorPoint PointX="10.208333333333334" PointY="8.269099121093749" />
+          <ConnectorPoint PointX="10.5" PointY="8.269099121093749" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimSetUpPlanModel.COIN_PER_PLN_ACC_FK" >
+          <ConnectorPoint PointX="9" PointY="14.720520833333334" />
+          <ConnectorPoint PointX="9" PointY="16.528260591145834" />
+          <ConnectorPoint PointX="10.5" PointY="16.528260591145834" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

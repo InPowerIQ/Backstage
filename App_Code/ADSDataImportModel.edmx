@@ -1,0 +1,1371 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ADSDataImport.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ADSDataImportStoreContainer">
+          <EntitySet Name="ADS_INTERFACE_BATCHES" EntityType="ADSDataImport.Store.ADS_INTERFACE_BATCHES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLASSIFICATION_LOOKUP" EntityType="ADSDataImport.Store.CLASSIFICATION_LOOKUP" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="INJURY_INTERFACE" EntityType="ADSDataImport.Store.INJURY_INTERFACE" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAYER_INTERFACE" EntityType="ADSDataImport.Store.PLAYER_INTERFACE" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="POSITION_LOOKUP" EntityType="ADSDataImport.Store.POSITION_LOOKUP" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="SPORT_LOOKUP" EntityType="ADSDataImport.Store.SPORT_LOOKUP" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="SPORTS_POSITIONS" EntityType="ADSDataImport.Store.SPORTS_POSITIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="STUDENT_CLASSIFICATIONS" EntityType="ADSDataImport.Store.STUDENT_CLASSIFICATIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="STUDENT_SPORTS" EntityType="ADSDataImport.Store.STUDENT_SPORTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="TREATMENT_INTERFACE" EntityType="ADSDataImport.Store.TREATMENT_INTERFACE" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="CL_AIB_FK" Association="ADSDataImport.Store.CL_AIB_FK">
+            <End Role="ADS_INTERFACE_BATCHES" EntitySet="ADS_INTERFACE_BATCHES" />
+            <End Role="CLASSIFICATION_LOOKUP" EntitySet="CLASSIFICATION_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="CL_SC_FK" Association="ADSDataImport.Store.CL_SC_FK">
+            <End Role="STUDENT_CLASSIFICATIONS" EntitySet="STUDENT_CLASSIFICATIONS" />
+            <End Role="CLASSIFICATION_LOOKUP" EntitySet="CLASSIFICATION_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="II_AIB_FK" Association="ADSDataImport.Store.II_AIB_FK">
+            <End Role="ADS_INTERFACE_BATCHES" EntitySet="ADS_INTERFACE_BATCHES" />
+            <End Role="INJURY_INTERFACE" EntitySet="INJURY_INTERFACE" />
+          </AssociationSet>
+          <AssociationSet Name="PI_AIB_FK" Association="ADSDataImport.Store.PI_AIB_FK">
+            <End Role="ADS_INTERFACE_BATCHES" EntitySet="ADS_INTERFACE_BATCHES" />
+            <End Role="PLAYER_INTERFACE" EntitySet="PLAYER_INTERFACE" />
+          </AssociationSet>
+          <AssociationSet Name="PL_AIB_FK" Association="ADSDataImport.Store.PL_AIB_FK">
+            <End Role="ADS_INTERFACE_BATCHES" EntitySet="ADS_INTERFACE_BATCHES" />
+            <End Role="POSITION_LOOKUP" EntitySet="POSITION_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="PL_SP1_FK" Association="ADSDataImport.Store.PL_SP1_FK">
+            <End Role="SPORTS_POSITIONS" EntitySet="SPORTS_POSITIONS" />
+            <End Role="POSITION_LOOKUP" EntitySet="POSITION_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="SL1_AIB_FK" Association="ADSDataImport.Store.SL1_AIB_FK">
+            <End Role="ADS_INTERFACE_BATCHES" EntitySet="ADS_INTERFACE_BATCHES" />
+            <End Role="SPORT_LOOKUP" EntitySet="SPORT_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="SL1_SS1_FK" Association="ADSDataImport.Store.SL1_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="SPORT_LOOKUP" EntitySet="SPORT_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="SP1_SS1_FK" Association="ADSDataImport.Store.SP1_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="SPORTS_POSITIONS" EntitySet="SPORTS_POSITIONS" />
+          </AssociationSet>
+          <AssociationSet Name="TI1_AIB_FK" Association="ADSDataImport.Store.TI1_AIB_FK">
+            <End Role="ADS_INTERFACE_BATCHES" EntitySet="ADS_INTERFACE_BATCHES" />
+            <End Role="TREATMENT_INTERFACE" EntitySet="TREATMENT_INTERFACE" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ADS_INTERFACE_BATCHES">
+          <Key>
+            <PropertyRef Name="ADS_BCH_ID" />
+          </Key>
+          <Property Name="ADS_BCH_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ADS_BCH_DATE" Type="date" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLASSIFICATION_LOOKUP">
+          <Key>
+            <PropertyRef Name="CLASS_LOOK_ID" />
+          </Key>
+          <Property Name="CLASS_LOOK_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLASS_CODE" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ADS_BCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="STU_CLASS_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="INJURY_INTERFACE">
+          <Key>
+            <PropertyRef Name="INJ_INT_ID" />
+          </Key>
+          <Property Name="INJ_INT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLAYER_ID" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="EPISODE_NUM" Type="varchar2" MaxLength="20" />
+          <Property Name="DISCOVERY_DATE" Type="date" />
+          <Property Name="INJURY_TYPE" Type="varchar2" MaxLength="80" />
+          <Property Name="BODY_PART" Type="varchar2" MaxLength="80" />
+          <Property Name="EXTREMITY" Type="varchar2" MaxLength="40" />
+          <Property Name="STRUCTURE_1" Type="varchar2" MaxLength="80" />
+          <Property Name="STRUCTURE_2" Type="varchar2" MaxLength="80" />
+          <Property Name="STRUCTURE_3" Type="varchar2" MaxLength="80" />
+          <Property Name="STRUCTURE_4" Type="varchar2" MaxLength="80" />
+          <Property Name="STRUCTURE_5" Type="varchar2" MaxLength="80" />
+          <Property Name="SEVERITY" Type="varchar2" MaxLength="40" />
+          <Property Name="INJURY_LOCATION" Type="varchar2" MaxLength="100" />
+          <Property Name="ONSET_DATE" Type="date" />
+          <Property Name="CLOSED_DATE" Type="date" />
+          <Property Name="SPORT_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="POS_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="SURGERY_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="STATUS" Type="varchar2" MaxLength="2" />
+          <Property Name="ADS_BCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="INJURY_TIME" Type="date" />
+          <Property Name="TEAM_STATUS" Type="varchar2" MaxLength="40" />
+          <Property Name="LEAGUE_STATUS" Type="varchar2" MaxLength="40" />
+          <Property Name="IS_TEAM_ACTIVITY" Type="varchar2" MaxLength="1" />
+          <Property Name="MISSING_COUNT" Type="number" Precision="3" />
+          <Property Name="INJ_SEQUENCE" Type="number" Precision="3" />
+          <Property Name="NEEDS_REVIEW" Type="varchar2" MaxLength="1" />
+          <Property Name="INJURY_OCCURENCE" Type="varchar2" MaxLength="50" />
+          <Property Name="CHRONIC_INJURY" Type="varchar2" MaxLength="1" />
+          <Property Name="SENT_TO_LEAGUE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_SENT_TO_LEAGUE" Type="date" />
+          <Property Name="EQUIVALENCE" Type="varchar2" MaxLength="20" />
+          <Property Name="HIST_INJ_INC_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="PLAYER_INTERFACE">
+          <Key>
+            <PropertyRef Name="PLAY_INT_ID" />
+          </Key>
+          <Property Name="PLAY_INT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLAYER_ID" Type="varchar2" Nullable="false" MaxLength="240" />
+          <Property Name="ADS_BCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="FIRST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="LAST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="SPORT_CODE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="POSITION_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="JERSEY_NUMBER" Type="varchar2" MaxLength="10" />
+          <Property Name="SSN" Type="varchar2" MaxLength="20" />
+          <Property Name="STATUS_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="START_DATE" Type="date" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="CURRENT_CLASS" Type="varchar2" MaxLength="20" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="10" />
+          <Property Name="HEIGHT_FEET" Type="number" Precision="1" />
+          <Property Name="HEIGHT_INCHES" Type="number" Precision="3" />
+          <Property Name="WEIGHT" Type="number" Precision="3" />
+          <Property Name="ADDRESS" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" MaxLength="30" />
+          <Property Name="STATE" Type="varchar2" MaxLength="40" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="COUNTRY" Type="varchar2" MaxLength="60" />
+          <Property Name="PHONE" Type="varchar2" MaxLength="20" />
+          <Property Name="CELL" Type="varchar2" MaxLength="20" />
+          <Property Name="EMAIL" Type="varchar2" MaxLength="60" />
+          <Property Name="PRI_EMERGENCY_CONTACT" Type="varchar2" MaxLength="60" />
+          <Property Name="PRI_CONTACT_RELATIONSHIP" Type="varchar2" MaxLength="20" />
+          <Property Name="PRI_CONTACT_HOME_PHONE" Type="varchar2" MaxLength="20" />
+          <Property Name="PRI_CONTACT_WORK_PHONE" Type="varchar2" MaxLength="20" />
+          <Property Name="PRI_CONTACT_CELL_PHONE" Type="varchar2" MaxLength="20" />
+          <Property Name="SEC_EMERGENCY_CONTACT" Type="varchar2" MaxLength="60" />
+          <Property Name="SEC_CONTACT_RELATIONSHIP" Type="varchar2" MaxLength="20" />
+          <Property Name="SEC_CONTACT_HOME_PHONE" Type="varchar2" MaxLength="20" />
+          <Property Name="SEC_CONTACT_WORK_PHONE" Type="varchar2" MaxLength="20" />
+          <Property Name="SEC_CONTACT_CELL_PHONE" Type="varchar2" MaxLength="20" />
+          <Property Name="NOTES" Type="varchar2" />
+          <Property Name="ENTRY_YEAR" Type="varchar2" MaxLength="4" />
+          <Property Name="ENTRY_CLASS" Type="varchar2" MaxLength="10" />
+          <Property Name="RED_SHIRT_YEAR" Type="varchar2" MaxLength="4" />
+          <Property Name="PRI_INS_COMPANY_NAME" Type="varchar2" MaxLength="60" />
+          <Property Name="PRI_INS_POLICY_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="PRI_INS_GROUP_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="PRI_INS_ID" Type="number" Precision="10" />
+          <Property Name="PRI_INS_BIRTH_DATE" Type="date" />
+          <Property Name="PRI_INS_EMPLOYER" Type="varchar2" MaxLength="60" />
+          <Property Name="PRI_INS_EXPIRATION_DATE" Type="date" />
+          <Property Name="SEC_INS_COMPANY_NAME" Type="varchar2" MaxLength="60" />
+          <Property Name="SEC_INS_POLICY_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="SEC_INS_GROUP_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="SEC_INS_ID" Type="number" Precision="10" />
+          <Property Name="SEC_INS_BIRTH_DATE" Type="date" />
+          <Property Name="SEC_INS_EMPLOYER" Type="varchar2" MaxLength="60" />
+          <Property Name="SEC_INS_EXPIRATION_DATE" Type="date" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PTY_ID" Type="number" Precision="10" />
+          <Property Name="SEC_INS_INSURED_NAME" Type="varchar2" MaxLength="60" />
+          <Property Name="PRI_INS_INSURED_NAME" Type="varchar2" MaxLength="60" />
+          <Property Name="STUDENT_ID" Type="varchar2" MaxLength="30" />
+          <Property Name="PRI_INS_GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="PRI_INS_ADDRESS1" Type="varchar2" MaxLength="60" />
+          <Property Name="PRI_INS_ADDRESS2" Type="varchar2" MaxLength="60" />
+          <Property Name="PRI_INS_CITY" Type="varchar2" MaxLength="40" />
+          <Property Name="PRI_INS_STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="PRI_INS_ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="RELATIONSHIP_TO_PRI_INS" Type="varchar2" MaxLength="10" />
+          <Property Name="PRI_INS_COMPANY_ADDRESS1" Type="varchar2" MaxLength="60" />
+          <Property Name="PRI_INS_COMPANY_ADDRESS2" Type="varchar2" MaxLength="60" />
+          <Property Name="PRI_INS_COMPANY_CITY" Type="varchar2" MaxLength="40" />
+          <Property Name="PRI_INS_COMPANY_STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="PRI_INS_COMPANY_ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="SEC_INS_GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="SEC_INS_ADDRESS1" Type="varchar2" MaxLength="60" />
+          <Property Name="SEC_INS_ADDRESS2" Type="varchar2" MaxLength="60" />
+          <Property Name="SEC_INS_CITY" Type="varchar2" MaxLength="40" />
+          <Property Name="SEC_INS_STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="SEC_INS_ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="RELATIONSHIP_TO_SEC_INS" Type="varchar2" MaxLength="10" />
+          <Property Name="SEC_INS_COMPANY_ADDRESS1" Type="varchar2" MaxLength="60" />
+          <Property Name="SEC_INS_COMPANY_ADDRESS2" Type="varchar2" MaxLength="60" />
+          <Property Name="SEC_INS_COMPANY_CITY" Type="varchar2" MaxLength="40" />
+          <Property Name="SEC_INS_COMPANY_STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="SEC_INS_COMPANY_ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="SPORT_CODE2" Type="varchar2" MaxLength="20" />
+          <Property Name="SPORT_CODE3" Type="varchar2" MaxLength="20" />
+          <Property Name="ADDRESS2" Type="varchar2" MaxLength="60" />
+          <Property Name="C1_LAST_NAME" Type="varchar2" MaxLength="20" />
+          <Property Name="C1_FIRST_NAME" Type="varchar2" MaxLength="20" />
+          <Property Name="C1_ADDRESS1" Type="varchar2" MaxLength="40" />
+          <Property Name="C1_ADDRESS2" Type="varchar2" MaxLength="40" />
+          <Property Name="C1_CITY" Type="varchar2" MaxLength="28" />
+          <Property Name="C1_STATE" Type="varchar2" MaxLength="20" />
+          <Property Name="C1_ZIP_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="C1_RELATIONSHIP" Type="varchar2" MaxLength="20" />
+          <Property Name="C1_HOME_PHONE" Type="varchar2" MaxLength="27" />
+          <Property Name="C1_WORK_PHONE" Type="varchar2" MaxLength="27" />
+          <Property Name="C2_LAST_NAME" Type="varchar2" MaxLength="20" />
+          <Property Name="C2_FIRST_NAME" Type="varchar2" MaxLength="20" />
+          <Property Name="C2_ADDRESS1" Type="varchar2" MaxLength="40" />
+          <Property Name="C2_ADDRESS2" Type="varchar2" MaxLength="40" />
+          <Property Name="C2_CITY" Type="varchar2" MaxLength="28" />
+          <Property Name="C2_STATE" Type="varchar2" MaxLength="20" />
+          <Property Name="C2_ZIP_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="C2_RELATIONSHIP" Type="varchar2" MaxLength="20" />
+          <Property Name="C2_HOME_PHONE" Type="varchar2" MaxLength="27" />
+          <Property Name="C2_WORK_PHONE" Type="varchar2" MaxLength="27" />
+          <Property Name="ALERT1" Type="varchar2" MaxLength="60" />
+          <Property Name="ALERT2" Type="varchar2" MaxLength="60" />
+          <Property Name="ALERT3" Type="varchar2" MaxLength="60" />
+          <Property Name="ALERT4" Type="varchar2" MaxLength="60" />
+          <Property Name="ALERT5" Type="varchar2" MaxLength="60" />
+          <Property Name="ALERT6" Type="varchar2" MaxLength="60" />
+          <Property Name="C1_COUNTRY" Type="varchar2" MaxLength="20" />
+          <Property Name="C1_CELL_PHONE" Type="varchar2" MaxLength="20" />
+          <Property Name="C1_EMAIL" Type="varchar2" MaxLength="50" />
+          <Property Name="C2_COUNTRY" Type="varchar2" MaxLength="20" />
+          <Property Name="C2_CELL_PHONE" Type="varchar2" MaxLength="20" />
+          <Property Name="C2_EMAIL" Type="varchar2" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="POSITION_LOOKUP">
+          <Key>
+            <PropertyRef Name="SPORT_POS_LOOK_ID" />
+          </Key>
+          <Property Name="SPORT_POS_LOOK_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="SPORT_CODE" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="POSITION_CODE" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="SPORT_POS_ID" Type="number" Precision="10" />
+          <Property Name="ADS_BCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SPORT_LOOKUP">
+          <Key>
+            <PropertyRef Name="SPORT_LOOK_ID" />
+          </Key>
+          <Property Name="SPORT_LOOK_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="SPORT_CODE" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ADS_BCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="SPORT_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SPORTS_POSITIONS">
+          <Key>
+            <PropertyRef Name="SPORT_POS_ID" />
+          </Key>
+          <Property Name="SPORT_POS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="SPORT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="STUDENT_CLASSIFICATIONS">
+          <Key>
+            <PropertyRef Name="STU_CLASS_ID" />
+          </Key>
+          <Property Name="STU_CLASS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CLASS_TYPE" Type="varchar2" MaxLength="20" />
+          <Property Name="DISPLAY_SEQ" Type="number" Nullable="false" Precision="4" />
+        </EntityType>
+        <EntityType Name="STUDENT_SPORTS">
+          <Key>
+            <PropertyRef Name="SPORT_ID" />
+          </Key>
+          <Property Name="SPORT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DATALYS_SPORT_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="DATALYS_REPORTING_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="TREATMENT_INTERFACE">
+          <Key>
+            <PropertyRef Name="TREAT_INT_ID" />
+          </Key>
+          <Property Name="TREAT_INT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EPISODE_NUM" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="TREATMENT_DATE" Type="date" />
+          <Property Name="TREATMENT" Type="varchar2" MaxLength="240" />
+          <Property Name="DURATION" Type="number" Precision="10" Scale="2" />
+          <Property Name="COMMENTS" Type="varchar2" MaxLength="240" />
+          <Property Name="ADS_BCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="TREATMENT_GROUP" Type="varchar2" MaxLength="40" />
+          <Property Name="TREATED_BY" Type="varchar2" MaxLength="50" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SESSION_NUM" Type="number" Precision="2" />
+          <Property Name="TRAINER_NAME" Type="varchar2" MaxLength="50" />
+          <Property Name="UNITS" Type="number" Precision="10" Scale="2" />
+          <Property Name="HIST_TREAT_HDR_ID" Type="number" Precision="10" />
+        </EntityType>
+        <Association Name="CL_AIB_FK">
+          <End Role="ADS_INTERFACE_BATCHES" Type="ADSDataImport.Store.ADS_INTERFACE_BATCHES" Multiplicity="1" />
+          <End Role="CLASSIFICATION_LOOKUP" Type="ADSDataImport.Store.CLASSIFICATION_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_INTERFACE_BATCHES">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Principal>
+            <Dependent Role="CLASSIFICATION_LOOKUP">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CL_SC_FK">
+          <End Role="STUDENT_CLASSIFICATIONS" Type="ADSDataImport.Store.STUDENT_CLASSIFICATIONS" Multiplicity="0..1" />
+          <End Role="CLASSIFICATION_LOOKUP" Type="ADSDataImport.Store.CLASSIFICATION_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_CLASSIFICATIONS">
+              <PropertyRef Name="STU_CLASS_ID" />
+            </Principal>
+            <Dependent Role="CLASSIFICATION_LOOKUP">
+              <PropertyRef Name="STU_CLASS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="II_AIB_FK">
+          <End Role="ADS_INTERFACE_BATCHES" Type="ADSDataImport.Store.ADS_INTERFACE_BATCHES" Multiplicity="1" />
+          <End Role="INJURY_INTERFACE" Type="ADSDataImport.Store.INJURY_INTERFACE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_INTERFACE_BATCHES">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Principal>
+            <Dependent Role="INJURY_INTERFACE">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PI_AIB_FK">
+          <End Role="ADS_INTERFACE_BATCHES" Type="ADSDataImport.Store.ADS_INTERFACE_BATCHES" Multiplicity="1" />
+          <End Role="PLAYER_INTERFACE" Type="ADSDataImport.Store.PLAYER_INTERFACE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_INTERFACE_BATCHES">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Principal>
+            <Dependent Role="PLAYER_INTERFACE">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PL_AIB_FK">
+          <End Role="ADS_INTERFACE_BATCHES" Type="ADSDataImport.Store.ADS_INTERFACE_BATCHES" Multiplicity="1" />
+          <End Role="POSITION_LOOKUP" Type="ADSDataImport.Store.POSITION_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_INTERFACE_BATCHES">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Principal>
+            <Dependent Role="POSITION_LOOKUP">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PL_SP1_FK">
+          <End Role="SPORTS_POSITIONS" Type="ADSDataImport.Store.SPORTS_POSITIONS" Multiplicity="0..1" />
+          <End Role="POSITION_LOOKUP" Type="ADSDataImport.Store.POSITION_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SPORTS_POSITIONS">
+              <PropertyRef Name="SPORT_POS_ID" />
+            </Principal>
+            <Dependent Role="POSITION_LOOKUP">
+              <PropertyRef Name="SPORT_POS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SL1_AIB_FK">
+          <End Role="ADS_INTERFACE_BATCHES" Type="ADSDataImport.Store.ADS_INTERFACE_BATCHES" Multiplicity="1" />
+          <End Role="SPORT_LOOKUP" Type="ADSDataImport.Store.SPORT_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_INTERFACE_BATCHES">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Principal>
+            <Dependent Role="SPORT_LOOKUP">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SL1_SS1_FK">
+          <End Role="STUDENT_SPORTS" Type="ADSDataImport.Store.STUDENT_SPORTS" Multiplicity="0..1" />
+          <End Role="SPORT_LOOKUP" Type="ADSDataImport.Store.SPORT_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="SPORT_LOOKUP">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SP1_SS1_FK">
+          <End Role="STUDENT_SPORTS" Type="ADSDataImport.Store.STUDENT_SPORTS" Multiplicity="1" />
+          <End Role="SPORTS_POSITIONS" Type="ADSDataImport.Store.SPORTS_POSITIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="SPORTS_POSITIONS">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="TI1_AIB_FK">
+          <End Role="ADS_INTERFACE_BATCHES" Type="ADSDataImport.Store.ADS_INTERFACE_BATCHES" Multiplicity="1" />
+          <End Role="TREATMENT_INTERFACE" Type="ADSDataImport.Store.TREATMENT_INTERFACE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_INTERFACE_BATCHES">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Principal>
+            <Dependent Role="TREATMENT_INTERFACE">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ADSDataImport" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="EntitiesADSDataImport" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ADS_INTERFACE_BATCHES" EntityType="ADSDataImport.ADS_INTERFACE_BATCHES" />
+          <EntitySet Name="CLASSIFICATION_LOOKUP" EntityType="ADSDataImport.CLASSIFICATION_LOOKUP" />
+          <EntitySet Name="INJURY_INTERFACE" EntityType="ADSDataImport.INJURY_INTERFACE" />
+          <EntitySet Name="PLAYER_INTERFACE" EntityType="ADSDataImport.PLAYER_INTERFACE" />
+          <EntitySet Name="POSITION_LOOKUP" EntityType="ADSDataImport.POSITION_LOOKUP" />
+          <EntitySet Name="SPORT_LOOKUP" EntityType="ADSDataImport.SPORT_LOOKUP" />
+          <EntitySet Name="SPORTS_POSITIONS" EntityType="ADSDataImport.SPORTS_POSITIONS" />
+          <EntitySet Name="STUDENT_CLASSIFICATIONS" EntityType="ADSDataImport.STUDENT_CLASSIFICATIONS" />
+          <EntitySet Name="STUDENT_SPORTS" EntityType="ADSDataImport.STUDENT_SPORTS" />
+          <EntitySet Name="TREATMENT_INTERFACE" EntityType="ADSDataImport.TREATMENT_INTERFACE" />
+          <AssociationSet Name="CL_AIB_FK" Association="ADSDataImport.CL_AIB_FK">
+            <End Role="ADS_INTERFACE_BATCHES" EntitySet="ADS_INTERFACE_BATCHES" />
+            <End Role="CLASSIFICATION_LOOKUP" EntitySet="CLASSIFICATION_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="II_AIB_FK" Association="ADSDataImport.II_AIB_FK">
+            <End Role="ADS_INTERFACE_BATCHES" EntitySet="ADS_INTERFACE_BATCHES" />
+            <End Role="INJURY_INTERFACE" EntitySet="INJURY_INTERFACE" />
+          </AssociationSet>
+          <AssociationSet Name="PI_AIB_FK" Association="ADSDataImport.PI_AIB_FK">
+            <End Role="ADS_INTERFACE_BATCHES" EntitySet="ADS_INTERFACE_BATCHES" />
+            <End Role="PLAYER_INTERFACE" EntitySet="PLAYER_INTERFACE" />
+          </AssociationSet>
+          <AssociationSet Name="PL_AIB_FK" Association="ADSDataImport.PL_AIB_FK">
+            <End Role="ADS_INTERFACE_BATCHES" EntitySet="ADS_INTERFACE_BATCHES" />
+            <End Role="POSITION_LOOKUP" EntitySet="POSITION_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="SL1_AIB_FK" Association="ADSDataImport.SL1_AIB_FK">
+            <End Role="ADS_INTERFACE_BATCHES" EntitySet="ADS_INTERFACE_BATCHES" />
+            <End Role="SPORT_LOOKUP" EntitySet="SPORT_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="TI1_AIB_FK" Association="ADSDataImport.TI1_AIB_FK">
+            <End Role="ADS_INTERFACE_BATCHES" EntitySet="ADS_INTERFACE_BATCHES" />
+            <End Role="TREATMENT_INTERFACE" EntitySet="TREATMENT_INTERFACE" />
+          </AssociationSet>
+          <AssociationSet Name="CL_SC_FK" Association="ADSDataImport.CL_SC_FK">
+            <End Role="STUDENT_CLASSIFICATIONS" EntitySet="STUDENT_CLASSIFICATIONS" />
+            <End Role="CLASSIFICATION_LOOKUP" EntitySet="CLASSIFICATION_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="PL_SP1_FK" Association="ADSDataImport.PL_SP1_FK">
+            <End Role="SPORTS_POSITIONS" EntitySet="SPORTS_POSITIONS" />
+            <End Role="POSITION_LOOKUP" EntitySet="POSITION_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="SL1_SS1_FK" Association="ADSDataImport.SL1_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="SPORT_LOOKUP" EntitySet="SPORT_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="SP1_SS1_FK" Association="ADSDataImport.SP1_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="SPORTS_POSITIONS" EntitySet="SPORTS_POSITIONS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ADS_INTERFACE_BATCHES">
+          <Key>
+            <PropertyRef Name="ADS_BCH_ID" />
+          </Key>
+          <Property Name="ADS_BCH_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADS_BCH_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CLASSIFICATION_LOOKUP" Relationship="ADSDataImport.CL_AIB_FK" FromRole="ADS_INTERFACE_BATCHES" ToRole="CLASSIFICATION_LOOKUP" />
+          <NavigationProperty Name="INJURY_INTERFACE" Relationship="ADSDataImport.II_AIB_FK" FromRole="ADS_INTERFACE_BATCHES" ToRole="INJURY_INTERFACE" />
+          <NavigationProperty Name="PLAYER_INTERFACE" Relationship="ADSDataImport.PI_AIB_FK" FromRole="ADS_INTERFACE_BATCHES" ToRole="PLAYER_INTERFACE" />
+          <NavigationProperty Name="POSITION_LOOKUP" Relationship="ADSDataImport.PL_AIB_FK" FromRole="ADS_INTERFACE_BATCHES" ToRole="POSITION_LOOKUP" />
+          <NavigationProperty Name="SPORT_LOOKUP" Relationship="ADSDataImport.SL1_AIB_FK" FromRole="ADS_INTERFACE_BATCHES" ToRole="SPORT_LOOKUP" />
+          <NavigationProperty Name="TREATMENT_INTERFACE" Relationship="ADSDataImport.TI1_AIB_FK" FromRole="ADS_INTERFACE_BATCHES" ToRole="TREATMENT_INTERFACE" />
+        </EntityType>
+        <EntityType Name="CLASSIFICATION_LOOKUP">
+          <Key>
+            <PropertyRef Name="CLASS_LOOK_ID" />
+          </Key>
+          <Property Name="CLASS_LOOK_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLASS_CODE" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ADS_BCH_ID" Type="Int32" Nullable="false" />
+          <Property Name="STU_CLASS_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ADS_INTERFACE_BATCHES" Relationship="ADSDataImport.CL_AIB_FK" FromRole="CLASSIFICATION_LOOKUP" ToRole="ADS_INTERFACE_BATCHES" />
+          <NavigationProperty Name="STUDENT_CLASSIFICATIONS" Relationship="ADSDataImport.CL_SC_FK" FromRole="CLASSIFICATION_LOOKUP" ToRole="STUDENT_CLASSIFICATIONS" />
+        </EntityType>
+        <EntityType Name="INJURY_INTERFACE">
+          <Key>
+            <PropertyRef Name="INJ_INT_ID" />
+          </Key>
+          <Property Name="INJ_INT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLAYER_ID" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="EPISODE_NUM" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DISCOVERY_DATE" Type="DateTime" />
+          <Property Name="INJURY_TYPE" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="BODY_PART" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="EXTREMITY" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="STRUCTURE_1" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="STRUCTURE_2" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="STRUCTURE_3" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="STRUCTURE_4" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="STRUCTURE_5" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="SEVERITY" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="INJURY_LOCATION" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="ONSET_DATE" Type="DateTime" />
+          <Property Name="CLOSED_DATE" Type="DateTime" />
+          <Property Name="SPORT_CODE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="POS_CODE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SURGERY_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ADS_BCH_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="INJURY_TIME" Type="DateTime" />
+          <Property Name="TEAM_STATUS" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="LEAGUE_STATUS" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="IS_TEAM_ACTIVITY" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MISSING_COUNT" Type="Int16" />
+          <Property Name="INJ_SEQUENCE" Type="Int16" />
+          <Property Name="NEEDS_REVIEW" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="INJURY_OCCURENCE" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="CHRONIC_INJURY" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SENT_TO_LEAGUE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATE_SENT_TO_LEAGUE" Type="DateTime" />
+          <Property Name="EQUIVALENCE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="HIST_INJ_INC_ID" Type="Int32" />
+          <NavigationProperty Name="ADS_INTERFACE_BATCHES" Relationship="ADSDataImport.II_AIB_FK" FromRole="INJURY_INTERFACE" ToRole="ADS_INTERFACE_BATCHES" />
+        </EntityType>
+        <EntityType Name="PLAYER_INTERFACE">
+          <Key>
+            <PropertyRef Name="PLAY_INT_ID" />
+          </Key>
+          <Property Name="PLAY_INT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLAYER_ID" Type="String" Nullable="false" MaxLength="240" Unicode="false" FixedLength="false" />
+          <Property Name="ADS_BCH_ID" Type="Int32" Nullable="false" />
+          <Property Name="FIRST_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="SPORT_CODE" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="POSITION_CODE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="JERSEY_NUMBER" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="SSN" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BIRTH_DATE" Type="DateTime" />
+          <Property Name="START_DATE" Type="DateTime" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="CURRENT_CLASS" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="GENDER" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="HEIGHT_FEET" Type="Int16" />
+          <Property Name="HEIGHT_INCHES" Type="Int16" />
+          <Property Name="WEIGHT" Type="Int16" />
+          <Property Name="ADDRESS" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CITY" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="STATE" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="COUNTRY" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="PHONE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="CELL" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="EMAIL" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_EMERGENCY_CONTACT" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_CONTACT_RELATIONSHIP" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_CONTACT_HOME_PHONE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_CONTACT_WORK_PHONE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_CONTACT_CELL_PHONE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_EMERGENCY_CONTACT" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_CONTACT_RELATIONSHIP" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_CONTACT_HOME_PHONE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_CONTACT_WORK_PHONE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_CONTACT_CELL_PHONE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="NOTES" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="ENTRY_YEAR" Type="String" MaxLength="4" Unicode="false" FixedLength="false" />
+          <Property Name="ENTRY_CLASS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="RED_SHIRT_YEAR" Type="String" MaxLength="4" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_COMPANY_NAME" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_POLICY_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_GROUP_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_ID" Type="Int32" />
+          <Property Name="PRI_INS_BIRTH_DATE" Type="DateTime" />
+          <Property Name="PRI_INS_EMPLOYER" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_EXPIRATION_DATE" Type="DateTime" />
+          <Property Name="SEC_INS_COMPANY_NAME" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_POLICY_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_GROUP_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_ID" Type="Int32" />
+          <Property Name="SEC_INS_BIRTH_DATE" Type="DateTime" />
+          <Property Name="SEC_INS_EMPLOYER" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_EXPIRATION_DATE" Type="DateTime" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PTY_ID" Type="Int32" />
+          <Property Name="SEC_INS_INSURED_NAME" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_INSURED_NAME" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="STUDENT_ID" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_GENDER" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_ADDRESS1" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_ADDRESS2" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_CITY" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_STATE" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_ZIP" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="RELATIONSHIP_TO_PRI_INS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_COMPANY_ADDRESS1" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_COMPANY_ADDRESS2" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_COMPANY_CITY" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_COMPANY_STATE" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PRI_INS_COMPANY_ZIP" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_GENDER" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_ADDRESS1" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_ADDRESS2" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_CITY" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_STATE" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_ZIP" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="RELATIONSHIP_TO_SEC_INS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_COMPANY_ADDRESS1" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_COMPANY_ADDRESS2" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_COMPANY_CITY" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_COMPANY_STATE" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="SEC_INS_COMPANY_ZIP" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="SPORT_CODE2" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SPORT_CODE3" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS2" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="C1_LAST_NAME" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C1_FIRST_NAME" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C1_ADDRESS1" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="C1_ADDRESS2" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="C1_CITY" Type="String" MaxLength="28" Unicode="false" FixedLength="false" />
+          <Property Name="C1_STATE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C1_ZIP_CODE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C1_RELATIONSHIP" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C1_HOME_PHONE" Type="String" MaxLength="27" Unicode="false" FixedLength="false" />
+          <Property Name="C1_WORK_PHONE" Type="String" MaxLength="27" Unicode="false" FixedLength="false" />
+          <Property Name="C2_LAST_NAME" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C2_FIRST_NAME" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C2_ADDRESS1" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="C2_ADDRESS2" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="C2_CITY" Type="String" MaxLength="28" Unicode="false" FixedLength="false" />
+          <Property Name="C2_STATE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C2_ZIP_CODE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C2_RELATIONSHIP" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C2_HOME_PHONE" Type="String" MaxLength="27" Unicode="false" FixedLength="false" />
+          <Property Name="C2_WORK_PHONE" Type="String" MaxLength="27" Unicode="false" FixedLength="false" />
+          <Property Name="ALERT1" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ALERT2" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ALERT3" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ALERT4" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ALERT5" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ALERT6" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="C1_COUNTRY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C1_CELL_PHONE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C1_EMAIL" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="C2_COUNTRY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C2_CELL_PHONE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="C2_EMAIL" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="ADS_INTERFACE_BATCHES" Relationship="ADSDataImport.PI_AIB_FK" FromRole="PLAYER_INTERFACE" ToRole="ADS_INTERFACE_BATCHES" />
+        </EntityType>
+        <EntityType Name="POSITION_LOOKUP">
+          <Key>
+            <PropertyRef Name="SPORT_POS_LOOK_ID" />
+          </Key>
+          <Property Name="SPORT_POS_LOOK_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SPORT_CODE" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="POSITION_CODE" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SPORT_POS_ID" Type="Int32" />
+          <Property Name="ADS_BCH_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ADS_INTERFACE_BATCHES" Relationship="ADSDataImport.PL_AIB_FK" FromRole="POSITION_LOOKUP" ToRole="ADS_INTERFACE_BATCHES" />
+          <NavigationProperty Name="SPORTS_POSITIONS" Relationship="ADSDataImport.PL_SP1_FK" FromRole="POSITION_LOOKUP" ToRole="SPORTS_POSITIONS" />
+        </EntityType>
+        <EntityType Name="SPORT_LOOKUP">
+          <Key>
+            <PropertyRef Name="SPORT_LOOK_ID" />
+          </Key>
+          <Property Name="SPORT_LOOK_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SPORT_CODE" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ADS_BCH_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SPORT_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ADS_INTERFACE_BATCHES" Relationship="ADSDataImport.SL1_AIB_FK" FromRole="SPORT_LOOKUP" ToRole="ADS_INTERFACE_BATCHES" />
+          <NavigationProperty Name="STUDENT_SPORTS" Relationship="ADSDataImport.SL1_SS1_FK" FromRole="SPORT_LOOKUP" ToRole="STUDENT_SPORTS" />
+        </EntityType>
+        <EntityType Name="SPORTS_POSITIONS">
+          <Key>
+            <PropertyRef Name="SPORT_POS_ID" />
+          </Key>
+          <Property Name="SPORT_POS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SPORT_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="POSITION_LOOKUP" Relationship="ADSDataImport.PL_SP1_FK" FromRole="SPORTS_POSITIONS" ToRole="POSITION_LOOKUP" />
+          <NavigationProperty Name="STUDENT_SPORTS" Relationship="ADSDataImport.SP1_SS1_FK" FromRole="SPORTS_POSITIONS" ToRole="STUDENT_SPORTS" />
+        </EntityType>
+        <EntityType Name="STUDENT_CLASSIFICATIONS">
+          <Key>
+            <PropertyRef Name="STU_CLASS_ID" />
+          </Key>
+          <Property Name="STU_CLASS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CLASS_TYPE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_SEQ" Type="Int16" Nullable="false" />
+          <NavigationProperty Name="CLASSIFICATION_LOOKUP" Relationship="ADSDataImport.CL_SC_FK" FromRole="STUDENT_CLASSIFICATIONS" ToRole="CLASSIFICATION_LOOKUP" />
+        </EntityType>
+        <EntityType Name="STUDENT_SPORTS">
+          <Key>
+            <PropertyRef Name="SPORT_ID" />
+          </Key>
+          <Property Name="SPORT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DATALYS_SPORT_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DATALYS_REPORTING_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="SPORT_LOOKUP" Relationship="ADSDataImport.SL1_SS1_FK" FromRole="STUDENT_SPORTS" ToRole="SPORT_LOOKUP" />
+          <NavigationProperty Name="SPORTS_POSITIONS" Relationship="ADSDataImport.SP1_SS1_FK" FromRole="STUDENT_SPORTS" ToRole="SPORTS_POSITIONS" />
+        </EntityType>
+        <EntityType Name="TREATMENT_INTERFACE">
+          <Key>
+            <PropertyRef Name="TREAT_INT_ID" />
+          </Key>
+          <Property Name="TREAT_INT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EPISODE_NUM" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="TREATMENT_DATE" Type="DateTime" />
+          <Property Name="TREATMENT" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <Property Name="DURATION" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="COMMENTS" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <Property Name="ADS_BCH_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TREATMENT_GROUP" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TREATED_BY" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="SESSION_NUM" Type="Int16" />
+          <Property Name="TRAINER_NAME" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="UNITS" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="HIST_TREAT_HDR_ID" Type="Int32" />
+          <NavigationProperty Name="ADS_INTERFACE_BATCHES" Relationship="ADSDataImport.TI1_AIB_FK" FromRole="TREATMENT_INTERFACE" ToRole="ADS_INTERFACE_BATCHES" />
+        </EntityType>
+        <Association Name="CL_AIB_FK">
+          <End Role="ADS_INTERFACE_BATCHES" Type="ADSDataImport.ADS_INTERFACE_BATCHES" Multiplicity="1" />
+          <End Role="CLASSIFICATION_LOOKUP" Type="ADSDataImport.CLASSIFICATION_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_INTERFACE_BATCHES">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Principal>
+            <Dependent Role="CLASSIFICATION_LOOKUP">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="II_AIB_FK">
+          <End Role="ADS_INTERFACE_BATCHES" Type="ADSDataImport.ADS_INTERFACE_BATCHES" Multiplicity="1" />
+          <End Role="INJURY_INTERFACE" Type="ADSDataImport.INJURY_INTERFACE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_INTERFACE_BATCHES">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Principal>
+            <Dependent Role="INJURY_INTERFACE">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PI_AIB_FK">
+          <End Role="ADS_INTERFACE_BATCHES" Type="ADSDataImport.ADS_INTERFACE_BATCHES" Multiplicity="1" />
+          <End Role="PLAYER_INTERFACE" Type="ADSDataImport.PLAYER_INTERFACE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_INTERFACE_BATCHES">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Principal>
+            <Dependent Role="PLAYER_INTERFACE">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PL_AIB_FK">
+          <End Role="ADS_INTERFACE_BATCHES" Type="ADSDataImport.ADS_INTERFACE_BATCHES" Multiplicity="1" />
+          <End Role="POSITION_LOOKUP" Type="ADSDataImport.POSITION_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_INTERFACE_BATCHES">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Principal>
+            <Dependent Role="POSITION_LOOKUP">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SL1_AIB_FK">
+          <End Role="ADS_INTERFACE_BATCHES" Type="ADSDataImport.ADS_INTERFACE_BATCHES" Multiplicity="1" />
+          <End Role="SPORT_LOOKUP" Type="ADSDataImport.SPORT_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_INTERFACE_BATCHES">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Principal>
+            <Dependent Role="SPORT_LOOKUP">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="TI1_AIB_FK">
+          <End Role="ADS_INTERFACE_BATCHES" Type="ADSDataImport.ADS_INTERFACE_BATCHES" Multiplicity="1" />
+          <End Role="TREATMENT_INTERFACE" Type="ADSDataImport.TREATMENT_INTERFACE" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_INTERFACE_BATCHES">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Principal>
+            <Dependent Role="TREATMENT_INTERFACE">
+              <PropertyRef Name="ADS_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CL_SC_FK">
+          <End Role="STUDENT_CLASSIFICATIONS" Type="ADSDataImport.STUDENT_CLASSIFICATIONS" Multiplicity="0..1" />
+          <End Role="CLASSIFICATION_LOOKUP" Type="ADSDataImport.CLASSIFICATION_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_CLASSIFICATIONS">
+              <PropertyRef Name="STU_CLASS_ID" />
+            </Principal>
+            <Dependent Role="CLASSIFICATION_LOOKUP">
+              <PropertyRef Name="STU_CLASS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PL_SP1_FK">
+          <End Role="SPORTS_POSITIONS" Type="ADSDataImport.SPORTS_POSITIONS" Multiplicity="0..1" />
+          <End Role="POSITION_LOOKUP" Type="ADSDataImport.POSITION_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SPORTS_POSITIONS">
+              <PropertyRef Name="SPORT_POS_ID" />
+            </Principal>
+            <Dependent Role="POSITION_LOOKUP">
+              <PropertyRef Name="SPORT_POS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SL1_SS1_FK">
+          <End Role="STUDENT_SPORTS" Type="ADSDataImport.STUDENT_SPORTS" Multiplicity="0..1" />
+          <End Role="SPORT_LOOKUP" Type="ADSDataImport.SPORT_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="SPORT_LOOKUP">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SP1_SS1_FK">
+          <End Role="STUDENT_SPORTS" Type="ADSDataImport.STUDENT_SPORTS" Multiplicity="1" />
+          <End Role="SPORTS_POSITIONS" Type="ADSDataImport.SPORTS_POSITIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="SPORTS_POSITIONS">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ADSDataImportStoreContainer" CdmEntityContainer="EntitiesADSDataImport">
+          <EntitySetMapping Name="ADS_INTERFACE_BATCHES">
+            <EntityTypeMapping TypeName="ADSDataImport.ADS_INTERFACE_BATCHES">
+              <MappingFragment StoreEntitySet="ADS_INTERFACE_BATCHES">
+                <ScalarProperty Name="ADS_BCH_ID" ColumnName="ADS_BCH_ID" />
+                <ScalarProperty Name="ADS_BCH_DATE" ColumnName="ADS_BCH_DATE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLASSIFICATION_LOOKUP">
+            <EntityTypeMapping TypeName="ADSDataImport.CLASSIFICATION_LOOKUP">
+              <MappingFragment StoreEntitySet="CLASSIFICATION_LOOKUP">
+                <ScalarProperty Name="CLASS_LOOK_ID" ColumnName="CLASS_LOOK_ID" />
+                <ScalarProperty Name="CLASS_CODE" ColumnName="CLASS_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ADS_BCH_ID" ColumnName="ADS_BCH_ID" />
+                <ScalarProperty Name="STU_CLASS_ID" ColumnName="STU_CLASS_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="INJURY_INTERFACE">
+            <EntityTypeMapping TypeName="ADSDataImport.INJURY_INTERFACE">
+              <MappingFragment StoreEntitySet="INJURY_INTERFACE">
+                <ScalarProperty Name="INJ_INT_ID" ColumnName="INJ_INT_ID" />
+                <ScalarProperty Name="PLAYER_ID" ColumnName="PLAYER_ID" />
+                <ScalarProperty Name="EPISODE_NUM" ColumnName="EPISODE_NUM" />
+                <ScalarProperty Name="DISCOVERY_DATE" ColumnName="DISCOVERY_DATE" />
+                <ScalarProperty Name="INJURY_TYPE" ColumnName="INJURY_TYPE" />
+                <ScalarProperty Name="BODY_PART" ColumnName="BODY_PART" />
+                <ScalarProperty Name="EXTREMITY" ColumnName="EXTREMITY" />
+                <ScalarProperty Name="STRUCTURE_1" ColumnName="STRUCTURE_1" />
+                <ScalarProperty Name="STRUCTURE_2" ColumnName="STRUCTURE_2" />
+                <ScalarProperty Name="STRUCTURE_3" ColumnName="STRUCTURE_3" />
+                <ScalarProperty Name="STRUCTURE_4" ColumnName="STRUCTURE_4" />
+                <ScalarProperty Name="STRUCTURE_5" ColumnName="STRUCTURE_5" />
+                <ScalarProperty Name="SEVERITY" ColumnName="SEVERITY" />
+                <ScalarProperty Name="INJURY_LOCATION" ColumnName="INJURY_LOCATION" />
+                <ScalarProperty Name="ONSET_DATE" ColumnName="ONSET_DATE" />
+                <ScalarProperty Name="CLOSED_DATE" ColumnName="CLOSED_DATE" />
+                <ScalarProperty Name="SPORT_CODE" ColumnName="SPORT_CODE" />
+                <ScalarProperty Name="POS_CODE" ColumnName="POS_CODE" />
+                <ScalarProperty Name="SURGERY_FLAG" ColumnName="SURGERY_FLAG" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ADS_BCH_ID" ColumnName="ADS_BCH_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="INJURY_TIME" ColumnName="INJURY_TIME" />
+                <ScalarProperty Name="TEAM_STATUS" ColumnName="TEAM_STATUS" />
+                <ScalarProperty Name="LEAGUE_STATUS" ColumnName="LEAGUE_STATUS" />
+                <ScalarProperty Name="IS_TEAM_ACTIVITY" ColumnName="IS_TEAM_ACTIVITY" />
+                <ScalarProperty Name="MISSING_COUNT" ColumnName="MISSING_COUNT" />
+                <ScalarProperty Name="INJ_SEQUENCE" ColumnName="INJ_SEQUENCE" />
+                <ScalarProperty Name="NEEDS_REVIEW" ColumnName="NEEDS_REVIEW" />
+                <ScalarProperty Name="INJURY_OCCURENCE" ColumnName="INJURY_OCCURENCE" />
+                <ScalarProperty Name="CHRONIC_INJURY" ColumnName="CHRONIC_INJURY" />
+                <ScalarProperty Name="SENT_TO_LEAGUE" ColumnName="SENT_TO_LEAGUE" />
+                <ScalarProperty Name="DATE_SENT_TO_LEAGUE" ColumnName="DATE_SENT_TO_LEAGUE" />
+                <ScalarProperty Name="EQUIVALENCE" ColumnName="EQUIVALENCE" />
+                <ScalarProperty Name="HIST_INJ_INC_ID" ColumnName="HIST_INJ_INC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAYER_INTERFACE">
+            <EntityTypeMapping TypeName="ADSDataImport.PLAYER_INTERFACE">
+              <MappingFragment StoreEntitySet="PLAYER_INTERFACE">
+                <ScalarProperty Name="PLAY_INT_ID" ColumnName="PLAY_INT_ID" />
+                <ScalarProperty Name="PLAYER_ID" ColumnName="PLAYER_ID" />
+                <ScalarProperty Name="ADS_BCH_ID" ColumnName="ADS_BCH_ID" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="LAST_NAME" ColumnName="LAST_NAME" />
+                <ScalarProperty Name="SPORT_CODE" ColumnName="SPORT_CODE" />
+                <ScalarProperty Name="POSITION_CODE" ColumnName="POSITION_CODE" />
+                <ScalarProperty Name="JERSEY_NUMBER" ColumnName="JERSEY_NUMBER" />
+                <ScalarProperty Name="SSN" ColumnName="SSN" />
+                <ScalarProperty Name="STATUS_CODE" ColumnName="STATUS_CODE" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="CURRENT_CLASS" ColumnName="CURRENT_CLASS" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="HEIGHT_FEET" ColumnName="HEIGHT_FEET" />
+                <ScalarProperty Name="HEIGHT_INCHES" ColumnName="HEIGHT_INCHES" />
+                <ScalarProperty Name="WEIGHT" ColumnName="WEIGHT" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="COUNTRY" ColumnName="COUNTRY" />
+                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+                <ScalarProperty Name="CELL" ColumnName="CELL" />
+                <ScalarProperty Name="EMAIL" ColumnName="EMAIL" />
+                <ScalarProperty Name="PRI_EMERGENCY_CONTACT" ColumnName="PRI_EMERGENCY_CONTACT" />
+                <ScalarProperty Name="PRI_CONTACT_RELATIONSHIP" ColumnName="PRI_CONTACT_RELATIONSHIP" />
+                <ScalarProperty Name="PRI_CONTACT_HOME_PHONE" ColumnName="PRI_CONTACT_HOME_PHONE" />
+                <ScalarProperty Name="PRI_CONTACT_WORK_PHONE" ColumnName="PRI_CONTACT_WORK_PHONE" />
+                <ScalarProperty Name="PRI_CONTACT_CELL_PHONE" ColumnName="PRI_CONTACT_CELL_PHONE" />
+                <ScalarProperty Name="SEC_EMERGENCY_CONTACT" ColumnName="SEC_EMERGENCY_CONTACT" />
+                <ScalarProperty Name="SEC_CONTACT_RELATIONSHIP" ColumnName="SEC_CONTACT_RELATIONSHIP" />
+                <ScalarProperty Name="SEC_CONTACT_HOME_PHONE" ColumnName="SEC_CONTACT_HOME_PHONE" />
+                <ScalarProperty Name="SEC_CONTACT_WORK_PHONE" ColumnName="SEC_CONTACT_WORK_PHONE" />
+                <ScalarProperty Name="SEC_CONTACT_CELL_PHONE" ColumnName="SEC_CONTACT_CELL_PHONE" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="ENTRY_YEAR" ColumnName="ENTRY_YEAR" />
+                <ScalarProperty Name="ENTRY_CLASS" ColumnName="ENTRY_CLASS" />
+                <ScalarProperty Name="RED_SHIRT_YEAR" ColumnName="RED_SHIRT_YEAR" />
+                <ScalarProperty Name="PRI_INS_COMPANY_NAME" ColumnName="PRI_INS_COMPANY_NAME" />
+                <ScalarProperty Name="PRI_INS_POLICY_NUMBER" ColumnName="PRI_INS_POLICY_NUMBER" />
+                <ScalarProperty Name="PRI_INS_GROUP_NUMBER" ColumnName="PRI_INS_GROUP_NUMBER" />
+                <ScalarProperty Name="PRI_INS_ID" ColumnName="PRI_INS_ID" />
+                <ScalarProperty Name="PRI_INS_BIRTH_DATE" ColumnName="PRI_INS_BIRTH_DATE" />
+                <ScalarProperty Name="PRI_INS_EMPLOYER" ColumnName="PRI_INS_EMPLOYER" />
+                <ScalarProperty Name="PRI_INS_EXPIRATION_DATE" ColumnName="PRI_INS_EXPIRATION_DATE" />
+                <ScalarProperty Name="SEC_INS_COMPANY_NAME" ColumnName="SEC_INS_COMPANY_NAME" />
+                <ScalarProperty Name="SEC_INS_POLICY_NUMBER" ColumnName="SEC_INS_POLICY_NUMBER" />
+                <ScalarProperty Name="SEC_INS_GROUP_NUMBER" ColumnName="SEC_INS_GROUP_NUMBER" />
+                <ScalarProperty Name="SEC_INS_ID" ColumnName="SEC_INS_ID" />
+                <ScalarProperty Name="SEC_INS_BIRTH_DATE" ColumnName="SEC_INS_BIRTH_DATE" />
+                <ScalarProperty Name="SEC_INS_EMPLOYER" ColumnName="SEC_INS_EMPLOYER" />
+                <ScalarProperty Name="SEC_INS_EXPIRATION_DATE" ColumnName="SEC_INS_EXPIRATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="SEC_INS_INSURED_NAME" ColumnName="SEC_INS_INSURED_NAME" />
+                <ScalarProperty Name="PRI_INS_INSURED_NAME" ColumnName="PRI_INS_INSURED_NAME" />
+                <ScalarProperty Name="STUDENT_ID" ColumnName="STUDENT_ID" />
+                <ScalarProperty Name="PRI_INS_GENDER" ColumnName="PRI_INS_GENDER" />
+                <ScalarProperty Name="PRI_INS_ADDRESS1" ColumnName="PRI_INS_ADDRESS1" />
+                <ScalarProperty Name="PRI_INS_ADDRESS2" ColumnName="PRI_INS_ADDRESS2" />
+                <ScalarProperty Name="PRI_INS_CITY" ColumnName="PRI_INS_CITY" />
+                <ScalarProperty Name="PRI_INS_STATE" ColumnName="PRI_INS_STATE" />
+                <ScalarProperty Name="PRI_INS_ZIP" ColumnName="PRI_INS_ZIP" />
+                <ScalarProperty Name="RELATIONSHIP_TO_PRI_INS" ColumnName="RELATIONSHIP_TO_PRI_INS" />
+                <ScalarProperty Name="PRI_INS_COMPANY_ADDRESS1" ColumnName="PRI_INS_COMPANY_ADDRESS1" />
+                <ScalarProperty Name="PRI_INS_COMPANY_ADDRESS2" ColumnName="PRI_INS_COMPANY_ADDRESS2" />
+                <ScalarProperty Name="PRI_INS_COMPANY_CITY" ColumnName="PRI_INS_COMPANY_CITY" />
+                <ScalarProperty Name="PRI_INS_COMPANY_STATE" ColumnName="PRI_INS_COMPANY_STATE" />
+                <ScalarProperty Name="PRI_INS_COMPANY_ZIP" ColumnName="PRI_INS_COMPANY_ZIP" />
+                <ScalarProperty Name="SEC_INS_GENDER" ColumnName="SEC_INS_GENDER" />
+                <ScalarProperty Name="SEC_INS_ADDRESS1" ColumnName="SEC_INS_ADDRESS1" />
+                <ScalarProperty Name="SEC_INS_ADDRESS2" ColumnName="SEC_INS_ADDRESS2" />
+                <ScalarProperty Name="SEC_INS_CITY" ColumnName="SEC_INS_CITY" />
+                <ScalarProperty Name="SEC_INS_STATE" ColumnName="SEC_INS_STATE" />
+                <ScalarProperty Name="SEC_INS_ZIP" ColumnName="SEC_INS_ZIP" />
+                <ScalarProperty Name="RELATIONSHIP_TO_SEC_INS" ColumnName="RELATIONSHIP_TO_SEC_INS" />
+                <ScalarProperty Name="SEC_INS_COMPANY_ADDRESS1" ColumnName="SEC_INS_COMPANY_ADDRESS1" />
+                <ScalarProperty Name="SEC_INS_COMPANY_ADDRESS2" ColumnName="SEC_INS_COMPANY_ADDRESS2" />
+                <ScalarProperty Name="SEC_INS_COMPANY_CITY" ColumnName="SEC_INS_COMPANY_CITY" />
+                <ScalarProperty Name="SEC_INS_COMPANY_STATE" ColumnName="SEC_INS_COMPANY_STATE" />
+                <ScalarProperty Name="SEC_INS_COMPANY_ZIP" ColumnName="SEC_INS_COMPANY_ZIP" />
+                <ScalarProperty Name="SPORT_CODE2" ColumnName="SPORT_CODE2" />
+                <ScalarProperty Name="SPORT_CODE3" ColumnName="SPORT_CODE3" />
+                <ScalarProperty Name="ADDRESS2" ColumnName="ADDRESS2" />
+                <ScalarProperty Name="C1_LAST_NAME" ColumnName="C1_LAST_NAME" />
+                <ScalarProperty Name="C1_FIRST_NAME" ColumnName="C1_FIRST_NAME" />
+                <ScalarProperty Name="C1_ADDRESS1" ColumnName="C1_ADDRESS1" />
+                <ScalarProperty Name="C1_ADDRESS2" ColumnName="C1_ADDRESS2" />
+                <ScalarProperty Name="C1_CITY" ColumnName="C1_CITY" />
+                <ScalarProperty Name="C1_STATE" ColumnName="C1_STATE" />
+                <ScalarProperty Name="C1_ZIP_CODE" ColumnName="C1_ZIP_CODE" />
+                <ScalarProperty Name="C1_RELATIONSHIP" ColumnName="C1_RELATIONSHIP" />
+                <ScalarProperty Name="C1_HOME_PHONE" ColumnName="C1_HOME_PHONE" />
+                <ScalarProperty Name="C1_WORK_PHONE" ColumnName="C1_WORK_PHONE" />
+                <ScalarProperty Name="C2_LAST_NAME" ColumnName="C2_LAST_NAME" />
+                <ScalarProperty Name="C2_FIRST_NAME" ColumnName="C2_FIRST_NAME" />
+                <ScalarProperty Name="C2_ADDRESS1" ColumnName="C2_ADDRESS1" />
+                <ScalarProperty Name="C2_ADDRESS2" ColumnName="C2_ADDRESS2" />
+                <ScalarProperty Name="C2_CITY" ColumnName="C2_CITY" />
+                <ScalarProperty Name="C2_STATE" ColumnName="C2_STATE" />
+                <ScalarProperty Name="C2_ZIP_CODE" ColumnName="C2_ZIP_CODE" />
+                <ScalarProperty Name="C2_RELATIONSHIP" ColumnName="C2_RELATIONSHIP" />
+                <ScalarProperty Name="C2_HOME_PHONE" ColumnName="C2_HOME_PHONE" />
+                <ScalarProperty Name="C2_WORK_PHONE" ColumnName="C2_WORK_PHONE" />
+                <ScalarProperty Name="ALERT1" ColumnName="ALERT1" />
+                <ScalarProperty Name="ALERT2" ColumnName="ALERT2" />
+                <ScalarProperty Name="ALERT3" ColumnName="ALERT3" />
+                <ScalarProperty Name="ALERT4" ColumnName="ALERT4" />
+                <ScalarProperty Name="ALERT5" ColumnName="ALERT5" />
+                <ScalarProperty Name="ALERT6" ColumnName="ALERT6" />
+                <ScalarProperty Name="C1_COUNTRY" ColumnName="C1_COUNTRY" />
+                <ScalarProperty Name="C1_CELL_PHONE" ColumnName="C1_CELL_PHONE" />
+                <ScalarProperty Name="C1_EMAIL" ColumnName="C1_EMAIL" />
+                <ScalarProperty Name="C2_COUNTRY" ColumnName="C2_COUNTRY" />
+                <ScalarProperty Name="C2_CELL_PHONE" ColumnName="C2_CELL_PHONE" />
+                <ScalarProperty Name="C2_EMAIL" ColumnName="C2_EMAIL" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="POSITION_LOOKUP">
+            <EntityTypeMapping TypeName="ADSDataImport.POSITION_LOOKUP">
+              <MappingFragment StoreEntitySet="POSITION_LOOKUP">
+                <ScalarProperty Name="SPORT_POS_LOOK_ID" ColumnName="SPORT_POS_LOOK_ID" />
+                <ScalarProperty Name="SPORT_CODE" ColumnName="SPORT_CODE" />
+                <ScalarProperty Name="POSITION_CODE" ColumnName="POSITION_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="SPORT_POS_ID" ColumnName="SPORT_POS_ID" />
+                <ScalarProperty Name="ADS_BCH_ID" ColumnName="ADS_BCH_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SPORT_LOOKUP">
+            <EntityTypeMapping TypeName="ADSDataImport.SPORT_LOOKUP">
+              <MappingFragment StoreEntitySet="SPORT_LOOKUP">
+                <ScalarProperty Name="SPORT_LOOK_ID" ColumnName="SPORT_LOOK_ID" />
+                <ScalarProperty Name="SPORT_CODE" ColumnName="SPORT_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ADS_BCH_ID" ColumnName="ADS_BCH_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="SPORT_ID" ColumnName="SPORT_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SPORTS_POSITIONS">
+            <EntityTypeMapping TypeName="ADSDataImport.SPORTS_POSITIONS">
+              <MappingFragment StoreEntitySet="SPORTS_POSITIONS">
+                <ScalarProperty Name="SPORT_POS_ID" ColumnName="SPORT_POS_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="SPORT_ID" ColumnName="SPORT_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STUDENT_CLASSIFICATIONS">
+            <EntityTypeMapping TypeName="ADSDataImport.STUDENT_CLASSIFICATIONS">
+              <MappingFragment StoreEntitySet="STUDENT_CLASSIFICATIONS">
+                <ScalarProperty Name="STU_CLASS_ID" ColumnName="STU_CLASS_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CLASS_TYPE" ColumnName="CLASS_TYPE" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STUDENT_SPORTS">
+            <EntityTypeMapping TypeName="ADSDataImport.STUDENT_SPORTS">
+              <MappingFragment StoreEntitySet="STUDENT_SPORTS">
+                <ScalarProperty Name="SPORT_ID" ColumnName="SPORT_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DATALYS_SPORT_CODE" ColumnName="DATALYS_SPORT_CODE" />
+                <ScalarProperty Name="DATALYS_REPORTING_FLAG" ColumnName="DATALYS_REPORTING_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TREATMENT_INTERFACE">
+            <EntityTypeMapping TypeName="ADSDataImport.TREATMENT_INTERFACE">
+              <MappingFragment StoreEntitySet="TREATMENT_INTERFACE">
+                <ScalarProperty Name="TREAT_INT_ID" ColumnName="TREAT_INT_ID" />
+                <ScalarProperty Name="EPISODE_NUM" ColumnName="EPISODE_NUM" />
+                <ScalarProperty Name="TREATMENT_DATE" ColumnName="TREATMENT_DATE" />
+                <ScalarProperty Name="TREATMENT" ColumnName="TREATMENT" />
+                <ScalarProperty Name="DURATION" ColumnName="DURATION" />
+                <ScalarProperty Name="COMMENTS" ColumnName="COMMENTS" />
+                <ScalarProperty Name="ADS_BCH_ID" ColumnName="ADS_BCH_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="TREATMENT_GROUP" ColumnName="TREATMENT_GROUP" />
+                <ScalarProperty Name="TREATED_BY" ColumnName="TREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="SESSION_NUM" ColumnName="SESSION_NUM" />
+                <ScalarProperty Name="TRAINER_NAME" ColumnName="TRAINER_NAME" />
+                <ScalarProperty Name="UNITS" ColumnName="UNITS" />
+                <ScalarProperty Name="HIST_TREAT_HDR_ID" ColumnName="HIST_TREAT_HDR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ADSDataImportModel">
+        <EntityTypeShape EntityType="ADSDataImport.ADS_INTERFACE_BATCHES" Width="1.5" PointX="0.75" PointY="27.375" Height="4.0956022135416674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSDataImport.CLASSIFICATION_LOOKUP" Width="1.5" PointX="3" PointY="26.75" Height="3.326396484374996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSDataImport.INJURY_INTERFACE" Width="1.5" PointX="3" PointY="13.75" Height="8.7108365885416674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSDataImport.PLAYER_INTERFACE" Width="1.5" PointX="3" PointY="37" Height="24.67185546875001" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSDataImport.POSITION_LOOKUP" Width="1.5" PointX="6" PointY="27.625" Height="3.5186979166666674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSDataImport.SPORT_LOOKUP" Width="1.5" PointX="6" PointY="22.75" Height="3.326396484374996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSDataImport.SPORTS_POSITIONS" Width="1.5" PointX="3.75" PointY="5" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSDataImport.STUDENT_CLASSIFICATIONS" Width="1.5" PointX="0.75" PointY="23" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSDataImport.STUDENT_SPORTS" Width="1.5" PointX="3.75" PointY="8.875" Height="3.1340950520833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSDataImport.TREATMENT_INTERFACE" Width="1.5" PointX="3" PointY="31.5" Height="4.6725065104166674" IsExpanded="true" />
+        <AssociationConnector Association="ADSDataImport.CL_AIB_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="28.725698242187498" />
+          <ConnectorPoint PointX="3" PointY="28.725698242187498" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSDataImport.II_AIB_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.2257692307692305" PointY="27.375" />
+          <ConnectorPoint PointX="2.625" PointY="26.975769230769231" />
+          <ConnectorPoint PointX="2.625" PointY="18.105418294270834" />
+          <ConnectorPoint PointX="3" PointY="18.105418294270834" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSDataImport.PI_AIB_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.5" PointY="31.470602213541667" />
+          <ConnectorPoint PointX="1.5" PointY="49.335927734375005" />
+          <ConnectorPoint PointX="3" PointY="49.335927734375005" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSDataImport.PL_AIB_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="30.641297200520832" />
+          <ConnectorPoint PointX="6" PointY="30.641297200520832" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSDataImport.SL1_AIB_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="27.432691307692306" />
+          <ConnectorPoint PointX="2.78125" PointY="26.901441307692306" />
+          <ConnectorPoint PointX="2.78125" PointY="24.413198242187498" />
+          <ConnectorPoint PointX="5.541666666666667" PointY="24.413198242187498" />
+          <ConnectorPoint PointX="5.708333333333333" PointY="24.413198242187498" />
+          <ConnectorPoint PointX="6" PointY="24.413198242187498" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSDataImport.TI1_AIB_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.9062525" PointY="31.470602213541667" />
+          <ConnectorPoint PointX="1.9062525" PointY="33.836253255208334" />
+          <ConnectorPoint PointX="3" PointY="33.836253255208334" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSDataImport.CL_SC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="25.177495930989583" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="25.177495930989583" />
+          <ConnectorPoint PointX="2.8645833333333335" PointY="25.177495930989583" />
+          <ConnectorPoint PointX="3.75" PointY="25.177495930989583" />
+          <ConnectorPoint PointX="3.75" PointY="26.75" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSDataImport.PL_SP1_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="5.25" PointY="7.9417936197916674" />
+          <ConnectorPoint PointX="5.625" PointY="8.3167936197916674" />
+          <ConnectorPoint PointX="5.625" PointY="29.101896600260417" />
+          <ConnectorPoint PointX="6" PointY="29.101896600260417" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSDataImport.SL1_SS1_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.90625" PointY="12.009095052083332" />
+          <ConnectorPoint PointX="4.90625" PointY="23.550346621093748" />
+          <ConnectorPoint PointX="5.541666666666667" PointY="23.550346621093748" />
+          <ConnectorPoint PointX="5.708333333333333" PointY="23.550346621093748" />
+          <ConnectorPoint PointX="6" PointY="23.550346621093748" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSDataImport.SP1_SS1_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.4687475" PointY="8.875" />
+          <ConnectorPoint PointX="4.4687475" PointY="7.9417936197916674" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

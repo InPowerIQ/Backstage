@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="4.70000012715658in" Name="OnbDashboard" ShowWatermarks="False" xmlns="http://schemas.telerik.com/reporting/2017/3.0">
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;vwpg.name&#xD;&#xA;&#x9;, vwpg.grp_id&#xD;&#xA;&#x9;, wp.wf_process_id&#xD;&#xA;&#x9;, wp.process_desc &#x9; ||&#xD;&#xA;&#x9;( SELECT&#xD;&#xA;&#x9;&#x9;DECODE(LISTAGG(DECODE(wc.condition, 'EXCLUDE', ' &lt;&gt; ', '') || state_code, ',') WITHIN GROUP ( ORDER BY condition DESC, state_code ) , NULL, NULL, ' ('&#xD;&#xA;&#x9;&#x9;|| LISTAGG(DECODE(wc.condition, 'EXCLUDE', ' &lt;&gt; ', '') || state_code, ',') WITHIN GROUP ( ORDER BY condition DESC, state_code ) || ' )')&#xD;&#xA;&#x9;FROM&#xD;&#xA;&#x9;&#x9;wf_conditions&#x9;&#x9;&#x9;wc&#xD;&#xA;&#x9;&#x9;JOIN payroll_states&#x9;&#x9;ps&#x9;ON ( ps.payroll_state_id = wc.cond_payroll_state_id)&#xD;&#xA;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;wc.wf_process_id = wp.wf_process_id ) process_desc&#xD;&#xA;&#x9;, wt.wf_task_id&#xD;&#xA;       &#x9; , wt.task_desc ||&#xD;&#xA;&#x9;( SELECT&#xD;&#xA;&#x9;&#x9;DECODE(LISTAGG(DECODE(wc.condition, 'EXCLUDE', ' &lt;&gt; ', '') || state_code, ',') WITHIN GROUP ( ORDER BY state_code, condition DESC ) , NULL, NULL, ' ('&#xD;&#xA;&#x9;&#x9;|| LISTAGG(DECODE(wc.condition, 'EXCLUDE', ' &lt;&gt; ', '') || state_code, ',') WITHIN GROUP ( ORDER BY state_code, condition DESC ) || ' )')&#xD;&#xA;&#x9;FRom&#xD;&#xA;&#x9;&#x9;wf_conditions&#x9;&#x9;&#x9;wc&#xD;&#xA;&#x9;&#x9;JOIN payroll_states&#x9;&#x9;ps&#x9;ON ( ps.payroll_state_id = wc.cond_payroll_state_id)&#xD;&#xA;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;wc.wf_task_id = wt.wf_task_id ) TASK_DESC&#xD;&#xA;       &#x9;, DECODE(wp.entity_type, 'SCHOOL', 1, 'FACILITY', 2, 'PROVIDER', 3, 'TRAINER', 4, 'PROV_FACILITY', 5, 'TRAINER_FACILITY', 6, 7) sort_order&#xD;&#xA;       &#x9;, DECODE(wt.dashboard_column, 'REPORT_DESC', wr.display_description , 'RESOLVED_DATE'&#xD;&#xA;&#x9;&#x9;, TO_CHAR(wtt.completion_date,'MM-DD-YYYY')&#xD;&#xA;&#x9;&#x9;, TO_CHAR(wtt.completion_date,'MM-DD-YYYY') || CHR(10) || wttd.network_status )&#x9;&#x9;report_desc&#xD;&#xA;&#x9;, CASE WHEN  wp.entity_type = 'SCHOOL' THEN 'SCHOOL'&#xD;&#xA;&#x9;&#x9;WHEN wp.entity_type = 'FACILITY' THEN 'FACILITY' || CHR(10) || vwpg.hc_name&#xD;&#xA;&#x9;&#x9;WHEN wp.entity_type = 'PROVIDER' THEN 'PROVIDER' || CHR(10) || vwpg.res_name&#xD;&#xA;&#x9;&#x9;WHEN wp.entity_type = 'TRAINER' THEN 'TRAINER' || CHR(10) || vwpg.trainer_name&#xD;&#xA;&#x9;&#x9;WHEN wp.entity_type = 'PROV_FACILITY' THEN 'PROV FACILITY' || CHR(10) ||  vwpg.hc_name || CHR(10) || vwpg.res_name&#xD;&#xA;&#x9;&#x9;WHEN wp.entity_type = 'TRAINER_FACILITY' THEN 'TRAINER FACILITY' || CHR(10) ||  vwpg.hc_name || CHR(10) || vwpg.trainer_name&#xD;&#xA;&#x9;&#x9;ELSE 'CARRIER' || CHR(10) || vwpg.carr_name&#x9;END Grp_type&#xD;&#xA;&#x9;, DECODE(wpt.complete_flag, 'Y', 'Completed', 'N', 'In Progress') process_status&#xD;&#xA;&#x9;, wp.display_seq&#xD;&#xA;&#x9;, wt.display_seq&#xD;&#xA;FROM&#xD;&#xA;      &#x9;wf_processes&#x9;&#x9;        wp&#xD;&#xA;      &#x9;JOIN wf_tasks&#x9;&#x9;       &#x9;wt&#x9;ON ( wp.wf_process_id = wt.wf_process_id )&#xD;&#xA;&#x9;JOIN vw_wf_process_grps&#x9;&#x9;vwpg&#x9;ON ( wp.wf_process_id = vwpg.wf_process_id)&#xD;&#xA;&#x9;JOIN wf_process_txns&#x9;&#x9;wpt&#x9;ON ( vwpg.wf_proc_txn_id = wpt.wf_proc_txn_id )&#x9;&#xD;&#xA;      &#x9;LEFT JOIN wf_task_txns&#x9;&#x9;wtt&#x9;ON ( vwpg.wf_proc_txn_id = wtt.wf_proc_txn_id AND wt.wf_task_id = wtt.wf_task_id )&#xD;&#xA;      &#x9;LEFT JOIN organization_users&#x9;ou&#x9;ON ( wtt.org_usr_id = ou.org_usr_id )&#xD;&#xA;&#x9;LEFT JOIN wf_task_txn_dtls&#x9;wttd&#x9;ON ( wtt.recent_txn_dtl_id = wttd.wf_task_txn_dtl_id )&#xD;&#xA;&#x9;LEFT JOIN wf_responses&#x9;&#x9;wr&#x9;ON ( wttd.wf_resp_id = wr.wf_resp_id)&#xD;&#xA;WHERE&#xD;&#xA;&#x9;wp.active_flag = 'Y'&#xD;&#xA;&#x9;AND wt.active_flag = 'Y'&#xD;&#xA;&#x9;AND ( :P_GRP_ID IS NULL OR (:P_GRP_ID IS NOT NULL AND vwpg.grp_id = :P_GRP_ID ))&#xD;&#xA;&#x9;AND ( :P_WF_PROCESS_ID IS NULL OR (:P_WF_PROCESS_ID IS NOT NULL AND vwpg.wf_process_id = :P_WF_PROCESS_ID ))&#xD;&#xA;ORDER BY&#xD;&#xA;      &#x9;sort_order, wp.display_seq, wt.display_seq, process_desc, task_desc" Name="sdsProcessTxn">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_GRP_ID">
+          <Value>
+            <String>= Parameters.P_GRP_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Int64" Name="P_WF_PROCESS_ID">
+          <Value>
+            <String>= Parameters.P_WF_PROCESS_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <DetailSection Height="0.706250826517741in" Name="detailSection1">
+      <Items>
+        <Table DataSourceName="sdsProcessTxn" Width="4.66458459365055in" Height="0.706250823225606in" Left="0in" Top="0in" Name="tblProcessStatus" StyleName="Normal.TableNormal">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.69583701030402in" Height="0.158333464681661in" Left="0in" Top="0in" Value="= Fields.TASK_DESC" Name="tbTaskDesc" StyleName="Normal.TableBody">
+                    <Style>
+                      <Font Name="Arial" Size="9pt" />
+                      <Padding Left="2pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.38541567217511in" Height="0.147916809590733in" Left="0in" Top="0in" Value="= Fields.PROCESS_STATUS" Name="tbProcStatus" StyleName="Normal.TableBody">
+                    <Style BackgroundColor="Silver" Color="Black" TextAlign="Center" VerticalAlign="Top">
+                      <Font Name="Arial" Bold="True" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style Color="Green" />
+                        <Filters>
+                          <Filter Expression="= Fields.PROCESS_STATUS" Operator="Equal" Value="= 'Completed'" />
+                        </Filters>
+                      </FormattingRule>
+                      <FormattingRule>
+                        <Style Color="MediumVioletRed" />
+                        <Filters>
+                          <Filter Expression="= Fields.PROCESS_STATUS" Operator="Equal" Value="='In Progress'" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.38541567217511in" Height="0.158333464681661in" Left="0in" Top="0in" Value="= Fields.REPORT_DESC" Name="tbReportDesc" StyleName="Normal.TableBody">
+                    <Style TextAlign="Center" VerticalAlign="Top">
+                      <Font Name="Arial" Size="9pt" />
+                      <Padding Left="2pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.583332796459093in" Height="0.158333464681661in" Left="0in" Top="0in" Name="textBox4" StyleName="Normal.TableBody">
+                    <Style>
+                      <Font Size="9pt" />
+                      <Padding Left="2pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <TextBox Width="2.27916990439362in" Height="0.147916809590733in" Left="0in" Top="0in" Value="= Fields.PROCESS_DESC" Name="tbProcessDesc" StyleName="Normal.TableBody">
+                    <Style BackgroundColor="Silver">
+                      <Font Size="9pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="0.583332894089592in" />
+              <Column Width="1.69583701030402in" />
+              <Column Width="2.38541455024148in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.147916809590733in" />
+              <Row Height="0.158333464681661in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <Style Visible="True">
+            <Font Name="Arial" Size="10pt" />
+          </Style>
+          <RowGroups>
+            <TableGroup Name="RowGrpProcess">
+              <ChildGroups>
+                <TableGroup Name="group" />
+                <TableGroup Name="RowGrpTask">
+                  <Groupings>
+                    <Grouping Expression="= Fields.WF_TASK_ID" />
+                  </Groupings>
+                </TableGroup>
+              </ChildGroups>
+              <Groupings>
+                <Grouping Expression="= Fields.WF_PROCESS_ID" />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="group1">
+              <ReportItem>
+                <TextBox Width="0.583332796459093in" Height="0.200000274476606in" Left="0in" Top="0in" Name="textBox1" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="group3">
+                  <ChildGroups>
+                    <TableGroup Name="group4">
+                      <ReportItem>
+                        <TextBox Width="0.583332796459093in" Height="0.200000274476606in" Left="0in" Top="0in" Name="textBox2" StyleName="Normal.TableHeader">
+                          <Style TextAlign="Center">
+                            <Font Bold="True" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group7" />
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+            <TableGroup Name="pROCESS_DESC">
+              <ReportItem>
+                <TextBox Width="1.69583701030402in" Height="0.200000274476606in" Left="0in" Top="0in" Name="textBox7" StyleName="Normal.TableHeader">
+                  <Style VerticalAlign="Middle">
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="eNTITY_TYPE">
+                  <ChildGroups>
+                    <TableGroup Name="group2">
+                      <ReportItem>
+                        <TextBox Width="1.69583701030402in" Height="0.200000274476606in" Left="0in" Top="0in" Value="PROCESS" Name="tbProcess" StyleName="Normal.TableHeader">
+                          <Style TextAlign="Center" VerticalAlign="Middle">
+                            <Font Name="Arial" Bold="True" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="hC_ID" />
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+            <TableGroup Name="ColGrpGroup">
+              <ReportItem>
+                <TextBox Width="2.38541567217511in" Height="0.200000274476606in" Left="0in" Top="0in" Value="= Fields.NAME" Name="tbGrpName" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center" VerticalAlign="Middle">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="group5">
+                  <ChildGroups>
+                    <TableGroup Name="ColGrpGrpType">
+                      <ReportItem>
+                        <TextBox Width="2.38541567217511in" Height="0.200000274476606in" Left="0in" Top="0in" Value="= Fields.GRP_TYPE" Name="tbGrpType" StyleName="Normal.TableHeader">
+                          <Style TextAlign="Center" VerticalAlign="Middle">
+                            <Font Name="Arial" Bold="True" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group6" />
+                      </ChildGroups>
+                      <Groupings>
+                        <Grouping Expression="= Fields.GRP_TYPE" />
+                      </Groupings>
+                      <Sortings>
+                        <Sorting Expression="= Fields.SORT_ORDER" Direction="Asc" />
+                      </Sortings>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+              <Groupings>
+                <Grouping Expression="= Fields.GRP_ID" />
+              </Groupings>
+              <Sortings>
+                <Sorting Expression="= Fields.NAME" Direction="Asc" />
+              </Sortings>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="True" ColumnCount="1" ColumnSpacing="0in" ContinuousPaper="False">
+    <Margins>
+      <MarginsU Left="0.5in" Right="0.5in" Top="0.5in" Bottom="0.5in" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="Black">
+        <Font Name="Tahoma" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="Normal.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style>
+        <Font Name="Tahoma" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style VerticalAlign="Middle">
+        <Font Name="Tahoma" Size="10pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style>
+        <Font Name="Tahoma" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableGroup" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <ReportParameters>
+    <ReportParameter Name="P_GRP_ID" Type="Integer" AllowNull="True">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_WF_PROCESS_ID" Type="Integer" AllowNull="True">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

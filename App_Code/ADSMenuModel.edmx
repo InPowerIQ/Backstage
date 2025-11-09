@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ADSMenuModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ADSMenuModelStoreContainer">
+          <EntitySet Name="ADDL_ENCOUNTER_STATUSES" EntityType="ADSMenuModel.Store.ADDL_ENCOUNTER_STATUSES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FILL_IN_DOCS" EntityType="ADSMenuModel.Store.FILL_IN_DOCS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="TREATMENTS" EntityType="ADSMenuModel.Store.TREATMENTS" store:Type="Tables" Schema="ECS" />
+        </EntityContainer>
+        <EntityType Name="ADDL_ENCOUNTER_STATUSES">
+          <Key>
+            <PropertyRef Name="ADD_ENC_STA_ID" />
+          </Key>
+          <Property Name="ADD_ENC_STA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ENC_STA_CODE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="ENC_STA_DESC" Type="varchar2" Nullable="false" MaxLength="120" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ENC_STA_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="FILL_IN_DOCS">
+          <Key>
+            <PropertyRef Name="FILL_IN_DOC_ID" />
+          </Key>
+          <Property Name="FILL_IN_DOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="FILL_IN_DOC_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="SCREEN_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TREATMENTS">
+          <Key>
+            <PropertyRef Name="TRMT_MOD_ID" />
+          </Key>
+          <Property Name="TRMT_MOD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="TREATMENT" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CPT_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="MODIFIER" Type="varchar2" MaxLength="10" />
+          <Property Name="UNIT_BASED_BILLING" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="UNIT_COST" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="UNIT_TIME_MINUTES" Type="number" Nullable="false" Precision="4" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="TREATMENT_TYPE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ALLOW_FOR_PREVENTATIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BILLED_UNITS" Type="number" Nullable="false" Precision="3" />
+          <Property Name="ALLOW_FOR_UNBILLABLE_INJ_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ADSMenuModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ADSMenuEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ADDL_ENCOUNTER_STATUSES" EntityType="ADSMenuModel.ADDL_ENCOUNTER_STATUSES" />
+          <EntitySet Name="FILL_IN_DOCS" EntityType="ADSMenuModel.FILL_IN_DOCS" />
+          <EntitySet Name="TREATMENTS" EntityType="ADSMenuModel.TREATMENTS" />
+        </EntityContainer>
+        <EntityType Name="ADDL_ENCOUNTER_STATUSES">
+          <Key>
+            <PropertyRef Name="ADD_ENC_STA_ID" />
+          </Key>
+          <Property Name="ADD_ENC_STA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ENC_STA_CODE" Type="String" Nullable="false" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ENC_STA_DESC" Type="String" Nullable="false" MaxLength="120" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ENC_STA_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="FILL_IN_DOCS">
+          <Key>
+            <PropertyRef Name="FILL_IN_DOC_ID" />
+          </Key>
+          <Property Name="FILL_IN_DOC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FILL_IN_DOC_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SCREEN_NAME" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TREATMENTS">
+          <Key>
+            <PropertyRef Name="TRMT_MOD_ID" />
+          </Key>
+          <Property Type="Int32" Name="TRMT_MOD_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="TREATMENT" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CPT_CODE" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MODIFIER" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="UNIT_BASED_BILLING" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="UNIT_COST" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Int16" Name="UNIT_TIME_MINUTES" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="TREATMENT_TYPE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BILLABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ALLOW_FOR_PREVENTATIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="BILLED_UNITS" Nullable="false" />
+          <Property Type="String" Name="ALLOW_FOR_UNBILLABLE_INJ_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ADSMenuModelStoreContainer" CdmEntityContainer="ADSMenuEntities">
+          <EntitySetMapping Name="ADDL_ENCOUNTER_STATUSES">
+            <EntityTypeMapping TypeName="ADSMenuModel.ADDL_ENCOUNTER_STATUSES">
+              <MappingFragment StoreEntitySet="ADDL_ENCOUNTER_STATUSES">
+                <ScalarProperty Name="ADD_ENC_STA_ID" ColumnName="ADD_ENC_STA_ID" />
+                <ScalarProperty Name="ENC_STA_CODE" ColumnName="ENC_STA_CODE" />
+                <ScalarProperty Name="ENC_STA_DESC" ColumnName="ENC_STA_DESC" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ENC_STA_TYPE" ColumnName="ENC_STA_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FILL_IN_DOCS">
+            <EntityTypeMapping TypeName="ADSMenuModel.FILL_IN_DOCS">
+              <MappingFragment StoreEntitySet="FILL_IN_DOCS">
+                <ScalarProperty Name="FILL_IN_DOC_ID" ColumnName="FILL_IN_DOC_ID" />
+                <ScalarProperty Name="FILL_IN_DOC_TYPE" ColumnName="FILL_IN_DOC_TYPE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="SCREEN_NAME" ColumnName="SCREEN_NAME" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TREATMENTS">
+            <EntityTypeMapping TypeName="ADSMenuModel.TREATMENTS">
+              <MappingFragment StoreEntitySet="TREATMENTS">
+                <ScalarProperty Name="ALLOW_FOR_UNBILLABLE_INJ_FLAG" ColumnName="ALLOW_FOR_UNBILLABLE_INJ_FLAG" />
+                <ScalarProperty Name="BILLED_UNITS" ColumnName="BILLED_UNITS" />
+                <ScalarProperty Name="ALLOW_FOR_PREVENTATIVE_FLAG" ColumnName="ALLOW_FOR_PREVENTATIVE_FLAG" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="TREATMENT_TYPE" ColumnName="TREATMENT_TYPE" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="UNIT_TIME_MINUTES" ColumnName="UNIT_TIME_MINUTES" />
+                <ScalarProperty Name="UNIT_COST" ColumnName="UNIT_COST" />
+                <ScalarProperty Name="UNIT_BASED_BILLING" ColumnName="UNIT_BASED_BILLING" />
+                <ScalarProperty Name="MODIFIER" ColumnName="MODIFIER" />
+                <ScalarProperty Name="CPT_CODE" ColumnName="CPT_CODE" />
+                <ScalarProperty Name="TREATMENT" ColumnName="TREATMENT" />
+                <ScalarProperty Name="TRMT_MOD_ID" ColumnName="TRMT_MOD_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ADSMenuModel">
+        <EntityTypeShape EntityType="ADSMenuModel.ADDL_ENCOUNTER_STATUSES" Width="1.5" PointX="0.75" PointY="0.75" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSMenuModel.FILL_IN_DOCS" Width="1.5" PointX="2.75" PointY="0.75" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSMenuModel.TREATMENTS" Width="1.5" PointX="0.75" PointY="4.75" Height="4.8648079427083335" />
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

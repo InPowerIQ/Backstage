@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="7.10000038146973in" Name="Clinical_Notes_New" xmlns="http://schemas.telerik.com/reporting/2012/3.9">
+  <Style>
+    <Font Size="9pt" />
+  </Style>
+  <DataSources>
+    <SqlDataSource ConnectionString="MyConnStr" SelectCommand="SELECT DISTINCT&#xD;&#xA;&#x9;ach.dos&#xD;&#xA;&#x9;, ach.amd_clm_hdr_id&#xD;&#xA;&#x9;, ii.injury_date&#xD;&#xA;&#x9;, ii.injury_date notes_date&#xD;&#xA;&#x9;, ii.athletic_trainer_notes notes&#xD;&#xA;FROM&#xD;&#xA;&#x9;pm_ar_queue_txns paqt&#xD;&#xA;&#x9;JOIN pm_ar_queue_claims  paqc ON (paqc.pm_ar_queue_txn_id = paqt.pm_ar_queue_txn_id)&#xD;&#xA;&#x9;JOIN amd_claim_hdrs ach ON (ach.amd_clm_hdr_id = paqc.amd_clm_hdr_id)&#xD;&#xA;&#x9;JOIN treatment_hdrs th ON (th.amd_clm_hdr_id = ach.amd_clm_hdr_id)&#xD;&#xA;&#x9;JOIN injury_incidents ii ON (ii.inj_inc_id = th.inj_inc_id)&#x9;&#xD;&#xA;WHERE&#x9;&#xD;&#xA;&#x9;paqt.pm_ar_queue_txn_id = :P_PM_AR_Q_TXN_ID&#xD;&#xA;&#x9;AND ii.athletic_trainer_notes IS NOT NULL&#xD;&#xA;UNION ALL&#xD;&#xA;SELECT DISTINCT&#xD;&#xA;&#x9;ach.dos&#xD;&#xA;&#x9;, ach.amd_clm_hdr_id&#xD;&#xA;&#x9;, ii.injury_date&#xD;&#xA;&#x9;, inj_n.notes_date&#xD;&#xA;&#x9;, inj_n.notes &#xD;&#xA;FROM&#xD;&#xA;&#x9;pm_ar_queue_txns paqt&#xD;&#xA;&#x9;JOIN pm_ar_queue_claims  paqc ON (paqc.pm_ar_queue_txn_id = paqt.pm_ar_queue_txn_id)&#xD;&#xA;&#x9;JOIN amd_claim_hdrs ach ON (ach.amd_clm_hdr_id = paqc.amd_clm_hdr_id)&#xD;&#xA;&#x9;JOIN treatment_hdrs th ON (th.amd_clm_hdr_id = ach.amd_clm_hdr_id)&#xD;&#xA;&#x9;JOIN injury_incidents ii ON (ii.inj_inc_id = th.inj_inc_id)&#xD;&#xA;&#x9;JOIN injury_notes inj_n  ON (inj_n.inj_inc_id = ii.inj_inc_id)&#xD;&#xA;&#x9;JOIN injury_note_types inj_nt ON (inj_nt.inj_not_typ_id = inj_n.inj_not_typ_id)&#xD;&#xA;WHERE &#xD;&#xA;&#x9;paqt.pm_ar_queue_txn_id = :P_PM_AR_Q_TXN_ID&#xD;&#xA;&#x9;AND inj_nt.clinical_flag = 'Y'&#xD;&#xA;&#x9;AND (&#xD;&#xA;&#x9;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;  ii.injury_date &gt;= ( ach.dos - 30)&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;  AND&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;  TRUNC(inj_n.notes_date) BETWEEN ii.injury_date AND ach.dos&#xD;&#xA;&#x9;&#x9;&#x9;)&#xD;&#xA;&#x9;&#x9;&#x9;OR&#xD;&#xA;&#x9;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;  ii.injury_date &lt; ( ach.dos - 30)&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;  AND&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;  TRUNC(inj_n.notes_date) BETWEEN ( ach.dos - 30) AND ach.dos&#xD;&#xA;&#x9;&#x9;&#x9;)&#x9;        &#xD;&#xA;&#x9;  )                &#xD;&#xA;UNION ALL&#xD;&#xA;SELECT DISTINCT&#xD;&#xA;&#x9;ach.dos&#xD;&#xA;&#x9;, ach.amd_clm_hdr_id&#xD;&#xA;&#x9;, ii.injury_date&#xD;&#xA;&#x9;, inj_n.notes_date&#xD;&#xA;&#x9;, inj_n.notes &#x9;&#xD;&#xA;FROM&#xD;&#xA;&#x9;pm_ar_queue_txns paqt&#xD;&#xA;&#x9;JOIN pm_ar_queue_claims  paqc ON (paqc.pm_ar_queue_txn_id = paqt.pm_ar_queue_txn_id)&#xD;&#xA;&#x9;JOIN amd_claim_hdrs ach ON (ach.amd_clm_hdr_id = paqc.amd_clm_hdr_id)&#xD;&#xA;&#x9;JOIN treatment_hdrs th ON (th.amd_clm_hdr_id = ach.amd_clm_hdr_id)&#xD;&#xA;&#x9;JOIN injury_notes inj_n ON (inj_n.treat_hdr_id = th.treat_hdr_id )&#xD;&#xA;&#x9;JOIN injury_incidents ii ON (ii.inj_inc_id = th.inj_inc_id)&#xD;&#xA;&#x9;JOIN injury_note_types inj_nt ON (inj_nt.inj_not_typ_id = inj_n.inj_not_typ_id)&#xD;&#xA;WHERE &#xD;&#xA;&#x9;paqt.pm_ar_queue_txn_id = :P_PM_AR_Q_TXN_ID&#xD;&#xA;&#x9;AND inj_nt.clinical_flag = 'Y'&#xD;&#xA;&#x9;AND TRUNC(inj_n.notes_date) &lt;= TRUNC(ach.dos)&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;dos&#xD;&#xA;&#xD;&#xA;" Name="sdsClinicalNotes" ParameterValues="{&quot;P_PM_AR_Q_TXN_ID&quot;:&quot;1326&quot;}">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_PM_AR_Q_TXN_ID">
+          <Value>
+            <String>= Parameters.P_PM_AR_Q_TXN_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <PageHeaderSection Height="0.199921210606893in" Name="pageHeaderSection1" />
+    <DetailSection Height="0.900078852971395in" Name="detailSection1">
+      <Items>
+        <Table DataSourceName="sdsClinicalNotes" Width="7.08958268368647in" Height="0.679166666666667in" Left="0in" Top="0.100078821182251in" ColumnHeadersPrintOnEveryPage="True" KeepTogether="True" Name="table1">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.734986468024456in" Height="0.239583333333334in" Left="0in" Top="0in" KeepTogether="False" Value="= Fields.DOS" Format="{0:MM-dd-yyyy}" Name="textBox2">
+                    <Style TextAlign="Center">
+                      <BorderStyle Default="Solid" />
+                      <BorderWidth Default="1px" />
+                      <Font Name="Segoe UI" Size="9pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.745838940648115in" Height="0.239583333333334in" Left="0in" Top="0in" KeepTogether="False" Value="= Fields.NOTES_DATE" Format="{0:MM-dd-yyyy}" Name="textBox4">
+                    <Style TextAlign="Center">
+                      <BorderStyle Default="Solid" />
+                      <BorderWidth Default="1px" />
+                      <Font Name="Segoe UI" Size="9pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.06170483122808in" Height="0.239583333333333in" Left="0in" Top="0in" KeepTogether="False" Value="= Fields.AMD_CLM_HDR_ID" Name="textBox8" StyleName="">
+                    <Style>
+                      <BorderStyle Default="Solid" />
+                      <BorderWidth Default="1px" />
+                      <Font Name="Segoe UI" Size="9pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.731093177805183in" Height="0.239583333333334in" Left="0in" Top="0in" KeepTogether="False" Value="= Fields.INJURY_DATE" Format="{0:MM-dd-yyyy}" Name="textBox10" StyleName="">
+                    <Style TextAlign="Center">
+                      <BorderStyle Default="Solid" />
+                      <BorderWidth Default="1px" />
+                      <Font Name="Segoe UI" Size="9pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.81595954897491in" Height="0.239583333333334in" Left="0in" Top="0in" KeepTogether="False" Value="= Fields.NOTES" Name="textBox12" StyleName="">
+                    <Style>
+                      <BorderStyle Default="Solid" />
+                      <BorderWidth Default="1px" />
+                      <Font Name="Segoe UI" Size="9pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="0.7349864463481in" />
+              <Column Width="1.06170437115949in" />
+              <Column Width="0.731093289982657in" />
+              <Column Width="0.745838783463443in" />
+              <Column Width="3.8159592116962in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.239583330601454in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <Style>
+            <BorderStyle Default="Solid" />
+            <BorderWidth Default="1px" />
+          </Style>
+          <RowGroups>
+            <TableGroup Name="detailTableGroup">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="tableGroup">
+              <ReportItem>
+                <TextBox Width="7.08958278932948in" Height="0.200000005463759in" Left="0in" Top="0in" Value="CLINICAL NOTES" Name="textBox5" StyleName="">
+                  <Style BackgroundColor="DarkGray" TextAlign="Center" VerticalAlign="Middle">
+                    <BorderStyle Default="Solid" />
+                    <BorderWidth Default="1px" />
+                    <Font Name="Segoe UI" Bold="True" />
+                  </Style>
+                  <Bindings>
+                    <Binding Path="Visible" Expression="= IIF(COUNT(1)&gt;0,True,False)" />
+                  </Bindings>
+                </TextBox>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="group3">
+                  <ReportItem>
+                    <TextBox Width="0.734986468024456in" Height="0.239583333333334in" Left="0in" Top="0in" Value="DOS" Name="textBox1">
+                      <Style BackgroundColor="DarkGray" TextAlign="Center" VerticalAlign="Middle">
+                        <BorderStyle Default="Solid" />
+                        <BorderWidth Default="1px" />
+                        <Font Name="Segoe UI" Size="9pt" Bold="True" />
+                      </Style>
+                      <Bindings>
+                        <Binding Path="Visible" Expression="= IIF(COUNT(1)&gt;0,True,False)" />
+                      </Bindings>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="group4">
+                  <ReportItem>
+                    <TextBox Width="1.06170483122808in" Height="0.239583333333333in" Left="0in" Top="0in" Value="Patient Acc Num" Name="textBox7" StyleName="">
+                      <Style BackgroundColor="DarkGray" TextAlign="Center" VerticalAlign="Middle">
+                        <BorderStyle Default="Solid" />
+                        <BorderWidth Default="1px" />
+                        <Font Name="Segoe UI" Size="9pt" Bold="True" />
+                      </Style>
+                      <Bindings>
+                        <Binding Path="Visible" Expression="= IIF(COUNT(1)&gt;0,True,False)" />
+                      </Bindings>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="group5">
+                  <ReportItem>
+                    <TextBox Width="0.731093177805183in" Height="0.239583333333334in" Left="0in" Top="0in" Value="Injury Date" Name="textBox9" StyleName="">
+                      <Style BackgroundColor="DarkGray" TextAlign="Center" VerticalAlign="Middle">
+                        <BorderStyle Default="Solid" />
+                        <BorderWidth Default="1px" />
+                        <Font Name="Segoe UI" Size="9pt" Bold="True" />
+                      </Style>
+                      <Bindings>
+                        <Binding Path="Visible" Expression="= IIF(COUNT(1)&gt;0,True,False)" />
+                      </Bindings>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="group6">
+                  <ReportItem>
+                    <TextBox Width="0.745838940648115in" Height="0.239583333333334in" Left="0in" Top="0in" Value="Notes Date" Name="textBox3">
+                      <Style BackgroundColor="DarkGray" TextAlign="Center" VerticalAlign="Middle">
+                        <BorderStyle Default="Solid" />
+                        <BorderWidth Default="1px" />
+                        <Font Name="Segoe UI" Size="9pt" Bold="True" />
+                      </Style>
+                      <Bindings>
+                        <Binding Path="Visible" Expression="= IIF(COUNT(1)&gt;0,True,False)" />
+                      </Bindings>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="group7">
+                  <ReportItem>
+                    <TextBox Width="3.81595954897491in" Height="0.239583333333334in" Left="0in" Top="0in" Value="Notes" Name="textBox11" StyleName="">
+                      <Style BackgroundColor="DarkGray" TextAlign="Center" VerticalAlign="Middle">
+                        <BorderStyle Default="Solid" />
+                        <BorderWidth Default="1px" />
+                        <Font Name="Segoe UI" Size="9pt" Bold="True" />
+                      </Style>
+                      <Bindings>
+                        <Binding Path="Visible" Expression="= IIF(COUNT(1)&gt;0,True,False)" />
+                      </Bindings>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+          </ColumnGroups>
+          <Bindings>
+            <Binding Path="Visible" Expression=" = IIF(COUNT(1)&gt;0,True,False)" />
+          </Bindings>
+        </Table>
+      </Items>
+    </DetailSection>
+    <PageFooterSection Height="0.0520833333333332in" Name="pageFooterSection1" />
+  </Items>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <PageSettings>
+    <PageSettings PaperKind="Letter" Landscape="False" ColumnCount="1" ColumnSpacing="0in">
+      <Margins>
+        <MarginsU Left="2cm" Right="0.5cm" Top="0.5cm" Bottom="0.5cm" />
+      </Margins>
+    </PageSettings>
+  </PageSettings>
+  <ReportParameters>
+    <ReportParameter Name="P_PM_AR_Q_TXN_ID">
+      <Value>
+        <String>1318</String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

@@ -1,0 +1,1844 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ClaimPrecertModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ClaimPrecertModelStoreContainer">
+          <EntitySet Name="ADDRESSES" EntityType="ClaimPrecertModel.Store.ADDRESSES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="BENEFIT_CODES" EntityType="ClaimPrecertModel.Store.BENEFIT_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CONFINEMENTS" EntityType="ClaimPrecertModel.Store.CONFINEMENTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="DIAGNOSIS_CODES" EntityType="ClaimPrecertModel.Store.DIAGNOSIS_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="INELIGIBLE_CODES" EntityType="ClaimPrecertModel.Store.INELIGIBLE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="ClaimPrecertModel.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PRE_ACUTE_CODES" EntityType="ClaimPrecertModel.Store.PRE_ACUTE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PRE_ADMISSION_TYPES" EntityType="ClaimPrecertModel.Store.PRE_ADMISSION_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PRE_CERT_CONTACT_TYPES" EntityType="ClaimPrecertModel.Store.PRE_CERT_CONTACT_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PRE_CERT_DIAGNOSIS" EntityType="ClaimPrecertModel.Store.PRE_CERT_DIAGNOSIS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PRE_CERT_PROC_CODES" EntityType="ClaimPrecertModel.Store.PRE_CERT_PROC_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PRE_CERTS" EntityType="ClaimPrecertModel.Store.PRE_CERTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PRE_REASON_CODES" EntityType="ClaimPrecertModel.Store.PRE_REASON_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PROCEDURE_CODES" EntityType="ClaimPrecertModel.Store.PROCEDURE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="REVENUE_CODES" EntityType="ClaimPrecertModel.Store.REVENUE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTY_ADDRESS_VIEW" EntityType="ClaimPrecertModel.Store.PARTY_ADDRESS_VIEW" store:Type="Views" store:Schema="ECS" store:Name="PARTY_ADDRESS_VIEW">
+            <DefiningQuery>SELECT 
+      "PARTY_ADDRESS_VIEW"."ADD_ID" AS "ADD_ID", 
+      "PARTY_ADDRESS_VIEW"."PTY_ID" AS "PTY_ID", 
+      "PARTY_ADDRESS_VIEW"."PTY_NAME" AS "PTY_NAME", 
+      "PARTY_ADDRESS_VIEW"."FID_SSN" AS "FID_SSN", 
+      "PARTY_ADDRESS_VIEW"."ADDRESS" AS "ADDRESS", 
+      "PARTY_ADDRESS_VIEW"."EFFECTIVE_DATE" AS "EFFECTIVE_DATE", 
+      "PARTY_ADDRESS_VIEW"."TERMINATION_DATE" AS "TERMINATION_DATE", 
+      "PARTY_ADDRESS_VIEW"."ADDRESS_TYPE" AS "ADDRESS_TYPE", 
+      "PARTY_ADDRESS_VIEW"."NAME" AS "NAME", 
+      "PARTY_ADDRESS_VIEW"."FIRST_NAME" AS "FIRST_NAME"
+      FROM "ECS"."PARTY_ADDRESS_VIEW" "PARTY_ADDRESS_VIEW"</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="ADD_1_PTY_FK" Association="ClaimPrecertModel.Store.ADD_1_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="ADDRESSES" EntitySet="ADDRESSES" />
+          </AssociationSet>
+          <AssociationSet Name="BEN_INE_FK" Association="ClaimPrecertModel.Store.BEN_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="CONF_PRE_CERT_FK" Association="ClaimPrecertModel.Store.CONF_PRE_CERT_FK">
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+            <End Role="CONFINEMENTS" EntitySet="CONFINEMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="CONF_PTY_PATIENT_FK" Association="ClaimPrecertModel.Store.CONF_PTY_PATIENT_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CONFINEMENTS" EntitySet="CONFINEMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_BEN_FK" Association="ClaimPrecertModel.Store.PRE_CERT_BEN_FK">
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_INE_FK" Association="ClaimPrecertModel.Store.PRE_CERT_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PRE_ACU_FK" Association="ClaimPrecertModel.Store.PRE_CERT_PRE_ACU_FK">
+            <End Role="PRE_ACUTE_CODES" EntitySet="PRE_ACUTE_CODES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PRE_ADM_FK" Association="ClaimPrecertModel.Store.PRE_CERT_PRE_ADM_FK">
+            <End Role="PRE_ADMISSION_TYPES" EntitySet="PRE_ADMISSION_TYPES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PRE_CON_FK" Association="ClaimPrecertModel.Store.PRE_CERT_PRE_CON_FK">
+            <End Role="PRE_CERT_CONTACT_TYPES" EntitySet="PRE_CERT_CONTACT_TYPES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PRE_REA_FK" Association="ClaimPrecertModel.Store.PRE_CERT_PRE_REA_FK">
+            <End Role="PRE_REASON_CODES" EntitySet="PRE_REASON_CODES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_FACILITY_FK" Association="ClaimPrecertModel.Store.PRE_CERT_PTY_FACILITY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_FK" Association="ClaimPrecertModel.Store.PRE_CERT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_PROVIDER_FK" Association="ClaimPrecertModel.Store.PRE_CERT_PTY_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_REF_PROVIDER_FK" Association="ClaimPrecertModel.Store.PRE_CERT_PTY_REF_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_SSO_PROVIDER_FK" Association="ClaimPrecertModel.Store.PRE_CERT_PTY_SSO_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_REV_COD_FK" Association="ClaimPrecertModel.Store.PRE_CERT_REV_COD_FK">
+            <End Role="REVENUE_CODES" EntitySet="REVENUE_CODES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_DX_DX_FK" Association="ClaimPrecertModel.Store.PRE_DX_DX_FK">
+            <End Role="DIAGNOSIS_CODES" EntitySet="DIAGNOSIS_CODES" />
+            <End Role="PRE_CERT_DIAGNOSIS" EntitySet="PRE_CERT_DIAGNOSIS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_DX_PRE_CERT_FK" Association="ClaimPrecertModel.Store.PRE_DX_PRE_CERT_FK">
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+            <End Role="PRE_CERT_DIAGNOSIS" EntitySet="PRE_CERT_DIAGNOSIS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_PRC_PRC_CODE_FK" Association="ClaimPrecertModel.Store.PRE_PRC_PRC_CODE_FK">
+            <End Role="PROCEDURE_CODES" EntitySet="PROCEDURE_CODES" />
+            <End Role="PRE_CERT_PROC_CODES" EntitySet="PRE_CERT_PROC_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_PRC_PRE_CERT_FK" Association="ClaimPrecertModel.Store.PRE_PRC_PRE_CERT_FK">
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+            <End Role="PRE_CERT_PROC_CODES" EntitySet="PRE_CERT_PROC_CODES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ADDRESSES">
+          <Key>
+            <PropertyRef Name="ADD_ID" />
+          </Key>
+          <Property Name="ADD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ADD_TYPE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ADDRESS_1" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="ADDRESS_3" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="STATE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="BNK_ACC_ID" Type="number" Precision="10" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="BENEFIT_CODES">
+          <Key>
+            <PropertyRef Name="BEN_ID" />
+          </Key>
+          <Property Name="BEN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CONFINEMENTS">
+          <Key>
+            <PropertyRef Name="CONF_ID" />
+          </Key>
+          <Property Name="CONF_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CONF_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" />
+          <Property Name="ADMISSION_DATE" Type="date" Nullable="false" />
+          <Property Name="DISCHARGE_DATE" Type="date" Nullable="false" />
+          <Property Name="PATIENT_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PRE_CERT_ID" Type="number" Nullable="false" Precision="10" />
+        </EntityType>
+        <EntityType Name="DIAGNOSIS_CODES">
+          <Key>
+            <PropertyRef Name="DX_ID" />
+          </Key>
+          <Property Name="DX_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DX_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CHECK_PRE_EX" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="LONG_DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="1024" />
+          <Property Name="DISPLAY_DX_CODE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="ICD_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="INELIGIBLE_CODES">
+          <Key>
+            <PropertyRef Name="INE_ID" />
+          </Key>
+          <Property Name="INE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INE_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="INE_COMMENT" Type="varchar2" Nullable="false" MaxLength="2000" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PRIMARY_PATIENT_RESP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="OTHER_CARR_PATIENT_RESP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SEND_EOB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CONSIDER_DUP_CHECK_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EDI_REASON_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+          <Property Name="MEMBER_ID" Type="varchar2" MaxLength="12" />
+        </EntityType>
+        <EntityType Name="PRE_ACUTE_CODES">
+          <Key>
+            <PropertyRef Name="PRE_ACU_ID" />
+          </Key>
+          <Property Name="PRE_ACU_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_ACU_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PRE_ADMISSION_TYPES">
+          <Key>
+            <PropertyRef Name="PRE_ADM_ID" />
+          </Key>
+          <Property Name="PRE_ADM_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_ADM_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PRE_CERT_CONTACT_TYPES">
+          <Key>
+            <PropertyRef Name="PRE_CON_TYP_ID" />
+          </Key>
+          <Property Name="PRE_CON_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_CON_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PRE_CERT_DIAGNOSIS">
+          <Key>
+            <PropertyRef Name="PRE_DX_ID" />
+          </Key>
+          <Property Name="PRE_DX_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DX_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_CERT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PRE_CERT_PROC_CODES">
+          <Key>
+            <PropertyRef Name="PRE_PRC_ID" />
+          </Key>
+          <Property Name="PRE_PRC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PRE_CERT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PRE_CERTS">
+          <Key>
+            <PropertyRef Name="PRE_CERT_ID" />
+          </Key>
+          <Property Name="PRE_CERT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_CERT_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="PRE_CERT_DATE" Type="date" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PATIENT_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="FACILITY_PTY_ID" Type="number" Precision="10" />
+          <Property Name="REF_PROVIDER_PTY_ID" Type="number" Precision="10" />
+          <Property Name="SSO_PROVIDER_PTY_ID" Type="number" Precision="10" />
+          <Property Name="PROVIDER_PTY_ID" Type="number" Precision="10" />
+          <Property Name="HHC_DAYS" Type="number" Precision="3" />
+          <Property Name="CONTACTED_BY" Type="varchar2" MaxLength="60" />
+          <Property Name="CONTACT_DATE" Type="date" />
+          <Property Name="SCH_AUTH_DATE" Type="date" />
+          <Property Name="SCH_SURGERY_DATE" Type="date" />
+          <Property Name="REVIEW_DATE" Type="date" />
+          <Property Name="REVIEWED_BY" Type="varchar2" MaxLength="30" />
+          <Property Name="SSO_REQUIRED_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="RC_TEAM" Type="varchar2" MaxLength="240" />
+          <Property Name="SYMPTOM_START_DATE" Type="date" />
+          <Property Name="SAME_DAY_ADMISSION_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="LATE_AUTH_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="INITIAL_REQUESTED_DAYS" Type="number" Precision="3" />
+          <Property Name="TOTAL_REQUESTED_DAYS" Type="number" Precision="3" />
+          <Property Name="TOTAL_GRANTED_DAYS" Type="number" Precision="3" />
+          <Property Name="PRE_REA_ID" Type="number" Precision="10" />
+          <Property Name="PRE_CON_TYP_ID" Type="number" Precision="10" />
+          <Property Name="INE_ID" Type="number" Precision="10" />
+          <Property Name="REV_COD_ID" Type="number" Precision="10" />
+          <Property Name="BEN_ID" Type="number" Precision="10" />
+          <Property Name="PRE_ACU_ID" Type="number" Precision="10" />
+          <Property Name="PRE_ADM_ID" Type="number" Precision="10" />
+          <Property Name="NO_AUTH_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ESTIMATED_COST" Type="number" Precision="12" Scale="2" />
+          <Property Name="DISCHARGE_INFO" Type="varchar2" MaxLength="60" />
+        </EntityType>
+        <EntityType Name="PRE_REASON_CODES">
+          <Key>
+            <PropertyRef Name="PRE_REA_ID" />
+          </Key>
+          <Property Name="PRE_REA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_REA_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PROCEDURE_CODES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Name="PRC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="PRC_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="REVENUE_CODES">
+          <Key>
+            <PropertyRef Name="REV_COD_ID" />
+          </Key>
+          <Property Name="REV_COD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REV_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+      warning 6002: The table/view 'ECS.PARTY_ADDRESS_VIEW' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.
+      -->
+        <EntityType Name="PARTY_ADDRESS_VIEW">
+          <Key>
+            <PropertyRef Name="ADD_ID" />
+            <PropertyRef Name="PTY_ID" />
+            <PropertyRef Name="FID_SSN" />
+            <PropertyRef Name="EFFECTIVE_DATE" />
+            <PropertyRef Name="ADDRESS_TYPE" />
+            <PropertyRef Name="NAME" />
+          </Key>
+          <Property Name="ADD_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_NAME" Type="varchar2" MaxLength="512" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="ADDRESS" Type="varchar2" MaxLength="1020" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="ADDRESS_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+        </EntityType>
+        <Association Name="ADD_1_PTY_FK">
+          <End Role="PARTIES" Type="ClaimPrecertModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="ADDRESSES" Type="ClaimPrecertModel.Store.ADDRESSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="ADDRESSES">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BEN_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimPrecertModel.Store.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="BENEFIT_CODES" Type="ClaimPrecertModel.Store.BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="BENEFIT_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CONF_PRE_CERT_FK">
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="1" />
+          <End Role="CONFINEMENTS" Type="ClaimPrecertModel.Store.CONFINEMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_CERTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Principal>
+            <Dependent Role="CONFINEMENTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CONF_PTY_PATIENT_FK">
+          <End Role="PARTIES" Type="ClaimPrecertModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="CONFINEMENTS" Type="ClaimPrecertModel.Store.CONFINEMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CONFINEMENTS">
+              <PropertyRef Name="PATIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_BEN_FK">
+          <End Role="BENEFIT_CODES" Type="ClaimPrecertModel.Store.BENEFIT_CODES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BENEFIT_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimPrecertModel.Store.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PRE_ACU_FK">
+          <End Role="PRE_ACUTE_CODES" Type="ClaimPrecertModel.Store.PRE_ACUTE_CODES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_ACUTE_CODES">
+              <PropertyRef Name="PRE_ACU_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PRE_ACU_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PRE_ADM_FK">
+          <End Role="PRE_ADMISSION_TYPES" Type="ClaimPrecertModel.Store.PRE_ADMISSION_TYPES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_ADMISSION_TYPES">
+              <PropertyRef Name="PRE_ADM_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PRE_ADM_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PRE_CON_FK">
+          <End Role="PRE_CERT_CONTACT_TYPES" Type="ClaimPrecertModel.Store.PRE_CERT_CONTACT_TYPES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_CERT_CONTACT_TYPES">
+              <PropertyRef Name="PRE_CON_TYP_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PRE_CON_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PRE_REA_FK">
+          <End Role="PRE_REASON_CODES" Type="ClaimPrecertModel.Store.PRE_REASON_CODES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_REASON_CODES">
+              <PropertyRef Name="PRE_REA_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PRE_REA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_FACILITY_FK">
+          <End Role="PARTIES" Type="ClaimPrecertModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="FACILITY_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_FK">
+          <End Role="PARTIES" Type="ClaimPrecertModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PATIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimPrecertModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_REF_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimPrecertModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="REF_PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_SSO_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimPrecertModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="SSO_PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_REV_COD_FK">
+          <End Role="REVENUE_CODES" Type="ClaimPrecertModel.Store.REVENUE_CODES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REVENUE_CODES">
+              <PropertyRef Name="REV_COD_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="REV_COD_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_DX_DX_FK">
+          <End Role="DIAGNOSIS_CODES" Type="ClaimPrecertModel.Store.DIAGNOSIS_CODES" Multiplicity="0..1" />
+          <End Role="PRE_CERT_DIAGNOSIS" Type="ClaimPrecertModel.Store.PRE_CERT_DIAGNOSIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIAGNOSIS_CODES">
+              <PropertyRef Name="DX_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERT_DIAGNOSIS">
+              <PropertyRef Name="DX_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_DX_PRE_CERT_FK">
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="1" />
+          <End Role="PRE_CERT_DIAGNOSIS" Type="ClaimPrecertModel.Store.PRE_CERT_DIAGNOSIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_CERTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERT_DIAGNOSIS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_PRC_PRC_CODE_FK">
+          <End Role="PROCEDURE_CODES" Type="ClaimPrecertModel.Store.PROCEDURE_CODES" Multiplicity="1" />
+          <End Role="PRE_CERT_PROC_CODES" Type="ClaimPrecertModel.Store.PRE_CERT_PROC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROCEDURE_CODES">
+              <PropertyRef Name="PRC_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERT_PROC_CODES">
+              <PropertyRef Name="PRC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_PRC_PRE_CERT_FK">
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.Store.PRE_CERTS" Multiplicity="1" />
+          <End Role="PRE_CERT_PROC_CODES" Type="ClaimPrecertModel.Store.PRE_CERT_PROC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_CERTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERT_PROC_CODES">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ClaimPrecertModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ClaimPrecertEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BENEFIT_CODES" EntityType="ClaimPrecertModel.BENEFIT_CODES" />
+          <EntitySet Name="DIAGNOSIS_CODES" EntityType="ClaimPrecertModel.DIAGNOSIS_CODES" />
+          <EntitySet Name="INELIGIBLE_CODES" EntityType="ClaimPrecertModel.INELIGIBLE_CODES" />
+          <EntitySet Name="PRE_ACUTE_CODES" EntityType="ClaimPrecertModel.PRE_ACUTE_CODES" />
+          <EntitySet Name="PRE_ADMISSION_TYPES" EntityType="ClaimPrecertModel.PRE_ADMISSION_TYPES" />
+          <EntitySet Name="PRE_CERT_CONTACT_TYPES" EntityType="ClaimPrecertModel.PRE_CERT_CONTACT_TYPES" />
+          <EntitySet Name="PRE_CERT_DIAGNOSIS" EntityType="ClaimPrecertModel.PRE_CERT_DIAGNOSIS" />
+          <EntitySet Name="PRE_CERT_PROC_CODES" EntityType="ClaimPrecertModel.PRE_CERT_PROC_CODES" />
+          <EntitySet Name="PRE_CERTS" EntityType="ClaimPrecertModel.PRE_CERTS" />
+          <EntitySet Name="PRE_REASON_CODES" EntityType="ClaimPrecertModel.PRE_REASON_CODES" />
+          <EntitySet Name="PROCEDURE_CODES" EntityType="ClaimPrecertModel.PROCEDURE_CODES" />
+          <EntitySet Name="REVENUE_CODES" EntityType="ClaimPrecertModel.REVENUE_CODES" />
+          <AssociationSet Name="BEN_INE_FK" Association="ClaimPrecertModel.BEN_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_BEN_FK" Association="ClaimPrecertModel.PRE_CERT_BEN_FK">
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_DX_DX_FK" Association="ClaimPrecertModel.PRE_DX_DX_FK">
+            <End Role="DIAGNOSIS_CODES" EntitySet="DIAGNOSIS_CODES" />
+            <End Role="PRE_CERT_DIAGNOSIS" EntitySet="PRE_CERT_DIAGNOSIS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_INE_FK" Association="ClaimPrecertModel.PRE_CERT_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PRE_ACU_FK" Association="ClaimPrecertModel.PRE_CERT_PRE_ACU_FK">
+            <End Role="PRE_ACUTE_CODES" EntitySet="PRE_ACUTE_CODES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PRE_ADM_FK" Association="ClaimPrecertModel.PRE_CERT_PRE_ADM_FK">
+            <End Role="PRE_ADMISSION_TYPES" EntitySet="PRE_ADMISSION_TYPES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PRE_CON_FK" Association="ClaimPrecertModel.PRE_CERT_PRE_CON_FK">
+            <End Role="PRE_CERT_CONTACT_TYPES" EntitySet="PRE_CERT_CONTACT_TYPES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_DX_PRE_CERT_FK" Association="ClaimPrecertModel.PRE_DX_PRE_CERT_FK">
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+            <End Role="PRE_CERT_DIAGNOSIS" EntitySet="PRE_CERT_DIAGNOSIS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_PRC_PRC_CODE_FK" Association="ClaimPrecertModel.PRE_PRC_PRC_CODE_FK">
+            <End Role="PROCEDURE_CODES" EntitySet="PROCEDURE_CODES" />
+            <End Role="PRE_CERT_PROC_CODES" EntitySet="PRE_CERT_PROC_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_PRC_PRE_CERT_FK" Association="ClaimPrecertModel.PRE_PRC_PRE_CERT_FK">
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+            <End Role="PRE_CERT_PROC_CODES" EntitySet="PRE_CERT_PROC_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PRE_REA_FK" Association="ClaimPrecertModel.PRE_CERT_PRE_REA_FK">
+            <End Role="PRE_REASON_CODES" EntitySet="PRE_REASON_CODES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_REV_COD_FK" Association="ClaimPrecertModel.PRE_CERT_REV_COD_FK">
+            <End Role="REVENUE_CODES" EntitySet="REVENUE_CODES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <EntitySet Name="CONFINEMENTS" EntityType="ClaimPrecertModel.CONFINEMENTS" />
+          <AssociationSet Name="CONF_PRE_CERT_FK" Association="ClaimPrecertModel.CONF_PRE_CERT_FK">
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+            <End Role="CONFINEMENTS" EntitySet="CONFINEMENTS" />
+          </AssociationSet>
+          <EntitySet Name="ADDRESSES" EntityType="ClaimPrecertModel.ADDRESSES" />
+          <EntitySet Name="PARTIES" EntityType="ClaimPrecertModel.PARTIES" />
+          <AssociationSet Name="ADD_1_PTY_FK" Association="ClaimPrecertModel.ADD_1_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="ADDRESSES" EntitySet="ADDRESSES" />
+          </AssociationSet>
+          <AssociationSet Name="CONF_PTY_PATIENT_FK" Association="ClaimPrecertModel.CONF_PTY_PATIENT_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CONFINEMENTS" EntitySet="CONFINEMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_FACILITY_FK" Association="ClaimPrecertModel.PRE_CERT_PTY_FACILITY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_FK" Association="ClaimPrecertModel.PRE_CERT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_PROVIDER_FK" Association="ClaimPrecertModel.PRE_CERT_PTY_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_REF_PROVIDER_FK" Association="ClaimPrecertModel.PRE_CERT_PTY_REF_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_SSO_PROVIDER_FK" Association="ClaimPrecertModel.PRE_CERT_PTY_SSO_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <EntitySet Name="PARTY_ADDRESS_VIEW" EntityType="ClaimPrecertModel.PARTY_ADDRESS_VIEW" />
+        </EntityContainer>
+        <EntityType Name="BENEFIT_CODES">
+          <Key>
+            <PropertyRef Name="BEN_ID" />
+          </Key>
+          <Property Name="BEN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="INELIGIBLE_CODES" Relationship="ClaimPrecertModel.BEN_INE_FK" FromRole="BENEFIT_CODES" ToRole="INELIGIBLE_CODES" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimPrecertModel.PRE_CERT_BEN_FK" FromRole="BENEFIT_CODES" ToRole="PRE_CERTS" />
+        </EntityType>
+        <EntityType Name="DIAGNOSIS_CODES">
+          <Key>
+            <PropertyRef Name="DX_ID" />
+          </Key>
+          <Property Name="DX_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DX_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CHECK_PRE_EX" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="LONG_DESCRIPTION" Type="String" Nullable="false" MaxLength="1024" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_DX_CODE" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ICD_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PRE_CERT_DIAGNOSIS" Relationship="ClaimPrecertModel.PRE_DX_DX_FK" FromRole="DIAGNOSIS_CODES" ToRole="PRE_CERT_DIAGNOSIS" />
+        </EntityType>
+        <EntityType Name="INELIGIBLE_CODES">
+          <Key>
+            <PropertyRef Name="INE_ID" />
+          </Key>
+          <Property Name="INE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INE_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="INE_COMMENT" Type="String" Nullable="false" MaxLength="2000" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PRIMARY_PATIENT_RESP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="OTHER_CARR_PATIENT_RESP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SEND_EOB_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CONSIDER_DUP_CHECK_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EDI_REASON_ID" Type="Int32" />
+          <NavigationProperty Name="BENEFIT_CODES" Relationship="ClaimPrecertModel.BEN_INE_FK" FromRole="INELIGIBLE_CODES" ToRole="BENEFIT_CODES" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimPrecertModel.PRE_CERT_INE_FK" FromRole="INELIGIBLE_CODES" ToRole="PRE_CERTS" />
+        </EntityType>
+        <EntityType Name="PRE_ACUTE_CODES">
+          <Key>
+            <PropertyRef Name="PRE_ACU_ID" />
+          </Key>
+          <Property Name="PRE_ACU_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_ACU_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimPrecertModel.PRE_CERT_PRE_ACU_FK" FromRole="PRE_ACUTE_CODES" ToRole="PRE_CERTS" />
+        </EntityType>
+        <EntityType Name="PRE_ADMISSION_TYPES">
+          <Key>
+            <PropertyRef Name="PRE_ADM_ID" />
+          </Key>
+          <Property Name="PRE_ADM_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_ADM_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimPrecertModel.PRE_CERT_PRE_ADM_FK" FromRole="PRE_ADMISSION_TYPES" ToRole="PRE_CERTS" />
+        </EntityType>
+        <EntityType Name="PRE_CERT_CONTACT_TYPES">
+          <Key>
+            <PropertyRef Name="PRE_CON_TYP_ID" />
+          </Key>
+          <Property Name="PRE_CON_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_CON_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimPrecertModel.PRE_CERT_PRE_CON_FK" FromRole="PRE_CERT_CONTACT_TYPES" ToRole="PRE_CERTS" />
+        </EntityType>
+        <EntityType Name="PRE_CERT_DIAGNOSIS">
+          <Key>
+            <PropertyRef Name="PRE_DX_ID" />
+          </Key>
+          <Property Name="PRE_DX_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DX_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_CERT_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="DIAGNOSIS_CODES" Relationship="ClaimPrecertModel.PRE_DX_DX_FK" FromRole="PRE_CERT_DIAGNOSIS" ToRole="DIAGNOSIS_CODES" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimPrecertModel.PRE_DX_PRE_CERT_FK" FromRole="PRE_CERT_DIAGNOSIS" ToRole="PRE_CERTS" />
+        </EntityType>
+        <EntityType Name="PRE_CERT_PROC_CODES">
+          <Key>
+            <PropertyRef Name="PRE_PRC_ID" />
+          </Key>
+          <Property Name="PRE_PRC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_ID" Type="Int32" Nullable="false" />
+          <Property Name="PRE_CERT_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PROCEDURE_CODES" Relationship="ClaimPrecertModel.PRE_PRC_PRC_CODE_FK" FromRole="PRE_CERT_PROC_CODES" ToRole="PROCEDURE_CODES" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimPrecertModel.PRE_PRC_PRE_CERT_FK" FromRole="PRE_CERT_PROC_CODES" ToRole="PRE_CERTS" />
+        </EntityType>
+        <EntityType Name="PRE_CERTS">
+          <Key>
+            <PropertyRef Name="PRE_CERT_ID" />
+          </Key>
+          <Property Name="PRE_CERT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_CERT_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_CERT_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PATIENT_PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="FACILITY_PTY_ID" Type="Int32" />
+          <Property Name="REF_PROVIDER_PTY_ID" Type="Int32" />
+          <Property Name="SSO_PROVIDER_PTY_ID" Type="Int32" />
+          <Property Name="PROVIDER_PTY_ID" Type="Int32" />
+          <Property Name="HHC_DAYS" Type="Int16" />
+          <Property Name="CONTACTED_BY" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CONTACT_DATE" Type="DateTime" />
+          <Property Name="SCH_AUTH_DATE" Type="DateTime" />
+          <Property Name="SCH_SURGERY_DATE" Type="DateTime" />
+          <Property Name="REVIEW_DATE" Type="DateTime" />
+          <Property Name="REVIEWED_BY" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="SSO_REQUIRED_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="RC_TEAM" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <Property Name="SYMPTOM_START_DATE" Type="DateTime" />
+          <Property Name="SAME_DAY_ADMISSION_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="LATE_AUTH_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="INITIAL_REQUESTED_DAYS" Type="Int16" />
+          <Property Name="TOTAL_REQUESTED_DAYS" Type="Int16" />
+          <Property Name="TOTAL_GRANTED_DAYS" Type="Int16" />
+          <Property Name="PRE_REA_ID" Type="Int32" />
+          <Property Name="PRE_CON_TYP_ID" Type="Int32" />
+          <Property Name="INE_ID" Type="Int32" />
+          <Property Name="REV_COD_ID" Type="Int32" />
+          <Property Name="BEN_ID" Type="Int32" />
+          <Property Name="PRE_ACU_ID" Type="Int32" />
+          <Property Name="PRE_ADM_ID" Type="Int32" />
+          <Property Name="NO_AUTH_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ESTIMATED_COST" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="DISCHARGE_INFO" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="BENEFIT_CODES" Relationship="ClaimPrecertModel.PRE_CERT_BEN_FK" FromRole="PRE_CERTS" ToRole="BENEFIT_CODES" />
+          <NavigationProperty Name="INELIGIBLE_CODES" Relationship="ClaimPrecertModel.PRE_CERT_INE_FK" FromRole="PRE_CERTS" ToRole="INELIGIBLE_CODES" />
+          <NavigationProperty Name="PRE_ACUTE_CODES" Relationship="ClaimPrecertModel.PRE_CERT_PRE_ACU_FK" FromRole="PRE_CERTS" ToRole="PRE_ACUTE_CODES" />
+          <NavigationProperty Name="PRE_ADMISSION_TYPES" Relationship="ClaimPrecertModel.PRE_CERT_PRE_ADM_FK" FromRole="PRE_CERTS" ToRole="PRE_ADMISSION_TYPES" />
+          <NavigationProperty Name="PRE_CERT_CONTACT_TYPES" Relationship="ClaimPrecertModel.PRE_CERT_PRE_CON_FK" FromRole="PRE_CERTS" ToRole="PRE_CERT_CONTACT_TYPES" />
+          <NavigationProperty Name="PRE_CERT_DIAGNOSIS" Relationship="ClaimPrecertModel.PRE_DX_PRE_CERT_FK" FromRole="PRE_CERTS" ToRole="PRE_CERT_DIAGNOSIS" />
+          <NavigationProperty Name="PRE_CERT_PROC_CODES" Relationship="ClaimPrecertModel.PRE_PRC_PRE_CERT_FK" FromRole="PRE_CERTS" ToRole="PRE_CERT_PROC_CODES" />
+          <NavigationProperty Name="PRE_REASON_CODES" Relationship="ClaimPrecertModel.PRE_CERT_PRE_REA_FK" FromRole="PRE_CERTS" ToRole="PRE_REASON_CODES" />
+          <NavigationProperty Name="REVENUE_CODES" Relationship="ClaimPrecertModel.PRE_CERT_REV_COD_FK" FromRole="PRE_CERTS" ToRole="REVENUE_CODES" />
+          <NavigationProperty Name="CONFINEMENTS" Relationship="ClaimPrecertModel.CONF_PRE_CERT_FK" FromRole="PRE_CERTS" ToRole="CONFINEMENTS" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimPrecertModel.PRE_CERT_PTY_FACILITY_FK" FromRole="PRE_CERTS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES1" Relationship="ClaimPrecertModel.PRE_CERT_PTY_FK" FromRole="PRE_CERTS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES2" Relationship="ClaimPrecertModel.PRE_CERT_PTY_PROVIDER_FK" FromRole="PRE_CERTS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES3" Relationship="ClaimPrecertModel.PRE_CERT_PTY_REF_PROVIDER_FK" FromRole="PRE_CERTS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES4" Relationship="ClaimPrecertModel.PRE_CERT_PTY_SSO_PROVIDER_FK" FromRole="PRE_CERTS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="PRE_REASON_CODES">
+          <Key>
+            <PropertyRef Name="PRE_REA_ID" />
+          </Key>
+          <Property Name="PRE_REA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_REA_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimPrecertModel.PRE_CERT_PRE_REA_FK" FromRole="PRE_REASON_CODES" ToRole="PRE_CERTS" />
+        </EntityType>
+        <EntityType Name="PROCEDURE_CODES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Name="PRC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="PRC_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" ConcurrencyMode="None" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PRE_CERT_PROC_CODES" Relationship="ClaimPrecertModel.PRE_PRC_PRC_CODE_FK" FromRole="PROCEDURE_CODES" ToRole="PRE_CERT_PROC_CODES" />
+        </EntityType>
+        <EntityType Name="REVENUE_CODES">
+          <Key>
+            <PropertyRef Name="REV_COD_ID" />
+          </Key>
+          <Property Name="REV_COD_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="REV_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimPrecertModel.PRE_CERT_REV_COD_FK" FromRole="REVENUE_CODES" ToRole="PRE_CERTS" />
+        </EntityType>
+        <Association Name="BEN_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimPrecertModel.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="BENEFIT_CODES" Type="ClaimPrecertModel.BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="BENEFIT_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_BEN_FK">
+          <End Role="BENEFIT_CODES" Type="ClaimPrecertModel.BENEFIT_CODES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BENEFIT_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_DX_DX_FK">
+          <End Role="DIAGNOSIS_CODES" Type="ClaimPrecertModel.DIAGNOSIS_CODES" Multiplicity="0..1" />
+          <End Role="PRE_CERT_DIAGNOSIS" Type="ClaimPrecertModel.PRE_CERT_DIAGNOSIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIAGNOSIS_CODES">
+              <PropertyRef Name="DX_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERT_DIAGNOSIS">
+              <PropertyRef Name="DX_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="ClaimPrecertModel.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PRE_ACU_FK">
+          <End Role="PRE_ACUTE_CODES" Type="ClaimPrecertModel.PRE_ACUTE_CODES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_ACUTE_CODES">
+              <PropertyRef Name="PRE_ACU_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PRE_ACU_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PRE_ADM_FK">
+          <End Role="PRE_ADMISSION_TYPES" Type="ClaimPrecertModel.PRE_ADMISSION_TYPES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_ADMISSION_TYPES">
+              <PropertyRef Name="PRE_ADM_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PRE_ADM_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PRE_CON_FK">
+          <End Role="PRE_CERT_CONTACT_TYPES" Type="ClaimPrecertModel.PRE_CERT_CONTACT_TYPES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_CERT_CONTACT_TYPES">
+              <PropertyRef Name="PRE_CON_TYP_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PRE_CON_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_DX_PRE_CERT_FK">
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.PRE_CERTS" Multiplicity="1" />
+          <End Role="PRE_CERT_DIAGNOSIS" Type="ClaimPrecertModel.PRE_CERT_DIAGNOSIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_CERTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERT_DIAGNOSIS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_PRC_PRC_CODE_FK">
+          <End Role="PROCEDURE_CODES" Type="ClaimPrecertModel.PROCEDURE_CODES" Multiplicity="1" />
+          <End Role="PRE_CERT_PROC_CODES" Type="ClaimPrecertModel.PRE_CERT_PROC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROCEDURE_CODES">
+              <PropertyRef Name="PRC_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERT_PROC_CODES">
+              <PropertyRef Name="PRC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_PRC_PRE_CERT_FK">
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.PRE_CERTS" Multiplicity="1" />
+          <End Role="PRE_CERT_PROC_CODES" Type="ClaimPrecertModel.PRE_CERT_PROC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_CERTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERT_PROC_CODES">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PRE_REA_FK">
+          <End Role="PRE_REASON_CODES" Type="ClaimPrecertModel.PRE_REASON_CODES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_REASON_CODES">
+              <PropertyRef Name="PRE_REA_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PRE_REA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_REV_COD_FK">
+          <End Role="REVENUE_CODES" Type="ClaimPrecertModel.REVENUE_CODES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimPrecertModel.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REVENUE_CODES">
+              <PropertyRef Name="REV_COD_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="REV_COD_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CONFINEMENTS">
+          <Key>
+            <PropertyRef Name="CONF_ID" />
+          </Key>
+          <Property Type="Int32" Name="CONF_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CONF_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="ADMISSION_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="DISCHARGE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PATIENT_PTY_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PRE_CERT_ID" Nullable="false" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimPrecertModel.CONF_PRE_CERT_FK" FromRole="CONFINEMENTS" ToRole="PRE_CERTS" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimPrecertModel.CONF_PTY_PATIENT_FK" FromRole="CONFINEMENTS" ToRole="PARTIES" />
+        </EntityType>
+        <Association Name="CONF_PRE_CERT_FK">
+          <End Type="ClaimPrecertModel.PRE_CERTS" Role="PRE_CERTS" Multiplicity="1" />
+          <End Type="ClaimPrecertModel.CONFINEMENTS" Role="CONFINEMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_CERTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Principal>
+            <Dependent Role="CONFINEMENTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ADDRESSES">
+          <Key>
+            <PropertyRef Name="ADD_ID" />
+          </Key>
+          <Property Type="Int32" Name="ADD_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ADD_TYPE_ID" Nullable="false" />
+          <Property Type="String" Name="ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_1" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_3" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CITY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ZIP" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" />
+          <Property Type="Int32" Name="GRP_ID" />
+          <Property Type="Int32" Name="REP_LOC_ID" />
+          <Property Type="Int32" Name="PTY_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="BNK_ACC_ID" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimPrecertModel.ADD_1_PTY_FK" FromRole="ADDRESSES" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PTY_NUM" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FID_SSN" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYMENT_METHOD" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ABA_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACCOUNT_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ROUTING_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FIRST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MIDDLE_INITIAL" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="BIRTH_DATE" />
+          <Property Type="String" Name="GENDER" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MARITAL_STATUS" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RISK_POOL_CANDIDATE" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="DATE_OF_DEATH" />
+          <Property Type="DateTime" Name="SCHOOL_ENROLLMENT_DATE" />
+          <Property Type="String" Name="INTERFACE_PTY_NUM" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PTY_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="HOLDBACK_PERCENT" Precision="6" Scale="3" />
+          <Property Type="String" Name="DEP_ID" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROVIDER_CATEGORY" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEB_NETWORK_SEARCH" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="SUFFIX" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEPENDENT_SSN" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NPI" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MEMBER_ID" MaxLength="12" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ADDRESSES" Relationship="ClaimPrecertModel.ADD_1_PTY_FK" FromRole="PARTIES" ToRole="ADDRESSES" />
+          <NavigationProperty Name="CONFINEMENTS" Relationship="ClaimPrecertModel.CONF_PTY_PATIENT_FK" FromRole="PARTIES" ToRole="CONFINEMENTS" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimPrecertModel.PRE_CERT_PTY_FACILITY_FK" FromRole="PARTIES" ToRole="PRE_CERTS" />
+          <NavigationProperty Name="PRE_CERTS1" Relationship="ClaimPrecertModel.PRE_CERT_PTY_FK" FromRole="PARTIES" ToRole="PRE_CERTS" />
+          <NavigationProperty Name="PRE_CERTS2" Relationship="ClaimPrecertModel.PRE_CERT_PTY_PROVIDER_FK" FromRole="PARTIES" ToRole="PRE_CERTS" />
+          <NavigationProperty Name="PRE_CERTS3" Relationship="ClaimPrecertModel.PRE_CERT_PTY_REF_PROVIDER_FK" FromRole="PARTIES" ToRole="PRE_CERTS" />
+          <NavigationProperty Name="PRE_CERTS4" Relationship="ClaimPrecertModel.PRE_CERT_PTY_SSO_PROVIDER_FK" FromRole="PARTIES" ToRole="PRE_CERTS" />
+        </EntityType>
+        <Association Name="ADD_1_PTY_FK">
+          <End Type="ClaimPrecertModel.PARTIES" Role="PARTIES" Multiplicity="0..1" />
+          <End Type="ClaimPrecertModel.ADDRESSES" Role="ADDRESSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="ADDRESSES">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CONF_PTY_PATIENT_FK">
+          <End Type="ClaimPrecertModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="ClaimPrecertModel.CONFINEMENTS" Role="CONFINEMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CONFINEMENTS">
+              <PropertyRef Name="PATIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_FACILITY_FK">
+          <End Type="ClaimPrecertModel.PARTIES" Role="PARTIES" Multiplicity="0..1" />
+          <End Type="ClaimPrecertModel.PRE_CERTS" Role="PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="FACILITY_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_FK">
+          <End Type="ClaimPrecertModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="ClaimPrecertModel.PRE_CERTS" Role="PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PATIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_PROVIDER_FK">
+          <End Type="ClaimPrecertModel.PARTIES" Role="PARTIES" Multiplicity="0..1" />
+          <End Type="ClaimPrecertModel.PRE_CERTS" Role="PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_REF_PROVIDER_FK">
+          <End Type="ClaimPrecertModel.PARTIES" Role="PARTIES" Multiplicity="0..1" />
+          <End Type="ClaimPrecertModel.PRE_CERTS" Role="PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="REF_PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_SSO_PROVIDER_FK">
+          <End Type="ClaimPrecertModel.PARTIES" Role="PARTIES" Multiplicity="0..1" />
+          <End Type="ClaimPrecertModel.PRE_CERTS" Role="PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="SSO_PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PARTY_ADDRESS_VIEW">
+          <Key>
+            <PropertyRef Name="ADD_ID" />
+            <PropertyRef Name="PTY_ID" />
+            <PropertyRef Name="FID_SSN" />
+            <PropertyRef Name="EFFECTIVE_DATE" />
+            <PropertyRef Name="ADDRESS_TYPE" />
+            <PropertyRef Name="NAME" />
+          </Key>
+          <Property Type="Int32" Name="ADD_ID" Nullable="false" />
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" />
+          <Property Type="String" Name="PTY_NAME" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FID_SSN" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS" MaxLength="1020" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" />
+          <Property Type="String" Name="ADDRESS_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FIRST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ClaimPrecertModelStoreContainer" CdmEntityContainer="ClaimPrecertEntities">
+          <EntitySetMapping Name="BENEFIT_CODES">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.BENEFIT_CODES">
+              <MappingFragment StoreEntitySet="BENEFIT_CODES">
+                <ScalarProperty Name="BEN_ID" ColumnName="BEN_ID" />
+                <ScalarProperty Name="BEN_CODE" ColumnName="BEN_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DIAGNOSIS_CODES">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.DIAGNOSIS_CODES">
+              <MappingFragment StoreEntitySet="DIAGNOSIS_CODES">
+                <ScalarProperty Name="DX_ID" ColumnName="DX_ID" />
+                <ScalarProperty Name="DX_CODE" ColumnName="DX_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CHECK_PRE_EX" ColumnName="CHECK_PRE_EX" />
+                <ScalarProperty Name="LONG_DESCRIPTION" ColumnName="LONG_DESCRIPTION" />
+                <ScalarProperty Name="DISPLAY_DX_CODE" ColumnName="DISPLAY_DX_CODE" />
+                <ScalarProperty Name="ICD_TYPE" ColumnName="ICD_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="INELIGIBLE_CODES">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.INELIGIBLE_CODES">
+              <MappingFragment StoreEntitySet="INELIGIBLE_CODES">
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="INE_CODE" ColumnName="INE_CODE" />
+                <ScalarProperty Name="INE_COMMENT" ColumnName="INE_COMMENT" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PRIMARY_PATIENT_RESP_FLAG" ColumnName="PRIMARY_PATIENT_RESP_FLAG" />
+                <ScalarProperty Name="OTHER_CARR_PATIENT_RESP_FLAG" ColumnName="OTHER_CARR_PATIENT_RESP_FLAG" />
+                <ScalarProperty Name="SEND_EOB_FLAG" ColumnName="SEND_EOB_FLAG" />
+                <ScalarProperty Name="CONSIDER_DUP_CHECK_FLAG" ColumnName="CONSIDER_DUP_CHECK_FLAG" />
+                <ScalarProperty Name="EDI_REASON_ID" ColumnName="EDI_REASON_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRE_ACUTE_CODES">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.PRE_ACUTE_CODES">
+              <MappingFragment StoreEntitySet="PRE_ACUTE_CODES">
+                <ScalarProperty Name="PRE_ACU_ID" ColumnName="PRE_ACU_ID" />
+                <ScalarProperty Name="PRE_ACU_CODE" ColumnName="PRE_ACU_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRE_ADMISSION_TYPES">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.PRE_ADMISSION_TYPES">
+              <MappingFragment StoreEntitySet="PRE_ADMISSION_TYPES">
+                <ScalarProperty Name="PRE_ADM_ID" ColumnName="PRE_ADM_ID" />
+                <ScalarProperty Name="PRE_ADM_CODE" ColumnName="PRE_ADM_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRE_CERT_CONTACT_TYPES">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.PRE_CERT_CONTACT_TYPES">
+              <MappingFragment StoreEntitySet="PRE_CERT_CONTACT_TYPES">
+                <ScalarProperty Name="PRE_CON_TYP_ID" ColumnName="PRE_CON_TYP_ID" />
+                <ScalarProperty Name="PRE_CON_TYP_CODE" ColumnName="PRE_CON_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRE_CERT_DIAGNOSIS">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.PRE_CERT_DIAGNOSIS">
+              <MappingFragment StoreEntitySet="PRE_CERT_DIAGNOSIS">
+                <ScalarProperty Name="PRE_DX_ID" ColumnName="PRE_DX_ID" />
+                <ScalarProperty Name="DX_ID" ColumnName="DX_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PRE_CERT_ID" ColumnName="PRE_CERT_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRE_CERT_PROC_CODES">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.PRE_CERT_PROC_CODES">
+              <MappingFragment StoreEntitySet="PRE_CERT_PROC_CODES">
+                <ScalarProperty Name="PRE_PRC_ID" ColumnName="PRE_PRC_ID" />
+                <ScalarProperty Name="PRC_ID" ColumnName="PRC_ID" />
+                <ScalarProperty Name="PRE_CERT_ID" ColumnName="PRE_CERT_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRE_CERTS">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.PRE_CERTS">
+              <MappingFragment StoreEntitySet="PRE_CERTS">
+                <ScalarProperty Name="PRE_CERT_ID" ColumnName="PRE_CERT_ID" />
+                <ScalarProperty Name="PRE_CERT_CODE" ColumnName="PRE_CERT_CODE" />
+                <ScalarProperty Name="PRE_CERT_DATE" ColumnName="PRE_CERT_DATE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PATIENT_PTY_ID" ColumnName="PATIENT_PTY_ID" />
+                <ScalarProperty Name="FACILITY_PTY_ID" ColumnName="FACILITY_PTY_ID" />
+                <ScalarProperty Name="REF_PROVIDER_PTY_ID" ColumnName="REF_PROVIDER_PTY_ID" />
+                <ScalarProperty Name="SSO_PROVIDER_PTY_ID" ColumnName="SSO_PROVIDER_PTY_ID" />
+                <ScalarProperty Name="PROVIDER_PTY_ID" ColumnName="PROVIDER_PTY_ID" />
+                <ScalarProperty Name="HHC_DAYS" ColumnName="HHC_DAYS" />
+                <ScalarProperty Name="CONTACTED_BY" ColumnName="CONTACTED_BY" />
+                <ScalarProperty Name="CONTACT_DATE" ColumnName="CONTACT_DATE" />
+                <ScalarProperty Name="SCH_AUTH_DATE" ColumnName="SCH_AUTH_DATE" />
+                <ScalarProperty Name="SCH_SURGERY_DATE" ColumnName="SCH_SURGERY_DATE" />
+                <ScalarProperty Name="REVIEW_DATE" ColumnName="REVIEW_DATE" />
+                <ScalarProperty Name="REVIEWED_BY" ColumnName="REVIEWED_BY" />
+                <ScalarProperty Name="SSO_REQUIRED_FLAG" ColumnName="SSO_REQUIRED_FLAG" />
+                <ScalarProperty Name="RC_TEAM" ColumnName="RC_TEAM" />
+                <ScalarProperty Name="SYMPTOM_START_DATE" ColumnName="SYMPTOM_START_DATE" />
+                <ScalarProperty Name="SAME_DAY_ADMISSION_FLAG" ColumnName="SAME_DAY_ADMISSION_FLAG" />
+                <ScalarProperty Name="LATE_AUTH_FLAG" ColumnName="LATE_AUTH_FLAG" />
+                <ScalarProperty Name="INITIAL_REQUESTED_DAYS" ColumnName="INITIAL_REQUESTED_DAYS" />
+                <ScalarProperty Name="TOTAL_REQUESTED_DAYS" ColumnName="TOTAL_REQUESTED_DAYS" />
+                <ScalarProperty Name="TOTAL_GRANTED_DAYS" ColumnName="TOTAL_GRANTED_DAYS" />
+                <ScalarProperty Name="PRE_REA_ID" ColumnName="PRE_REA_ID" />
+                <ScalarProperty Name="PRE_CON_TYP_ID" ColumnName="PRE_CON_TYP_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="REV_COD_ID" ColumnName="REV_COD_ID" />
+                <ScalarProperty Name="BEN_ID" ColumnName="BEN_ID" />
+                <ScalarProperty Name="PRE_ACU_ID" ColumnName="PRE_ACU_ID" />
+                <ScalarProperty Name="PRE_ADM_ID" ColumnName="PRE_ADM_ID" />
+                <ScalarProperty Name="NO_AUTH_FLAG" ColumnName="NO_AUTH_FLAG" />
+                <ScalarProperty Name="ESTIMATED_COST" ColumnName="ESTIMATED_COST" />
+                <ScalarProperty Name="DISCHARGE_INFO" ColumnName="DISCHARGE_INFO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRE_REASON_CODES">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.PRE_REASON_CODES">
+              <MappingFragment StoreEntitySet="PRE_REASON_CODES">
+                <ScalarProperty Name="PRE_REA_ID" ColumnName="PRE_REA_ID" />
+                <ScalarProperty Name="PRE_REA_CODE" ColumnName="PRE_REA_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PROCEDURE_CODES">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.PROCEDURE_CODES">
+              <MappingFragment StoreEntitySet="PROCEDURE_CODES">
+                <ScalarProperty Name="PRC_ID" ColumnName="PRC_ID" />
+                <ScalarProperty Name="PRC_CODE" ColumnName="PRC_CODE" />
+                <ScalarProperty Name="PRC_TYPE" ColumnName="PRC_TYPE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REVENUE_CODES">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.REVENUE_CODES">
+              <MappingFragment StoreEntitySet="REVENUE_CODES">
+                <ScalarProperty Name="REV_COD_ID" ColumnName="REV_COD_ID" />
+                <ScalarProperty Name="REV_CODE" ColumnName="REV_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CONFINEMENTS">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.CONFINEMENTS">
+              <MappingFragment StoreEntitySet="CONFINEMENTS">
+                <ScalarProperty Name="PRE_CERT_ID" ColumnName="PRE_CERT_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PATIENT_PTY_ID" ColumnName="PATIENT_PTY_ID" />
+                <ScalarProperty Name="DISCHARGE_DATE" ColumnName="DISCHARGE_DATE" />
+                <ScalarProperty Name="ADMISSION_DATE" ColumnName="ADMISSION_DATE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CONF_CODE" ColumnName="CONF_CODE" />
+                <ScalarProperty Name="CONF_ID" ColumnName="CONF_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ADDRESSES">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.ADDRESSES">
+              <MappingFragment StoreEntitySet="ADDRESSES">
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="ADDRESS_3" ColumnName="ADDRESS_3" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="ADDRESS_1" ColumnName="ADDRESS_1" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="ADD_TYPE_ID" ColumnName="ADD_TYPE_ID" />
+                <ScalarProperty Name="ADD_ID" ColumnName="ADD_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="MEMBER_ID" ColumnName="MEMBER_ID" />
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTY_ADDRESS_VIEW">
+            <EntityTypeMapping TypeName="ClaimPrecertModel.PARTY_ADDRESS_VIEW">
+              <MappingFragment StoreEntitySet="PARTY_ADDRESS_VIEW">
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="ADDRESS_TYPE" ColumnName="ADDRESS_TYPE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="PTY_NAME" ColumnName="PTY_NAME" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="ADD_ID" ColumnName="ADD_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ClaimPrecertModel" ZoomLevel="63">
+        <EntityTypeShape EntityType="ClaimPrecertModel.BENEFIT_CODES" Width="1.5" PointX="0.75" PointY="12.25" Height="3.1340950520833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimPrecertModel.DIAGNOSIS_CODES" Width="1.5" PointX="3" PointY="22.25" Height="3.5186979166666674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimPrecertModel.INELIGIBLE_CODES" Width="1.5" PointX="1.5" PointY="16.875" Height="3.9033007812500031" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimPrecertModel.PRE_ACUTE_CODES" Width="1.5" PointX="0.75" PointY="21.5" Height="2.749492187499996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimPrecertModel.PRE_ADMISSION_TYPES" Width="1.5" PointX="0.75" PointY="25" Height="2.749492187499996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimPrecertModel.PRE_CERT_CONTACT_TYPES" Width="1.5" PointX="0.75" PointY="28.5" Height="2.749492187499996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimPrecertModel.PRE_CERT_DIAGNOSIS" Width="1.5" PointX="5.25" PointY="5.5" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimPrecertModel.PRE_CERT_PROC_CODES" Width="1.5" PointX="8.25" PointY="5.5" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimPrecertModel.PRE_CERTS" Width="1.5" PointX="3" PointY="1.375" Height="11.210755208333339" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimPrecertModel.PRE_REASON_CODES" Width="1.5" PointX="0.75" PointY="32" Height="2.7494921875000102" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimPrecertModel.PROCEDURE_CODES" Width="1.5" PointX="6" PointY="1.5" Height="2.9417936197916745" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimPrecertModel.REVENUE_CODES" Width="1.5" PointX="0.75" PointY="35.5" Height="2.7494921875000102" IsExpanded="true" />
+        <AssociationConnector Association="ClaimPrecertModel.BEN_INE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.875" PointY="16.875" />
+          <ConnectorPoint PointX="1.875" PointY="15.384095052083332" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_CERT_BEN_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="12.5140283203125" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="12.5140283203125" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="12.5140283203125" />
+          <ConnectorPoint PointX="2.7291666666666665" PointY="12.5140283203125" />
+          <ConnectorPoint PointX="2.8958333333333335" PointY="12.5140283203125" />
+          <ConnectorPoint PointX="3" PointY="12.5140283203125" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_DX_DX_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="22.251152846153843" />
+          <ConnectorPoint PointX="4.875" PointY="21.876152846153843" />
+          <ConnectorPoint PointX="4.875" PointY="7.478473338297519" />
+          <ConnectorPoint PointX="5.25" PointY="7.478473338297519" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_CERT_INE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.625" PointY="16.875" />
+          <ConnectorPoint PointX="2.625" PointY="2.03125" />
+          <ConnectorPoint PointX="3" PointY="2.03125" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_CERT_PRE_ACU_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="21.501152846153843" />
+          <ConnectorPoint PointX="2.6261528461538433" PointY="21.125" />
+          <ConnectorPoint PointX="2.6666666666666665" PointY="21.125" />
+          <ConnectorPoint PointX="2.8333333333333335" PointY="21.125" />
+          <ConnectorPoint PointX="3.322701350260417" PointY="21.125" />
+          <ConnectorPoint PointX="3.489368016927084" PointY="21.125" />
+          <ConnectorPoint PointX="3.9789134804687505" PointY="21.125" />
+          <ConnectorPoint PointX="3.9789134804687505" PointY="12.778056640625" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_CERT_PRE_ADM_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="26.374746093749998" />
+          <ConnectorPoint PointX="2.6041666666666665" PointY="26.374746093749998" />
+          <ConnectorPoint PointX="2.8333333333333335" PointY="26.374746093749998" />
+          <ConnectorPoint PointX="2.875" PointY="26.374746093749998" />
+          <ConnectorPoint PointX="2.875" PointY="21.278300781250003" />
+          <ConnectorPoint PointX="3.4060346835937505" PointY="21.278300781250003" />
+          <ConnectorPoint PointX="3.4060346835937505" PointY="12.778056640625" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_CERT_PRE_CON_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="29.874746093749998" />
+          <ConnectorPoint PointX="2.6041666666666665" PointY="29.874746093749998" />
+          <ConnectorPoint PointX="2.7708333333333335" PointY="29.874746093749998" />
+          <ConnectorPoint PointX="2.8125" PointY="29.874746093749998" />
+          <ConnectorPoint PointX="2.8125" PointY="21.403300781250003" />
+          <ConnectorPoint PointX="4.2707087402343751" PointY="21.403300781250003" />
+          <ConnectorPoint PointX="4.2707087402343751" PointY="12.778056640625" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_DX_PRE_CERT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="6.4267366691487595" />
+          <ConnectorPoint PointX="5.25" PointY="6.4267366691487595" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_PRC_PRC_CODE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.5" PointY="4.098043619791671" />
+          <ConnectorPoint PointX="8.28125" PointY="4.098043619791671" />
+          <ConnectorPoint PointX="8.28125" PointY="5.5" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_PRC_PRE_CERT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="8.8146473098958324" />
+          <ConnectorPoint PointX="4.791666666666667" PointY="8.8146473098958324" />
+          <ConnectorPoint PointX="4.958333333333333" PointY="8.8146473098958324" />
+          <ConnectorPoint PointX="9" PointY="8.8146473098958324" />
+          <ConnectorPoint PointX="9" PointY="8.4417936197916674" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_CERT_PRE_REA_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="33.374746093750005" />
+          <ConnectorPoint PointX="2.6875" PointY="33.374746093750005" />
+          <ConnectorPoint PointX="2.6875" PointY="21.028300781250003" />
+          <ConnectorPoint PointX="3.171765341796875" PointY="21.028300781250003" />
+          <ConnectorPoint PointX="3.171765341796875" PointY="12.778056640625" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_CERT_REV_COD_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="36.874746093750005" />
+          <ConnectorPoint PointX="2.75" PointY="36.874746093750005" />
+          <ConnectorPoint PointX="2.75" PointY="20.903300781250003" />
+          <ConnectorPoint PointX="3.0884320084635415" PointY="20.903300781250003" />
+          <ConnectorPoint PointX="3.2550986751302085" PointY="20.903300781250003" />
+          <ConnectorPoint PointX="3.322701350260417" PointY="20.903300781250003" />
+          <ConnectorPoint PointX="3.489368016927084" PointY="20.903300781250003" />
+          <ConnectorPoint PointX="3.6924740820312509" PointY="20.903300781250003" />
+          <ConnectorPoint PointX="3.6924740820312509" PointY="12.778056640625" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="ClaimPrecertModel.CONFINEMENTS" Width="1.5" PointX="5.25" PointY="9.25" Height="3.7109993489583388" />
+        <AssociationConnector Association="ClaimPrecertModel.CONF_PRE_CERT_FK" >
+          <ConnectorPoint PointX="4.5" PointY="11.0140283203125" />
+          <ConnectorPoint PointX="4.791666666666667" PointY="11.0140283203125" />
+          <ConnectorPoint PointX="4.958333333333333" PointY="11.0140283203125" />
+          <ConnectorPoint PointX="5.25" PointY="11.0140283203125" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="ClaimPrecertModel.ADDRESSES" Width="1.5" PointX="13" PointY="1.125" Height="5.4417122395833326" />
+        <EntityTypeShape EntityType="ClaimPrecertModel.PARTIES" Width="1.5" PointX="0.75" PointY="2.75" Height="8.518535156249996" />
+        <AssociationConnector Association="ClaimPrecertModel.ADD_1_PTY_FK" >
+          <ConnectorPoint PointX="1.5" PointY="2.75" />
+          <ConnectorPoint PointX="1.5" PointY="1.125" />
+          <ConnectorPoint PointX="8.125" PointY="1.125" />
+          <ConnectorPoint PointX="8.125" PointY="3.9417936197916674" />
+          <ConnectorPoint PointX="12.625" PointY="3.9417936197916674" />
+          <ConnectorPoint PointX="12.625" PointY="3.7497054036458337" />
+          <ConnectorPoint PointX="13" PointY="3.7497054036458337" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.CONF_PTY_PATIENT_FK" >
+          <ConnectorPoint PointX="2.25" PointY="11.206226463942304" />
+          <ConnectorPoint PointX="2.5660744349011213" PointY="11.522300898843424" />
+          <ConnectorPoint PointX="2.6839255650988791" PointY="11.640152029041182" />
+          <ConnectorPoint PointX="2.8125" PointY="11.768726463942304" />
+          <ConnectorPoint PointX="2.8125" PointY="13.335999348958332" />
+          <ConnectorPoint PointX="3.0884320084635415" PointY="13.335999348958332" />
+          <ConnectorPoint PointX="3.2550986751302085" PointY="13.335999348958332" />
+          <ConnectorPoint PointX="3.322701350260417" PointY="13.335999348958332" />
+          <ConnectorPoint PointX="3.489368016927084" PointY="13.335999348958332" />
+          <ConnectorPoint PointX="3.6091407486979175" PointY="13.335999348958332" />
+          <ConnectorPoint PointX="3.7758074153645844" PointY="13.335999348958332" />
+          <ConnectorPoint PointX="3.895580147135417" PointY="13.335999348958332" />
+          <ConnectorPoint PointX="4.0622468138020835" PointY="13.335999348958332" />
+          <ConnectorPoint PointX="4.187375406901042" PointY="13.335999348958332" />
+          <ConnectorPoint PointX="4.3540420735677081" PointY="13.335999348958332" />
+          <ConnectorPoint PointX="4.8761528461538468" PointY="13.335999348958332" />
+          <ConnectorPoint PointX="5.2511528461538441" PointY="12.960999348958334" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_CERT_PTY_FACILITY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="6.9468607319711584" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="6.9468607319711575" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="6.9468607319711584" />
+          <ConnectorPoint PointX="3" PointY="6.9468607319711584" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_CERT_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="9.1077910979567385" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="9.1077910979567385" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="9.1077910979567385" />
+          <ConnectorPoint PointX="3" PointY="9.1077910979567385" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_CERT_PTY_PROVIDER_FK" >
+          <ConnectorPoint PointX="2.25" PointY="4.7859303659855792" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="4.7859303659855783" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="4.7859303659855792" />
+          <ConnectorPoint PointX="3" PointY="4.7859303659855792" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_CERT_PTY_REF_PROVIDER_FK" >
+          <ConnectorPoint PointX="2.25" PointY="8.02732591496395" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="8.02732591496395" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="8.02732591496395" />
+          <ConnectorPoint PointX="3" PointY="8.02732591496395" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimPrecertModel.PRE_CERT_PTY_SSO_PROVIDER_FK" >
+          <ConnectorPoint PointX="2.25" PointY="5.8663955489783692" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="5.8663955489783683" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="5.8663955489783692" />
+          <ConnectorPoint PointX="3" PointY="5.8663955489783692" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="ClaimPrecertModel.PARTY_ADDRESS_VIEW" Width="1.5" PointX="8.375" PointY="0.75" Height="2.9417936197916674" />
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

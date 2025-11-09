@@ -1,0 +1,472 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="SetupPlansModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="SetupPlansModelStoreContainer">
+          <EntitySet Name="COVERAGE_TYPES" EntityType="SetupPlansModel.Store.COVERAGE_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_COVERAGE_TYPES" EntityType="SetupPlansModel.Store.PLAN_COVERAGE_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_FUNDING_TYPES" EntityType="SetupPlansModel.Store.PLAN_FUNDING_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_TYPES" EntityType="SetupPlansModel.Store.PLAN_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLANS" EntityType="SetupPlansModel.Store.PLANS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="PLN_CVG_CVG_TYP_FK" Association="SetupPlansModel.Store.PLN_CVG_CVG_TYP_FK">
+            <End Role="COVERAGE_TYPES" EntitySet="COVERAGE_TYPES" />
+            <End Role="PLAN_COVERAGE_TYPES" EntitySet="PLAN_COVERAGE_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_CVG_PLN_FK" Association="SetupPlansModel.Store.PLN_CVG_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_COVERAGE_TYPES" EntitySet="PLAN_COVERAGE_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PLN_FND_FK" Association="SetupPlansModel.Store.PLN_PLN_FND_FK">
+            <End Role="PLAN_FUNDING_TYPES" EntitySet="PLAN_FUNDING_TYPES" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PLN_TYP_FK" Association="SetupPlansModel.Store.PLN_PLN_TYP_FK">
+            <End Role="PLAN_TYPES" EntitySet="PLAN_TYPES" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="COVERAGE_TYPES">
+          <Key>
+            <PropertyRef Name="CVG_TYP_ID" />
+          </Key>
+          <Property Name="CVG_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CVG_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EDI_COVERAGE_TYPE" Type="varchar2" MaxLength="3" />
+        </EntityType>
+        <EntityType Name="PLAN_COVERAGE_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_CVG_ID" />
+          </Key>
+          <Property Name="PLN_CVG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CVG_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_FUNDING_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_FND_ID" />
+          </Key>
+          <Property Name="PLN_FND_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_FND_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_TYP_ID" />
+          </Key>
+          <Property Name="PLN_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EDI_PLAN_TYPE" Type="varchar2" MaxLength="240" />
+        </EntityType>
+        <EntityType Name="PLANS">
+          <Key>
+            <PropertyRef Name="PLN_ID" />
+          </Key>
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="AGE_DETERMINATION_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_FND_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="NON_BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ID_CARD_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="RATE_SCHEDULE_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="POLICY_NUMBER" Type="varchar2" MaxLength="30" />
+          <Property Name="SALARY_REQUIRED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORTAL_DESCRIPTION" Type="varchar2" MaxLength="512" />
+          <Property Name="PORTAL_ENROLL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXTERNAL_PLN_NUM" Type="varchar2" MaxLength="10" />
+          <Property Name="GRAND_FATHERED_PLAN_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="HDHP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="PLN_CVG_CVG_TYP_FK">
+          <End Role="COVERAGE_TYPES" Type="SetupPlansModel.Store.COVERAGE_TYPES" Multiplicity="1" />
+          <End Role="PLAN_COVERAGE_TYPES" Type="SetupPlansModel.Store.PLAN_COVERAGE_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COVERAGE_TYPES">
+              <PropertyRef Name="CVG_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLAN_COVERAGE_TYPES">
+              <PropertyRef Name="CVG_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_CVG_PLN_FK">
+          <End Role="PLANS" Type="SetupPlansModel.Store.PLANS" Multiplicity="1" />
+          <End Role="PLAN_COVERAGE_TYPES" Type="SetupPlansModel.Store.PLAN_COVERAGE_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_COVERAGE_TYPES">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PLN_FND_FK">
+          <End Role="PLAN_FUNDING_TYPES" Type="SetupPlansModel.Store.PLAN_FUNDING_TYPES" Multiplicity="1" />
+          <End Role="PLANS" Type="SetupPlansModel.Store.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FUNDING_TYPES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PLN_TYP_FK">
+          <End Role="PLAN_TYPES" Type="SetupPlansModel.Store.PLAN_TYPES" Multiplicity="1" />
+          <End Role="PLANS" Type="SetupPlansModel.Store.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SetupPlansModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="SetupPlanModel" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="COVERAGE_TYPES" EntityType="SetupPlansModel.COVERAGE_TYPES" />
+          <EntitySet Name="PLAN_COVERAGE_TYPES" EntityType="SetupPlansModel.PLAN_COVERAGE_TYPES" />
+          <EntitySet Name="PLAN_FUNDING_TYPES" EntityType="SetupPlansModel.PLAN_FUNDING_TYPES" />
+          <EntitySet Name="PLAN_TYPES" EntityType="SetupPlansModel.PLAN_TYPES" />
+          <EntitySet Name="PLANS" EntityType="SetupPlansModel.PLANS" />
+          <AssociationSet Name="PLN_CVG_CVG_TYP_FK" Association="SetupPlansModel.PLN_CVG_CVG_TYP_FK">
+            <End Role="COVERAGE_TYPES" EntitySet="COVERAGE_TYPES" />
+            <End Role="PLAN_COVERAGE_TYPES" EntitySet="PLAN_COVERAGE_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_CVG_PLN_FK" Association="SetupPlansModel.PLN_CVG_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_COVERAGE_TYPES" EntitySet="PLAN_COVERAGE_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PLN_FND_FK" Association="SetupPlansModel.PLN_PLN_FND_FK">
+            <End Role="PLAN_FUNDING_TYPES" EntitySet="PLAN_FUNDING_TYPES" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PLN_TYP_FK" Association="SetupPlansModel.PLN_PLN_TYP_FK">
+            <End Role="PLAN_TYPES" EntitySet="PLAN_TYPES" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="COVERAGE_TYPES">
+          <Key>
+            <PropertyRef Name="CVG_TYP_ID" />
+          </Key>
+          <Property Name="CVG_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CVG_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="EDI_COVERAGE_TYPE" Type="String" MaxLength="3" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PLAN_COVERAGE_TYPES" Relationship="SetupPlansModel.PLN_CVG_CVG_TYP_FK" FromRole="COVERAGE_TYPES" ToRole="PLAN_COVERAGE_TYPES" />
+        </EntityType>
+        <EntityType Name="PLAN_COVERAGE_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_CVG_ID" />
+          </Key>
+          <Property Name="PLN_CVG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CVG_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="COVERAGE_TYPES" Relationship="SetupPlansModel.PLN_CVG_CVG_TYP_FK" FromRole="PLAN_COVERAGE_TYPES" ToRole="COVERAGE_TYPES" />
+          <NavigationProperty Name="PLANS" Relationship="SetupPlansModel.PLN_CVG_PLN_FK" FromRole="PLAN_COVERAGE_TYPES" ToRole="PLANS" />
+        </EntityType>
+        <EntityType Name="PLAN_FUNDING_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_FND_ID" />
+          </Key>
+          <Property Name="PLN_FND_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_FND_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PLANS" Relationship="SetupPlansModel.PLN_PLN_FND_FK" FromRole="PLAN_FUNDING_TYPES" ToRole="PLANS" />
+        </EntityType>
+        <EntityType Name="PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_TYP_ID" />
+          </Key>
+          <Property Name="PLN_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="EDI_PLAN_TYPE" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PLANS" Relationship="SetupPlansModel.PLN_PLN_TYP_FK" FromRole="PLAN_TYPES" ToRole="PLANS" />
+        </EntityType>
+        <EntityType Name="PLANS">
+          <Key>
+            <PropertyRef Name="PLN_ID" />
+          </Key>
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="AGE_DETERMINATION_TYPE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_FND_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="NON_BILLABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ID_CARD_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="RATE_SCHEDULE_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="POLICY_NUMBER" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="SALARY_REQUIRED_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORTAL_DESCRIPTION" Type="String" MaxLength="512" Unicode="false" FixedLength="false" />
+          <Property Name="PORTAL_ENROLL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXTERNAL_PLN_NUM" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="GRAND_FATHERED_PLAN_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="HDHP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PLAN_COVERAGE_TYPES" Relationship="SetupPlansModel.PLN_CVG_PLN_FK" FromRole="PLANS" ToRole="PLAN_COVERAGE_TYPES" />
+          <NavigationProperty Name="PLAN_FUNDING_TYPES" Relationship="SetupPlansModel.PLN_PLN_FND_FK" FromRole="PLANS" ToRole="PLAN_FUNDING_TYPES" />
+          <NavigationProperty Name="PLAN_TYPES" Relationship="SetupPlansModel.PLN_PLN_TYP_FK" FromRole="PLANS" ToRole="PLAN_TYPES" />
+        </EntityType>
+        <Association Name="PLN_CVG_CVG_TYP_FK">
+          <End Role="COVERAGE_TYPES" Type="SetupPlansModel.COVERAGE_TYPES" Multiplicity="1" />
+          <End Role="PLAN_COVERAGE_TYPES" Type="SetupPlansModel.PLAN_COVERAGE_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COVERAGE_TYPES">
+              <PropertyRef Name="CVG_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLAN_COVERAGE_TYPES">
+              <PropertyRef Name="CVG_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_CVG_PLN_FK">
+          <End Role="PLANS" Type="SetupPlansModel.PLANS" Multiplicity="1" />
+          <End Role="PLAN_COVERAGE_TYPES" Type="SetupPlansModel.PLAN_COVERAGE_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_COVERAGE_TYPES">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PLN_FND_FK">
+          <End Role="PLAN_FUNDING_TYPES" Type="SetupPlansModel.PLAN_FUNDING_TYPES" Multiplicity="1" />
+          <End Role="PLANS" Type="SetupPlansModel.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FUNDING_TYPES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PLN_TYP_FK">
+          <End Role="PLAN_TYPES" Type="SetupPlansModel.PLAN_TYPES" Multiplicity="1" />
+          <End Role="PLANS" Type="SetupPlansModel.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SetupPlansModelStoreContainer" CdmEntityContainer="SetupPlanModel">
+          <EntitySetMapping Name="COVERAGE_TYPES">
+            <EntityTypeMapping TypeName="SetupPlansModel.COVERAGE_TYPES">
+              <MappingFragment StoreEntitySet="COVERAGE_TYPES">
+                <ScalarProperty Name="CVG_TYP_ID" ColumnName="CVG_TYP_ID" />
+                <ScalarProperty Name="CVG_TYP_CODE" ColumnName="CVG_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="EDI_COVERAGE_TYPE" ColumnName="EDI_COVERAGE_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_COVERAGE_TYPES">
+            <EntityTypeMapping TypeName="SetupPlansModel.PLAN_COVERAGE_TYPES">
+              <MappingFragment StoreEntitySet="PLAN_COVERAGE_TYPES">
+                <ScalarProperty Name="PLN_CVG_ID" ColumnName="PLN_CVG_ID" />
+                <ScalarProperty Name="CVG_TYP_ID" ColumnName="CVG_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_FUNDING_TYPES">
+            <EntityTypeMapping TypeName="SetupPlansModel.PLAN_FUNDING_TYPES">
+              <MappingFragment StoreEntitySet="PLAN_FUNDING_TYPES">
+                <ScalarProperty Name="PLN_FND_ID" ColumnName="PLN_FND_ID" />
+                <ScalarProperty Name="PLN_FND_TYP_CODE" ColumnName="PLN_FND_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_TYPES">
+            <EntityTypeMapping TypeName="SetupPlansModel.PLAN_TYPES">
+              <MappingFragment StoreEntitySet="PLAN_TYPES">
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="PLN_TYP_CODE" ColumnName="PLN_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="EDI_PLAN_TYPE" ColumnName="EDI_PLAN_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLANS">
+            <EntityTypeMapping TypeName="SetupPlansModel.PLANS">
+              <MappingFragment StoreEntitySet="PLANS">
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="PLN_NUM" ColumnName="PLN_NUM" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="AGE_DETERMINATION_TYPE" ColumnName="AGE_DETERMINATION_TYPE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PLN_FND_ID" ColumnName="PLN_FND_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="NON_BILLABLE_FLAG" ColumnName="NON_BILLABLE_FLAG" />
+                <ScalarProperty Name="ID_CARD_FLAG" ColumnName="ID_CARD_FLAG" />
+                <ScalarProperty Name="RATE_SCHEDULE_TYPE" ColumnName="RATE_SCHEDULE_TYPE" />
+                <ScalarProperty Name="POLICY_NUMBER" ColumnName="POLICY_NUMBER" />
+                <ScalarProperty Name="SALARY_REQUIRED_FLAG" ColumnName="SALARY_REQUIRED_FLAG" />
+                <ScalarProperty Name="PORTAL_DESCRIPTION" ColumnName="PORTAL_DESCRIPTION" />
+                <ScalarProperty Name="PORTAL_ENROLL_FLAG" ColumnName="PORTAL_ENROLL_FLAG" />
+                <ScalarProperty Name="EXTERNAL_PLN_NUM" ColumnName="EXTERNAL_PLN_NUM" />
+                <ScalarProperty Name="GRAND_FATHERED_PLAN_FLAG" ColumnName="GRAND_FATHERED_PLAN_FLAG" />
+                <ScalarProperty Name="HDHP_FLAG" ColumnName="HDHP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="SetupPlanModel">
+        <EntityTypeShape EntityType="SetupPlansModel.COVERAGE_TYPES" Width="1.5" PointX="3" PointY="10" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetupPlansModel.PLAN_COVERAGE_TYPES" Width="1.5" PointX="5.25" PointY="4.75" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetupPlansModel.PLAN_FUNDING_TYPES" Width="1.5" PointX="0.75" PointY="4.875" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetupPlansModel.PLAN_TYPES" Width="1.5" PointX="0.75" PointY="0.75" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetupPlansModel.PLANS" Width="1.5" PointX="3" PointY="3" Height="6.4032194010416656" IsExpanded="true" />
+        <AssociationConnector Association="SetupPlansModel.PLN_CVG_CVG_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="11.470896809895834" />
+          <ConnectorPoint PointX="6" PointY="11.470896809895834" />
+          <ConnectorPoint PointX="6" PointY="7.6917936197916656" />
+        </AssociationConnector>
+        <AssociationConnector Association="SetupPlansModel.PLN_CVG_PLN_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="6.2208968098958328" />
+          <ConnectorPoint PointX="5.25" PointY="6.2208968098958328" />
+        </AssociationConnector>
+        <AssociationConnector Association="SetupPlansModel.PLN_PLN_FND_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="6.24974609375" />
+          <ConnectorPoint PointX="3" PointY="6.24974609375" />
+        </AssociationConnector>
+        <AssociationConnector Association="SetupPlansModel.PLN_PLN_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="3.3458968098958328" />
+          <ConnectorPoint PointX="3" PointY="3.3458968098958328" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

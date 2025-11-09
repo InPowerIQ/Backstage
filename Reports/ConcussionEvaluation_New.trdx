@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report DataSourceName="sdsConcHdrs" Width="17.5cm" Name="ConcussionEvaluation" xmlns="http://schemas.telerik.com/reporting/2017/3.0">
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT &#xD;&#xA;&#x9;TO_CHAR (cch.physical_test_date, 'MM-DD-YYYY')&#x9;physical_test_date&#xD;&#xA;&#x9;, cch.description&#xD;&#xA;&#x9;, cch.notes&#xD;&#xA;&#x9;, ath.first_name || ' ' || ath.last_name&#x9;athletic_trainer_name&#xD;&#xA;&#x9;, pty_pkg.get_pty_name (stu.pty_id)&#x9;&#x9;student_name&#xD;&#xA;&#x9;, ss.description&#x9;&#x9;&#x9;&#x9;sport&#xD;&#xA;&#x9;, (SELECT sum(ccd.scale) FROM concussion_checklist_dtls ccd WHERE ccd.con_chk_hdr_id = cch.con_chk_hdr_id) score&#xD;&#xA;&#x9;, ii.inj_inc_id                                 injury_id&#xD;&#xA;        , TO_CHAR (ii.injury_date, 'MM-DD-YYYY')        injury_date&#xD;&#xA;&#xD;&#xA;FROM&#xD;&#xA;&#x9;concussion_checklist_hdrs&#x9;cch&#xD;&#xA;&#x9;JOIN athletic_trainers&#x9;ath&#x9;ON (cch.ath_trainer_id = ath.ath_trainer_id)&#xD;&#xA;&#x9;JOIN injury_incidents&#x9;ii&#x9;ON (cch.inj_inc_id = ii.inj_inc_id)&#xD;&#xA;&#x9;JOIN students&#x9;&#x9;stu&#x9;ON (ii.stu_id = stu.stu_id)&#xD;&#xA;&#x9;JOIN student_sports&#x9;ss&#x9;ON (ii.sport_id = ss.sport_id)&#xD;&#xA;WHERE&#xD;&#xA;&#x9;cch.con_chk_hdr_id = :P_CON_CHK_HDR_ID" Name="sdsConcHdrs">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_CON_CHK_HDR_ID">
+          <Value>
+            <String>= Parameters.P_CON_CHK_HDR_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;rownum&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;rw_num&#xD;&#xA;&#x9;, cs.description&#x9;&#x9;&#x9;&#x9;type_of_test&#xD;&#xA;&#x9;, DECODE (ccd.scale, 0, 'True', 'False')&#x9;scale_0&#xD;&#xA;&#x9;, DECODE (ccd.scale, 1, 'True', 'False')&#x9;scale_1&#xD;&#xA;&#x9;, DECODE (ccd.scale, 2, 'True', 'False')&#x9;scale_2&#xD;&#xA;&#x9;, DECODE (ccd.scale, 3, 'True', 'False')&#x9;scale_3&#xD;&#xA;&#x9;, DECODE (ccd.scale, 4, 'True', 'False')&#x9;scale_4&#xD;&#xA;&#x9;, DECODE (ccd.scale, 5, 'True', 'False')&#x9;scale_5&#xD;&#xA;&#x9;, DECODE (ccd.scale, 6, 'True', 'False')&#x9;scale_6&#xD;&#xA;&#x9;, ccd.scale&#xD;&#xA;FROM&#xD;&#xA;&#x9;concussion_checklist_dtls&#x9;ccd&#xD;&#xA;&#x9;JOIN concussion_symptoms&#x9;cs&#x9;ON (cs.con_sym_id = ccd.con_sym_id)&#xD;&#xA;WHERE&#xD;&#xA;&#x9;ccd.con_chk_hdr_id = :P_CON_CHK_HDR_ID&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;cs.display_seq" Name="sdsConcDtls">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_CON_CHK_HDR_ID">
+          <Value>
+            <String>= Parameters.P_CON_CHK_HDR_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <PageHeaderSection Height="0.50000007947286in" Name="HdrConcEval">
+      <Items>
+        <TextBox Width="4.10003980000814in" Height="0.300000111262004in" Left="1.69999980926514in" Top="0.0999999841054281in" Value="Concussion Symptoms Checklist" Name="tbconcsymchlist">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Name="Times New Roman" Size="18pt" Bold="True" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageHeaderSection>
+    <DetailSection Height="2.70000012715657in" Name="dtlConcEval">
+      <Items>
+        <TextBox Width="1.30003992716472in" Height="0.199999968210856in" Left="0in" Top="0.400000015894572in" Value="Description:" Name="tbdesc">
+          <Style TextAlign="Left" VerticalAlign="Middle">
+            <Font Name="Times New Roman" Size="12pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="2.26148255666097in" Height="0.199999968210856in" Left="1.40000009536743in" Top="0.416497151056925in" Value="= Fields.DESCRIPTION" Format="{0:d}" Name="tbdescdet">
+          <Style VerticalAlign="Top">
+            <Font Name="Times New Roman" Size="10pt" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.01984739303589in" Height="0.199999968210856in" Left="3.80000019073486in" Top="0.416497151056925in" Value="Date:" Name="tbdate">
+          <Style TextAlign="Left" VerticalAlign="Middle">
+            <Font Name="Times New Roman" Size="12pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.79999987284342in" Height="0.199999968210856in" Left="4.87015342712402in" Top="0.416497151056925in" Value="= Fields.PHYSICAL_TEST_DATE" Format="" Name="tbdatedet">
+          <Style VerticalAlign="Bottom">
+            <Font Name="Times New Roman" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.30003992716472in" Height="0.199999968210856in" Left="0in" Top="0.714866399765015in" Value="Athlete Name:" Name="tbathleter">
+          <Style TextAlign="Left" VerticalAlign="Middle">
+            <Font Name="Times New Roman" Size="12pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="2.2614828745524in" Height="0.199999968210856in" Left="1.40003983179728in" Top="0.721576929092407in" Value="= Fields.STUDENT_NAME" Name="tbathleterdet">
+          <Style VerticalAlign="Middle">
+            <Font Name="Times New Roman" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.01984755198161in" Height="0.199999968210856in" Left="3.80000019073486in" Top="0.721576929092407in" Value="Sport:" Name="tbsport">
+          <Style TextAlign="Left" VerticalAlign="Middle">
+            <Font Name="Times New Roman" Size="12pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.79999987284342in" Height="0.199999968210856in" Left="4.87015342712402in" Top="0.721576929092407in" Value="= Fields.SPORT" Name="tbsportdet">
+          <Style VerticalAlign="Bottom">
+            <Font Name="Times New Roman" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.30004008611044in" Height="0.200000127156576in" Left="0in" Top="1.00000007947286in" Value="Athletic Trainer:" Name="tbtrainer">
+          <Style TextAlign="Left" VerticalAlign="Middle">
+            <Font Name="Times New Roman" Size="12pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <Table DataSourceName="sdsConcDtls" Width="6.63545349929192in" Height="0.472916728935471in" Left="0.1in" Top="2.10000006357829in" KeepTogether="False" Name="tblConcDetails" StyleName="Normal.TableNormal">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.58696537911892in" Height="0.272916702663628in" Left="0in" Top="0in" Value="= Fields.TYPE_OF_TEST" Multiline="False" TextWrap="False" Name="tbtesttypedet" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Times New Roman" />
+                      <BorderColor Default="Black" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.358487795535822in" Height="0.272916702663627in" Left="0in" Top="0in" Value="= Fields.RW_NUM" Name="txtSNo" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <Font Name="Times New Roman" />
+                      <BorderColor Default="Black" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <CheckBox Width="0.67000002705488in" Height="0.272916694530065in" Left="3.30000019073486in" Top="0.199999809265137in" Text="" CheckAlign="MiddleCenter" Name="chkScale1" StyleName="Normal.TableBody">
+                    <CheckedImage>
+                      <ImageSource Image="/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAARABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDP/aU/Zh+Dnw+1rxp8evir8Abj4mfDa++OPjjRviL4psPG2s2WreGYv+EiuLeznjsoLqOB4FztYKu4nA4yCfO/G/7K3wk8X/sw2Px8+HH7P0vwr8C3PxZ8MaT8OtdvvGmsalqviOxOpCO6uJ7O4upYI42aMBQV3qQRzjcfoz4w/s7eNPEXx/vrH4i/smftAfFnwb4C+L3jHxlpOj6df6avhLxZ9v1ie5s7u5t5W3zBY2HyPlHVirKVZ1bzzxX+yP8AEiPw3rHg34V/sm/tGfD/AMJ+OPid4d8Zy6Fq2oadc+HvCxtbxZLlrOGN98YkU9MhVVAPuquAD+gOL7p/3j/M0q/c/Ef0oooA/9k=" />
+                    </CheckedImage>
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Times New Roman" />
+                      <BorderColor Default="Black" />
+                    </Style>
+                    <Value>
+                      <String>= Fields.SCALE_1</String>
+                    </Value>
+                    <FalseValue>
+                      <String>= False</String>
+                    </FalseValue>
+                    <TrueValue>
+                      <String>= True</String>
+                    </TrueValue>
+                  </CheckBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <CheckBox Width="0.669999995941746in" Height="0.272916710797168in" Left="3.30000019073486in" Top="0.200000127156576in" Text="" CheckAlign="MiddleCenter" TextWrap="False" Name="chkScale0" StyleName="Normal.TableBody">
+                    <CheckedImage>
+                      <ImageSource Image="/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAARABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDP/aU/Zh+Dnw+1rxp8evir8Abj4mfDa++OPjjRviL4psPG2s2WreGYv+EiuLeznjsoLqOB4FztYKu4nA4yCfO/G/7K3wk8X/sw2Px8+HH7P0vwr8C3PxZ8MaT8OtdvvGmsalqviOxOpCO6uJ7O4upYI42aMBQV3qQRzjcfoz4w/s7eNPEXx/vrH4i/smftAfFnwb4C+L3jHxlpOj6df6avhLxZ9v1ie5s7u5t5W3zBY2HyPlHVirKVZ1bzzxX+yP8AEiPw3rHg34V/sm/tGfD/AMJ+OPid4d8Zy6Fq2oadc+HvCxtbxZLlrOGN98YkU9MhVVAPuquAD+gOL7p/3j/M0q/c/Ef0oooA/9k=" />
+                    </CheckedImage>
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <Font Name="Times New Roman" />
+                      <BorderColor Default="Black" Left="Black" />
+                    </Style>
+                    <Value>
+                      <String>= Fields.SCALE_0</String>
+                    </Value>
+                    <FalseValue>
+                      <String>= False</String>
+                    </FalseValue>
+                    <TrueValue>
+                      <String>= True</String>
+                    </TrueValue>
+                  </CheckBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <CheckBox Width="0.669999995463707in" Height="0.272916710797168in" Left="3.30000019073486in" Top="0.200000127156576in" Text="" CheckAlign="MiddleCenter" Name="chkScale3" StyleName="Normal.TableBody">
+                    <CheckedImage>
+                      <ImageSource Image="/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAARABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDP/aU/Zh+Dnw+1rxp8evir8Abj4mfDa++OPjjRviL4psPG2s2WreGYv+EiuLeznjsoLqOB4FztYKu4nA4yCfO/G/7K3wk8X/sw2Px8+HH7P0vwr8C3PxZ8MaT8OtdvvGmsalqviOxOpCO6uJ7O4upYI42aMBQV3qQRzjcfoz4w/s7eNPEXx/vrH4i/smftAfFnwb4C+L3jHxlpOj6df6avhLxZ9v1ie5s7u5t5W3zBY2HyPlHVirKVZ1bzzxX+yP8AEiPw3rHg34V/sm/tGfD/AMJ+OPid4d8Zy6Fq2oadc+HvCxtbxZLlrOGN98YkU9MhVVAPuquAD+gOL7p/3j/M0q/c/Ef0oooA/9k=" />
+                    </CheckedImage>
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Times New Roman" />
+                      <BorderColor Default="Black" />
+                    </Style>
+                    <Value>
+                      <String>= Fields.SCALE_3</String>
+                    </Value>
+                    <FalseValue>
+                      <String>= False</String>
+                    </FalseValue>
+                    <TrueValue>
+                      <String>= True</String>
+                    </TrueValue>
+                  </CheckBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <CheckBox Width="0.670000004745074in" Height="0.272916694530064in" Left="3.30000019073486in" Top="0.200000127156576in" Text="" CheckAlign="MiddleCenter" Name="chkScale4" StyleName="Normal.TableBody">
+                    <CheckedImage>
+                      <ImageSource Image="/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAARABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDP/aU/Zh+Dnw+1rxp8evir8Abj4mfDa++OPjjRviL4psPG2s2WreGYv+EiuLeznjsoLqOB4FztYKu4nA4yCfO/G/7K3wk8X/sw2Px8+HH7P0vwr8C3PxZ8MaT8OtdvvGmsalqviOxOpCO6uJ7O4upYI42aMBQV3qQRzjcfoz4w/s7eNPEXx/vrH4i/smftAfFnwb4C+L3jHxlpOj6df6avhLxZ9v1ie5s7u5t5W3zBY2HyPlHVirKVZ1bzzxX+yP8AEiPw3rHg34V/sm/tGfD/AMJ+OPid4d8Zy6Fq2oadc+HvCxtbxZLlrOGN98YkU9MhVVAPuquAD+gOL7p/3j/M0q/c/Ef0oooA/9k=" />
+                    </CheckedImage>
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Times New Roman" />
+                      <BorderColor Default="Black" />
+                    </Style>
+                    <Value>
+                      <String>= Fields.SCALE_4</String>
+                    </Value>
+                    <FalseValue>
+                      <String>= False</String>
+                    </FalseValue>
+                    <TrueValue>
+                      <String>= True</String>
+                    </TrueValue>
+                  </CheckBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <CheckBox Width="0.669999999373752in" Height="0.272916702663615in" Left="3.30000019073486in" Top="0.200000127156576in" Text="" CheckAlign="MiddleCenter" Name="chkScale5" StyleName="Normal.TableBody">
+                    <CheckedImage>
+                      <ImageSource Image="/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAARABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDP/aU/Zh+Dnw+1rxp8evir8Abj4mfDa++OPjjRviL4psPG2s2WreGYv+EiuLeznjsoLqOB4FztYKu4nA4yCfO/G/7K3wk8X/sw2Px8+HH7P0vwr8C3PxZ8MaT8OtdvvGmsalqviOxOpCO6uJ7O4upYI42aMBQV3qQRzjcfoz4w/s7eNPEXx/vrH4i/smftAfFnwb4C+L3jHxlpOj6df6avhLxZ9v1ie5s7u5t5W3zBY2HyPlHVirKVZ1bzzxX+yP8AEiPw3rHg34V/sm/tGfD/AMJ+OPid4d8Zy6Fq2oadc+HvCxtbxZLlrOGN98YkU9MhVVAPuquAD+gOL7p/3j/M0q/c/Ef0oooA/9k=" />
+                    </CheckedImage>
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Times New Roman" />
+                      <BorderColor Default="Black" />
+                    </Style>
+                    <Value>
+                      <String>= Fields.SCALE_5</String>
+                    </Value>
+                    <FalseValue>
+                      <String>= False</String>
+                    </FalseValue>
+                    <TrueValue>
+                      <String>= True</String>
+                    </TrueValue>
+                  </CheckBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <CheckBox Width="0.66999998262837in" Height="0.272916710797167in" Left="3.30000019073486in" Top="0.200000127156576in" Text="" CheckAlign="MiddleCenter" Name="chkScale6" StyleName="Normal.TableBody">
+                    <CheckedImage>
+                      <ImageSource Image="/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAARABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDP/aU/Zh+Dnw+1rxp8evir8Abj4mfDa++OPjjRviL4psPG2s2WreGYv+EiuLeznjsoLqOB4FztYKu4nA4yCfO/G/7K3wk8X/sw2Px8+HH7P0vwr8C3PxZ8MaT8OtdvvGmsalqviOxOpCO6uJ7O4upYI42aMBQV3qQRzjcfoz4w/s7eNPEXx/vrH4i/smftAfFnwb4C+L3jHxlpOj6df6avhLxZ9v1ie5s7u5t5W3zBY2HyPlHVirKVZ1bzzxX+yP8AEiPw3rHg34V/sm/tGfD/AMJ+OPid4d8Zy6Fq2oadc+HvCxtbxZLlrOGN98YkU9MhVVAPuquAD+gOL7p/3j/M0q/c/Ef0oooA/9k=" />
+                    </CheckedImage>
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Times New Roman" />
+                      <BorderColor Default="Black" />
+                    </Style>
+                    <Value>
+                      <String>= Fields.SCALE_6</String>
+                    </Value>
+                    <FalseValue>
+                      <String>= False</String>
+                    </FalseValue>
+                    <TrueValue>
+                      <String>= True</String>
+                    </TrueValue>
+                  </CheckBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <CheckBox Width="0.670000019826969in" Height="0.272916702663616in" Left="3.30000019073486in" Top="0.200000127156576in" Text="" CheckAlign="MiddleCenter" Name="chkScale2" StyleName="Normal.TableBody">
+                    <CheckedImage>
+                      <ImageSource Image="/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAARABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDP/aU/Zh+Dnw+1rxp8evir8Abj4mfDa++OPjjRviL4psPG2s2WreGYv+EiuLeznjsoLqOB4FztYKu4nA4yCfO/G/7K3wk8X/sw2Px8+HH7P0vwr8C3PxZ8MaT8OtdvvGmsalqviOxOpCO6uJ7O4upYI42aMBQV3qQRzjcfoz4w/s7eNPEXx/vrH4i/smftAfFnwb4C+L3jHxlpOj6df6avhLxZ9v1ie5s7u5t5W3zBY2HyPlHVirKVZ1bzzxX+yP8AEiPw3rHg34V/sm/tGfD/AMJ+OPid4d8Zy6Fq2oadc+HvCxtbxZLlrOGN98YkU9MhVVAPuquAD+gOL7p/3j/M0q/c/Ef0oooA/9k=" />
+                    </CheckedImage>
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Times New Roman" />
+                      <BorderColor Default="Black" />
+                    </Style>
+                    <Value>
+                      <String>= Fields.SCALE_2</String>
+                    </Value>
+                    <FalseValue>
+                      <String>= False</String>
+                    </FalseValue>
+                    <TrueValue>
+                      <String>= True</String>
+                    </TrueValue>
+                  </CheckBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="0.358487753660847in" />
+              <Column Width="1.58696571891854in" />
+              <Column Width="0.669999982628371in" />
+              <Column Width="0.669999982628371in" />
+              <Column Width="0.669999982628371in" />
+              <Column Width="0.669999982628371in" />
+              <Column Width="0.669999982628371in" />
+              <Column Width="0.669999982628371in" />
+              <Column Width="0.669999982628371in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.272916682609133in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="detail">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="group">
+              <ReportItem>
+                <TextBox Width="0.358487795535822in" Height="0.200000026271864in" Left="0in" Top="0in" Value="S.No" Name="txtSNoHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Times New Roman" Bold="True" />
+                    <BorderColor Default="Black" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="tYPE_OF_TEST">
+              <ReportItem>
+                <TextBox Width="1.58696537911892in" Height="0.200000026271865in" Left="0in" Top="0in" Value="Type of Test" Multiline="False" TextWrap="False" Name="tbtesttype" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Times New Roman" Bold="True" />
+                    <BorderColor Default="Black" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="sCALE_0">
+              <ReportItem>
+                <TextBox Width="0.669999995941746in" Height="0.200000032232322in" Left="0in" Top="0in" Value="0" TextWrap="False" Name="tbscale0" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Times New Roman" Bold="True" />
+                    <BorderColor Default="Black" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="sCALE_1">
+              <ReportItem>
+                <TextBox Width="0.67000002705488in" Height="0.200000034405407in" Left="0in" Top="0in" Value="1" TextWrap="False" Name="tbscale1" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Times New Roman" Bold="True" />
+                    <BorderColor Default="Black" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="sCALE_2">
+              <ReportItem>
+                <TextBox Width="0.670000019826969in" Height="0.200000026271856in" Left="0in" Top="0in" Value="2" TextWrap="False" Name="tbscale2" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Times New Roman" Bold="True" />
+                    <BorderColor Default="Black" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="sCALE_3">
+              <ReportItem>
+                <TextBox Width="0.669999995463707in" Height="0.200000032232321in" Left="0in" Top="0in" Value="3" TextWrap="False" Name="tbscale3" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Times New Roman" Bold="True" />
+                    <BorderColor Default="Black" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="sCALE_4">
+              <ReportItem>
+                <TextBox Width="0.670000004745074in" Height="0.200000034405406in" Left="0in" Top="0in" Value="4" TextWrap="False" Name="tbscale4" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Times New Roman" Bold="True" />
+                    <BorderColor Default="Black" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="sCALE_5">
+              <ReportItem>
+                <TextBox Width="0.669999999373752in" Height="0.200000026271855in" Left="0in" Top="0in" Value="5" TextWrap="False" Name="tbscale5" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Times New Roman" Bold="True" />
+                    <BorderColor Default="Black" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="sCALE_6">
+              <ReportItem>
+                <TextBox Width="0.66999998262837in" Height="0.200000032232321in" Left="0in" Top="0in" Value="6" TextWrap="False" Name="tbscale6" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Times New Roman" Bold="True" />
+                    <BorderColor Default="Black" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+        <TextBox Width="2.26144313812256in" Height="0.200000127156576in" Left="1.40003983179728in" Top="1.00000007947286in" Value="= Fields.ATHLETIC_TRAINER_NAME" Name="tbtrainerdet">
+          <Style VerticalAlign="Bottom">
+            <Font Name="Times New Roman" />
+          </Style>
+        </TextBox>
+        <TextBox Width="4.10004011789958in" Height="0.300000190734863in" Left="1.40000009536743in" Top="1.7999210357666in" Value="Scale: 0= not present, 1= mild, 3=moderate, 6= most severe" TextWrap="False" Name="tbscale">
+          <Style VerticalAlign="Middle">
+            <Font Name="Times New Roman" Size="12pt" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.30003992716471in" Height="0.199999809265138in" Left="0in" Top="1.300000111262in" Value="Notes:" Name="tbnotes">
+          <Style TextAlign="Left" VerticalAlign="Top">
+            <Font Name="Times New Roman" Size="12pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="5.33545303344727in" Height="0.499842325846354in" Left="1.40000009536743in" Top="1.300000111262in" Value="= Fields.NOTES" Name="tbnotesdet">
+          <Style VerticalAlign="Top">
+            <Font Name="Times New Roman" Size="10pt" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.01984723409017in" Height="0.199999809265137in" Left="3.80000019073486in" Top="1.00000007947286in" Value="Total Score:" Name="tbscre">
+          <Style TextAlign="Left" VerticalAlign="Middle">
+            <Font Name="Times New Roman" Size="12pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.20000012715658in" Height="0.199999809265137in" Left="4.87015342712402in" Top="0.996924002965291in" Value="= Fields.SCORE" Name="tbscoredet">
+          <Style VerticalAlign="Bottom">
+            <Font Name="Times New Roman" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.30007998148601in" Height="0.200000127156576in" Left="0in" Top="0.111553351084391in" Value="Injury ID:" Name="tbinjuryid">
+          <Style TextAlign="Left" VerticalAlign="Middle">
+            <Font Name="Times New Roman" Size="12pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="2.26148255666097in" Height="0.200000127156576in" Left="1.40000009536743in" Top="0.118263800938924in" Value="= Fields.INJURY_ID" Name="tbinjiddet">
+          <Style VerticalAlign="Middle">
+            <Font Name="Times New Roman" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.01984723409017in" Height="0.200000127156576in" Left="3.80000019073486in" Top="0.118263800938924in" Value="Injury Date:" Name="tbinjdate">
+          <Style TextAlign="Left" VerticalAlign="Middle">
+            <Font Name="Times New Roman" Size="12pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.79999987284342in" Height="0.200000127156576in" Left="4.87015342712402in" Top="0.111553430557251in" Value="= Fields.INJURY_DATE" Name="tbinjdatedet">
+          <Style VerticalAlign="Middle">
+            <Font Name="Times New Roman" />
+          </Style>
+        </TextBox>
+      </Items>
+    </DetailSection>
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="False">
+    <Margins>
+      <MarginsU Left="0.5in" Right="0.5in" Top="0.5in" Bottom="0.5cm" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="Black">
+        <Font Name="Tahoma" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="Normal.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style>
+        <Font Name="Tahoma" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style VerticalAlign="Middle">
+        <Font Name="Tahoma" Size="10pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <ReportParameters>
+    <ReportParameter Name="P_CON_CHK_HDR_ID" Type="Integer">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

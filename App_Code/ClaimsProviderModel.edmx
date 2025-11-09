@@ -1,0 +1,986 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ClaimProviderModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ClaimProviderModelStoreContainer">
+          <EntitySet Name="CREDENTIAL_TYPES" EntityType="ClaimProviderModel.Store.CREDENTIAL_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CREDENTIALS" EntityType="ClaimProviderModel.Store.CREDENTIALS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="ClaimProviderModel.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTY_ALIAS" EntityType="ClaimProviderModel.Store.PARTY_ALIAS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTY_ALIAS_TYPES" EntityType="ClaimProviderModel.Store.PARTY_ALIAS_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PROV_HOSP_AFFILIATIONS" EntityType="ClaimProviderModel.Store.PROV_HOSP_AFFILIATIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PROVIDER_CLASS_USAGES" EntityType="ClaimProviderModel.Store.PROVIDER_CLASS_USAGES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PROVIDER_CLASSES" EntityType="ClaimProviderModel.Store.PROVIDER_CLASSES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PROVIDER_CREDENTIALS" EntityType="ClaimProviderModel.Store.PROVIDER_CREDENTIALS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PROVIDER_NETWORKS" EntityType="ClaimProviderModel.Store.PROVIDER_NETWORKS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="CRE_CT_FK" Association="ClaimProviderModel.Store.CRE_CT_FK">
+            <End Role="CREDENTIAL_TYPES" EntitySet="CREDENTIAL_TYPES" />
+            <End Role="CREDENTIALS" EntitySet="CREDENTIALS" />
+          </AssociationSet>
+          <AssociationSet Name="PC_CRE_FK" Association="ClaimProviderModel.Store.PC_CRE_FK">
+            <End Role="CREDENTIALS" EntitySet="CREDENTIALS" />
+            <End Role="PROVIDER_CREDENTIALS" EntitySet="PROVIDER_CREDENTIALS" />
+          </AssociationSet>
+          <AssociationSet Name="PC_PTY_FK" Association="ClaimProviderModel.Store.PC_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PROVIDER_CREDENTIALS" EntitySet="PROVIDER_CREDENTIALS" />
+          </AssociationSet>
+          <AssociationSet Name="PCU_PRO_CLS_FK" Association="ClaimProviderModel.Store.PCU_PRO_CLS_FK">
+            <End Role="PROVIDER_CLASSES" EntitySet="PROVIDER_CLASSES" />
+            <End Role="PROVIDER_CLASS_USAGES" EntitySet="PROVIDER_CLASS_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="PCU_PTY_FK" Association="ClaimProviderModel.Store.PCU_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PROVIDER_CLASS_USAGES" EntitySet="PROVIDER_CLASS_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="PRO_HOS_PTY_HOSPITAL_FK" Association="ClaimProviderModel.Store.PRO_HOS_PTY_HOSPITAL_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PROV_HOSP_AFFILIATIONS" EntitySet="PROV_HOSP_AFFILIATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PRO_HOS_PTY_PROVIDER_FK" Association="ClaimProviderModel.Store.PRO_HOS_PTY_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PROV_HOSP_AFFILIATIONS" EntitySet="PROV_HOSP_AFFILIATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PRV_NET_PTY_NETWORK_FK" Association="ClaimProviderModel.Store.PRV_NET_PTY_NETWORK_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PROVIDER_NETWORKS" EntitySet="PROVIDER_NETWORKS" />
+          </AssociationSet>
+          <AssociationSet Name="PRV_NET_PTY_PROVIDER_FK" Association="ClaimProviderModel.Store.PRV_NET_PTY_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PROVIDER_NETWORKS" EntitySet="PROVIDER_NETWORKS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_ALS_PTY_FK" Association="ClaimProviderModel.Store.PTY_ALS_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PARTY_ALIAS" EntitySet="PARTY_ALIAS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_ALS_PTYALSTYP_FK" Association="ClaimProviderModel.Store.PTY_ALS_PTYALSTYP_FK">
+            <End Role="PARTY_ALIAS_TYPES" EntitySet="PARTY_ALIAS_TYPES" />
+            <End Role="PARTY_ALIAS" EntitySet="PARTY_ALIAS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CREDENTIAL_TYPES">
+          <Key>
+            <PropertyRef Name="CT_ID" />
+          </Key>
+          <Property Name="CT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CT_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CREDENTIALS">
+          <Key>
+            <PropertyRef Name="CRE_ID" />
+          </Key>
+          <Property Name="CRE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" />
+          <Property Name="CT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="PARTY_ALIAS">
+          <Key>
+            <PropertyRef Name="PTY_ALS_ID" />
+          </Key>
+          <Property Name="PTY_ALS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ALIAS" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_ALS_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTY_ALIAS_TYPES">
+          <Key>
+            <PropertyRef Name="PTY_ALS_TYP_ID" />
+          </Key>
+          <Property Name="PTY_ALS_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ALS_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="PROV_HOSP_AFFILIATIONS">
+          <Key>
+            <PropertyRef Name="PRO_HOS_ID" />
+          </Key>
+          <Property Name="PRO_HOS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="PTY_ID_PROVIDER" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_ID_HOSPITAL" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PROVIDER_CLASS_USAGES">
+          <Key>
+            <PropertyRef Name="PCU_ID" />
+          </Key>
+          <Property Name="PCU_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PRV_CLS_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PROVIDER_CLASSES">
+          <Key>
+            <PropertyRef Name="PRV_CLS_ID" />
+          </Key>
+          <Property Name="PRV_CLS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRV_CLS_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="PROVIDER_CREDENTIALS">
+          <Key>
+            <PropertyRef Name="PC_ID" />
+          </Key>
+          <Property Name="PC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CRE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PROVIDER_NETWORKS">
+          <Key>
+            <PropertyRef Name="PRV_NET_ID" />
+          </Key>
+          <Property Name="PRV_NET_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID_NETWORK" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_ID_PROVIDER" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="CRE_CT_FK">
+          <End Role="CREDENTIAL_TYPES" Type="ClaimProviderModel.Store.CREDENTIAL_TYPES" Multiplicity="1" />
+          <End Role="CREDENTIALS" Type="ClaimProviderModel.Store.CREDENTIALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CREDENTIAL_TYPES">
+              <PropertyRef Name="CT_ID" />
+            </Principal>
+            <Dependent Role="CREDENTIALS">
+              <PropertyRef Name="CT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PC_CRE_FK">
+          <End Role="CREDENTIALS" Type="ClaimProviderModel.Store.CREDENTIALS" Multiplicity="1" />
+          <End Role="PROVIDER_CREDENTIALS" Type="ClaimProviderModel.Store.PROVIDER_CREDENTIALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CREDENTIALS">
+              <PropertyRef Name="CRE_ID" />
+            </Principal>
+            <Dependent Role="PROVIDER_CREDENTIALS">
+              <PropertyRef Name="CRE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PC_PTY_FK">
+          <End Role="PARTIES" Type="ClaimProviderModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PROVIDER_CREDENTIALS" Type="ClaimProviderModel.Store.PROVIDER_CREDENTIALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PROVIDER_CREDENTIALS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PCU_PRO_CLS_FK">
+          <End Role="PROVIDER_CLASSES" Type="ClaimProviderModel.Store.PROVIDER_CLASSES" Multiplicity="1" />
+          <End Role="PROVIDER_CLASS_USAGES" Type="ClaimProviderModel.Store.PROVIDER_CLASS_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROVIDER_CLASSES">
+              <PropertyRef Name="PRV_CLS_ID" />
+            </Principal>
+            <Dependent Role="PROVIDER_CLASS_USAGES">
+              <PropertyRef Name="PRV_CLS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PCU_PTY_FK">
+          <End Role="PARTIES" Type="ClaimProviderModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PROVIDER_CLASS_USAGES" Type="ClaimProviderModel.Store.PROVIDER_CLASS_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PROVIDER_CLASS_USAGES">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRO_HOS_PTY_HOSPITAL_FK">
+          <End Role="PARTIES" Type="ClaimProviderModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PROV_HOSP_AFFILIATIONS" Type="ClaimProviderModel.Store.PROV_HOSP_AFFILIATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PROV_HOSP_AFFILIATIONS">
+              <PropertyRef Name="PTY_ID_HOSPITAL" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRO_HOS_PTY_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimProviderModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PROV_HOSP_AFFILIATIONS" Type="ClaimProviderModel.Store.PROV_HOSP_AFFILIATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PROV_HOSP_AFFILIATIONS">
+              <PropertyRef Name="PTY_ID_PROVIDER" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRV_NET_PTY_NETWORK_FK">
+          <End Role="PARTIES" Type="ClaimProviderModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PROVIDER_NETWORKS" Type="ClaimProviderModel.Store.PROVIDER_NETWORKS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PROVIDER_NETWORKS">
+              <PropertyRef Name="PTY_ID_NETWORK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRV_NET_PTY_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimProviderModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PROVIDER_NETWORKS" Type="ClaimProviderModel.Store.PROVIDER_NETWORKS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PROVIDER_NETWORKS">
+              <PropertyRef Name="PTY_ID_PROVIDER" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_ALS_PTY_FK">
+          <End Role="PARTIES" Type="ClaimProviderModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PARTY_ALIAS" Type="ClaimProviderModel.Store.PARTY_ALIAS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_ALIAS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_ALS_PTYALSTYP_FK">
+          <End Role="PARTY_ALIAS_TYPES" Type="ClaimProviderModel.Store.PARTY_ALIAS_TYPES" Multiplicity="1" />
+          <End Role="PARTY_ALIAS" Type="ClaimProviderModel.Store.PARTY_ALIAS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTY_ALIAS_TYPES">
+              <PropertyRef Name="PTY_ALS_TYP_ID" />
+            </Principal>
+            <Dependent Role="PARTY_ALIAS">
+              <PropertyRef Name="PTY_ALS_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ClaimProviderModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ClaimsProviderEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CREDENTIAL_TYPES" EntityType="ClaimProviderModel.CREDENTIAL_TYPES" />
+          <EntitySet Name="CREDENTIALS" EntityType="ClaimProviderModel.CREDENTIALS" />
+          <EntitySet Name="PARTY_ALIAS" EntityType="ClaimProviderModel.PARTY_ALIAS" />
+          <EntitySet Name="PARTY_ALIAS_TYPES" EntityType="ClaimProviderModel.PARTY_ALIAS_TYPES" />
+          <EntitySet Name="PROV_HOSP_AFFILIATIONS" EntityType="ClaimProviderModel.PROV_HOSP_AFFILIATIONS" />
+          <EntitySet Name="PROVIDER_CLASS_USAGES" EntityType="ClaimProviderModel.PROVIDER_CLASS_USAGES" />
+          <EntitySet Name="PROVIDER_CLASSES" EntityType="ClaimProviderModel.PROVIDER_CLASSES" />
+          <EntitySet Name="PROVIDER_CREDENTIALS" EntityType="ClaimProviderModel.PROVIDER_CREDENTIALS" />
+          <EntitySet Name="PROVIDER_NETWORKS" EntityType="ClaimProviderModel.PROVIDER_NETWORKS" />
+          <AssociationSet Name="CRE_CT_FK" Association="ClaimProviderModel.CRE_CT_FK">
+            <End Role="CREDENTIAL_TYPES" EntitySet="CREDENTIAL_TYPES" />
+            <End Role="CREDENTIALS" EntitySet="CREDENTIALS" />
+          </AssociationSet>
+          <AssociationSet Name="PC_CRE_FK" Association="ClaimProviderModel.PC_CRE_FK">
+            <End Role="CREDENTIALS" EntitySet="CREDENTIALS" />
+            <End Role="PROVIDER_CREDENTIALS" EntitySet="PROVIDER_CREDENTIALS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_ALS_PTYALSTYP_FK" Association="ClaimProviderModel.PTY_ALS_PTYALSTYP_FK">
+            <End Role="PARTY_ALIAS_TYPES" EntitySet="PARTY_ALIAS_TYPES" />
+            <End Role="PARTY_ALIAS" EntitySet="PARTY_ALIAS" />
+          </AssociationSet>
+          <AssociationSet Name="PCU_PRO_CLS_FK" Association="ClaimProviderModel.PCU_PRO_CLS_FK">
+            <End Role="PROVIDER_CLASSES" EntitySet="PROVIDER_CLASSES" />
+            <End Role="PROVIDER_CLASS_USAGES" EntitySet="PROVIDER_CLASS_USAGES" />
+          </AssociationSet>
+          <EntitySet Name="PARTIES" EntityType="ClaimProviderModel.PARTIES" />
+          <AssociationSet Name="PC_PTY_FK" Association="ClaimProviderModel.PC_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PROVIDER_CREDENTIALS" EntitySet="PROVIDER_CREDENTIALS" />
+          </AssociationSet>
+          <AssociationSet Name="PCU_PTY_FK" Association="ClaimProviderModel.PCU_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PROVIDER_CLASS_USAGES" EntitySet="PROVIDER_CLASS_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="PRO_HOS_PTY_HOSPITAL_FK" Association="ClaimProviderModel.PRO_HOS_PTY_HOSPITAL_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PROV_HOSP_AFFILIATIONS" EntitySet="PROV_HOSP_AFFILIATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PRO_HOS_PTY_PROVIDER_FK" Association="ClaimProviderModel.PRO_HOS_PTY_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PROV_HOSP_AFFILIATIONS" EntitySet="PROV_HOSP_AFFILIATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PRV_NET_PTY_NETWORK_FK" Association="ClaimProviderModel.PRV_NET_PTY_NETWORK_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PROVIDER_NETWORKS" EntitySet="PROVIDER_NETWORKS" />
+          </AssociationSet>
+          <AssociationSet Name="PRV_NET_PTY_PROVIDER_FK" Association="ClaimProviderModel.PRV_NET_PTY_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PROVIDER_NETWORKS" EntitySet="PROVIDER_NETWORKS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_ALS_PTY_FK" Association="ClaimProviderModel.PTY_ALS_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PARTY_ALIAS" EntitySet="PARTY_ALIAS" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="CREDENTIAL_TYPES">
+          <Key>
+            <PropertyRef Name="CT_ID" />
+          </Key>
+          <Property Name="CT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CT_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CREDENTIALS" Relationship="ClaimProviderModel.CRE_CT_FK" FromRole="CREDENTIAL_TYPES" ToRole="CREDENTIALS" />
+        </EntityType>
+        <EntityType Name="CREDENTIALS">
+          <Key>
+            <PropertyRef Name="CRE_ID" />
+          </Key>
+          <Property Name="CRE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CT_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CREDENTIAL_TYPES" Relationship="ClaimProviderModel.CRE_CT_FK" FromRole="CREDENTIALS" ToRole="CREDENTIAL_TYPES" />
+          <NavigationProperty Name="PROVIDER_CREDENTIALS" Relationship="ClaimProviderModel.PC_CRE_FK" FromRole="CREDENTIALS" ToRole="PROVIDER_CREDENTIALS" />
+        </EntityType>
+        <EntityType Name="PARTY_ALIAS">
+          <Key>
+            <PropertyRef Name="PTY_ALS_ID" />
+          </Key>
+          <Property Name="PTY_ALS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ALIAS" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="PTY_ALS_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PARTY_ALIAS_TYPES" Relationship="ClaimProviderModel.PTY_ALS_PTYALSTYP_FK" FromRole="PARTY_ALIAS" ToRole="PARTY_ALIAS_TYPES" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimProviderModel.PTY_ALS_PTY_FK" FromRole="PARTY_ALIAS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="PARTY_ALIAS_TYPES">
+          <Key>
+            <PropertyRef Name="PTY_ALS_TYP_ID" />
+          </Key>
+          <Property Name="PTY_ALS_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ALS_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PARTY_ALIAS" Relationship="ClaimProviderModel.PTY_ALS_PTYALSTYP_FK" FromRole="PARTY_ALIAS_TYPES" ToRole="PARTY_ALIAS" />
+        </EntityType>
+        <EntityType Name="PROV_HOSP_AFFILIATIONS">
+          <Key>
+            <PropertyRef Name="PRO_HOS_ID" />
+          </Key>
+          <Property Name="PRO_HOS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="PTY_ID_PROVIDER" Type="Int32" Nullable="false" />
+          <Property Name="PTY_ID_HOSPITAL" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimProviderModel.PRO_HOS_PTY_HOSPITAL_FK" FromRole="PROV_HOSP_AFFILIATIONS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES1" Relationship="ClaimProviderModel.PRO_HOS_PTY_PROVIDER_FK" FromRole="PROV_HOSP_AFFILIATIONS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="PROVIDER_CLASS_USAGES">
+          <Key>
+            <PropertyRef Name="PCU_ID" />
+          </Key>
+          <Property Name="PCU_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="PRV_CLS_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PROVIDER_CLASSES" Relationship="ClaimProviderModel.PCU_PRO_CLS_FK" FromRole="PROVIDER_CLASS_USAGES" ToRole="PROVIDER_CLASSES" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimProviderModel.PCU_PTY_FK" FromRole="PROVIDER_CLASS_USAGES" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="PROVIDER_CLASSES">
+          <Key>
+            <PropertyRef Name="PRV_CLS_ID" />
+          </Key>
+          <Property Name="PRV_CLS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRV_CLS_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PROVIDER_CLASS_USAGES" Relationship="ClaimProviderModel.PCU_PRO_CLS_FK" FromRole="PROVIDER_CLASSES" ToRole="PROVIDER_CLASS_USAGES" />
+        </EntityType>
+        <EntityType Name="PROVIDER_CREDENTIALS">
+          <Key>
+            <PropertyRef Name="PC_ID" />
+          </Key>
+          <Property Name="PC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="CRE_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CREDENTIALS" Relationship="ClaimProviderModel.PC_CRE_FK" FromRole="PROVIDER_CREDENTIALS" ToRole="CREDENTIALS" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimProviderModel.PC_PTY_FK" FromRole="PROVIDER_CREDENTIALS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="PROVIDER_NETWORKS">
+          <Key>
+            <PropertyRef Name="PRV_NET_ID" />
+          </Key>
+          <Property Name="PRV_NET_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID_NETWORK" Type="Int32" Nullable="false" />
+          <Property Name="PTY_ID_PROVIDER" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimProviderModel.PRV_NET_PTY_NETWORK_FK" FromRole="PROVIDER_NETWORKS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES1" Relationship="ClaimProviderModel.PRV_NET_PTY_PROVIDER_FK" FromRole="PROVIDER_NETWORKS" ToRole="PARTIES" />
+          </EntityType>
+        <Association Name="CRE_CT_FK">
+          <End Role="CREDENTIAL_TYPES" Type="ClaimProviderModel.CREDENTIAL_TYPES" Multiplicity="1" />
+          <End Role="CREDENTIALS" Type="ClaimProviderModel.CREDENTIALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CREDENTIAL_TYPES">
+              <PropertyRef Name="CT_ID" />
+            </Principal>
+            <Dependent Role="CREDENTIALS">
+              <PropertyRef Name="CT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PC_CRE_FK">
+          <End Role="CREDENTIALS" Type="ClaimProviderModel.CREDENTIALS" Multiplicity="1" />
+          <End Role="PROVIDER_CREDENTIALS" Type="ClaimProviderModel.PROVIDER_CREDENTIALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CREDENTIALS">
+              <PropertyRef Name="CRE_ID" />
+            </Principal>
+            <Dependent Role="PROVIDER_CREDENTIALS">
+              <PropertyRef Name="CRE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_ALS_PTYALSTYP_FK">
+          <End Role="PARTY_ALIAS_TYPES" Type="ClaimProviderModel.PARTY_ALIAS_TYPES" Multiplicity="1" />
+          <End Role="PARTY_ALIAS" Type="ClaimProviderModel.PARTY_ALIAS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTY_ALIAS_TYPES">
+              <PropertyRef Name="PTY_ALS_TYP_ID" />
+            </Principal>
+            <Dependent Role="PARTY_ALIAS">
+              <PropertyRef Name="PTY_ALS_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PCU_PRO_CLS_FK">
+          <End Role="PROVIDER_CLASSES" Type="ClaimProviderModel.PROVIDER_CLASSES" Multiplicity="1" />
+          <End Role="PROVIDER_CLASS_USAGES" Type="ClaimProviderModel.PROVIDER_CLASS_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROVIDER_CLASSES">
+              <PropertyRef Name="PRV_CLS_ID" />
+            </Principal>
+            <Dependent Role="PROVIDER_CLASS_USAGES">
+              <PropertyRef Name="PRV_CLS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PTY_NUM" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FID_SSN" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYMENT_METHOD" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ABA_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACCOUNT_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ROUTING_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FIRST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MIDDLE_INITIAL" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="BIRTH_DATE" />
+          <Property Type="String" Name="GENDER" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MARITAL_STATUS" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RISK_POOL_CANDIDATE" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="DATE_OF_DEATH" />
+          <Property Type="DateTime" Name="SCHOOL_ENROLLMENT_DATE" />
+          <Property Type="String" Name="INTERFACE_PTY_NUM" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PTY_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="HOLDBACK_PERCENT" Precision="6" Scale="3" />
+          <Property Type="String" Name="DEP_ID" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROVIDER_CATEGORY" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEB_NETWORK_SEARCH" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="SUFFIX" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEPENDENT_SSN" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NPI" MaxLength="80" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PROVIDER_CREDENTIALS" Relationship="ClaimProviderModel.PC_PTY_FK" FromRole="PARTIES" ToRole="PROVIDER_CREDENTIALS" />
+          <NavigationProperty Name="PROVIDER_CLASS_USAGES" Relationship="ClaimProviderModel.PCU_PTY_FK" FromRole="PARTIES" ToRole="PROVIDER_CLASS_USAGES" />
+          <NavigationProperty Name="PROV_HOSP_AFFILIATIONS" Relationship="ClaimProviderModel.PRO_HOS_PTY_HOSPITAL_FK" FromRole="PARTIES" ToRole="PROV_HOSP_AFFILIATIONS" />
+          <NavigationProperty Name="PROV_HOSP_AFFILIATIONS1" Relationship="ClaimProviderModel.PRO_HOS_PTY_PROVIDER_FK" FromRole="PARTIES" ToRole="PROV_HOSP_AFFILIATIONS" />
+          <NavigationProperty Name="PROVIDER_NETWORKS" Relationship="ClaimProviderModel.PRV_NET_PTY_NETWORK_FK" FromRole="PARTIES" ToRole="PROVIDER_NETWORKS" />
+          <NavigationProperty Name="PROVIDER_NETWORKS1" Relationship="ClaimProviderModel.PRV_NET_PTY_PROVIDER_FK" FromRole="PARTIES" ToRole="PROVIDER_NETWORKS" />
+          <NavigationProperty Name="PARTY_ALIAS" Relationship="ClaimProviderModel.PTY_ALS_PTY_FK" FromRole="PARTIES" ToRole="PARTY_ALIAS" />
+        </EntityType>
+        <Association Name="PC_PTY_FK">
+          <End Type="ClaimProviderModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="ClaimProviderModel.PROVIDER_CREDENTIALS" Role="PROVIDER_CREDENTIALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PROVIDER_CREDENTIALS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PCU_PTY_FK">
+          <End Type="ClaimProviderModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="ClaimProviderModel.PROVIDER_CLASS_USAGES" Role="PROVIDER_CLASS_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PROVIDER_CLASS_USAGES">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRO_HOS_PTY_HOSPITAL_FK">
+          <End Type="ClaimProviderModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="ClaimProviderModel.PROV_HOSP_AFFILIATIONS" Role="PROV_HOSP_AFFILIATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PROV_HOSP_AFFILIATIONS">
+              <PropertyRef Name="PTY_ID_HOSPITAL" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRO_HOS_PTY_PROVIDER_FK">
+          <End Type="ClaimProviderModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="ClaimProviderModel.PROV_HOSP_AFFILIATIONS" Role="PROV_HOSP_AFFILIATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PROV_HOSP_AFFILIATIONS">
+              <PropertyRef Name="PTY_ID_PROVIDER" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRV_NET_PTY_NETWORK_FK">
+          <End Type="ClaimProviderModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="ClaimProviderModel.PROVIDER_NETWORKS" Role="PROVIDER_NETWORKS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PROVIDER_NETWORKS">
+              <PropertyRef Name="PTY_ID_NETWORK" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRV_NET_PTY_PROVIDER_FK">
+          <End Type="ClaimProviderModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="ClaimProviderModel.PROVIDER_NETWORKS" Role="PROVIDER_NETWORKS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PROVIDER_NETWORKS">
+              <PropertyRef Name="PTY_ID_PROVIDER" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_ALS_PTY_FK">
+          <End Type="ClaimProviderModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="ClaimProviderModel.PARTY_ALIAS" Role="PARTY_ALIAS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_ALIAS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ClaimProviderModelStoreContainer" CdmEntityContainer="ClaimsProviderEntities">
+          <EntitySetMapping Name="CREDENTIAL_TYPES">
+            <EntityTypeMapping TypeName="ClaimProviderModel.CREDENTIAL_TYPES">
+              <MappingFragment StoreEntitySet="CREDENTIAL_TYPES">
+                <ScalarProperty Name="CT_ID" ColumnName="CT_ID" />
+                <ScalarProperty Name="CT_CODE" ColumnName="CT_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CREDENTIALS">
+            <EntityTypeMapping TypeName="ClaimProviderModel.CREDENTIALS">
+              <MappingFragment StoreEntitySet="CREDENTIALS">
+                <ScalarProperty Name="CRE_ID" ColumnName="CRE_ID" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CT_ID" ColumnName="CT_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTY_ALIAS">
+            <EntityTypeMapping TypeName="ClaimProviderModel.PARTY_ALIAS">
+              <MappingFragment StoreEntitySet="PARTY_ALIAS">
+                <ScalarProperty Name="PTY_ALS_ID" ColumnName="PTY_ALS_ID" />
+                <ScalarProperty Name="PTY_ALIAS" ColumnName="PTY_ALIAS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PTY_ALS_TYP_ID" ColumnName="PTY_ALS_TYP_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTY_ALIAS_TYPES">
+            <EntityTypeMapping TypeName="ClaimProviderModel.PARTY_ALIAS_TYPES">
+              <MappingFragment StoreEntitySet="PARTY_ALIAS_TYPES">
+                <ScalarProperty Name="PTY_ALS_TYP_ID" ColumnName="PTY_ALS_TYP_ID" />
+                <ScalarProperty Name="PTY_ALS_TYP_CODE" ColumnName="PTY_ALS_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PROV_HOSP_AFFILIATIONS">
+            <EntityTypeMapping TypeName="ClaimProviderModel.PROV_HOSP_AFFILIATIONS">
+              <MappingFragment StoreEntitySet="PROV_HOSP_AFFILIATIONS">
+                <ScalarProperty Name="PRO_HOS_ID" ColumnName="PRO_HOS_ID" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="PTY_ID_PROVIDER" ColumnName="PTY_ID_PROVIDER" />
+                <ScalarProperty Name="PTY_ID_HOSPITAL" ColumnName="PTY_ID_HOSPITAL" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PROVIDER_CLASS_USAGES">
+            <EntityTypeMapping TypeName="ClaimProviderModel.PROVIDER_CLASS_USAGES">
+              <MappingFragment StoreEntitySet="PROVIDER_CLASS_USAGES">
+                <ScalarProperty Name="PCU_ID" ColumnName="PCU_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PRV_CLS_ID" ColumnName="PRV_CLS_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PROVIDER_CLASSES">
+            <EntityTypeMapping TypeName="ClaimProviderModel.PROVIDER_CLASSES">
+              <MappingFragment StoreEntitySet="PROVIDER_CLASSES">
+                <ScalarProperty Name="PRV_CLS_ID" ColumnName="PRV_CLS_ID" />
+                <ScalarProperty Name="PRV_CLS_CODE" ColumnName="PRV_CLS_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PROVIDER_CREDENTIALS">
+            <EntityTypeMapping TypeName="ClaimProviderModel.PROVIDER_CREDENTIALS">
+              <MappingFragment StoreEntitySet="PROVIDER_CREDENTIALS">
+                <ScalarProperty Name="PC_ID" ColumnName="PC_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="CRE_ID" ColumnName="CRE_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PROVIDER_NETWORKS">
+            <EntityTypeMapping TypeName="ClaimProviderModel.PROVIDER_NETWORKS">
+              <MappingFragment StoreEntitySet="PROVIDER_NETWORKS">
+                <ScalarProperty Name="PRV_NET_ID" ColumnName="PRV_NET_ID" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_ID_NETWORK" ColumnName="PTY_ID_NETWORK" />
+                <ScalarProperty Name="PTY_ID_PROVIDER" ColumnName="PTY_ID_PROVIDER" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="ClaimProviderModel.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ClaimsProviderModel">
+        <EntityTypeShape EntityType="ClaimProviderModel.CREDENTIAL_TYPES" Width="1.5" PointX="0.75" PointY="1.125" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimProviderModel.CREDENTIALS" Width="1.5" PointX="3" PointY="1" Height="3.1340950520833331" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimProviderModel.PARTY_ALIAS" Width="1.5" PointX="8" PointY="5" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimProviderModel.PARTY_ALIAS_TYPES" Width="1.5" PointX="5.75" PointY="5.125" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimProviderModel.PROV_HOSP_AFFILIATIONS" Width="1.5" PointX="7.75" PointY="0.75" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimProviderModel.PROVIDER_CLASS_USAGES" Width="1.5" PointX="3" PointY="6" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimProviderModel.PROVIDER_CLASSES" Width="1.5" PointX="0.75" PointY="6" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimProviderModel.PROVIDER_CREDENTIALS" Width="1.5" PointX="5.25" PointY="1.125" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimProviderModel.PROVIDER_NETWORKS" Width="1.5" PointX="5.75" PointY="8.75" Height="2.9417936197916674" IsExpanded="true" />
+        <AssociationConnector Association="ClaimProviderModel.CRE_CT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="2.49974609375" />
+          <ConnectorPoint PointX="3" PointY="2.49974609375" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimProviderModel.PC_CRE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="2.5958968098958328" />
+          <ConnectorPoint PointX="5.25" PointY="2.5958968098958328" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimProviderModel.PTY_ALS_PTYALSTYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.25" PointY="6.49974609375" />
+          <ConnectorPoint PointX="8" PointY="6.49974609375" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimProviderModel.PCU_PRO_CLS_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="7.37474609375" />
+          <ConnectorPoint PointX="3" PointY="7.37474609375" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="ClaimProviderModel.PARTIES" Width="1.5" PointX="0.75" PointY="2.25" Height="8.326233723958353" />
+        <AssociationConnector Association="ClaimProviderModel.PC_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="4.6295475260416667" />
+          <ConnectorPoint PointX="5.46875" PointY="4.6295475260416667" />
+          <ConnectorPoint PointX="5.46875" PointY="4.0667936197916656" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimProviderModel.PCU_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="8.2207698567708327" />
+          <ConnectorPoint PointX="3" PointY="8.2207698567708327" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimProviderModel.PRO_HOS_PTY_HOSPITAL_FK" >
+          <ConnectorPoint PointX="2.25" PointY="4.38181878906245" />
+          <ConnectorPoint PointX="5.385416666666667" PointY="4.3818187890624491" />
+          <ConnectorPoint PointX="5.552083333333333" PointY="4.38181878906245" />
+          <ConnectorPoint PointX="7.84375" PointY="4.38181878906245" />
+          <ConnectorPoint PointX="7.84375" PointY="4.076396484375" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimProviderModel.PRO_HOS_PTY_PROVIDER_FK" >
+          <ConnectorPoint PointX="2.25" PointY="4.8147762630208835" />
+          <ConnectorPoint PointX="7.8124975" PointY="4.8147762630208835" />
+          <ConnectorPoint PointX="7.8124975" PointY="4.076396484375" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimProviderModel.PRV_NET_PTY_NETWORK_FK" >
+          <ConnectorPoint PointX="2.25" PointY="9.79026367187501" />
+          <ConnectorPoint PointX="5.75" PointY="9.79026367187501" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimProviderModel.PRV_NET_PTY_PROVIDER_FK" >
+          <ConnectorPoint PointX="2.25" PointY="9.3347786458333388" />
+          <ConnectorPoint PointX="5.75" PointY="9.3347786458333388" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimProviderModel.PTY_ALS_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="5.03125" />
+          <ConnectorPoint PointX="8" PointY="5.03125" />
+        </AssociationConnector>
+        </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

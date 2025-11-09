@@ -1,0 +1,1114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="AccFlexReceiptsModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="AccFlexReceiptsModelStoreContainer">
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="AccFlexReceiptsModel.Store.BANK_ACCOUNTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FLEX_RECEIPT_ALLOCATIONS" EntityType="AccFlexReceiptsModel.Store.FLEX_RECEIPT_ALLOCATIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FLEX_RECEIPT_BATCHES" EntityType="AccFlexReceiptsModel.Store.FLEX_RECEIPT_BATCHES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FLEX_RECEIPTS" EntityType="AccFlexReceiptsModel.Store.FLEX_RECEIPTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUPS" EntityType="AccFlexReceiptsModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLANS" EntityType="AccFlexReceiptsModel.Store.PLANS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="RECEIPT_HDRS" EntityType="AccFlexReceiptsModel.Store.RECEIPT_HDRS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="REPORTING_LOCATIONS" EntityType="AccFlexReceiptsModel.Store.REPORTING_LOCATIONS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="FR_FRB_FK" Association="AccFlexReceiptsModel.Store.FR_FRB_FK">
+            <End Role="FLEX_RECEIPT_BATCHES" EntitySet="FLEX_RECEIPT_BATCHES" />
+            <End Role="FLEX_RECEIPTS" EntitySet="FLEX_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="FR_REC_HDR_FK" Association="AccFlexReceiptsModel.Store.FR_REC_HDR_FK">
+            <End Role="RECEIPT_HDRS" EntitySet="RECEIPT_HDRS" />
+            <End Role="FLEX_RECEIPTS" EntitySet="FLEX_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="FR_REP_LOC_FK" Association="AccFlexReceiptsModel.Store.FR_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="FLEX_RECEIPTS" EntitySet="FLEX_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="FRA_FR_FK" Association="AccFlexReceiptsModel.Store.FRA_FR_FK">
+            <End Role="FLEX_RECEIPTS" EntitySet="FLEX_RECEIPTS" />
+            <End Role="FLEX_RECEIPT_ALLOCATIONS" EntitySet="FLEX_RECEIPT_ALLOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FRA_PLN_FK" Association="AccFlexReceiptsModel.Store.FRA_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="FLEX_RECEIPT_ALLOCATIONS" EntitySet="FLEX_RECEIPT_ALLOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FRB_BNK_ACC_FK" Association="AccFlexReceiptsModel.Store.FRB_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="FLEX_RECEIPT_BATCHES" EntitySet="FLEX_RECEIPT_BATCHES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_GRP_FK" Association="AccFlexReceiptsModel.Store.PLN_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="REC_HDR_REP_LOC_FK" Association="AccFlexReceiptsModel.Store.REC_HDR_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="RECEIPT_HDRS" EntitySet="RECEIPT_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="REC_HDR_REV_REC_HDR_FK" Association="AccFlexReceiptsModel.Store.REC_HDR_REV_REC_HDR_FK">
+            <End Role="RECEIPT_HDRS" EntitySet="RECEIPT_HDRS" />
+            <End Role="RECEIPT_HDRS1" EntitySet="RECEIPT_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_GRP_FK" Association="AccFlexReceiptsModel.Store.REP_LOC_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_COBRA_FK" Association="AccFlexReceiptsModel.Store.REP_LOC_REP_LOC_COBRA_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_FK" Association="AccFlexReceiptsModel.Store.REP_LOC_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="BNK_ACC_NUM" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="INTERFACE_BNK_ACC_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_CHK_NUM" Type="number" Nullable="false" Precision="20" />
+          <Property Name="CHK_HANDLER_ID" Type="number" Precision="10" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="40" />
+          <Property Name="BNK_ACC_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="BNK_ACC_DESC" Type="varchar2" MaxLength="40" />
+          <Property Name="THRESHOLD_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="SIG_ID_1" Type="number" Precision="10" />
+          <Property Name="SIG_ID_2" Type="number" Precision="10" />
+          <Property Name="PAYMENT_GROUPING_OPTION" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="CHECK_NUM_FORMAT_WIDTH" Type="number" Nullable="false" Precision="2" />
+          <Property Name="RECONCILIATION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACCOUNT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="CC_TYPE" Type="varchar2" MaxLength="240" />
+          <Property Name="CC_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="CC_NAME_ON_CARD" Type="varchar2" MaxLength="80" />
+          <Property Name="CC_EXPIRY_DATE" Type="date" />
+          <Property Name="CC_ZIP" Type="varchar2" MaxLength="5" />
+          <Property Name="CC_SECURITY_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="CC_BILLING_ADDRESS" Type="varchar2" MaxLength="80" />
+          <Property Name="POSITIVE_PAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DEFAULT_MAIL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="FLEX_RECEIPT_ALLOCATIONS">
+          <Key>
+            <PropertyRef Name="FLX_REC_ALL_ID" />
+          </Key>
+          <Property Name="FLX_REC_ALL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DATE_OF_SERVICE" Type="date" Nullable="false" />
+          <Property Name="AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="FLX_REC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PLN_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="FLEX_RECEIPT_BATCHES">
+          <Key>
+            <PropertyRef Name="FLX_REC_BCH_ID" />
+          </Key>
+          <Property Name="FLX_REC_BCH_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="REC_BCH_DATE" Type="date" Nullable="false" />
+          <Property Name="GL_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FLEX_RECEIPTS">
+          <Key>
+            <PropertyRef Name="FLX_REC_ID" />
+          </Key>
+          <Property Name="FLX_REC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="RECEIPT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="DOCUMENT_NUM" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REC_HDR_ID" Type="number" Precision="10" />
+          <Property Name="FLX_REC_BCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="EXP_BCH_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PLANS">
+          <Key>
+            <PropertyRef Name="PLN_ID" />
+          </Key>
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="AGE_DETERMINATION_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_FND_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="NON_BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ID_CARD_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="RATE_SCHEDULE_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="POLICY_NUMBER" Type="varchar2" MaxLength="30" />
+          <Property Name="SALARY_REQUIRED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORTAL_DESCRIPTION" Type="varchar2" MaxLength="512" />
+          <Property Name="PORTAL_ENROLL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXTERNAL_PLN_NUM" Type="varchar2" MaxLength="10" />
+          <Property Name="GRAND_FATHERED_PLAN_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="HDHP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="RECEIPT_HDRS">
+          <Key>
+            <PropertyRef Name="REC_HDR_ID" />
+          </Key>
+          <Property Name="REC_HDR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="DOCUMENT_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="PAYMENT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="VOID_REASON" Type="varchar2" MaxLength="80" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REC_BCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="EXP_BCH_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ADVANCE_PAYMENT" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PTY_ID" Type="number" Precision="10" />
+          <Property Name="REVERSAL_REC_HDR_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="REP_LOC_ID" />
+          </Key>
+          <Property Name="REP_LOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REP_LOC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PARENT_REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="BIL_RATE_BREAK" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BIL_CENSUS_BREAK" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COBRA_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BILL_REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="BALANCE_FORWARD_DATE" Type="date" />
+          <Property Name="BALANCE_FORWARD_ADJ_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="BAL_FWD_CURR_MONTH_DAY" Type="number" />
+          <Property Name="REP_LOC_SUMMARY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_ADJ_DETAILS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="FR_FRB_FK">
+          <End Role="FLEX_RECEIPT_BATCHES" Type="AccFlexReceiptsModel.Store.FLEX_RECEIPT_BATCHES" Multiplicity="1" />
+          <End Role="FLEX_RECEIPTS" Type="AccFlexReceiptsModel.Store.FLEX_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_RECEIPT_BATCHES">
+              <PropertyRef Name="FLX_REC_BCH_ID" />
+            </Principal>
+            <Dependent Role="FLEX_RECEIPTS">
+              <PropertyRef Name="FLX_REC_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FR_REC_HDR_FK">
+          <End Role="RECEIPT_HDRS" Type="AccFlexReceiptsModel.Store.RECEIPT_HDRS" Multiplicity="0..1" />
+          <End Role="FLEX_RECEIPTS" Type="AccFlexReceiptsModel.Store.FLEX_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RECEIPT_HDRS">
+              <PropertyRef Name="REC_HDR_ID" />
+            </Principal>
+            <Dependent Role="FLEX_RECEIPTS">
+              <PropertyRef Name="REC_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FR_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="AccFlexReceiptsModel.Store.REPORTING_LOCATIONS" Multiplicity="1" />
+          <End Role="FLEX_RECEIPTS" Type="AccFlexReceiptsModel.Store.FLEX_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="FLEX_RECEIPTS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FRA_FR_FK">
+          <End Role="FLEX_RECEIPTS" Type="AccFlexReceiptsModel.Store.FLEX_RECEIPTS" Multiplicity="1" />
+          <End Role="FLEX_RECEIPT_ALLOCATIONS" Type="AccFlexReceiptsModel.Store.FLEX_RECEIPT_ALLOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_RECEIPTS">
+              <PropertyRef Name="FLX_REC_ID" />
+            </Principal>
+            <Dependent Role="FLEX_RECEIPT_ALLOCATIONS">
+              <PropertyRef Name="FLX_REC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FRA_PLN_FK">
+          <End Role="PLANS" Type="AccFlexReceiptsModel.Store.PLANS" Multiplicity="0..1" />
+          <End Role="FLEX_RECEIPT_ALLOCATIONS" Type="AccFlexReceiptsModel.Store.FLEX_RECEIPT_ALLOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="FLEX_RECEIPT_ALLOCATIONS">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FRB_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="AccFlexReceiptsModel.Store.BANK_ACCOUNTS" Multiplicity="1" />
+          <End Role="FLEX_RECEIPT_BATCHES" Type="AccFlexReceiptsModel.Store.FLEX_RECEIPT_BATCHES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="FLEX_RECEIPT_BATCHES">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_GRP_FK">
+          <End Role="GROUPS" Type="AccFlexReceiptsModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="PLANS" Type="AccFlexReceiptsModel.Store.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REC_HDR_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="AccFlexReceiptsModel.Store.REPORTING_LOCATIONS" Multiplicity="1" />
+          <End Role="RECEIPT_HDRS" Type="AccFlexReceiptsModel.Store.RECEIPT_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="RECEIPT_HDRS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REC_HDR_REV_REC_HDR_FK">
+          <End Role="RECEIPT_HDRS" Type="AccFlexReceiptsModel.Store.RECEIPT_HDRS" Multiplicity="0..1" />
+          <End Role="RECEIPT_HDRS1" Type="AccFlexReceiptsModel.Store.RECEIPT_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RECEIPT_HDRS">
+              <PropertyRef Name="REC_HDR_ID" />
+            </Principal>
+            <Dependent Role="RECEIPT_HDRS1">
+              <PropertyRef Name="REVERSAL_REC_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_GRP_FK">
+          <End Role="GROUPS" Type="AccFlexReceiptsModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="REPORTING_LOCATIONS" Type="AccFlexReceiptsModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_COBRA_FK">
+          <End Role="REPORTING_LOCATIONS" Type="AccFlexReceiptsModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="AccFlexReceiptsModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="BILL_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="AccFlexReceiptsModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="AccFlexReceiptsModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="PARENT_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AccFlexReceiptsModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="AccFlexReceipts" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="AccFlexReceiptsModel.BANK_ACCOUNTS" />
+          <EntitySet Name="FLEX_RECEIPT_BATCHES" EntityType="AccFlexReceiptsModel.FLEX_RECEIPT_BATCHES" />
+          <EntitySet Name="FLEX_RECEIPTS" EntityType="AccFlexReceiptsModel.FLEX_RECEIPTS" />
+          <EntitySet Name="GROUPS" EntityType="AccFlexReceiptsModel.GROUPS" />
+          <EntitySet Name="RECEIPT_HDRS" EntityType="AccFlexReceiptsModel.RECEIPT_HDRS" />
+          <EntitySet Name="REPORTING_LOCATIONS" EntityType="AccFlexReceiptsModel.REPORTING_LOCATIONS" />
+          <AssociationSet Name="FRB_BNK_ACC_FK" Association="AccFlexReceiptsModel.FRB_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="FLEX_RECEIPT_BATCHES" EntitySet="FLEX_RECEIPT_BATCHES" />
+          </AssociationSet>
+          <AssociationSet Name="FR_FRB_FK" Association="AccFlexReceiptsModel.FR_FRB_FK">
+            <End Role="FLEX_RECEIPT_BATCHES" EntitySet="FLEX_RECEIPT_BATCHES" />
+            <End Role="FLEX_RECEIPTS" EntitySet="FLEX_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="FR_REC_HDR_FK" Association="AccFlexReceiptsModel.FR_REC_HDR_FK">
+            <End Role="RECEIPT_HDRS" EntitySet="RECEIPT_HDRS" />
+            <End Role="FLEX_RECEIPTS" EntitySet="FLEX_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="FR_REP_LOC_FK" Association="AccFlexReceiptsModel.FR_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="FLEX_RECEIPTS" EntitySet="FLEX_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_GRP_FK" Association="AccFlexReceiptsModel.REP_LOC_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REC_HDR_REP_LOC_FK" Association="AccFlexReceiptsModel.REC_HDR_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="RECEIPT_HDRS" EntitySet="RECEIPT_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="REC_HDR_REV_REC_HDR_FK" Association="AccFlexReceiptsModel.REC_HDR_REV_REC_HDR_FK">
+            <End Role="RECEIPT_HDRS" EntitySet="RECEIPT_HDRS" />
+            <End Role="RECEIPT_HDRS1" EntitySet="RECEIPT_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_COBRA_FK" Association="AccFlexReceiptsModel.REP_LOC_REP_LOC_COBRA_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_FK" Association="AccFlexReceiptsModel.REP_LOC_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <EntitySet Name="FLEX_RECEIPT_ALLOCATIONS" EntityType="AccFlexReceiptsModel.FLEX_RECEIPT_ALLOCATIONS" />
+          <EntitySet Name="PLANS" EntityType="AccFlexReceiptsModel.PLANS" />
+          <AssociationSet Name="FRA_FR_FK" Association="AccFlexReceiptsModel.FRA_FR_FK">
+            <End Role="FLEX_RECEIPTS" EntitySet="FLEX_RECEIPTS" />
+            <End Role="FLEX_RECEIPT_ALLOCATIONS" EntitySet="FLEX_RECEIPT_ALLOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="FRA_PLN_FK" Association="AccFlexReceiptsModel.FRA_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="FLEX_RECEIPT_ALLOCATIONS" EntitySet="FLEX_RECEIPT_ALLOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_GRP_FK" Association="AccFlexReceiptsModel.PLN_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_NUM" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="INTERFACE_BNK_ACC_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_CHK_NUM" Type="Decimal" Nullable="false" Precision="20" Scale="0" />
+          <Property Name="CHK_HANDLER_ID" Type="Int32" />
+          <Property Name="ROUTING_NUMBER" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ABA_NUMBER" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_DESC" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="THRESHOLD_AMT" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="SIG_ID_1" Type="Int32" />
+          <Property Name="SIG_ID_2" Type="Int32" />
+          <Property Name="PAYMENT_GROUPING_OPTION" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CHECK_NUM_FORMAT_WIDTH" Type="Int16" Nullable="false" />
+          <Property Name="RECONCILIATION_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CC_TYPE" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <Property Name="CC_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="CC_NAME_ON_CARD" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="CC_EXPIRY_DATE" Type="DateTime" />
+          <Property Name="CC_ZIP" Type="String" MaxLength="5" Unicode="false" FixedLength="false" />
+          <Property Name="CC_SECURITY_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CC_BILLING_ADDRESS" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="POSITIVE_PAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DEFAULT_MAIL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="FLEX_RECEIPT_BATCHES" Relationship="AccFlexReceiptsModel.FRB_BNK_ACC_FK" FromRole="BANK_ACCOUNTS" ToRole="FLEX_RECEIPT_BATCHES" />
+        </EntityType>
+        <EntityType Name="FLEX_RECEIPT_BATCHES">
+          <Key>
+            <PropertyRef Name="FLX_REC_BCH_ID" />
+          </Key>
+          <Property Name="FLX_REC_BCH_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="REC_BCH_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="GL_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="BANK_ACCOUNTS" Relationship="AccFlexReceiptsModel.FRB_BNK_ACC_FK" FromRole="FLEX_RECEIPT_BATCHES" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="FLEX_RECEIPTS" Relationship="AccFlexReceiptsModel.FR_FRB_FK" FromRole="FLEX_RECEIPT_BATCHES" ToRole="FLEX_RECEIPTS" />
+        </EntityType>
+        <EntityType Name="FLEX_RECEIPTS">
+          <Key>
+            <PropertyRef Name="FLX_REC_ID" />
+          </Key>
+          <Property Name="FLX_REC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RECEIPT_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AMOUNT" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="DOCUMENT_NUM" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="MEMO" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="REC_HDR_ID" Type="Int32" />
+          <Property Name="FLX_REC_BCH_ID" Type="Int32" Nullable="false" />
+          <Property Name="REP_LOC_ID" Type="Int32" Nullable="false" />
+          <Property Name="EXP_BCH_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="FLEX_RECEIPT_BATCHES" Relationship="AccFlexReceiptsModel.FR_FRB_FK" FromRole="FLEX_RECEIPTS" ToRole="FLEX_RECEIPT_BATCHES" />
+          <NavigationProperty Name="RECEIPT_HDRS" Relationship="AccFlexReceiptsModel.FR_REC_HDR_FK" FromRole="FLEX_RECEIPTS" ToRole="RECEIPT_HDRS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS" Relationship="AccFlexReceiptsModel.FR_REP_LOC_FK" FromRole="FLEX_RECEIPTS" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="FLEX_RECEIPT_ALLOCATIONS" Relationship="AccFlexReceiptsModel.FRA_FR_FK" FromRole="FLEX_RECEIPTS" ToRole="FLEX_RECEIPT_ALLOCATIONS" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_ID" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_GRP_NUM" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="MPI_C_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_OFFICE_KEY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="K_12_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CORPORATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_REPORT_BASIS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="REPORTING_LOCATIONS" Relationship="AccFlexReceiptsModel.REP_LOC_GRP_FK" FromRole="GROUPS" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="PLANS" Relationship="AccFlexReceiptsModel.PLN_GRP_FK" FromRole="GROUPS" ToRole="PLANS" />
+        </EntityType>
+        <EntityType Name="RECEIPT_HDRS">
+          <Key>
+            <PropertyRef Name="REC_HDR_ID" />
+          </Key>
+          <Property Name="REC_HDR_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AMOUNT" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="DOCUMENT_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="PAYMENT_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="VOID_REASON" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="MEMO" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="REC_BCH_ID" Type="Int32" Nullable="false" />
+          <Property Name="REP_LOC_ID" Type="Int32" Nullable="false" />
+          <Property Name="EXP_BCH_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ADVANCE_PAYMENT" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_ID" Type="Int32" />
+          <Property Name="REVERSAL_REC_HDR_ID" Type="Int32" />
+          <NavigationProperty Name="FLEX_RECEIPTS" Relationship="AccFlexReceiptsModel.FR_REC_HDR_FK" FromRole="RECEIPT_HDRS" ToRole="FLEX_RECEIPTS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS" Relationship="AccFlexReceiptsModel.REC_HDR_REP_LOC_FK" FromRole="RECEIPT_HDRS" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="RECEIPT_HDRS1" Relationship="AccFlexReceiptsModel.REC_HDR_REV_REC_HDR_FK" FromRole="RECEIPT_HDRS" ToRole="RECEIPT_HDRS1" />
+          <NavigationProperty Name="RECEIPT_HDRS2" Relationship="AccFlexReceiptsModel.REC_HDR_REV_REC_HDR_FK" FromRole="RECEIPT_HDRS1" ToRole="RECEIPT_HDRS" />
+        </EntityType>
+        <EntityType Name="REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="REP_LOC_ID" />
+          </Key>
+          <Property Name="REP_LOC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="REP_LOC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="BILLABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="INTERFACE_PTY_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PARENT_REP_LOC_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="BIL_RATE_BREAK" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="BIL_CENSUS_BREAK" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="COBRA_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="BILL_REP_LOC_ID" Type="Int32" />
+          <Property Name="BALANCE_FORWARD_DATE" Type="DateTime" />
+          <Property Name="BALANCE_FORWARD_ADJ_AMT" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="BAL_FWD_CURR_MONTH_DAY" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="REP_LOC_SUMMARY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SHOW_ADJ_DETAILS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="FLEX_RECEIPTS" Relationship="AccFlexReceiptsModel.FR_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="FLEX_RECEIPTS" />
+          <NavigationProperty Name="GROUPS" Relationship="AccFlexReceiptsModel.REP_LOC_GRP_FK" FromRole="REPORTING_LOCATIONS" ToRole="GROUPS" />
+          <NavigationProperty Name="RECEIPT_HDRS" Relationship="AccFlexReceiptsModel.REC_HDR_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="RECEIPT_HDRS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS1" Relationship="AccFlexReceiptsModel.REP_LOC_REP_LOC_COBRA_FK" FromRole="REPORTING_LOCATIONS" ToRole="REPORTING_LOCATIONS1" />
+          <NavigationProperty Name="REPORTING_LOCATIONS2" Relationship="AccFlexReceiptsModel.REP_LOC_REP_LOC_COBRA_FK" FromRole="REPORTING_LOCATIONS1" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS11" Relationship="AccFlexReceiptsModel.REP_LOC_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="REPORTING_LOCATIONS1" />
+          <NavigationProperty Name="REPORTING_LOCATIONS3" Relationship="AccFlexReceiptsModel.REP_LOC_REP_LOC_FK" FromRole="REPORTING_LOCATIONS1" ToRole="REPORTING_LOCATIONS" />
+        </EntityType>
+        <Association Name="FRB_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="AccFlexReceiptsModel.BANK_ACCOUNTS" Multiplicity="1" />
+          <End Role="FLEX_RECEIPT_BATCHES" Type="AccFlexReceiptsModel.FLEX_RECEIPT_BATCHES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="FLEX_RECEIPT_BATCHES">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FR_FRB_FK">
+          <End Role="FLEX_RECEIPT_BATCHES" Type="AccFlexReceiptsModel.FLEX_RECEIPT_BATCHES" Multiplicity="1" />
+          <End Role="FLEX_RECEIPTS" Type="AccFlexReceiptsModel.FLEX_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_RECEIPT_BATCHES">
+              <PropertyRef Name="FLX_REC_BCH_ID" />
+            </Principal>
+            <Dependent Role="FLEX_RECEIPTS">
+              <PropertyRef Name="FLX_REC_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FR_REC_HDR_FK">
+          <End Role="RECEIPT_HDRS" Type="AccFlexReceiptsModel.RECEIPT_HDRS" Multiplicity="0..1" />
+          <End Role="FLEX_RECEIPTS" Type="AccFlexReceiptsModel.FLEX_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RECEIPT_HDRS">
+              <PropertyRef Name="REC_HDR_ID" />
+            </Principal>
+            <Dependent Role="FLEX_RECEIPTS">
+              <PropertyRef Name="REC_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FR_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="AccFlexReceiptsModel.REPORTING_LOCATIONS" Multiplicity="1" />
+          <End Role="FLEX_RECEIPTS" Type="AccFlexReceiptsModel.FLEX_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="FLEX_RECEIPTS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_GRP_FK">
+          <End Role="GROUPS" Type="AccFlexReceiptsModel.GROUPS" Multiplicity="1" />
+          <End Role="REPORTING_LOCATIONS" Type="AccFlexReceiptsModel.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REC_HDR_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="AccFlexReceiptsModel.REPORTING_LOCATIONS" Multiplicity="1" />
+          <End Role="RECEIPT_HDRS" Type="AccFlexReceiptsModel.RECEIPT_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="RECEIPT_HDRS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REC_HDR_REV_REC_HDR_FK">
+          <End Role="RECEIPT_HDRS" Type="AccFlexReceiptsModel.RECEIPT_HDRS" Multiplicity="0..1" />
+          <End Role="RECEIPT_HDRS1" Type="AccFlexReceiptsModel.RECEIPT_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RECEIPT_HDRS">
+              <PropertyRef Name="REC_HDR_ID" />
+            </Principal>
+            <Dependent Role="RECEIPT_HDRS1">
+              <PropertyRef Name="REVERSAL_REC_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_COBRA_FK">
+          <End Role="REPORTING_LOCATIONS" Type="AccFlexReceiptsModel.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="AccFlexReceiptsModel.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="BILL_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="AccFlexReceiptsModel.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="AccFlexReceiptsModel.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="PARENT_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="FLEX_RECEIPT_ALLOCATIONS">
+          <Key>
+            <PropertyRef Name="FLX_REC_ALL_ID" />
+          </Key>
+          <Property Type="Int32" Name="FLX_REC_ALL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="DATE_OF_SERVICE" Nullable="false" />
+          <Property Type="Decimal" Name="AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Int32" Name="FLX_REC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PLN_ID" />
+          <NavigationProperty Name="FLEX_RECEIPTS" Relationship="AccFlexReceiptsModel.FRA_FR_FK" FromRole="FLEX_RECEIPT_ALLOCATIONS" ToRole="FLEX_RECEIPTS" />
+          <NavigationProperty Name="PLANS" Relationship="AccFlexReceiptsModel.FRA_PLN_FK" FromRole="FLEX_RECEIPT_ALLOCATIONS" ToRole="PLANS" />
+        </EntityType>
+        <EntityType Name="PLANS">
+          <Key>
+            <PropertyRef Name="PLN_ID" />
+          </Key>
+          <Property Type="Int32" Name="PLN_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PLN_NUM" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AGE_DETERMINATION_TYPE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PLN_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="PLN_FND_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="NON_BILLABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ID_CARD_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RATE_SCHEDULE_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="POLICY_NUMBER" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SALARY_REQUIRED_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PORTAL_DESCRIPTION" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PORTAL_ENROLL_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EXTERNAL_PLN_NUM" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="GRAND_FATHERED_PLAN_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HDHP_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="FLEX_RECEIPT_ALLOCATIONS" Relationship="AccFlexReceiptsModel.FRA_PLN_FK" FromRole="PLANS" ToRole="FLEX_RECEIPT_ALLOCATIONS" />
+          <NavigationProperty Name="GROUPS" Relationship="AccFlexReceiptsModel.PLN_GRP_FK" FromRole="PLANS" ToRole="GROUPS" />
+        </EntityType>
+        <Association Name="FRA_FR_FK">
+          <End Type="AccFlexReceiptsModel.FLEX_RECEIPTS" Role="FLEX_RECEIPTS" Multiplicity="1" />
+          <End Type="AccFlexReceiptsModel.FLEX_RECEIPT_ALLOCATIONS" Role="FLEX_RECEIPT_ALLOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_RECEIPTS">
+              <PropertyRef Name="FLX_REC_ID" />
+            </Principal>
+            <Dependent Role="FLEX_RECEIPT_ALLOCATIONS">
+              <PropertyRef Name="FLX_REC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FRA_PLN_FK">
+          <End Type="AccFlexReceiptsModel.PLANS" Role="PLANS" Multiplicity="0..1" />
+          <End Type="AccFlexReceiptsModel.FLEX_RECEIPT_ALLOCATIONS" Role="FLEX_RECEIPT_ALLOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="FLEX_RECEIPT_ALLOCATIONS">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_GRP_FK">
+          <End Type="AccFlexReceiptsModel.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="AccFlexReceiptsModel.PLANS" Role="PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AccFlexReceiptsModelStoreContainer" CdmEntityContainer="AccFlexReceipts">
+          <EntitySetMapping Name="BANK_ACCOUNTS">
+            <EntityTypeMapping TypeName="AccFlexReceiptsModel.BANK_ACCOUNTS">
+              <MappingFragment StoreEntitySet="BANK_ACCOUNTS">
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="BNK_ACC_CODE" ColumnName="BNK_ACC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BNK_ACC_NUM" ColumnName="BNK_ACC_NUM" />
+                <ScalarProperty Name="INTERFACE_BNK_ACC_CODE" ColumnName="INTERFACE_BNK_ACC_CODE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_CHK_NUM" ColumnName="LAST_CHK_NUM" />
+                <ScalarProperty Name="CHK_HANDLER_ID" ColumnName="CHK_HANDLER_ID" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="BNK_ACC_NAME" ColumnName="BNK_ACC_NAME" />
+                <ScalarProperty Name="BNK_ACC_DESC" ColumnName="BNK_ACC_DESC" />
+                <ScalarProperty Name="THRESHOLD_AMT" ColumnName="THRESHOLD_AMT" />
+                <ScalarProperty Name="SIG_ID_1" ColumnName="SIG_ID_1" />
+                <ScalarProperty Name="SIG_ID_2" ColumnName="SIG_ID_2" />
+                <ScalarProperty Name="PAYMENT_GROUPING_OPTION" ColumnName="PAYMENT_GROUPING_OPTION" />
+                <ScalarProperty Name="CHECK_NUM_FORMAT_WIDTH" ColumnName="CHECK_NUM_FORMAT_WIDTH" />
+                <ScalarProperty Name="RECONCILIATION_FLAG" ColumnName="RECONCILIATION_FLAG" />
+                <ScalarProperty Name="ACCOUNT_TYPE" ColumnName="ACCOUNT_TYPE" />
+                <ScalarProperty Name="CC_TYPE" ColumnName="CC_TYPE" />
+                <ScalarProperty Name="CC_NUMBER" ColumnName="CC_NUMBER" />
+                <ScalarProperty Name="CC_NAME_ON_CARD" ColumnName="CC_NAME_ON_CARD" />
+                <ScalarProperty Name="CC_EXPIRY_DATE" ColumnName="CC_EXPIRY_DATE" />
+                <ScalarProperty Name="CC_ZIP" ColumnName="CC_ZIP" />
+                <ScalarProperty Name="CC_SECURITY_CODE" ColumnName="CC_SECURITY_CODE" />
+                <ScalarProperty Name="CC_BILLING_ADDRESS" ColumnName="CC_BILLING_ADDRESS" />
+                <ScalarProperty Name="POSITIVE_PAY_FLAG" ColumnName="POSITIVE_PAY_FLAG" />
+                <ScalarProperty Name="DEFAULT_MAIL_FLAG" ColumnName="DEFAULT_MAIL_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FLEX_RECEIPT_BATCHES">
+            <EntityTypeMapping TypeName="AccFlexReceiptsModel.FLEX_RECEIPT_BATCHES">
+              <MappingFragment StoreEntitySet="FLEX_RECEIPT_BATCHES">
+                <ScalarProperty Name="FLX_REC_BCH_ID" ColumnName="FLX_REC_BCH_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="REC_BCH_DATE" ColumnName="REC_BCH_DATE" />
+                <ScalarProperty Name="GL_DATE" ColumnName="GL_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FLEX_RECEIPTS">
+            <EntityTypeMapping TypeName="AccFlexReceiptsModel.FLEX_RECEIPTS">
+              <MappingFragment StoreEntitySet="FLEX_RECEIPTS">
+                <ScalarProperty Name="FLX_REC_ID" ColumnName="FLX_REC_ID" />
+                <ScalarProperty Name="RECEIPT_TYPE" ColumnName="RECEIPT_TYPE" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="DOCUMENT_NUM" ColumnName="DOCUMENT_NUM" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="REC_HDR_ID" ColumnName="REC_HDR_ID" />
+                <ScalarProperty Name="FLX_REC_BCH_ID" ColumnName="FLX_REC_BCH_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="EXP_BCH_ID" ColumnName="EXP_BCH_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="AccFlexReceiptsModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RECEIPT_HDRS">
+            <EntityTypeMapping TypeName="AccFlexReceiptsModel.RECEIPT_HDRS">
+              <MappingFragment StoreEntitySet="RECEIPT_HDRS">
+                <ScalarProperty Name="REC_HDR_ID" ColumnName="REC_HDR_ID" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="DOCUMENT_NUM" ColumnName="DOCUMENT_NUM" />
+                <ScalarProperty Name="PAYMENT_TYPE" ColumnName="PAYMENT_TYPE" />
+                <ScalarProperty Name="VOID_REASON" ColumnName="VOID_REASON" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="REC_BCH_ID" ColumnName="REC_BCH_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="EXP_BCH_ID" ColumnName="EXP_BCH_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ADVANCE_PAYMENT" ColumnName="ADVANCE_PAYMENT" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="REVERSAL_REC_HDR_ID" ColumnName="REVERSAL_REC_HDR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REPORTING_LOCATIONS">
+            <EntityTypeMapping TypeName="AccFlexReceiptsModel.REPORTING_LOCATIONS">
+              <MappingFragment StoreEntitySet="REPORTING_LOCATIONS">
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="REP_LOC_CODE" ColumnName="REP_LOC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="PARENT_REP_LOC_ID" ColumnName="PARENT_REP_LOC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="BIL_RATE_BREAK" ColumnName="BIL_RATE_BREAK" />
+                <ScalarProperty Name="BIL_CENSUS_BREAK" ColumnName="BIL_CENSUS_BREAK" />
+                <ScalarProperty Name="COBRA_FLAG" ColumnName="COBRA_FLAG" />
+                <ScalarProperty Name="BILL_REP_LOC_ID" ColumnName="BILL_REP_LOC_ID" />
+                <ScalarProperty Name="BALANCE_FORWARD_DATE" ColumnName="BALANCE_FORWARD_DATE" />
+                <ScalarProperty Name="BALANCE_FORWARD_ADJ_AMT" ColumnName="BALANCE_FORWARD_ADJ_AMT" />
+                <ScalarProperty Name="BAL_FWD_CURR_MONTH_DAY" ColumnName="BAL_FWD_CURR_MONTH_DAY" />
+                <ScalarProperty Name="REP_LOC_SUMMARY_FLAG" ColumnName="REP_LOC_SUMMARY_FLAG" />
+                <ScalarProperty Name="PORTAL_VIEW_FLAG" ColumnName="PORTAL_VIEW_FLAG" />
+                <ScalarProperty Name="SHOW_ADJ_DETAILS_FLAG" ColumnName="SHOW_ADJ_DETAILS_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FLEX_RECEIPT_ALLOCATIONS">
+            <EntityTypeMapping TypeName="AccFlexReceiptsModel.FLEX_RECEIPT_ALLOCATIONS">
+              <MappingFragment StoreEntitySet="FLEX_RECEIPT_ALLOCATIONS">
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="FLX_REC_ID" ColumnName="FLX_REC_ID" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="DATE_OF_SERVICE" ColumnName="DATE_OF_SERVICE" />
+                <ScalarProperty Name="FLX_REC_ALL_ID" ColumnName="FLX_REC_ALL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLANS">
+            <EntityTypeMapping TypeName="AccFlexReceiptsModel.PLANS">
+              <MappingFragment StoreEntitySet="PLANS">
+                <ScalarProperty Name="HDHP_FLAG" ColumnName="HDHP_FLAG" />
+                <ScalarProperty Name="GRAND_FATHERED_PLAN_FLAG" ColumnName="GRAND_FATHERED_PLAN_FLAG" />
+                <ScalarProperty Name="EXTERNAL_PLN_NUM" ColumnName="EXTERNAL_PLN_NUM" />
+                <ScalarProperty Name="PORTAL_ENROLL_FLAG" ColumnName="PORTAL_ENROLL_FLAG" />
+                <ScalarProperty Name="PORTAL_DESCRIPTION" ColumnName="PORTAL_DESCRIPTION" />
+                <ScalarProperty Name="SALARY_REQUIRED_FLAG" ColumnName="SALARY_REQUIRED_FLAG" />
+                <ScalarProperty Name="POLICY_NUMBER" ColumnName="POLICY_NUMBER" />
+                <ScalarProperty Name="RATE_SCHEDULE_TYPE" ColumnName="RATE_SCHEDULE_TYPE" />
+                <ScalarProperty Name="ID_CARD_FLAG" ColumnName="ID_CARD_FLAG" />
+                <ScalarProperty Name="NON_BILLABLE_FLAG" ColumnName="NON_BILLABLE_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PLN_FND_ID" ColumnName="PLN_FND_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="AGE_DETERMINATION_TYPE" ColumnName="AGE_DETERMINATION_TYPE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="PLN_NUM" ColumnName="PLN_NUM" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="AccFlexReceiptsModel">
+        <EntityTypeShape EntityType="AccFlexReceiptsModel.BANK_ACCOUNTS" Width="1.5" PointX="3" PointY="14.875" Height="7.3647265625000014" IsExpanded="true" />
+        <EntityTypeShape EntityType="AccFlexReceiptsModel.FLEX_RECEIPT_BATCHES" Width="1.5" PointX="5.25" PointY="16.875" Height="3.3263964843750031" IsExpanded="true" />
+        <EntityTypeShape EntityType="AccFlexReceiptsModel.FLEX_RECEIPTS" Width="1.5" PointX="7.5" PointY="6.375" Height="4.2879036458333326" IsExpanded="true" />
+        <EntityTypeShape EntityType="AccFlexReceiptsModel.GROUPS" Width="1.5" PointX="0.75" PointY="3.875" Height="5.0571093750000022" IsExpanded="true" />
+        <EntityTypeShape EntityType="AccFlexReceiptsModel.RECEIPT_HDRS" Width="1.5" PointX="5.25" PointY="8.875" Height="5.0571093750000031" IsExpanded="true" />
+        <EntityTypeShape EntityType="AccFlexReceiptsModel.REPORTING_LOCATIONS" Width="1.5" PointX="3" PointY="3.125" Height="6.5955208333333317" IsExpanded="true" />
+        <AssociationConnector Association="AccFlexReceiptsModel.FRB_BNK_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="18.5381982421875" />
+          <ConnectorPoint PointX="5.25" PointY="18.5381982421875" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccFlexReceiptsModel.FR_FRB_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="18.5381982421875" />
+          <ConnectorPoint PointX="8.25" PointY="18.5381982421875" />
+          <ConnectorPoint PointX="8.25" PointY="10.855205078125001" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccFlexReceiptsModel.FR_REC_HDR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="9.8651025390625016" />
+          <ConnectorPoint PointX="7.5" PointY="9.8651025390625016" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccFlexReceiptsModel.FR_REP_LOC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="7.59375" />
+          <ConnectorPoint PointX="7.5" PointY="7.59375" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccFlexReceiptsModel.REP_LOC_GRP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="6.4997054036458319" />
+          <ConnectorPoint PointX="3" PointY="6.4997054036458319" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccFlexReceiptsModel.REC_HDR_REP_LOC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="9.2977604166666659" />
+          <ConnectorPoint PointX="5.25" PointY="9.2977604166666659" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccFlexReceiptsModel.REC_HDR_REV_REC_HDR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="5.7819230769230767" PointY="13.932109375000003" />
+          <ConnectorPoint PointX="5.7819230769230767" PointY="14.182109375000003" />
+          <ConnectorPoint PointX="6.2284615384615378" PointY="14.182109375000003" />
+          <ConnectorPoint PointX="6.2284615384615378" PointY="13.932109375000003" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccFlexReceiptsModel.REP_LOC_REP_LOC_COBRA_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="3.5319230769230767" PointY="9.7205208333333317" />
+          <ConnectorPoint PointX="3.5319230769230767" PointY="9.9705208333333317" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="9.9705208333333317" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="9.7205208333333317" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccFlexReceiptsModel.REP_LOC_REP_LOC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="3.5319230769230767" PointY="3.125" />
+          <ConnectorPoint PointX="3.5319230769230767" PointY="2.875" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="2.875" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="3.125" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AccFlexReceiptsModel.FLEX_RECEIPT_ALLOCATIONS" Width="1.5" PointX="9.75" PointY="16.375" Height="3.3263964843750031" />
+        <EntityTypeShape EntityType="AccFlexReceiptsModel.PLANS" Width="1.5" PointX="3" PointY="23.375" Height="6.210917968749996" />
+        <AssociationConnector Association="AccFlexReceiptsModel.FRA_FR_FK" >
+          <ConnectorPoint PointX="8.6562525" PointY="10.855205078125001" />
+          <ConnectorPoint PointX="8.6562525" PointY="17.456599121093753" />
+          <ConnectorPoint PointX="9.75" PointY="17.456599121093753" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccFlexReceiptsModel.FRA_PLN_FK" >
+          <ConnectorPoint PointX="4.5" PointY="26.480458984374998" />
+          <ConnectorPoint PointX="10.5" PointY="26.480458984374998" />
+          <ConnectorPoint PointX="10.5" PointY="19.701396484375003" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccFlexReceiptsModel.PLN_GRP_FK" >
+          <ConnectorPoint PointX="1.5" PointY="9.1244108072916656" />
+          <ConnectorPoint PointX="1.5" PointY="26.480458984374998" />
+          <ConnectorPoint PointX="3" PointY="26.480458984374998" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

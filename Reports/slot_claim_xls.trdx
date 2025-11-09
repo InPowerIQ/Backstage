@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="51.3518738005037cm" UnitOfMeasure="Cm" Name="slot_claim_xls" xmlns="http://schemas.telerik.com/reporting/2017/3.0">
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;ch.clm_sta_id&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;clm_sta_id&#xD;&#xA;&#x9;, DECODE(ch.complete_flag,&#xD;&#xA;&#x9;&#x9;'N', 'No',&#xD;&#xA;&#x9;&#x9;'Yes')&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;complete_flag&#xD;&#xA;&#x9;, ou.username&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;username&#xD;&#xA;&#x9;, ( TRUNC(SYSDATE) - ch.claim_age_date )&#x9;&#x9;days_from_received&#xD;&#xA;&#x9;, cs.clm_sta_code&#x9;&#x9;&#x9;&#x9;&#x9;clm_sta_code&#xD;&#xA;&#x9;, ch.claim_ref&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;claim_ref&#xD;&#xA;&#x9;, ch.received_date&#x9;&#x9;&#x9;&#x9;&#x9;received_date&#xD;&#xA;&#x9;, ch.repriced_date&#x9;&#x9;&#x9;&#x9;&#x9;repriced_date&#xD;&#xA;&#x9;, ch.org_usr_id&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;org_usr_id&#xD;&#xA;&#x9;, ch.clm_hdr_id&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;clm_hdr_id&#xD;&#xA;&#x9;, ch.total_charge&#x9;&#x9;&#x9;&#x9;&#x9;total_charge&#xD;&#xA;&#x9;, DECODE(cs.clm_sta_code,'AUDIT',cd.amount_paid&#xD;&#xA;&#x9;&#x9;&#x9;        ,'PAY',cd.amount_paid&#xD;&#xA;&#x9;&#x9;&#x9;        ,NULL)&#x9;&#x9;&#x9;&#x9;amount_paid&#xD;&#xA;&#x9;, exm_pkg.get_clm_grp_num(ch.clm_hdr_id)&#x9;&#x9;grp_num&#xD;&#xA;&#x9;, exm_pkg.get_clm_prev_status ( ch.clm_hdr_id)&#x9;&#x9;prev_status&#xD;&#xA;&#x9;, DECODE(&#xD;&#xA;&#x9;&#x9;not_pkg.claim_has_rmi_pend ( ch.clm_hdr_id ),&#xD;&#xA;&#x9;&#x9;ecs_pkg.const_true,&#x9;'Yes',&#xD;&#xA;&#x9;&#x9;NULL&#xD;&#xA;&#x9;&#x9;)&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;is_pending&#xD;&#xA;&#x9;, pty_pkg.get_pty_name(ch.insured_pty_id)&#x9;&#x9;employee_name&#xD;&#xA;&#x9;, pty_pkg.get_pty_name(ch.provider_pty_id)&#x9;&#x9;provider_name&#xD;&#xA;&#x9;, DECODE(ch.insured_pty_id,&#xD;&#xA;&#x9;&#x9;ch.patient_pty_id, NULL,&#xD;&#xA;&#x9;&#x9;dep_pty.first_name)&#x9;&#x9;&#x9;&#x9;dependent_name&#xD;&#xA;&#x9;, dep_pty.fid_ssn&#x9;&#x9;&#x9;&#x9;&#x9;dependent_ssn&#xD;&#xA;&#x9;, COUNT(ch.claim_ref) OVER(PARTITION BY ch.clm_sta_id, ch.complete_flag)&#x9;&#x9;&#x9;&#x9;total_claims&#xD;&#xA;&#x9;, cd.repriced_amount&#xD;&#xA;&#x9;, TO_NUMBER(NULL)&#x9;&#x9;&#x9;&#x9;&#x9;Refund_Req_Amt&#xD;&#xA;FROM&#xD;&#xA;&#x9;claim_hdrs &#x9;&#x9;ch &#xD;&#xA;&#x9;JOIN claim_details&#x9;cd&#x9;ON   ( ch.clm_hdr_id = cd.clm_hdr_id)&#xD;&#xA;&#x9;JOIN organization_users ou &#x9;ON   ( ch.org_usr_id = ou.org_usr_id )&#xD;&#xA;&#x9;JOIN claim_status &#x9;cs &#x9;ON   ( ch.clm_sta_id = cs.clm_sta_id )&#xD;&#xA;&#x9;JOIN parties &#x9;&#x9;dep_pty&#x9;ON   ( ch.patient_pty_id = dep_pty.pty_id )&#xD;&#xA;WHERE&#xD;&#xA;&#x9;ch.clm_hdr_id = 0" Name="sdsSlotClaim" />
+  </DataSources>
+  <Items>
+    <DetailSection Height="0.5in" Name="detailSection1">
+      <Items>
+        <Table DataSourceName="sdsSlotClaim" Width="53.3518743091279cm" Height="1cm" Left="0cm" Top="0.00009992122372211cm" RowHeadersPrintOnEveryPage="True" Name="table1" StyleName="Normal.TableNormal">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.61395810158992cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.CLM_STA_CODE" TextWrap="False" Name="textBox14" StyleName="Normal.TableBody">
+                    <Style>
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.2910393895715cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.COMPLETE_FLAG" TextWrap="False" Name="textBox15" StyleName="Normal.TableBody">
+                    <Style>
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.74083361098844cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.RECEIVED_DATE" Format="{0:MM-dd-yyyy}" TextWrap="False" Name="textBox16" StyleName="Normal.TableBody">
+                    <Style TextAlign="Center">
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.03187404691499cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.REPRICED_DATE" Format="{0:MM-dd-yyyy}" TextWrap="False" Name="textBox17" StyleName="Normal.TableBody">
+                    <Style TextAlign="Center">
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.79374672306485cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.GRP_NUM" TextWrap="False" Name="textBox18" StyleName="Normal.TableBody">
+                    <Style>
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="5.80999830615089cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.EMPLOYEE_NAME" TextWrap="False" Name="textBox19" StyleName="Normal.TableBody">
+                    <Style>
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.19062790711761cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.DEPENDENT_SSN" TextWrap="False" Name="textBox20" StyleName="Normal.TableBody">
+                    <Style TextAlign="Left">
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="4.56645885288221cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.DEPENDENT_NAME" TextWrap="False" Name="textBox21" StyleName="Normal.TableBody">
+                    <Style>
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.40228930362842cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.CLAIM_REF" TextWrap="False" Name="textBox22" StyleName="Normal.TableBody">
+                    <Style>
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="7.47687459818773cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.PROVIDER_NAME" TextWrap="False" Name="textBox23" StyleName="Normal.TableBody">
+                    <Style>
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="10" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.18520933541492cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.TOTAL_CHARGE" Format="{0:N2}" TextWrap="False" Name="textBox24" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="14" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.13770822821385cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.USERNAME" TextWrap="False" Name="textBox25" StyleName="Normal.TableBody">
+                    <Style>
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="15" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.62958562906362cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.DAYS_FROM_RECEIVED" TextWrap="False" Name="textBox26" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="12" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.AMOUNT_PAID" Format="{0:N2}" Name="textBox28" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" />
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="11" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.48166627650576cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.REPRICED_AMOUNT" Format="{0:N2}" Name="textBox30" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right">
+                      <Font Name="Arial" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="13" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2cm" Height="0.5cm" Left="0in" Top="0in" Value="= Fields.REFUND_REQ_AMT" Format="{0:N2}" Name="textBox33" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" />
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="Yellow" />
+                        <Filters>
+                          <Filter Expression="= Fields.IS_PENDING" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="3.61395981195901cm" />
+              <Column Width="2.29103909797948cm" />
+              <Column Width="2.74083516970111cm" />
+              <Column Width="3.03187194709114cm" />
+              <Column Width="2.79374632192545cm" />
+              <Column Width="5.80999980191352cm" />
+              <Column Width="3.19062726639834cm" />
+              <Column Width="4.56645674758759cm" />
+              <Column Width="3.40229055791038cm" />
+              <Column Width="7.47688017182939cm" />
+              <Column Width="2.18520804847712cm" />
+              <Column Width="3.48166623005179cm" />
+              <Column Width="1.99999973682359cm" />
+              <Column Width="1.99999993557481cm" />
+              <Column Width="3.13770657411545cm" />
+              <Column Width="1.62958609478484cm" />
+            </Columns>
+            <Rows>
+              <Row Height="0.5cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="detail">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="cLM_STA_CODE">
+              <ReportItem>
+                <TextBox Width="3.61395810158992cm" Height="0.5cm" Left="0in" Top="0in" Value="Status" Name="textBox1" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="cOMPLETE_FLAG">
+              <ReportItem>
+                <TextBox Width="2.2910393895715cm" Height="0.5cm" Left="0in" Top="0in" Value="Completed?" Name="textBox2" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="rECEIVED_DATE">
+              <ReportItem>
+                <TextBox Width="2.74083361098844cm" Height="0.5cm" Left="0in" Top="0in" Value="Received" Name="textBox3" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="rEPRICED_DATE">
+              <ReportItem>
+                <TextBox Width="3.03187404691499cm" Height="0.5cm" Left="0in" Top="0in" Value="Repriced" Name="textBox4" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="gRP_NUM">
+              <ReportItem>
+                <TextBox Width="2.79374672306485cm" Height="0.5cm" Left="0in" Top="0in" Value="Group" Name="textBox5" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="eMPLOYEE_NAME">
+              <ReportItem>
+                <TextBox Width="5.80999830615089cm" Height="0.5cm" Left="0in" Top="0in" Value="Employee" Name="textBox6" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="dEPENDENT_SSN">
+              <ReportItem>
+                <TextBox Width="3.19062790711761cm" Height="0.5cm" Left="0in" Top="0in" Value="SSN" Name="textBox7" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="dEPENDENT_NAME">
+              <ReportItem>
+                <TextBox Width="4.56645885288221cm" Height="0.5cm" Left="0in" Top="0in" Value="Dependent" Name="textBox8" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="cLAIM_REF">
+              <ReportItem>
+                <TextBox Width="3.40228930362842cm" Height="0.5cm" Left="0in" Top="0in" Value="Claim Ref" Name="textBox9" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="pROVIDER_NAME">
+              <ReportItem>
+                <TextBox Width="7.47687459818773cm" Height="0.5cm" Left="0in" Top="0in" Value="Provider" Name="textBox10" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="tOTAL_CHARGE">
+              <ReportItem>
+                <TextBox Width="2.18520933541492cm" Height="0.5cm" Left="0in" Top="0in" Value="Amount" Name="textBox11" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group1">
+              <ReportItem>
+                <TextBox Width="3.48166627650576cm" Height="0.5cm" Left="0in" Top="0in" Value="Repriced Amount" Name="textBox29" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group">
+              <ReportItem>
+                <TextBox Width="2cm" Height="0.5cm" Left="0in" Top="0in" Value="Amount to Pay" Name="textBox27" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group2">
+              <ReportItem>
+                <TextBox Width="2cm" Height="0.5cm" Left="0in" Top="0in" Value="Refund Req Amt" Name="textBox31" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="uSERNAME">
+              <ReportItem>
+                <TextBox Width="3.13770822821385cm" Height="0.5cm" Left="0in" Top="0in" Value="User" Name="textBox12" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="dAYS_FROM_RECEIVED">
+              <ReportItem>
+                <TextBox Width="1.62958562906362cm" Height="0.5cm" Left="0in" Top="0in" Value="Age" Name="textBox13" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Center">
+                    <Font Name="Arial" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="False">
+    <Margins>
+      <MarginsU Left="0cm" Right="0cm" Top="0cm" Bottom="0cm" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="Black">
+        <Font Name="Tahoma" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="Normal.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style>
+        <Font Name="Tahoma" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style VerticalAlign="Middle">
+        <Font Name="Tahoma" Size="10pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+</Report>

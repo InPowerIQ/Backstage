@@ -1,0 +1,1404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="25.3534420590636cm" Name="AD_Report" xmlns="http://schemas.telerik.com/reporting/2012/3.9">
+  <DataSources>
+    <ObjectDataSource Name="ODSTreatment" />
+    <ObjectDataSource Name="ODSsport" />
+    <ObjectDataSource Name="ODSSportNOTrmt" />
+    <ObjectDataSource Name="ODSGoal">
+      <CalculatedFields>
+        <CalculatedField Name="STotal" Expression="= Len(Fields.SIMILAR_GROUPS) = 0 ? 0 : CDbl(Fields.SIMILAR_GROUPS)">
+          <DataType>System.Decimal</DataType>
+        </CalculatedField>
+        <CalculatedField Name="GoalTotal" Expression="= Len(Fields.GOAL_UNITS) = 0 ? 0 : CDbl(Fields.GOAL_UNITS)">
+          <DataType>System.Decimal</DataType>
+        </CalculatedField>
+      </CalculatedFields>
+    </ObjectDataSource>
+    <ObjectDataSource Name="ODSAthTrainer" />
+    <ObjectDataSource Name="ODSATCTrmt" />
+    <ObjectDataSource Name="ODSOISport" />
+    <ObjectDataSource Name="ODSOIATc" />
+    <ObjectDataSource Name="ODSTrmtRatios" />
+    <ObjectDataSource Name="ODSOITrmt" />
+  </DataSources>
+  <Items>
+    <DetailSection PageBreak="Before" Height="3.49999944488209cm" Name="detailSection1">
+      <Items>
+        <Table DataSourceName="ODSTrmtRatios" Width="21.4510362829008cm" Height="3.03062445786126cm" Left="2.30000005046526cm" Top="0.29999944488209cm" ColumnHeadersPrintOnEveryPage="True" KeepTogether="False" NoDataMessage="No Data Available for Treatment Ratios" Name="tblTrmtRatios">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="7.96333694458008cm" Height="0.502708256244659cm" Left="0cm" Top="0cm" Value="= Fields.TRAINER_NAME" Name="textBox94">
+                    <Style VerticalAlign="Middle" />
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="4.73604726791382cm" Height="0.502708435058594cm" Left="0cm" Top="0cm" Value="= CInt(Fields.OPEN_INJURIES)" Format="{0:N0}" Name="textBox95">
+                    <Style TextAlign="Right" VerticalAlign="Middle" />
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="7.96333694458008cm" Height="0.523749649524689cm" Left="0cm" Top="0cm" Value="Grand Total" Name="textBox96" StyleName="">
+                    <Style BackgroundColor="CadetBlue" Color="White" VerticalAlign="Middle">
+                      <Font Size="10pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="4.73604726791382cm" Height="0.523749589920044cm" Left="0cm" Top="0cm" Value="= Sum (CInt(Fields.OPEN_INJURIES))" Format="{0:N0}" Name="textBox97" StyleName="">
+                    <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                      <Font Size="10pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.34937739372253cm" Height="0.502708256244659cm" Left="0cm" Top="0cm" Value="= CInt(Fields.No_Of_Trmts)" Format="{0:N0}" Name="textBox101" StyleName="">
+                    <Style TextAlign="Right" VerticalAlign="Middle" />
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.34937739372253cm" Height="0.523749649524689cm" Left="0cm" Top="0cm" Value="= Sum(CInt(Fields.No_Of_Trmts))" Format="{0:N0}" Name="textBox102" StyleName="">
+                    <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                      <Font Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.97895646095276cm" Height="0.502708256244659cm" Left="0cm" Top="0cm" Value="= IsNull(CDbl(Fields.no_of_trmts)/IIF(Fields.open_injuries = &quot;0&quot;, NULL, CDbl(Fields.open_injuries)), 0 )" Format="{0:N1}" Name="textBox104" StyleName="">
+                    <Style TextAlign="Right" VerticalAlign="Middle" />
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.97895646095276cm" Height="0.523749649524689cm" Left="0cm" Top="0cm" Value="= SUM(CDbl(fields.no_of_trmts) ) / IIf(SUM(CDbl(fields.open_injuries)) =0, NULL, SUM(CDbl(fields.open_injuries)))&#xD;&#xA;" Format="{0:N1}" Name="textBox105" StyleName="">
+                    <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                      <Font Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.42333102226257cm" Height="0.502708375453949cm" Left="0cm" Top="0cm" Value="= CDbl(IsNull(Fields.no_of_trmts, 0))/30" Format="{0:N1}" Name="textBox107" StyleName="">
+                    <Style TextAlign="Right" VerticalAlign="Middle" />
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.42333102226257cm" Height="0.523749947547913cm" Left="0cm" Top="0cm" Value="= SUM(CDbl(fields.no_of_trmts)) / 30" Format="{0:N1}" Name="textBox108" StyleName="">
+                    <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                      <Font Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="7.96332970458997cm" />
+              <Column Width="4.73604705566268cm" />
+              <Column Width="3.34937662411171cm" />
+              <Column Width="2.97895273412058cm" />
+              <Column Width="2.42333080370657cm" />
+            </Columns>
+            <Rows>
+              <Row Height="0.502708227243911cm" />
+              <Row Height="0.52374981479631cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="detailTableGroup">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+            <TableGroup Name="group3" />
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="group">
+              <ReportItem>
+                <TextBox Width="21.4510362829008cm" Height="0.709999981002939cm" Left="0cm" Top="0cm" Value="Treatment Ratios" Name="textBox117" StyleName="">
+                  <Style BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                    <Font Size="12pt" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="group56">
+                  <ReportItem>
+                    <TextBox Width="7.96332906529925cm" Height="0.400000021195688cm" Left="0cm" Top="0cm" Name="textBox82" StyleName="" />
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group51">
+                      <ReportItem>
+                        <TextBox Width="7.96333837509155cm" Height="0.894166469573975cm" Left="0cm" Top="0cm" Value="ATC" Name="textBox98" StyleName="">
+                          <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Left" VerticalAlign="Middle">
+                            <Font Bold="True" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+                <TableGroup Name="group57">
+                  <ReportItem>
+                    <TextBox Width="4.73604673601732cm" Height="0.400000021195688cm" Left="0cm" Top="0cm" Name="textBox113" StyleName="" />
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group52">
+                      <ReportItem>
+                        <TextBox Width="4.7360463142395cm" Height="0.894166469573975cm" Left="0cm" Top="0cm" Value="Number of&#xD;&#xA;Open Injuries" Name="textBox99" StyleName="">
+                          <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                            <Font Bold="True" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+                <TableGroup Name="group58">
+                  <ReportItem>
+                    <TextBox Width="3.34937662411171cm" Height="0.400000021195688cm" Left="0cm" Top="0cm" Name="textBox114" StyleName="" />
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group53">
+                      <ReportItem>
+                        <TextBox Width="3.34937810897827cm" Height="0.894166469573975cm" Left="0cm" Top="0cm" Value=" Treatments&#xD;&#xA;Per Month" Name="textBox100" StyleName="">
+                          <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                            <Font Bold="True" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+                <TableGroup Name="group59">
+                  <ReportItem>
+                    <TextBox Width="2.97895273412057cm" Height="0.400000021195688cm" Left="0cm" Top="0cm" Name="textBox115" StyleName="" />
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group54">
+                      <ReportItem>
+                        <TextBox Width="2.9789559841156cm" Height="0.894166469573975cm" Left="0cm" Top="0cm" Value="Treatments&#xD;&#xA;Per Injury" Name="textBox103" StyleName="">
+                          <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                            <Font Bold="True" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+                <TableGroup Name="group60">
+                  <ReportItem>
+                    <TextBox Width="2.42333064388389cm" Height="0.400000021195688cm" Left="0cm" Top="0cm" Name="textBox116" StyleName="" />
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group55">
+                      <ReportItem>
+                        <TextBox Width="2.42333102226257cm" Height="0.894166469573975cm" Left="0cm" Top="0cm" Value="Treatments&#xD;&#xA;Per Day" Name="textBox106" StyleName="">
+                          <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                            <Font Bold="True" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+          </ColumnGroups>
+          <NoDataStyle BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+            <Font Bold="True" />
+          </NoDataStyle>
+          <Sortings>
+            <Sorting Expression="= Fields.Trainer_Name" Direction="Asc" />
+          </Sortings>
+        </Table>
+      </Items>
+    </DetailSection>
+    <PageFooterSection Height="0.599999747673677cm" Name="pageFooterSection1">
+      <Style TextAlign="Right" VerticalAlign="Middle" />
+      <Items>
+        <TextBox Width="3.45344223469688cm" Height="0.499998539686203cm" Left="21.8999998486042cm" Top="0cm" Value="= ' Page ' + PageNumber + ' of ' + PageCount" Name="textBox112" />
+      </Items>
+    </PageFooterSection>
+    <PageHeaderSection Height="1.99999979813894cm" Name="pageHeaderSection1">
+      <Items>
+        <TextBox Width="13.7000017166138cm" Height="0.699999868869781cm" Left="5.87374983661871cm" Top="1.09999984860421cm" Value="= Parameters.P_REP_PERIOD.Value" Name="textBox10">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Name="Arial" Size="14pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="14.5cm" Height="0.699999868869781cm" Left="5.47687484765798cm" Top="0.238124993376434cm" Value="= Parameters.P_NAME.Value" Name="textBox11">
+          <Style BackgroundColor="" Color="Black" TextAlign="Center" VerticalAlign="Middle">
+            <Font Name="Arial" Size="14pt" Bold="True" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageHeaderSection>
+  </Items>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <PageSettings>
+    <PageSettings PaperKind="Letter" Landscape="True">
+      <Margins>
+        <MarginsU Left="0.5in" Right="0.5in" Top="0.5in" Bottom="0.5in" />
+      </Margins>
+    </PageSettings>
+  </PageSettings>
+  <Groups>
+    <Group Name="group2">
+      <GroupHeader>
+        <GroupHeaderSection PageBreak="Before" Height="3.10000005046526cm" Name="groupHeaderSection">
+          <Items>
+            <Table DataSourceName="ODSTreatment" Width="14.6885440110441cm" Height="2.73958220336029cm" Left="0.2cm" Top="0.199999899069471cm" ColumnHeadersPrintOnEveryPage="True" KeepTogether="False" NoDataMessage="No Data Available for Treatments" Name="tblTrmt">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="7.0108317444813cm" Height="0.502708104146688cm" Left="0cm" Top="0cm" Value="= Fields.CLASS" Name="textBox2">
+                        <Style VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.87854213272473cm" Height="0.502708104146688cm" Left="0cm" Top="0cm" Value="= CInt(Fields.TOTAL_UNITS)" Format="{0:N0}" Name="textBox4">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="7.0108317444813cm" Height="0.523749766755177cm" Left="0cm" Top="0cm" Value="Grand Total" Name="textBox21" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.87854213272473cm" Height="0.523749766755177cm" Left="0cm" Top="0cm" Value="= Sum(CInt(Fields.TOTAL_UNITS))" Format="{0:N0}" Name="textBox22" StyleName="">
+                        <Style Visible="True" BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.97896080257948cm" Height="0.502708104146688cm" Left="0cm" Top="0cm" Value="= CInt(IsNull(Fields.BILLABLE,0) )" Format="{0:N0}" Name="textBox5" StyleName="">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.97896080257948cm" Height="0.523749766755177cm" Left="0cm" Top="0cm" Value="=SUM(CInt(Fields.BILLABLE))" Format="{0:N0}" Name="textBox6" StyleName="">
+                        <Style Visible="True" BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.82020822955344cm" Height="0.502708104146688cm" Left="0cm" Top="0cm" Value="= CInt(Fields.NON_BILLABLE)" Format="{0:N0}" Name="textBox23" StyleName="">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.82020822955344cm" Height="0.523749766755177cm" Left="0cm" Top="0cm" Value="= Sum(CInt(Fields.NON_BILLABLE))" Format="{0:N0}" Name="textBox24" StyleName="">
+                        <Style Visible="True" BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="7.01083225361195cm" />
+                  <Column Width="2.97896069280876cm" />
+                  <Column Width="2.82020857306001cm" />
+                  <Column Width="1.87854249156338cm" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.502707923478731cm" />
+                  <Row Height="0.523749667104697cm" />
+                </Rows>
+              </Body>
+              <Corner />
+              <RowGroups>
+                <TableGroup Name="detailTableGroup">
+                  <Groupings>
+                    <Grouping />
+                  </Groupings>
+                </TableGroup>
+                <TableGroup Name="group3" />
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="group">
+                  <ReportItem>
+                    <TextBox Width="14.6885440110441cm" Height="0.709999970607437cm" Left="0cm" Top="0cm" Value="Total Treatments" Name="textBox13" StyleName="">
+                      <Style BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="12pt" Bold="True" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group23">
+                      <ReportItem>
+                        <TextBox Width="7.01083225361195cm" Height="0.400000019634446cm" Left="0cm" Top="0cm" Name="textBox12" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group17">
+                          <ReportItem>
+                            <TextBox Width="7.0108317444813cm" Height="0.603124572091435cm" Left="0cm" Top="0cm" Value="Treatment" Name="textBox7" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Left" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                    <TableGroup Name="group24">
+                      <ReportItem>
+                        <TextBox Width="2.97896069280876cm" Height="0.400000019634446cm" Left="0cm" Top="0cm" Name="textBox19" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group18">
+                          <ReportItem>
+                            <TextBox Width="2.97896080257948cm" Height="0.603124572091435cm" Left="0cm" Top="0cm" Value="Billable" Name="textBox3" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                    <TableGroup Name="group25">
+                      <ReportItem>
+                        <TextBox Width="2.82020857306001cm" Height="0.400000019634446cm" Left="0cm" Top="0cm" Name="textBox20" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group19">
+                          <ReportItem>
+                            <TextBox Width="2.82020822955344cm" Height="0.603124572091435cm" Left="0cm" Top="0cm" Value="Non-Billable" Name="textBox9" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                    <TableGroup Name="group26">
+                      <ReportItem>
+                        <TextBox Width="1.87854249156338cm" Height="0.400000019634446cm" Left="0cm" Top="0cm" Name="textBox27" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group20">
+                          <ReportItem>
+                            <TextBox Width="1.87854213272473cm" Height="0.603124572091435cm" Left="0cm" Top="0cm" Value="Total" Name="textBox8" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ColumnGroups>
+              <NoDataStyle BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Bold="True" />
+              </NoDataStyle>
+              <Sortings>
+                <Sorting Expression="= Fields.class" Direction="Asc" />
+              </Sortings>
+            </Table>
+            <Table DataSourceName="ODSsport" Width="10.0012524955004cm" Height="2.73479160978866cm" Left="15.2000004037221cm" Top="0.200000100930529cm" ColumnHeadersPrintOnEveryPage="True" KeepTogether="False" NoDataMessage="No Data Available for Treatment By Sport" Name="tblSport">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="8.09625153759276cm" Height="0.502708047584634cm" Left="0cm" Top="0cm" Value="= Fields.SPORT_NAME" Name="textBox15">
+                        <Style VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.90500104427338cm" Height="0.502708256244659cm" Left="0cm" Top="0cm" Value="= CInt(Fields.TOTAL_UNITS)" Format="{0:N0}" Name="textBox16">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="8.09625153759276cm" Height="0.520000024884008cm" Left="0cm" Top="0cm" Value="Grand Total" Name="textBox25" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.90500095790763cm" Height="0.520000024884008cm" Left="0cm" Top="0cm" Value="= Sum(CInt(Fields.TOTAL_UNITS))" Format="{0:N0}" Name="textBox26" StyleName="">
+                        <Style Visible="True" BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="8.09625153759277cm" />
+                  <Column Width="1.90500095790764cm" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.502708318665358cm" />
+                  <Row Height="0.520000310367181cm" />
+                </Rows>
+              </Body>
+              <Corner />
+              <RowGroups>
+                <TableGroup Name="detailTableGroup">
+                  <Groupings>
+                    <Grouping />
+                  </Groupings>
+                </TableGroup>
+                <TableGroup Name="group5" />
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="group">
+                  <ReportItem>
+                    <TextBox Width="10.0012524955004cm" Height="0.708958255990061cm" Left="0cm" Top="0cm" Value=" Treatments By Sport" Name="textBox14" StyleName="">
+                      <Style BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="12pt" Bold="True" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group27">
+                      <ReportItem>
+                        <TextBox Width="8.09625153759277cm" Height="0.400000016177715cm" Left="0cm" Top="0cm" Name="textBox34" StyleName="">
+                          <Style>
+                            <Font Size="12pt" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group4">
+                          <ReportItem>
+                            <TextBox Width="8.09625153759276cm" Height="0.603124862708639cm" Left="0cm" Top="0cm" Value="Sport" Name="textBox17" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Left" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                    <TableGroup Name="group28">
+                      <ReportItem>
+                        <TextBox Width="1.90500095790764cm" Height="0.400000016177715cm" Left="0cm" Top="0cm" Name="textBox35" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group9">
+                          <ReportItem>
+                            <TextBox Width="1.90500104427338cm" Height="0.603124737739563cm" Left="0cm" Top="0cm" Value="Total" Name="textBox18" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ColumnGroups>
+              <NoDataStyle BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Bold="True" />
+              </NoDataStyle>
+              <Sortings>
+                <Sorting Expression="= Fields.sport_name" Direction="Asc" />
+              </Sortings>
+            </Table>
+          </Items>
+        </GroupHeaderSection>
+      </GroupHeader>
+      <GroupFooter>
+        <GroupFooterSection Height="0.132291662986908cm" Name="groupFooterSection" />
+      </GroupFooter>
+    </Group>
+    <Group Name="group6">
+      <GroupHeader>
+        <GroupHeaderSection PageBreak="Before" Height="3.10000045418738cm" Name="groupHeaderSection1">
+          <Items>
+            <Table DataSourceName="ODSSportNOTrmt" Width="10.9795810400082cm" Height="2.73958240115687cm" Left="0.199999899069471cm" Top="0.199999495347355cm" ColumnHeadersPrintOnEveryPage="True" KeepTogether="False" NoDataMessage="No Data Available for Sports W/NoTreatments" Name="tblSportNoTrmt">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="8.439581220862cm" Height="0.50270808224289cm" Left="0cm" Top="0cm" Value="= Fields.SPORT_NAME" Name="textBox28">
+                        <Style VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.54000112386469cm" Height="0.502708278116096cm" Left="0cm" Top="0cm" Value="1" Name="textBox29">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="8.439581220862cm" Height="0.523749664096224cm" Left="0cm" Top="0cm" Value="Grand Total" Name="textBox30" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.54000112386469cm" Height="0.523749652548701cm" Left="0cm" Top="0cm" Value="= Count(Fields.sport_name)" Name="textBox31" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="8.43958056642799cm" />
+                  <Column Width="2.54000047358021cm" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.50270808224289cm" />
+                  <Row Height="0.523749664096224cm" />
+                </Rows>
+              </Body>
+              <Corner />
+              <RowGroups>
+                <TableGroup Name="detailTableGroup">
+                  <Groupings>
+                    <Grouping />
+                  </Groupings>
+                </TableGroup>
+                <TableGroup Name="group3" />
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="group">
+                  <ReportItem>
+                    <TextBox Width="10.9795818580507cm" Height="0.709999923841555cm" Left="0cm" Top="0cm" Value="Sports W/No Treatments" Name="textBox1" StyleName="">
+                      <Style BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="12pt" Bold="True" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group29">
+                      <ReportItem>
+                        <TextBox Width="8.439581220862cm" Height="0.399999966868345cm" Left="0cm" Top="0cm" Name="textBox55" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group21">
+                          <ReportItem>
+                            <TextBox Width="8.439581220862cm" Height="0.603124764107856cm" Left="0cm" Top="0cm" Value="Sport" Name="textBox32" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Left" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                    <TableGroup Name="group30">
+                      <ReportItem>
+                        <TextBox Width="2.54000053279422cm" Height="0.400000002631131cm" Left="0cm" Top="0cm" Name="textBox56" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group22">
+                          <ReportItem>
+                            <TextBox Width="2.54000112386469cm" Height="0.603124761409456cm" Left="0cm" Top="0cm" Value="Total" Name="textBox33" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ColumnGroups>
+              <NoDataStyle BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Bold="True" />
+              </NoDataStyle>
+              <Sortings>
+                <Sorting Expression="= Fields.sport_name" Direction="Asc" />
+              </Sortings>
+            </Table>
+            <Table DataSourceName="ODSGoal" Width="13.5766609130547cm" Height="2.7358335421356cm" Left="11.5999997981389cm" Top="0.199999091625239cm" ColumnHeadersPrintOnEveryPage="True" KeepTogether="False" NoDataMessage="No Data Available for Actual Vs. Similar &amp; Goals" Name="tblGoal">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="7.11666341349099cm" Height="0.502708648576685cm" Left="0cm" Top="0cm" Value="= Fields.CLASS" Name="textBox37">
+                        <Style VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.17708333730129cm" Height="0.502708641085744cm" Left="0cm" Top="0cm" Value="=Fields.GOAL_UNITS" Format="{0:N0}" Name="textBox38">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.17708316369972cm" Height="0.502708641085743cm" Left="0cm" Top="0cm" Value="=Fields.BILLABLE" Format="{0:N0}" Name="textBox44" StyleName="">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.10583166296168cm" Height="0.5027086335948cm" Left="0cm" Top="0cm" Value="=Fields.SIMILAR_GROUPS" Format="{0:N0}" Name="textBox47" StyleName="">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="7.11666341349099cm" Height="0.5199999718371cm" Left="0cm" Top="0cm" Value="Grand Total" Name="textBox39" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.17708333730129cm" Height="0.520000004855595cm" Left="0cm" Top="0cm" Value="= Sum(Fields.GoalTotal)" Format="{0:N0}" Name="textBox40" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.17708316369972cm" Height="0.519999964088498cm" Left="0cm" Top="0cm" Value="=SUM(CInt(Fields.BILLABLE))" Format="{0:N0}" Name="textBox45" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.10583166296168cm" Height="0.519999956339895cm" Left="0cm" Top="0cm" Value="= Sum(Fields.STotal)&#xD;&#xA;" Format="{0:N0}" Name="textBox48" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="7.11666422272302cm" />
+                  <Column Width="2.17708305593419cm" />
+                  <Column Width="2.17708305593419cm" />
+                  <Column Width="2.10583017384728cm" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.502708648576684cm" />
+                  <Row Height="0.5199999718371cm" />
+                </Rows>
+              </Body>
+              <Corner />
+              <RowGroups>
+                <TableGroup Name="detailTableGroup">
+                  <Groupings>
+                    <Grouping />
+                  </Groupings>
+                </TableGroup>
+                <TableGroup Name="group1" />
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="group">
+                  <ReportItem>
+                    <TextBox Width="13.5766613176708cm" Height="0.709999999177976cm" Left="0cm" Top="0cm" Value="Actual vs. Similar &amp; Goals" Name="textBox83" StyleName="">
+                      <Style BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="12pt" Bold="True" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group35">
+                      <ReportItem>
+                        <TextBox Width="13.5766613176708cm" Height="0.400000025375189cm" Left="0cm" Top="0cm" Value="" Name="textBox65" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group31">
+                          <ReportItem>
+                            <TextBox Width="7.11666341349099cm" Height="0.603124897168653cm" Left="0cm" Top="0cm" Value="Treatment" Name="textBox41" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Left" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                        <TableGroup Name="group32">
+                          <ReportItem>
+                            <TextBox Width="2.17708333730129cm" Height="0.60312492894849cm" Left="0cm" Top="0cm" Value="Goals" Name="textBox42" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                        <TableGroup Name="group33">
+                          <ReportItem>
+                            <TextBox Width="2.17708316369972cm" Height="0.603124928948489cm" Left="0cm" Top="0cm" Value="Actual" Name="textBox43" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                        <TableGroup Name="group34">
+                          <ReportItem>
+                            <TextBox Width="2.10583166296168cm" Height="0.603124919961227cm" Left="0cm" Top="0cm" Value="Similar" Name="textBox46" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ColumnGroups>
+              <NoDataStyle BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Bold="True" />
+              </NoDataStyle>
+              <Sortings>
+                <Sorting Expression="= Fields.class" Direction="Asc" />
+              </Sortings>
+            </Table>
+          </Items>
+        </GroupHeaderSection>
+      </GroupHeader>
+      <GroupFooter>
+        <GroupFooterSection Height="0.132291662986908cm" Name="groupFooterSection1" />
+      </GroupFooter>
+    </Group>
+    <Group Name="group7">
+      <GroupHeader>
+        <GroupHeaderSection PageBreak="Before" Height="3.29999954581262cm" Name="groupHeaderSection2">
+          <Items>
+            <Table DataSourceName="ODSAthTrainer" Width="14.0535378949917cm" Height="2.730000827217cm" Left="0.299999848604206cm" Top="0.300000252326323cm" ColumnHeadersPrintOnEveryPage="True" KeepTogether="False" NoDataMessage="No Data Available for Treatments By Athletic Trainer" Name="tblATrainer">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="6.40229144402399cm" Height="0.500000008910624cm" Left="0cm" Top="0cm" Value="= Fields.TRAINER_NAME" Name="textBox49">
+                        <Style VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="3.12208255438188cm" Height="0.500000014880796cm" Left="0cm" Top="0cm" Value="= IsNull(Fields.TOTAL, 0)" Format="{0:N0}" Name="textBox50">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="6.40229144402399cm" Height="0.520000071800921cm" Left="0cm" Top="0cm" Value="Grand Total" Name="textBox51" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="3.12208241481392cm" Height="0.519999984972749cm" Left="0cm" Top="0cm" Value="= Sum(CInt(Fields.TOTAL))" Format="{0:N0}" Name="textBox52" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.31749771421516cm" Height="0.500000079646031cm" Left="0cm" Top="0cm" Value="= IsNull(Fields.BILLABLE, 0)" Format="{0:N0}" Name="textBox59" StyleName="">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.31749771421516cm" Height="0.520000167359694cm" Left="0cm" Top="0cm" Value="= Sum( CInt(Fields.BILLABLE))" Format="{0:N0}" Name="textBox60" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.21166413118088cm" Height="0.500000008910636cm" Left="0cm" Top="0cm" Value="= IsNull(Fields.NON_BILLABLE, 0)" Format="{0:N0}" Name="textBox62" StyleName="">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.21166413118088cm" Height="0.520000071800933cm" Left="0cm" Top="0cm" Value="= Sum(CInt(Fields.NON_BILLABLE))" Format="{0:N0}" Name="textBox63" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="6.4022900171268cm" />
+                  <Column Width="3.12208513790372cm" />
+                  <Column Width="2.31749757386793cm" />
+                  <Column Width="2.21166516609325cm" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.500000284423343cm" />
+                  <Row Height="0.520000574052724cm" />
+                </Rows>
+              </Body>
+              <Corner />
+              <RowGroups>
+                <TableGroup Name="detailTableGroup">
+                  <Groupings>
+                    <Grouping />
+                  </Groupings>
+                </TableGroup>
+                <TableGroup Name="group3" />
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="group">
+                  <ReportItem>
+                    <TextBox Width="14.0535378949917cm" Height="0.709999986980679cm" Left="0cm" Top="0cm" Value="Treatments By Athletic Trainer" Name="textBox84" StyleName="">
+                      <Style BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="12pt" Bold="True" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group38">
+                      <ReportItem>
+                        <TextBox Width="6.4022900171268cm" Height="0.400000000889392cm" Left="0cm" Top="0cm" Name="textBox36" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group10">
+                          <ReportItem>
+                            <TextBox Width="6.4022900171268cm" Height="0.599999983322407cm" Left="0cm" Top="0cm" Value="Trainer" Name="textBox53" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Left" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                    <TableGroup Name="group39">
+                      <ReportItem>
+                        <TextBox Width="3.12208513790372cm" Height="0.400000000889392cm" Left="0cm" Top="0cm" Name="textBox66" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group11">
+                          <ReportItem>
+                            <TextBox Width="3.12208513790372cm" Height="0.599999983322407cm" Left="0cm" Top="0cm" Value="Total" Name="textBox54" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                    <TableGroup Name="group40">
+                      <ReportItem>
+                        <TextBox Width="2.31749757386793cm" Height="0.400000000889392cm" Left="0cm" Top="0cm" Name="textBox79" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group36">
+                          <ReportItem>
+                            <TextBox Width="2.31749757386793cm" Height="0.599999983322407cm" Left="0cm" Top="0cm" Value="Billable" Name="textBox58" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                    <TableGroup Name="group41">
+                      <ReportItem>
+                        <TextBox Width="2.21166516609325cm" Height="0.400000000889392cm" Left="0cm" Top="0cm" Name="textBox80" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group37">
+                          <ReportItem>
+                            <TextBox Width="2.21166516609325cm" Height="0.599999983322407cm" Left="0cm" Top="0cm" Value="Non-Billable" Name="textBox61" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ColumnGroups>
+              <NoDataStyle BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Bold="True" />
+              </NoDataStyle>
+              <Sortings>
+                <Sorting Expression="= Fields.Trainer_Name" Direction="Asc" />
+              </Sortings>
+            </Table>
+            <Table DataSourceName="ODSATCTrmt" Width="10.0535419811159cm" Height="2.73583294343802cm" Left="14.8999993439516cm" Top="0.300000252326323cm" ColumnHeadersPrintOnEveryPage="True" KeepTogether="False" NoDataMessage="No Data Available for ATC's with Zero Treatments" Name="tblATc">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="8.14854032945198cm" Height="0.502708278116096cm" Left="0cm" Top="0cm" Value="= Fields.TRAINER_NAME" Name="textBox67">
+                        <Style VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.90500044822693cm" Height="0.502708256244659cm" Left="0cm" Top="0cm" Value="1" Name="textBox68">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="8.14854068584431cm" Height="0.519999967390375cm" Left="0cm" Top="0cm" Value="Grand Total" Name="textBox69" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.90500099565277cm" Height="0.519999967390375cm" Left="0cm" Top="0cm" Value="= Count(Fields.Trainer_Name)" Name="textBox70" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="8.14854045087461cm" />
+                  <Column Width="1.90500108081294cm" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.502708090128207cm" />
+                  <Row Height="0.520000061878069cm" />
+                </Rows>
+              </Body>
+              <Corner />
+              <RowGroups>
+                <TableGroup Name="detailTableGroup">
+                  <Groupings>
+                    <Grouping />
+                  </Groupings>
+                </TableGroup>
+                <TableGroup Name="group3" />
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="group">
+                  <ReportItem>
+                    <TextBox Width="10.0535419811159cm" Height="0.710000010686471cm" Left="0cm" Top="0cm" Value="ATC's with ZeroTreatments" Name="textBox93" StyleName="">
+                      <Style BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="12pt" Bold="True" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group42">
+                      <ReportItem>
+                        <TextBox Width="8.14854045087458cm" Height="0.399999978608059cm" Left="0cm" Top="0cm" Name="textBox57" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group12">
+                          <ReportItem>
+                            <TextBox Width="8.14854032945198cm" Height="0.603124761409456cm" Left="0cm" Top="0cm" Value="ATC" Name="textBox71" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Left" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                    <TableGroup Name="group43">
+                      <ReportItem>
+                        <TextBox Width="1.90500108081294cm" Height="0.399999978608059cm" Left="0cm" Top="0cm" Name="textBox92" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group13">
+                          <ReportItem>
+                            <TextBox Width="1.90500044822693cm" Height="0.603124737739563cm" Left="0cm" Top="0cm" Value="Total" Name="textBox72" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ColumnGroups>
+              <NoDataStyle BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Bold="True" />
+              </NoDataStyle>
+              <Sortings>
+                <Sorting Expression="= Fields.Trainer_Name" Direction="Asc" />
+              </Sortings>
+            </Table>
+          </Items>
+        </GroupHeaderSection>
+      </GroupHeader>
+      <GroupFooter>
+        <GroupFooterSection Height="0.132291662986908cm" Name="groupFooterSection2" />
+      </GroupFooter>
+    </Group>
+    <Group Name="group8">
+      <GroupHeader>
+        <GroupHeaderSection PageBreak="Before" Height="3.20000121116635cm" Name="groupHeaderSection3">
+          <Items>
+            <Table DataSourceName="ODSOISport" Width="13.2020844168774cm" Height="2.73958258525481cm" Left="0.300000050465265cm" Top="0.29999944488209cm" ColumnHeadersPrintOnEveryPage="True" KeepTogether="False" NoDataMessage="No Data Available for Open Injuries By Sport" Name="tblOISport">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="8.20145813473162cm" Height="0.502708258422701cm" Left="0cm" Top="0cm" Value="= Fields.SPORT_NAME" Name="textBox73">
+                        <Style VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.46062634014268cm" Height="0.502708276772854cm" Left="0cm" Top="0cm" Value="= IsNull(Fields.CNT, 0)" Format="{0:N0}" Name="textBox74">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="8.20145813473162cm" Height="0.523749597586404cm" Left="0cm" Top="0cm" Value="Grand Total" Name="textBox75" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.46062634014268cm" Height="0.523749614995937cm" Left="0cm" Top="0cm" Value="= Sum(CInt(Fields.CNT))" Format="{0:N0}" Name="textBox76" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1in" Height="0.502708258422701cm" Left="0in" Top="0in" Value="= Fields.PREV_CNT" Format="{0:N0}" Name="textBox118" StyleName="">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1in" Height="0.523749597586404cm" Left="0in" Top="0in" Value="= Sum(CInt(Fields.PREV_CNT))" Format="{0:N0}" Name="textBox119" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="8.20145858907595cm" />
+                  <Column Width="1.0000000391222in" />
+                  <Column Width="2.46062651274581cm" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.502708279316354cm" />
+                  <Row Height="0.523749617645897cm" />
+                </Rows>
+              </Body>
+              <Corner />
+              <RowGroups>
+                <TableGroup Name="detailTableGroup">
+                  <Groupings>
+                    <Grouping />
+                  </Groupings>
+                </TableGroup>
+                <TableGroup Name="group3" />
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="group">
+                  <ReportItem>
+                    <TextBox Width="13.2020840208338cm" Height="0.709999971553033cm" Left="0cm" Top="0cm" Value="Open Injuries By Sport" Name="textBox110" StyleName="">
+                      <Style BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="12pt" Bold="True" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group46">
+                      <ReportItem>
+                        <TextBox Width="13.2020840208338cm" Height="0.399999993748052cm" Left="0cm" Top="0cm" Name="textBox64" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group44">
+                          <ReportItem>
+                            <TextBox Width="8.20145813473162cm" Height="0.603124746901686cm" Left="0cm" Top="0cm" Value="Sport" Name="textBox77" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Left" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                        <TableGroup Name="group14">
+                          <ReportItem>
+                            <TextBox Width="1in" Height="0.603124760762873cm" Left="0in" Top="0in" Value="Preventative" Name="textBox91" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                        <TableGroup Name="group45">
+                          <ReportItem>
+                            <TextBox Width="2.46062634014268cm" Height="0.603124760762873cm" Left="0cm" Top="0cm" Value="Total" Name="textBox78" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ColumnGroups>
+              <NoDataStyle BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Bold="True" />
+              </NoDataStyle>
+              <Sortings>
+                <Sorting Expression="= Fields.sport_name" Direction="Asc" />
+              </Sortings>
+            </Table>
+            <Table DataSourceName="ODSOIATc" Width="11.0854148808625cm" Height="2.73958295418605cm" Left="13.8000003027916cm" Top="0.300001059770555cm" ColumnHeadersPrintOnEveryPage="True" KeepTogether="False" NoDataMessage="No Data Available for Open Injuries By ATC" Name="tblOIATC">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="6.79916558829319cm" Height="0.502708673598283cm" Left="0cm" Top="0cm" Value="= Fields.TRAINER_NAME" Name="textBox85">
+                        <Style VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.98437710456569cm" Height="0.502708673598283cm" Left="0cm" Top="0cm" Value="= IsNull(Fields.CNT, 0)" Format="{0:N0}" Name="textBox86">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="6.79916558829319cm" Height="0.523749443239859cm" Left="0cm" Top="0cm" Value="Grand Total" Name="textBox87" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.98437710456569cm" Height="0.523749443239859cm" Left="0cm" Top="0cm" Value="= Sum(CInt(Fields.CNT))" Format="{0:N0}" Name="textBox88" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="0.906249217639747in" Height="0.502708673598283cm" Left="0in" Top="0in" Value="=Fields.PREV_CNT" Format="{0:N0}" Name="textBox122" StyleName="">
+                        <Style TextAlign="Right" VerticalAlign="Middle" />
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="0.906249217639747in" Height="0.523749443239859cm" Left="0in" Top="0in" Value="= Sum(CInt(Fields.PREV_CNT))" Name="textBox123" StyleName="">
+                        <Style BackgroundColor="CadetBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                          <Font Bold="True" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="6.79916558829319cm" />
+                  <Column Width="0.906248724660361in" />
+                  <Column Width="1.98437736439852cm" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.502708673598283cm" />
+                  <Row Height="0.523749443239859cm" />
+                </Rows>
+              </Body>
+              <Corner />
+              <RowGroups>
+                <TableGroup Name="detailTableGroup">
+                  <Groupings>
+                    <Grouping />
+                  </Groupings>
+                </TableGroup>
+                <TableGroup Name="group3" />
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="group">
+                  <ReportItem>
+                    <TextBox Width="11.085414713329cm" Height="0.710000067166566cm" Left="0cm" Top="0cm" Value="Open Injuries By ATC" Name="textBox111" StyleName="">
+                      <Style BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="12pt" Bold="True" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group49">
+                      <ReportItem>
+                        <TextBox Width="6.79916558829319cm" Height="0.400000006791865cm" Left="0cm" Top="0cm" Name="textBox81" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group47">
+                          <ReportItem>
+                            <TextBox Width="6.79916558829319cm" Height="0.603124763389479cm" Left="0cm" Top="0cm" Value="Trainer" Name="textBox89" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Left" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                    <TableGroup Name="group15">
+                      <ReportItem>
+                        <TextBox Width="0.906249217639747in" Height="0.400000006791865cm" Left="0in" Top="0in" Name="textBox120" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group16">
+                          <ReportItem>
+                            <TextBox Width="0.906249217639747in" Height="0.603124763389479cm" Left="0in" Top="0in" Value="Preventative" Name="textBox121" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                    <TableGroup Name="group50">
+                      <ReportItem>
+                        <TextBox Width="1.98437710456569cm" Height="0.400000006791865cm" Left="0cm" Top="0cm" Name="textBox109" StyleName="" />
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group48">
+                          <ReportItem>
+                            <TextBox Width="1.98437710456569cm" Height="0.603124763389479cm" Left="0cm" Top="0cm" Value="Total" Name="textBox90" StyleName="">
+                              <Style BackgroundColor="CornflowerBlue" Color="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ColumnGroups>
+              <NoDataStyle BackgroundColor="SteelBlue" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Bold="True" />
+              </NoDataStyle>
+              <Sortings>
+                <Sorting Expression="= Fields.Trainer_Name&#xD;&#xA;" Direction="Asc" />
+              </Sortings>
+            </Table>
+          </Items>
+        </GroupHeaderSection>
+      </GroupHeader>
+      <GroupFooter>
+        <GroupFooterSection Height="0.132291662986908cm" Name="groupFooterSection3" />
+      </GroupFooter>
+    </Group>
+  </Groups>
+  <ReportParameters>
+    <ReportParameter Name="P_REP_PERIOD" />
+    <ReportParameter Name="P_NAME" />
+  </ReportParameters>
+</Report>

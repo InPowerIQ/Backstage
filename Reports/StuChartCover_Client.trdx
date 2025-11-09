@@ -1,0 +1,1554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report DataSourceName="sdsSubDate" Width="17.5cm" Name="StuChartCover" SnapToSnapLines="False" ShowDimensions="False" xmlns="http://schemas.telerik.com/reporting/2017/3.0">
+  <Style>
+    <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+    <BorderWidth Default="0.5cm" Top="0.5cm" Bottom="0.5cm" Left="0.5cm" Right="0.5cm" />
+  </Style>
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT  &#xD;&#xA;&#x9;LISTAGG(ach.edi_last_sent_date, ', ')  WITHIN GROUP ( ORDER BY ach.dos ) sub_date&#xD;&#xA;FROM &#xD;&#xA;&#x9;pm_ar_queue_claims paqc&#xD;&#xA;&#x9;JOIN amd_claim_hdrs&#x9;ach&#x9;ON ( ach.amd_clm_hdr_id = paqc.amd_clm_hdr_id )&#xD;&#xA;WHERE &#xD;&#xA;&#x9;paqc.pm_ar_queue_txn_id = :P_PM_AR_Q_TXN_ID&#xD;&#xA;&#x9;AND paqc.resolved_org_usr_id IS NULL" Name="sdsSubDate">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_PM_AR_Q_TXN_ID">
+          <Value>
+            <String>= Parameters.P_PM_AR_Q_TXN_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(g.name, CHR(38), '&amp;amp;'), CHR(60), '&amp;lt;'), CHR(62), '&amp;gt;'), CHR(34), '&amp;quot;'), CHR(96), '&amp;apos;')     grp_name&#xD;&#xA;&#x9;, 'Pt: '|| pty_pkg.get_pty_name(stu.pty_id)  pt_name&#xD;&#xA;&#x9;, 'Policy# ' || sii.policy_number  ID&#xD;&#xA;&#x9;, 'DOB: '||(SELECT TO_CHAR(p.birth_date, 'MM-dd-yyyy') FROM parties p WHERE p.pty_id = stu.pty_id )&#x9;pt_dob&#xD;&#xA;&#x9;, (SELECT oupn.pseudo_name FROM org_user_pseudo_names oupn WHERE oupn.org_usr_id = paqt.org_usr_id ) pseudo_name&#xD;&#xA;FROM&#xD;&#xA;      pm_ar_queue_txns&#x9;&#x9;&#x9;&#x9;&#x9;paqt&#xD;&#xA;      JOIN student_insurance_info&#x9;&#x9;sii&#x9;&#x9;ON&#x9;( sii.stu_ins_info_id = paqt.stu_ins_info_id )&#xD;&#xA;      JOIN students&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;stu     ON&#x9;( stu.stu_id = sii.stu_id )&#xD;&#xA;      JOIN groups&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;g&#x9;&#x9;ON&#x9;( stu.grp_id = g.grp_id )&#x9;&#x9;&#x9;&#xD;&#xA;WHERE&#xD;&#xA;      paqt.pm_ar_queue_txn_id = :P_PM_AR_Q_TXN_ID" Name="sdsCarrierGrpInfo">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_PM_AR_Q_TXN_ID">
+          <Value>
+            <String>= Parameters.P_PM_AR_Q_TXN_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;ach.amd_clm_hdr_id&#xD;&#xA;&#x9;, TO_CHAR(ach.dos, 'MM-dd-yyyy')&#x9;DateOfService&#xD;&#xA;&#x9;, acr.billed&#x9;total_charge&#xD;&#xA;&#x9;, ach.clm_payer_ctrl_num&#xD;&#xA;&#x9;, hc.hc_npi&#xD;&#xA;&#x9;, hc.hc_tin&#xD;&#xA;&#x9;, ach.edi_first_sent_date&#xD;&#xA;FROM&#xD;&#xA;&#x9;pm_ar_queue_claims&#x9;paqc&#xD;&#xA;&#x9;JOIN amd_claim_hdrs&#x9;ach&#x9;ON&#x9;( ach.amd_clm_hdr_id = paqc.amd_clm_hdr_id )&#xD;&#xA;&#x9;JOIN amd_claim_recons &#x9;acr &#x9;ON &#x9;( acr.amd_clm_hdr_id = ach.amd_clm_hdr_id )  &#xD;&#xA;&#x9;JOIN health_centers &#x9;hc&#x9;ON&#x9;( hc.hc_id = ach.hc_id )&#x9;&#xD;&#xA;WHERE&#xD;&#xA;&#x9;paqc.pm_ar_queue_txn_id = :P_PM_AR_QUEUE_TXN_ID&#xD;&#xA;&#x9;AND paqc.resolved_org_usr_id IS NULL&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;ach.dos " Name="sdsClaimInfo">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_PM_AR_QUEUE_TXN_ID">
+          <Value>
+            <String>= Parameters.P_PM_AR_Q_TXN_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;      grp_id&#xD;&#xA;      , group_name&#xD;&#xA;      , patient_name&#xD;&#xA;      , birth_date, carriername&#xD;&#xA;      , policy_number&#xD;&#xA;      , DECODE( COUNT( DISTINCT hc_npi), 1&#xD;&#xA;            , (SELECT DISTINCT c.hc_npi FROM DUAL )     , NULL      ) hc_npi&#xD;&#xA;      , DECODE( COUNT( DISTINCT hc_tin), 1&#xD;&#xA;            , ( SELECT DISTINCT c.hc_tin FROM DUAL)     , NULL      ) hc_tin      &#xD;&#xA;      , DECODE( COUNT( DISTINCT hc_name), 1&#xD;&#xA;            , ( SELECT DISTINCT c.hc_name FROM DUAL)     , NULL      ) hc_name&#xD;&#xA;      , LISTAGG(c.dos, ', ') WITHIN GROUP ( ORDER BY c.dos) dos&#xD;&#xA;FROM&#xD;&#xA;      (&#xD;&#xA;      SELECT&#xD;&#xA;            paqc.pm_ar_queue_txn_id&#xD;&#xA;            , grp.name          group_name&#xD;&#xA;            , pty.name || ' ' || pty.suffix || ', ' || pty.first_name || ' ' || pty.middle_initial patient_name&#xD;&#xA;            , pty.birth_date&#xD;&#xA;            , NVL(pic.vivature_payer_desc, ic.carrier_name)                    carriername&#xD;&#xA;            , sii.policy_number                &#xD;&#xA;            , TO_CHAR(ach.dos, 'MM-DD-YYYY') dos&#xD;&#xA;            , hc.hc_npi hc_npi&#xD;&#xA;            , hc.hc_tin&#xD;&#xA;            , hc.hc_name&#xD;&#xA;            , grp.grp_id            &#xD;&#xA;      FROM&#xD;&#xA;                              pm_ar_queue_txns              paqt&#xD;&#xA;                              JOIN pm_ar_queue_claims       paqc  ON ( paqc.pm_ar_queue_txn_id = paqt.pm_ar_queue_txn_id )&#xD;&#xA;                              JOIN amd_claim_hdrs                    ach                         ON (ach.amd_clm_hdr_id = paqc.amd_clm_hdr_id)&#xD;&#xA;                              JOIN health_centers                      hc                           ON ( hc.hc_Id = ach.hc_Id ) &#xD;&#xA;                              JOIN groups                                       grp                         ON ( grp.grp_id = ach.grp_id )&#xD;&#xA;                              JOIN student_insurance_info sii ON ( sii.stu_ins_info_id = paqt.stu_ins_info_id )&#xD;&#xA;                              JOIN students   stu ON ( stu.stu_id = sii.stu_id )&#xD;&#xA;                              JOIN parties   pty ON ( pty.pty_id = stu.pty_id )                  &#xD;&#xA;                              LEFT JOIN insurance_carriers ic ON ( sii.ins_car_id = ic.ins_car_id )&#xD;&#xA;                              LEFT JOIN pm_insurance_carriers pic ON ( sii.pm_ins_car_id = pic.pm_ins_car_id )&#xD;&#xA;      WHERE&#xD;&#xA;                              paqt.pm_ar_queue_txn_id = :P_PM_AR_Q_TXN_ID&#xD;&#xA;                              AND paqc.resolved_org_usr_id IS NULL&#xD;&#xA;      ) c&#xD;&#xA;GROUP BY grp_id, group_name, patient_name, birth_date, carriername, policy_number , hc_npi, hc_tin, hc_name " Name="sdsInfo">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_PM_AR_Q_TXN_ID">
+          <Value>
+            <String>= Parameters.P_PM_AR_Q_TXN_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;LISTAGG(dx_code, ', ') WITHIN GROUP (ORDER BY dx_code) dx_codes&#xD;&#xA;FROM&#xD;&#xA;(&#x9;&#xD;&#xA;WITH ar_dx AS(&#xD;&#xA;SELECT &#xD;&#xA;&#x9;acdc.dx_code&#xD;&#xA;&#x9;, acdc.dx_code_2&#xD;&#xA;&#x9;, acdc.dx_code_3&#xD;&#xA;&#x9;, acdc.dx_code_4&#xD;&#xA;&#x9;, acdc.dx_code_5&#xD;&#xA;&#x9;, acdc.dx_code_6&#xD;&#xA;&#x9;, acdc.dx_code_7&#xD;&#xA;&#x9;, acdc.dx_code_8&#xD;&#xA;&#x9;, acdc.dx_code_9&#xD;&#xA;&#x9;, acdc.dx_code_10&#xD;&#xA;&#x9;, acdc.dx_code_11&#xD;&#xA;&#x9;, acdc.dx_code_12&#xD;&#xA;FROM&#x9;&#xD;&#xA;&#x9;pm_ar_queue_claims paqc&#xD;&#xA;&#x9;JOIN amd_claim_dx_codes&#x9;acdc&#x9;ON&#x9;( acdc.amd_clm_hdr_id = paqc.amd_clm_hdr_id)&#xD;&#xA;WHERE&#xD;&#xA;&#x9;paqc.pm_ar_queue_txn_id = :P_PM_AR_Q_TXN_ID&#xD;&#xA;&#x9;AND paqc.resolved_org_usr_id IS NULL&#xD;&#xA;)&#xD;&#xA;SELECT dx_code dx_code FROM ar_dx&#xD;&#xA;UNION&#xD;&#xA;SELECT dx_code_2 dx_code FROM ar_dx&#xD;&#xA;UNION&#xD;&#xA;SELECT dx_code_3 dx_code FROM ar_dx&#xD;&#xA;UNION&#xD;&#xA;SELECT dx_code_4 dx_code FROM ar_dx&#xD;&#xA;UNION&#xD;&#xA;SELECT dx_code_5 dx_code FROM ar_dx&#xD;&#xA;UNION&#xD;&#xA;SELECT dx_code_6 dx_code FROM ar_dx&#xD;&#xA;UNION&#xD;&#xA;SELECT dx_code_7 dx_code FROM ar_dx&#xD;&#xA;UNION&#xD;&#xA;SELECT dx_code_8 dx_code FROM ar_dx&#xD;&#xA;UNION&#xD;&#xA;SELECT dx_code_9 dx_code FROM ar_dx&#xD;&#xA;UNION&#xD;&#xA;SELECT dx_code_10 dx_code FROM ar_dx&#xD;&#xA;UNION&#xD;&#xA;SELECT dx_code_11 dx_code FROM ar_dx&#xD;&#xA;UNION&#xD;&#xA;SELECT dx_code_12 dx_code FROM ar_dx&#xD;&#xA;)&#xD;&#xA;" Name="sdsDxCodes">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_PM_AR_Q_TXN_ID">
+          <Value>
+            <String>= Parameters.P_PM_AR_Q_TXN_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT &#xD;&#xA;      LISTAGG(entered_prc_code, ', ') WITHIN GROUP (ORDER BY entered_prc_code) claim_prc_code&#xD;&#xA;FROM&#xD;&#xA;      (     &#xD;&#xA;            SELECT&#xD;&#xA;                  DISTINCT acd.entered_prc_code&#xD;&#xA;            FROM&#xD;&#xA;                  amd_claim_details acd   &#xD;&#xA;                  JOIN pm_ar_queue_claims       paqcp ON    ( paqcp.amd_clm_hdr_id = acd.amd_clm_hdr_id )&#xD;&#xA;            WHERE&#xD;&#xA;                  paqcp.pm_ar_queue_txn_id = :P_PM_AR_Q_TXN_ID&#xD;&#xA;&#x9;&#x9;  AND acd.bill_method = 'I'&#xD;&#xA;      )&#xD;&#xA;" Name="sdsPrcCodes">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_PM_AR_Q_TXN_ID">
+          <Value>
+            <String>= Parameters.P_PM_AR_Q_TXN_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;   NVL(pic.vivature_payer_desc, ic.carrier_name)   PriCarrName&#xD;&#xA;  ,(SELECT&#xD;&#xA;&#x9;MIN(addr.state)&#xD;&#xA;    FROM&#xD;&#xA;&#x9;addresses &#x9;&#x9;&#x9;addr&#xD;&#xA;&#x9;JOIN address_types&#x9;&#x9;addr_typ&#x9;ON ( addr_typ.add_type_id = addr.add_type_id and addr_typ.add_type_code = 'MAILTO' )&#xD;&#xA;&#x9;JOIN reporting_locations&#x9;rl&#x9;&#x9;ON ( rl.rep_loc_id = addr.rep_loc_id )&#xD;&#xA;&#x9;JOIN pm_ar_queue_txns&#x9;&#x9;paqt&#x9;&#x9;ON ( paqt.grp_id = rl.grp_id )&#xD;&#xA;    WHERE&#xD;&#xA;&#x9;paqt.pm_ar_queue_txn_id = pat.pm_ar_queue_txn_id )    state&#x9;&#x9;&#x9;&#x9;&#x9;&#xD;&#xA;FROM&#xD;&#xA;   pm_ar_queue_txns                pat&#xD;&#xA;   JOIN student_insurance_info     sii     ON ( sii.stu_ins_info_id = pat.stu_ins_info_id )&#xD;&#xA;   LEFT JOIN insurance_carriers    ic      ON ( sii.ins_car_id = ic.ins_car_id )&#xD;&#xA;   LEFT JOIN pm_insurance_carriers pic     ON (sii.pm_ins_car_id = pic.pm_ins_car_id)&#xD;&#xA;WHERE&#xD;&#xA;   pat.pm_ar_queue_txn_id = :P_PM_AR_Q_TXN_ID&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;" Name="sdsState">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int32" Name="P_PM_AR_Q_TXN_ID">
+          <Value>
+            <String>= Parameters.P_PM_AR_Q_TXN_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <PageHeaderSection Height="0.132291662986907cm" Name="pageHeaderSection1" />
+    <DetailSection Height="24.881416620533cm" Name="detailSection1">
+      <Style>
+        <Font Size="10.5pt" />
+        <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+      </Style>
+      <Items>
+        <Table DataSourceName="sdsCarrierGrpInfo" Width="17.0720002338009cm" Height="1.32cm" Left="0.2cm" Top="6.45cm" Name="tbl_addrs">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="9.3715252271436cm" Height="0.173114705085754cm" Left="0cm" Top="0cm" Value="" Name="textBox18" StyleName="">
+                    <Style VerticalAlign="Bottom">
+                      <Font Name="Calibri" Size="10.5pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="7.70047500665726cm" Height="0.173114705085754cm" Left="0cm" Top="0cm" Name="textBox30" StyleName="">
+                    <Style VerticalAlign="Bottom">
+                      <Font Name="Calibri" Size="10.5pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="7.70047551544254cm" />
+              <Column Width="9.37152522714362cm" />
+            </Columns>
+            <Rows>
+              <Row Height="0.173114705085754cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="group8" />
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="group9">
+              <ReportItem>
+                <HtmlTextBox Width="7.70047500665726cm" Height="0.275901664495468cm" Left="3.20000012715658in" Top="0.300000190734863in" Value="&lt;strong&gt;{Fields.GRP_NAME}&lt;/strong&gt;" Name="htmlTxtGrpName" StyleName="">
+                  <Style VerticalAlign="Middle">
+                    <Font Name="Calibri" />
+                  </Style>
+                </HtmlTextBox>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="group1">
+                  <ReportItem>
+                    <HtmlTextBox Width="7.70047500665726cm" Height="0.319180321097374cm" Left="3.20000012715658in" Top="0.300000190734863in" Value="&lt;strong&gt;{Fields.PT_NAME}&lt;/strong&gt;" Name="htmlTxtPTName" StyleName="">
+                      <Style VerticalAlign="Middle">
+                        <Font Name="Calibri" />
+                      </Style>
+                    </HtmlTextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group10">
+                      <ReportItem>
+                        <HtmlTextBox Width="7.70047500665726cm" Height="0.248852437734604cm" Left="3.20000012715658in" Top="0.300000190734863in" Value="{Fields.ID}" Name="htmlTxtID" StyleName="">
+                          <Style VerticalAlign="Middle">
+                            <Font Name="Calibri" />
+                          </Style>
+                        </HtmlTextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group11">
+                          <ReportItem>
+                            <HtmlTextBox Width="7.70047500665726cm" Height="0.3029508715868cm" Left="3.20000012715658in" Top="0.300000190734863in" Value="{Fields.PT_DOB}" Name="htmlTxtDOB" StyleName="">
+                              <Style VerticalAlign="Middle">
+                                <Font Name="Calibri" />
+                              </Style>
+                            </HtmlTextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+            <TableGroup Name="tableGroup4">
+              <ReportItem>
+                <HtmlTextBox Width="9.3715252271436cm" Height="1.14688529491425cm" Left="3.20000012715658in" Top="0.300000190734863in" Value="&lt;strong&gt;{Parameters.P_CARRIER_DETAILS.Value}&lt;/strong&gt;" Name="htmlTxtCarDtls" StyleName="">
+                  <Style TextAlign="Right">
+                    <Font Name="Calibri" />
+                  </Style>
+                </HtmlTextBox>
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Parameters.P_COVER_TYP_TEMP.Value &lt;&gt; 'REFERRAL' and  Parameters.P_COVER_TYP_TEMP.Value &lt;&gt; 'NO_CLAIM', true, false)" />
+          </Bindings>
+        </Table>
+        <Table DataSourceName="sdsClaimInfo" Width="17.064570286375cm" Height="0.952500949421797cm" Left="0.21cm" Top="8.05cm" ColumnHeadersPrintOnEveryPage="True" Name="tbl_claim">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.14854096773687cm" Height="0.449792204107554cm" Left="0cm" Top="0cm" Value="= Fields.AMD_CLM_HDR_ID" TextWrap="False" Name="txtPatAccNo">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="10pt" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.47625015496223cm" Height="0.449792187548629cm" Left="0cm" Top="0cm" Value="= Fields.DATEOFSERVICE" Format="{0:MM-dd-yyyy}" TextWrap="False" Name="txtDOS">
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="10pt" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.77812309899494cm" Height="0.44979205350017cm" Left="0cm" Top="0cm" Value="= Fields.TOTAL_CHARGE" Format="{0:C2}" TextWrap="False" Name="txtBillAmt">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="10pt" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="4.00312089612136cm" Height="0.44979198647592cm" Left="0cm" Top="0cm" Value="= Fields.CLM_PAYER_CTRL_NUM" TextWrap="False" Name="txtPayerCtrl" StyleName="">
+                    <Style TextAlign="Left" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="10pt" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.47624818401789cm" Height="0.449792080309843cm" Left="0cm" Top="0cm" Value="= Fields.HC_NPI" TextWrap="False" Name="txtNPI" StyleName="">
+                    <Style TextAlign="Left" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="10pt" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.13228788679514cm" Height="0.449792080309841cm" Left="0cm" Top="0cm" Value="= Fields.HC_TIN" TextWrap="False" Name="txtTIN" StyleName="">
+                    <Style TextAlign="Left" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="10pt" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.0500000002542262cm" Height="0.449791983321838cm" Left="0in" Top="0in" Value="= Fields.EDI_FIRST_SENT_DATE" Format="{0:MM-dd-yyyy}" TextWrap="False" Name="txtSubDate" StyleName="">
+                    <Style Visible="False" TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="10pt" />
+                      <BorderStyle Default="Solid" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="3.14854050932735cm" />
+              <Column Width="4.00311997259105cm" />
+              <Column Width="2.47625015496223cm" />
+              <Column Width="2.77812270740869cm" />
+              <Column Width="0.0499999888388494cm" />
+              <Column Width="2.47624812070693cm" />
+              <Column Width="2.13228873321103cm" />
+            </Columns>
+            <Rows>
+              <Row Height="0.449792301095591cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <Style>
+            <Font Name="Calibri" Size="10.5pt" />
+            <BorderStyle Default="Solid" />
+          </Style>
+          <RowGroups>
+            <TableGroup Name="detailTableGroup1">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="tableGroup1">
+              <ReportItem>
+                <TextBox Width="3.14854096773687cm" Height="0.502708688540769cm" Left="0cm" Top="0cm" Value="Patient Acc No" TextWrap="False" Name="txtPatAccNoHdr">
+                  <Style TextAlign="Center" VerticalAlign="Middle">
+                    <Font Name="Calibri" Size="10pt" Bold="True" />
+                    <BorderStyle Default="Solid" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group2">
+              <ReportItem>
+                <TextBox Width="4.00312089612136cm" Height="0.502708622305096cm" Left="0cm" Top="0cm" Value="Payer Control No" TextWrap="False" Name="txtPayerCtrlHdr" StyleName="">
+                  <Style TextAlign="Center" VerticalAlign="Middle">
+                    <Font Name="Calibri" Size="10pt" Bold="True" />
+                    <BorderStyle Default="Solid" />
+                    <Padding Left="0in" Right="0in" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="tableGroup2">
+              <ReportItem>
+                <TextBox Width="2.47625015496223cm" Height="0.502708733486427cm" Left="0cm" Top="0cm" Value="DOS" TextWrap="False" Name="txtDOSHdr">
+                  <Style TextAlign="Center" VerticalAlign="Middle">
+                    <Font Name="Calibri" Size="10pt" Bold="True" />
+                    <BorderStyle Default="Solid" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="tableGroup3">
+              <ReportItem>
+                <TextBox Width="2.77812309899494cm" Height="0.502708640441079cm" Left="0cm" Top="0cm" Value="Billed Amount" TextWrap="False" Name="txtBillAmtHdr">
+                  <Style TextAlign="Center" VerticalAlign="Middle">
+                    <Font Name="Calibri" Size="10pt" Bold="True" />
+                    <BorderStyle Default="Solid" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group18">
+              <ReportItem>
+                <TextBox Width="0.0500000002542262cm" Height="0.502708625459169cm" Left="0in" Top="0in" Value="Submitted Date" Format="{0}" TextWrap="False" Name="txtSubDateHdr" StyleName="">
+                  <Style Visible="False" TextAlign="Center" VerticalAlign="Middle">
+                    <Font Name="Calibri" Size="10pt" Bold="True" />
+                    <BorderStyle Default="Solid" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group12">
+              <ReportItem>
+                <TextBox Width="2.47624818401789cm" Height="0.502708670404824cm" Left="0cm" Top="0cm" Value="NPI" TextWrap="False" Name="txtNPIHdr" StyleName="">
+                  <Style TextAlign="Center" VerticalAlign="Middle">
+                    <Font Name="Calibri" Size="10pt" Bold="True" />
+                    <BorderStyle Default="Solid" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group13">
+              <ReportItem>
+                <TextBox Width="2.13228788679514cm" Height="0.502708670404821cm" Left="0cm" Top="0cm" Value="TIN" TextWrap="False" Name="txtTINHdr" StyleName="">
+                  <Style TextAlign="Center" VerticalAlign="Middle">
+                    <Font Name="Calibri" Size="10pt" Bold="True" />
+                    <BorderStyle Default="Solid" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Parameters.P_COVER_TYP_TEMP.Value = 'REFERRAL' OR  Parameters.P_COVER_TYP_TEMP.Value = 'NO_CLAIM', false, true)" />
+          </Bindings>
+        </Table>
+        <TextBox Width="17.072000443085cm" Height="0.3cm" Left="0.2cm" Top="5.96370881340519cm" Value="{Parameters.P_COVERSHEET_TITLE.Value}" Name="CoverSheet">
+          <Style Visible="True" TextAlign="Center" VerticalAlign="Bottom">
+            <Font Name="Times New Roman" Size="19pt" Bold="True" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Parameters.P_COVER_TYP_TEMP.Value &lt;&gt; 'REFERRAL' and Parameters.P_COVER_TYP_TEMP.Value &lt;&gt; 'NO_CLAIM' , true, false)" />
+          </Bindings>
+        </TextBox>
+        <TextBox Width="17.0720002260843cm" Height="0.4cm" Left="0.25cm" Top="14.5997092191459cm" Value="Please Forward Responses/Remittances To:&#xD;&#xA;5050 Spring Valley Road&#xD;&#xA;Dallas, TX 75244&#xD;&#xA;Phone: 972-200-0145&#xD;&#xA;FAX: 972-367-3452&#xD;&#xA;" Name="txtPlsFwd">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Name="Calibri" Size="18pt" Bold="True" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Parameters.P_COVER_TYP_TEMP.Value = 'REFERRAL' OR Parameters.P_COVER_TYP_TEMP.Value = 'CUSTOM', false, true)" />
+          </Bindings>
+        </TextBox>
+        <TextBox Width="17.072000836714cm" Height="0.4cm" Left="0.236361133554136cm" Top="11.3cm" Value="To whom it may concern,&#xD;&#xA;&#xD;&#xA;Per your request attached you will find the patient’s Medical Records. Please reprocess all claims for this patient.&#xD;&#xA;&#xD;&#xA;We have determined that the treatments were medically necessary due to an injury and, the nature of the injury was not related to an automobile accident or work place incident. We have also determined that there is not a third party involved in the injury and, through coordination of benefits, that the member does not have any other subrogated coverage that would take priority other than your medical coverage." Name="tbtimesub">
+          <Style TextAlign="Justify">
+            <Font Name="Calibri" Size="10.5pt" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Parameters.P_COVER_TYP_TEMP.Value = 'FL_MED_REC' OR Parameters.P_COVER_TYP_TEMP.Value = 'SL_MED_REC', true, false)" />
+          </Bindings>
+        </TextBox>
+        <Table DataSourceName="sdsCarrierGrpInfo" Width="5.95312491010875cm" Height="0.984056372159424cm" Left="0.286361303874403cm" Top="15.3374177226944cm" Name="tblpseudo">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="5.95312491010875cm" Height="0.505257377052678cm" Left="0cm" Top="0cm" Value="= Fields.PSEUDO_NAME" Name="txtPseudoName">
+                    <Style>
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="5.95312491010875cm" />
+            </Columns>
+            <Rows>
+              <Row Height="0.505257377052678cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="detailTableGroup">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="tableGroup">
+              <ReportItem>
+                <TextBox Width="5.95312491010875cm" Height="0.478798965779581cm" Left="0cm" Top="0cm" Value="Thank You" Name="txtTanku">
+                  <Style>
+                    <Font Name="Calibri" Size="11pt" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Parameters.P_COVER_TYP_TEMP.Value = 'REFERRAL' OR Parameters.P_COVER_TYP_TEMP.Value = 'CUSTOM', false, true)" />
+          </Bindings>
+        </Table>
+        <Panel Width="5.71cm" Height="3.8cm" Left="5.59999959627788cm" Top="0.0677083370130922cm" Name="PnlLogo">
+          <Items>
+            <PictureBox Value="= Parameters.P_GRP_IMAGE.Value" Width="5.4cm" Height="3.4cm" Left="0.199999899069471cm" Top="0.199999899069471cm" Sizing="Stretch" MimeType="" Name="pictureBox1" />
+          </Items>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Parameters.P_COVER_TYP_TEMP.Value &lt;&gt; 'REFERRAL' AND Parameters.P_GRP_IMAGE.Value &lt;&gt; '', true, false)" />
+          </Bindings>
+        </Panel>
+        <Table Width="16.991547996073cm" Height="2.00000017881393cm" Left="0.253999952562651cm" Top="3.93170838545975cm" Name="TblNoClaim">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.48904721677819cm" Height="0.216521044062467cm" Left="0cm" Top="0cm" Value="" Name="textBox230" StyleName="">
+                    <Style VerticalAlign="Bottom">
+                      <Font Name="Calibri" Size="10.5pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.78184319450244cm" Height="0.216521044062467cm" Left="0cm" Top="0cm" Name="textBox233" StyleName="">
+                    <Style VerticalAlign="Bottom">
+                      <Font Name="Calibri" Size="10.5pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="10.4205810031824cm" Height="0.216521044062467cm" Left="0cm" Top="0cm" Name="textBox236" StyleName="">
+                    <Style VerticalAlign="Bottom">
+                      <Font Name="Calibri" Size="10.5pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.300069796847355cm" Height="0.216521044062467cm" Left="0cm" Top="0cm" CanShrink="True" Name="textBox242" StyleName="">
+                    <Style VerticalAlign="Bottom">
+                      <Font Name="Calibri" Size="10.5pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="5" ColumnIndex="0" RowSpan="1" ColumnSpan="4">
+                <ReportItem>
+                  <HtmlTextBox Width="16.9915475529839cm" Height="0.173693597944997cm" Left="0cm" Top="0cm" Value="&lt;span style=&quot;font-size: 12pt&quot;&gt;&lt;strong&gt;Message&amp;nbsp; :&amp;nbsp;&amp;nbsp;&lt;/strong&gt;{Parameters.P_CONTENT.Value}&lt;/span&gt;" CanShrink="True" Name="htmlTxtMsg" StyleName="">
+                    <Style VerticalAlign="Bottom">
+                      <Font Name="Times New Roman" Size="12pt" />
+                    </Style>
+                  </HtmlTextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="0" RowSpan="1" ColumnSpan="4">
+                <ReportItem>
+                  <TextBox Width="16.9915475529839cm" Height="0.216520939754329cm" Left="0cm" Top="0cm" Value="" Name="textBox231" StyleName="">
+                    <Style VerticalAlign="Bottom" LineWidth="3pt">
+                      <Font Name="Calibri" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="3" ColumnIndex="0" RowSpan="1" ColumnSpan="4">
+                <ReportItem>
+                  <Shape Width="16.9915475529839cm" Height="0.216521014260142cm" Left="0cm" Top="0cm" Name="shape1" StyleName="">
+                    <Style VerticalAlign="Bottom" LineWidth="2pt">
+                      <Font Name="Calibri" />
+                    </Style>
+                    <ShapeType>
+                      <LineShape Direction="EW" />
+                    </ShapeType>
+                  </Shape>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="4" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.78184319450244cm" Height="0.141171006068974cm" Left="0cm" Top="0cm" Name="textBox232" StyleName="">
+                    <Style VerticalAlign="Bottom" LineWidth="2pt">
+                      <Font Name="Calibri" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="4" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="10.4205810031824cm" Height="0.141171006068974cm" Left="0cm" Top="0cm" CanShrink="True" Name="textBox235" StyleName="">
+                    <Style VerticalAlign="Bottom" LineWidth="2pt">
+                      <Font Name="Calibri" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="4" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.300069796847355cm" Height="0.141171006068974cm" Left="0cm" Top="0cm" Name="textBox237" StyleName="">
+                    <Style VerticalAlign="Bottom" LineWidth="2pt">
+                      <Font Name="Calibri" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="4" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.48904721677819cm" Height="0.141171006068974cm" Left="0cm" Top="0cm" Name="textBox238" StyleName="">
+                    <Style VerticalAlign="Bottom" LineWidth="2pt">
+                      <Font Name="Calibri" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="4">
+                <ReportItem>
+                  <HtmlTextBox Width="16.9915475529839cm" Height="0.212770183036043cm" Left="0cm" Top="0cm" Value="&lt;strong&gt;To &lt;/strong&gt;:&amp;nbsp;&amp;nbsp;&amp;nbsp; {Parameters.P_CARRIER_DETAILS.Value}" CanShrink="True" Name="htmlTxtcont" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="12pt" />
+                    </Style>
+                  </HtmlTextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="2.78184301763597cm" />
+              <Column Width="10.4205876667148cm" />
+              <Column Width="0.300069651854887cm" />
+              <Column Width="3.48904721677818cm" />
+            </Columns>
+            <Rows>
+              <Row Height="0.216521044062467cm" />
+              <Row Height="0.212770183036044cm" />
+              <Row Height="0.216520939754329cm" />
+              <Row Height="0.216521014260142cm" />
+              <Row Height="0.141171006068974cm" />
+              <Row Height="0.173693597944997cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <Style BackgroundColor="" />
+          <RowGroups>
+            <TableGroup Name="group6" />
+            <TableGroup Name="group7" />
+            <TableGroup Name="group8" />
+            <TableGroup Name="group16" />
+            <TableGroup Name="group27" />
+            <TableGroup Name="group17" />
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="group9">
+              <ReportItem>
+                <TextBox Width="16.9915475529839cm" Height="0.223500614479237cm" Left="0cm" Top="0cm" Value="No Claim On File" CanShrink="True" Name="txtHdr" StyleName="">
+                  <Style TextAlign="Center" VerticalAlign="Top">
+                    <Font Name="Times New Roman" Size="19pt" Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="group20">
+                  <ReportItem>
+                    <TextBox Width="2.78184319450244cm" Height="0.166259825193268cm" Left="0cm" Top="0cm" Name="textBox267" StyleName="">
+                      <Style VerticalAlign="Middle">
+                        <Font Name="Calibri" Size="10.5pt" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group1">
+                      <ReportItem>
+                        <TextBox Width="2.78184319450244cm" Height="0.216521014260142cm" Left="0cm" Top="0cm" Value="Date :" Name="txtDateHdr" StyleName="">
+                          <Style VerticalAlign="Middle">
+                            <Font Name="Times New Roman" Size="12pt" Bold="True" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group10">
+                          <ReportItem>
+                            <TextBox Width="2.78184319450244cm" Height="0.216520939754329cm" Left="0cm" Top="0cm" Value="Subject :" TextWrap="False" Name="txtSubHdr" StyleName="">
+                              <Style VerticalAlign="Middle">
+                                <Font Name="Times New Roman" Size="12pt" Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+                <TableGroup Name="group21">
+                  <ReportItem>
+                    <TextBox Width="10.4205810031824cm" Height="0.166259825193268cm" Left="0cm" Top="0cm" Name="textBox270" StyleName="">
+                      <Style VerticalAlign="Middle">
+                        <Font Name="Calibri" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group3">
+                      <ReportItem>
+                        <TextBox Width="10.4205810031824cm" Height="0.216521014260142cm" Left="0cm" Top="0cm" Value="= Today()" Format="{0:D}" CanShrink="True" TextWrap="False" Name="txtDate" StyleName="">
+                          <Style VerticalAlign="Middle">
+                            <Font Name="Calibri" Size="12pt" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group4">
+                          <ReportItem>
+                            <TextBox Width="10.4205810031824cm" Height="0.216520939754329cm" Left="0cm" Top="0cm" Value="No Claim on File" Name="txtSub" StyleName="">
+                              <Style VerticalAlign="Middle">
+                                <Font Name="Calibri" Size="12pt" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+                <TableGroup Name="group23">
+                  <ReportItem>
+                    <TextBox Width="0.300069796847355cm" Height="0.166259825193268cm" Left="0cm" Top="0cm" Name="textBox274" StyleName="">
+                      <Style TextAlign="Right" VerticalAlign="Top">
+                        <Font Name="Calibri" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group26">
+                      <ReportItem>
+                        <TextBox Width="0.300069796847355cm" Height="0.216521014260142cm" Left="0cm" Top="0cm" Name="textBox280" StyleName="">
+                          <Style TextAlign="Right">
+                            <Font Name="Calibri" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group25">
+                          <ReportItem>
+                            <TextBox Width="0.300069796847355cm" Height="0.216520939754329cm" Left="0cm" Top="0cm" CanShrink="True" Name="textBox279" StyleName="">
+                              <Style TextAlign="Right">
+                                <Font Name="Calibri" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group5" />
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+                <TableGroup Name="group14">
+                  <ReportItem>
+                    <TextBox Width="3.48904721677819cm" Height="0.166259825193268cm" Left="0cm" Top="0cm" Name="textBox276" StyleName="">
+                      <Style TextAlign="Right">
+                        <Font Name="Calibri" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group24">
+                      <ReportItem>
+                        <TextBox Width="3.48904721677819cm" Height="0.216521014260142cm" Left="0cm" Top="0cm" Name="textBox278" StyleName="">
+                          <Style TextAlign="Right">
+                            <Font Name="Calibri" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group15">
+                          <ReportItem>
+                            <TextBox Width="3.48904721677819cm" Height="0.216520939754329cm" Left="0cm" Top="0cm" Name="textBox277" StyleName="">
+                              <Style TextAlign="Right">
+                                <Font Name="Calibri" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group" />
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+          </ColumnGroups>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Parameters.P_COVER_TYP_TEMP.Value = 'NO_CLAIM', true, false)" />
+          </Bindings>
+        </Table>
+        <Table DataSourceName="sdsInfo" Width="17.0719997037753cm" Height="8.41614838457614cm" Left="0.25400005349318cm" Top="16.3534183403892cm" KeepTogether="False" Name="tblReferral">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="5" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.90602330720592cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="Patient Name:&#xD;&#xA;&#xD;&#xA;" Name="textBox63" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="6" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.90602330720592cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="DOB:&#xD;&#xA;&#xD;&#xA;" Name="textBox64" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="7" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.90602330720592cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="Insurance Name:&#xD;&#xA;&#xD;&#xA;" Name="textBox65" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="8" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.90602330720592cm" Height="0.520416974205616cm" Left="0cm" Top="0cm" Value="Policy No:&#xD;&#xA;&#xD;&#xA;" Name="textBox66" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="11.79279013294cm" Height="0.782483478848279cm" Left="0cm" Top="0cm" Value="= Fields.HC_NAME" Name="txtHcName" StyleName="">
+                    <Style TextAlign="Center">
+                      <Font Name="Times New Roman" Size="18pt" Bold="True" Underline="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="11.79279013294cm" Height="0.778346127584497cm" Left="0cm" Top="0cm" Value="Referral Request" Name="txtRefReq" StyleName="">
+                    <Style TextAlign="Center">
+                      <Font Name="Times New Roman" Size="18pt" Bold="True" Underline="False" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="11.79279013294cm" Height="0.887032033343621cm" Left="0cm" Top="0cm" Value="= Fields.GROUP_NAME" Name="txtGroupName" StyleName="">
+                    <Style TextAlign="Center">
+                      <Font Name="Times New Roman" Size="18pt" Bold="True" Underline="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="3" ColumnIndex="0" RowSpan="1" ColumnSpan="3">
+                <ReportItem>
+                  <TextBox Width="17.0720004669531cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="&#xD;&#xA;To whom it may concern,&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#x9;The patient below is attending college and has been seen at our campus health centre. The patient has your facility/physician listed as their PCP. We ask if you could please provide a referral approval and/or approval code if needed from the patient’s insurance company.&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;" Name="textBox60" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="4" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.90602330720592cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="Group Name:&#xD;&#xA;&#xD;&#xA;" Name="textBox23" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="4" ColumnIndex="1" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <TextBox Width="14.1659771597472cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="= Fields.GROUP_NAME" Name="textBox31" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" Underline="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="5" ColumnIndex="1" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <TextBox Width="14.1659771597472cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="= Fields.PATIENT_NAME" Name="textBox28" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" Underline="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="6" ColumnIndex="1" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <TextBox Width="14.1659771597472cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="= Fields.BIRTH_DATE" Format="{0:MM-dd-yyyy}" Name="textBox25" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" Underline="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="7" ColumnIndex="1" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <TextBox Width="14.1659771597472cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="= Fields.CARRIERNAME" Name="textBox34" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" Underline="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="8" ColumnIndex="1" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <TextBox Width="14.1659771597472cm" Height="0.520416974205616cm" Left="0cm" Top="0cm" Value="= Fields.POLICY_NUMBER" Name="textBox39" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" Underline="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="3" ColumnSpan="2">
+                <ReportItem>
+                  <Panel Width="5.27921033401311cm" Height="2.4478616397764cm" Left="0cm" Top="0cm" Name="panel1">
+                    <Items>
+                      <PictureBox Value="= Parameters.P_GRP_IMAGE.Value" Width="4.68414688110352cm" Height="2.44786667823792cm" Left="0.09cm" Top="0cm" Sizing="Stretch" MimeType="" Name="pictureBox2" />
+                    </Items>
+                    <Bindings>
+                      <Binding Path="Visible" Expression="=IIF(Parameters.P_GRP_IMAGE.Value &lt;&gt; '', true, false)" />
+                    </Bindings>
+                  </Panel>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="10" ColumnIndex="0" RowSpan="1" ColumnSpan="3">
+                <ReportItem>
+                  <TextBox Width="17.0720004669531cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;Please Forward Responses/Remittances To:&#xD;&#xA;5050 Spring Valley Road&#xD;&#xA;Dallas, TX 75244&#xD;&#xA;Phone: 972-200-0144&#xD;&#xA;FAX: 972-367-3450&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;" Name="textBox68" StyleName="">
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="18pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="12" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="11.79279013294cm" Height="0.901924265588405cm" Left="0cm" Top="0cm" Value="= Fields.GROUP_NAME" Name="txtGrpName1" StyleName="">
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Times New Roman" Size="18pt" Bold="True" Underline="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="13" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="11.79279013294cm" Height="0.941266443536081cm" Left="0cm" Top="0cm" Value="= Fields.HC_NAME" Name="txtHCName1" StyleName="">
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Times New Roman" Size="18pt" Bold="True" Underline="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="12" ColumnIndex="0" RowSpan="3" ColumnSpan="2">
+                <ReportItem>
+                  <Panel Width="5.27921033401312cm" Height="2.44786872546308cm" Left="0cm" Top="0cm" Name="panel2">
+                    <Items>
+                      <PictureBox Value="= Parameters.P_GRP_IMAGE.Value" Width="4.68414668484916cm" Height="2.44786670154307cm" Left="0.0539997507015933cm" Top="0.0454687995978928cm" Sizing="Stretch" MimeType="" Name="pictureBox3" />
+                    </Items>
+                    <Bindings>
+                      <Binding Path="Visible" Expression="=IIF(Parameters.P_GRP_IMAGE.Value &lt;&gt; '', true, false)" />
+                    </Bindings>
+                  </Panel>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="15" ColumnIndex="0" RowSpan="1" ColumnSpan="3">
+                <ReportItem>
+                  <TextBox Width="17.0720004669531cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="&#xD;&#xA;&#xD;&#xA;Please complete the bottom portion of this form and return by fax to: 972-367-3450. If any questions please call: 1-972-200-0144.&#xD;&#xA;&#xD;&#xA;" Name="textBox27" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="14" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="11.79279013294cm" Height="0.604678141748974cm" Left="0cm" Top="0cm" Value="Referral Request" Name="txtRefreq1" StyleName="">
+                    <Style TextAlign="Center">
+                      <Font Name="Times New Roman" Size="18pt" Bold="True" Underline="False" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="16" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.90602330720592cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="Thank - You&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;" Name="textBox26" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="16" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.37318702680719cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Name="textBox35" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="16" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="11.79279013294cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Name="textBox37" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="17" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.90602330720592cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="DOS:&#xD;&#xA;&#xD;&#xA;" Name="textBox42" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="18" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.90602330720592cm" Height="0.150000114961744cm" Left="7.9854070603933cm" Top="4.79999919255577cm" Value="Diagnosis:&#xD;&#xA;&#xD;&#xA;" Name="textBox52" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="19" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.90602330720592cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="Procedure: &#xD;&#xA;&#xD;&#xA;" Name="textBox61" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="21" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.90602330720592cm" Height="0.149999989551361cm" Left="0cm" Top="0cm" Value="&#xD;&#xA;" Name="textBox24" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="21" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.37318702680719cm" Height="0.149999989551361cm" Left="0cm" Top="0cm" Name="textBox45" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="21" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="11.79279013294cm" Height="0.149999989551361cm" Left="0cm" Top="0cm" Name="textBox47" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="22" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.90602330720592cm" Height="0.149999989551361cm" Left="0cm" Top="0cm" Value="Group NPI:&#xD;&#xA;&#xD;&#xA;" Name="textBox48" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="22" ColumnIndex="1" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <TextBox Width="14.1659771597472cm" Height="0.149999989551361cm" Left="0cm" Top="0cm" Value="= Fields.HC_NPI" Name="textBox49" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" Underline="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="23" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.90602330720592cm" Height="0.149999989551361cm" Left="0cm" Top="0cm" Value="TAX ID:&#xD;&#xA;&#xD;&#xA;" Name="textBox51" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="23" ColumnIndex="1" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <TextBox Width="14.1659771597472cm" Height="0.149999989551361cm" Left="0cm" Top="0cm" Value="= Fields.HC_TIN" Name="textBox53" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" Underline="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="24" ColumnIndex="0" RowSpan="1" ColumnSpan="3">
+                <ReportItem>
+                  <TextBox Width="17.0720004669531cm" Height="0.149999989551361cm" Left="0cm" Top="0cm" Value="Requested Visits: 50 (Requesting Also for Future DOS's)&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;" Name="textBox55" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="25" ColumnIndex="0" RowSpan="1" ColumnSpan="3">
+                <ReportItem>
+                  <TextBox Width="17.0720004669531cm" Height="0.149999989551361cm" Left="0cm" Top="0cm" Value="Approved&#xD;&#xA;Referral Number:&#xD;&#xA;Number of visits:&#xD;&#xA;Date Range:&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;" Name="textBox56" StyleName="">
+                    <Style TextAlign="Left" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="26" ColumnIndex="0" RowSpan="1" ColumnSpan="3">
+                <ReportItem>
+                  <TextBox Width="17.0720004669531cm" Height="0.149999989551361cm" Left="0cm" Top="0cm" Value="Denied&#xD;&#xA;Denial Reason:&#xD;&#xA;____________________________________________________________________________________&#xD;&#xA;____________________________________________________________________________________&#xD;&#xA;____________________________________________________________________________________&#xD;&#xA;____________________________________________________________________________________" Name="textBox57" StyleName="">
+                    <Style TextAlign="Left" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="10.5pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="11" ColumnIndex="0" RowSpan="1" ColumnSpan="3">
+                <ReportItem>
+                  <TextBox Width="17.0720004669531cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="&#xD;&#xA;&#xD;&#xA;" Name="textBox40" StyleName="">
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="18pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="17" ColumnIndex="1" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <TextBox Width="14.1659771597472cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="= Fields.DOS" Name="textBox43" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" Underline="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="18" ColumnIndex="1" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <Table DataSourceName="sdsDxCodes" Width="14.1659771597472cm" Height="0.150000114961744cm" Left="8.08540741365015cm" Top="7.40000030279159cm" Name="table1" StyleName="">
+                    <Body>
+                      <Cells>
+                        <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="3">
+                          <ReportItem>
+                            <TextBox Width="14.1659775819262cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="= Fields.DX_CODES" Name="textBox36" />
+                          </ReportItem>
+                        </TableCell>
+                      </Cells>
+                      <Columns>
+                        <Column Width="4.17034091427691cm" />
+                        <Column Width="4.99781812273515cm" />
+                        <Column Width="4.99781812273515cm" />
+                      </Columns>
+                      <Rows>
+                        <Row Height="0.150000114961744cm" />
+                      </Rows>
+                    </Body>
+                    <Corner />
+                    <Style>
+                      <Font Name="Calibri" Bold="True" Underline="True" />
+                    </Style>
+                    <RowGroups>
+                      <TableGroup Name="detailTableGroup2">
+                        <Groupings>
+                          <Grouping />
+                        </Groupings>
+                      </TableGroup>
+                    </RowGroups>
+                    <ColumnGroups>
+                      <TableGroup Name="tableGroup5" />
+                      <TableGroup Name="tableGroup6" />
+                      <TableGroup Name="tableGroup7" />
+                    </ColumnGroups>
+                  </Table>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="19" ColumnIndex="1" RowSpan="1" ColumnSpan="2">
+                <ReportItem>
+                  <Table DataSourceName="sdsPrcCodes" Width="14.1659771597472cm" Height="0.150000114961744cm" Left="8.08540741365015cm" Top="7.50000065604844cm" Name="table3" StyleName="">
+                    <Body>
+                      <Cells>
+                        <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="3">
+                          <ReportItem>
+                            <TextBox Width="14.1659775819262cm" Height="0.150000114961744cm" Left="0cm" Top="0cm" Value="= Fields.CLAIM_PRC_CODE" Name="textBox41" />
+                          </ReportItem>
+                        </TableCell>
+                      </Cells>
+                      <Columns>
+                        <Column Width="4.72199252730874cm" />
+                        <Column Width="4.72199252730874cm" />
+                        <Column Width="4.72199252730874cm" />
+                      </Columns>
+                      <Rows>
+                        <Row Height="0.150000114961744cm" />
+                      </Rows>
+                    </Body>
+                    <Corner />
+                    <Style>
+                      <Font Name="Calibri" Bold="True" Underline="True" />
+                    </Style>
+                    <RowGroups>
+                      <TableGroup Name="detailTableGroup4">
+                        <Groupings>
+                          <Grouping />
+                        </Groupings>
+                      </TableGroup>
+                    </RowGroups>
+                    <ColumnGroups>
+                      <TableGroup Name="tableGroup8" />
+                      <TableGroup Name="tableGroup9" />
+                      <TableGroup Name="tableGroup10" />
+                    </ColumnGroups>
+                  </Table>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="9" ColumnIndex="0" RowSpan="1" ColumnSpan="3">
+                <ReportItem>
+                  <TextBox Width="17.0720004669531cm" Height="0.149999989551361cm" Left="3.32126013437907in" Top="1.74645614624023in" Value="= Parameters.P_CONTENT.Value" Name="textBox3" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="20" ColumnIndex="0" RowSpan="1" ColumnSpan="3">
+                <ReportItem>
+                  <TextBox Width="17.0720004669531cm" Height="0.149999989551361cm" Left="3.32126013437907in" Top="1.74645614624023in" Value="= Parameters.P_CONTENT2.Value" Name="textBox8" StyleName="">
+                    <Style>
+                      <Font Name="Calibri" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="2.90602330720593cm" />
+              <Column Width="2.37318702680719cm" />
+              <Column Width="11.79279013294cm" />
+            </Columns>
+            <Rows>
+              <Row Height="0.887031970638429cm" />
+              <Row Height="0.782483353437895cm" />
+              <Row Height="0.778346064879305cm" />
+              <Row Height="0.150000114961744cm" />
+              <Row Height="0.150000114961744cm" />
+              <Row Height="0.150000114961744cm" />
+              <Row Height="0.150000114961744cm" />
+              <Row Height="0.150000114961744cm" />
+              <Row Height="0.520416974205616cm" />
+              <Row Height="0.149999989551361cm" />
+              <Row Height="0.150000114961744cm" />
+              <Row Height="0.150000114961744cm" />
+              <Row Height="0.901924265588405cm" />
+              <Row Height="0.94126638083089cm" />
+              <Row Height="0.604678079043782cm" />
+              <Row Height="0.150000114961744cm" />
+              <Row Height="0.150000114961744cm" />
+              <Row Height="0.150000114961744cm" />
+              <Row Height="0.150000114961744cm" />
+              <Row Height="0.150000114961744cm" />
+              <Row Height="0.149999989551361cm" />
+              <Row Height="0.149999989551361cm" />
+              <Row Height="0.149999989551361cm" />
+              <Row Height="0.149999989551361cm" />
+              <Row Height="0.149999989551361cm" />
+              <Row Height="0.149999989551361cm" />
+              <Row Height="0.149999989551361cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <Style Visible="False" />
+          <RowGroups>
+            <TableGroup Name="detailTableGroup3">
+              <ChildGroups>
+                <TableGroup Name="group52" />
+                <TableGroup Name="group38" />
+                <TableGroup Name="group43" />
+                <TableGroup Name="group22" />
+                <TableGroup Name="group32" />
+                <TableGroup Name="group31" />
+                <TableGroup Name="group28" />
+                <TableGroup Name="group34" />
+                <TableGroup Name="group41" />
+                <TableGroup Name="group42" />
+                <TableGroup Name="group36" />
+                <TableGroup Name="group19" />
+                <TableGroup Name="group33" />
+                <TableGroup Name="group39" />
+                <TableGroup Name="group44" />
+                <TableGroup Name="group45" />
+                <TableGroup Name="group35" />
+                <TableGroup Name="group37" />
+                <TableGroup Name="group46" />
+                <TableGroup Name="group47" />
+                <TableGroup Name="group48" />
+                <TableGroup Name="group49" />
+                <TableGroup Name="group50" />
+                <TableGroup Name="group51" />
+                <TableGroup Name="group53" />
+                <TableGroup Name="group57" />
+                <TableGroup Name="group59" />
+              </ChildGroups>
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="group40" />
+            <TableGroup Name="group30" />
+            <TableGroup Name="group29" />
+          </ColumnGroups>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Parameters.P_COVER_TYP_TEMP.Value = 'REFERRAL', true, false)" />
+          </Bindings>
+        </Table>
+        <Table DataSourceName="sdsState" Width="6.70000099975369in" Height="0.580000017285345in" Left="0.29cm" Top="4.94791666666667in" Name="tblStateAppeal">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="5">
+                <ReportItem>
+                  <HtmlTextBox Width="6.70000149894266in" Height="0.154463766648285in" Left="3.18000030517578in" Top="0.276771863301595in" Value="&lt;p style=&quot;text-align: justify&quot;&gt;We are asking for the claims to be reprocessed for payment due to the medical necessity and the fact that the member does not have access to a &lt;span style=&quot;background-color: #ffffff&quot;&gt;{Fields.STATE}&lt;/span&gt;&amp;nbsp; provider due to the member being away at school.&amp;nbsp; &lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;Attached are medical records for the above member and date(s) of service and the Denied Appeal Letter from {Fields.PRICARRNAME}.&lt;/p&gt;" Name="htmlTxtCont3" StyleName="">
+                    <Style TextAlign="Justify">
+                      <Font Name="Calibri" Bold="True" />
+                      <Padding Left="0in" Right="0in" Top="0.1in" />
+                    </Style>
+                  </HtmlTextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="1.21195355558747in" />
+              <Column Width="1.21195355558747in" />
+              <Column Width="1.21195355558747in" />
+              <Column Width="1.0296239839558in" />
+              <Column Width="2.03451614935989in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.154463766648285in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="detailTableGroup6">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="tableGroup12">
+              <ReportItem>
+                <HtmlTextBox Width="6.70000149894266in" Height="0.199251277424432in" Left="3.18000030517578in" Top="0.276771863301595in" Value="&lt;p style=&quot;text-align: justify&quot;&gt;&lt;strong&gt;Dear {Parameters.P_CONTENT2.Value} :&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;We have previously appealed a claim to &lt;strong&gt;{Fields.PRICARRNAME}&lt;/strong&gt;&amp;nbsp;and they have recently denied our claim for &lt;strong&gt;{Parameters.P_CONTENT.Value}.&lt;/strong&gt;&amp;nbsp; We have submitted both a first level appeal and a more thorough submission of documentation on a second level appeal.&amp;nbsp; Because we have exhausted the appeals process with&amp;nbsp;&lt;strong&gt;{Fields.PRICARRNAME},&lt;/strong&gt; we are appealing for a fair resolution of our complaint. &lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;Denial of the claim(s) was not justified and I am appealing the denial.&amp;nbsp; The explanation of benefits did not give adequate information to establish the validity of this decision.&lt;/p&gt;" Name="htbStateContent" StyleName="">
+                  <Style TextAlign="Justify">
+                    <Font Name="Calibri" />
+                    <Padding Left="0in" Right="0in" />
+                  </Style>
+                </HtmlTextBox>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="group58">
+                  <ReportItem>
+                    <HtmlTextBox Width="6.70000149894266in" Height="0.102211466199501in" Left="3.18000030517578in" Top="0.276771863301595in" Value="&lt;p style=&quot;text-align: justify&quot;&gt;The above member is enrolled as a student at the institution where the medical services were provided.&amp;nbsp; Since the member is away at school and does not have access to an in-network medical provider, we request that the medical services we provided be processed and covered as out-of-network services.&lt;/p&gt;" Name="htmlTxtCont1" StyleName="">
+                      <Style TextAlign="Justify">
+                        <Font Name="Calibri" />
+                        <Padding Left="0in" Right="0in" Top="0.1in" />
+                      </Style>
+                      <Bindings>
+                        <Binding Path="Visible" Expression="=IIF( Parameters.P_COVER_TYP_TEMP.Value = 'OUTOF_DENIAL' ,'true', 'false')" />
+                      </Bindings>
+                    </HtmlTextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group54">
+                      <ReportItem>
+                        <HtmlTextBox Width="6.70000149894266in" Height="0.124073507013127in" Left="3.18000030517578in" Top="0.276771863301595in" Value="&lt;p style=&quot;text-align: justify&quot;&gt;We have determined that the treatments were medically necessary due to an injury and that the nature of the injury was not related to an automobile accident or work place incident.&amp;nbsp; We have also determined that there is not a third party involved in the injury. We have furthermore determined through coordination of benefits, that the member does not have any other subrogated coverage that would take priority other than &lt;strong&gt;{Fields.PRICARRNAME}&lt;/strong&gt; ’s medical coverage.&lt;/p&gt;" Name="htmlTxtCont2" StyleName="">
+                          <Style TextAlign="Justify">
+                            <Font Name="Calibri" />
+                            <Padding Left="0in" Right="0in" Top="0.1in" />
+                          </Style>
+                        </HtmlTextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group60" />
+                        <TableGroup Name="group55" />
+                        <TableGroup Name="group56" />
+                        <TableGroup Name="group64" />
+                        <TableGroup Name="group67" />
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+          </ColumnGroups>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Parameters.P_COVER_TYP_TEMP.Value = 'ALL_DENIAL' OR Parameters.P_COVER_TYP_TEMP.Value ='OUTOF_DENIAL', 'true', 'false')" />
+          </Bindings>
+        </Table>
+        <HtmlTextBox Width="6.72125981648763in" Height="0.15in" Left="0.2cm" Top="9.24570961984012cm" Value="&lt;p style=&quot;text-align: justify&quot;&gt;To Whom It May Concern:&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;You recently denied claim(s) for the above member and dates of service due to No Authorization.&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;{Parameters.P_CONTENT.Value}&lt;/p&gt;" Name="htbnoauth">
+          <Style TextAlign="Justify">
+            <Font Name="Calibri" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Parameters.P_COVER_TYP_TEMP.Value = 'NO_AUTH' OR Parameters.P_COVER_TYP_TEMP.Value = 'SEC_NO_AUTH', true, false)" />
+          </Bindings>
+        </HtmlTextBox>
+        <HtmlTextBox Width="6.72125981648763in" Height="0.15in" Left="0.2cm" Top="3.97in" Value="&lt;p style=&quot;text-align: justify&quot;&gt;To Whom It May Concern:&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;You recently denied claim(s) for the above member and dates of service stating that maximum benefits were reached.&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;This medical treatment should be a covered expense by my plan. My Physician is prepared to provide you with documentation to satisfy your requirements of medical necessity. I am requesting that you audit the benefit payments made on my account in order to validate your statement that there are no benefits available.&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;We have determined that the treatments were medically necessary due to an injury. We have also determined that the nature of the injury was not related to an automobile accident or work place incident. We have also determined that there is not a third party involved in the injury. We have furthermore determined through coordination of benefits, that the member does not have any other subrogated coverage that would take priority other than your medical coverage.&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;&lt;strong&gt;We are asking for you to reprocess of the claims due to the medical necessity and the fact that the member does not have access to a {Parameters.P_CARRIER_NAME.Value} provider due to the member being away at school.&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;&lt;strong&gt;Attached are medical records for the above member and date(s) of service.&lt;/strong&gt; &lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;&lt;/p&gt;" Name="htbMaxBen">
+          <Style TextAlign="Justify">
+            <Font Name="Calibri" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF( Parameters.P_COVER_TYP_TEMP.Value = 'MAX_BENEFIT' OR Parameters.P_COVER_TYP_TEMP.Value = 'SEC_MAX_BENEFIT' , true, false)" />
+          </Bindings>
+        </HtmlTextBox>
+        <HtmlTextBox Width="6.72125981648763in" Height="0.15in" Left="0.2cm" Top="4.13in" Value="&lt;p style=&quot;text-align: justify&quot;&gt;To Whom It May Concern:&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;I am writing to you in regards to [medical procedure] which we are attempting to get approved by {Parameters.P_CARRIER_NAME.Value}.&amp;nbsp;&amp;nbsp;{Parameters.P_CARRIER_NAME.Value}&amp;nbsp;&amp;nbsp; has initially denied payment for this medical procedure stating that it is a non-covered procedure.&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;I referred to my policy booklet and there is no specific indication that this is a non-covered per the health plan’s guidelines.&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;We have researched this medical procedure and have found that most health plans will pay for this to be performed, as it is a required medical treatment that is medically justified and necessary. Enclosed you will find a statement of medical necessity from the physician and medical records which will confirm this statement.&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;&lt;strong&gt;We are asking for you to reprocess the claims due to the medical necessity and the fact that the member's plan does not exclude this service as non-covered.&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;&lt;strong&gt;Attached are medical records for the above member and date(s) of service.&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;&lt;/p&gt;" Name="htbNonCovered">
+          <Style TextAlign="Justify">
+            <Font Name="Calibri" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF( Parameters.P_COVER_TYP_TEMP.Value = 'NON_COVERED' OR Parameters.P_COVER_TYP_TEMP.Value = 'SEC_NON_COVERED', true, false)" />
+          </Bindings>
+        </HtmlTextBox>
+        <TextBox Width="17.072000836714cm" Height="0.4cm" Left="0.24cm" Top="11.72cm" Value="To whom it may concern,&#xD;&#xA;&#xD;&#xA;Per your request attached you will find the provider’s W-9 form. &#xD;&#xA;" Name="tbW9">
+          <Style TextAlign="Justify">
+            <Font Name="Calibri" Size="10.5pt" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Parameters.P_COVER_TYP_TEMP.Value = 'W9', true, false)" />
+          </Bindings>
+        </TextBox>
+        <TextBox Width="6.71999979019165in" Height="0.150000005960464in" Left="0.2cm" Top="3.8in" Value="To Whom It May Concern: &#xD;&#xA;&#xD;&#xA;We are appealing the attached claim due to your denial for Past Timely Filing. Attached you will find our electronic submission that the claim was sent. Please review this information and reprocess our claim. &#xD;&#xA;" Name="tbtime">
+          <Style>
+            <Font Name="Calibri" Size="10.5pt" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Parameters.P_COVER_TYP_TEMP.Value = 'TIME_SUB' OR Parameters.P_COVER_TYP_TEMP.Value = 'SEC_TIME_SUB' ,true, false)" />
+          </Bindings>
+        </TextBox>
+        <HtmlTextBox Width="6.70000076293945in" Height="0.15in" Left="0.09in" Top="4.29in" Value="&lt;p&gt;&lt;span style=&quot;font-size: 10.5pt; font-family: calibri&quot;&gt;To Whom It May Concern: &lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 10.5pt; font-family: calibri&quot;&gt;You recently denied claim(s) for the above member and dates of service for being out of network .&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 10.5pt; font-family: calibri&quot;&gt;The above member is enrolled as a student at the institution where the medical services were provided. Since the member is away at school and does not have access to an in-network medical provider, we request that the medical services we provided be processed and covered as out-of-network services.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 10.5pt; font-family: calibri&quot;&gt;We have determined that the treatments were medically necessary due to an injury. We have also determined that the nature of the injury was not related to an automobile accident or work place incident. We have also determined that there is not a third party involved in the injury. We have furthermore determined through coordination of benefits, that the member does not have any other subrogated coverage that would take priority other than your medical coverage. &lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 10.5pt; font-family: calibri&quot;&gt;&lt;strong&gt;We are asking for you to reprocess of the claims due to the medical necessity and the fact that the member does not have access to a&amp;nbsp; {Parameters.P_CARRIER_NAME.Value} provider due to the member being away at school.&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 10.5pt&quot;&gt;&lt;span style=&quot;font-family: calibri&quot;&gt;&lt;strong&gt;Attached are medical records for the above member and date(s) of service.&lt;/strong&gt; &lt;/span&gt;&lt;/span&gt;&lt;/p&gt;" Name="htbflAppeal">
+          <Style>
+            <Font Name="Calibri" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF( Parameters.P_COVER_TYP_TEMP.Value = 'FIRST_APPEAL' OR Parameters.P_COVER_TYP_TEMP.Value = 'SEC_APPEAL' , true, false)" />
+          </Bindings>
+        </HtmlTextBox>
+        <Table DataSourceName="sdsCarrierGrpInfo" Width="6.7in" Height="0.166666640900076in" Left="0.1in" Top="4.78in" Name="tbNoReferral">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="3">
+                <ReportItem>
+                  <HtmlTextBox Width="6.7in" Height="0.166666640900076in" Left="1.80000019073486in" Top="0.099999745686849in" Value="&lt;p style=&quot;text-align: justify&quot;&gt;&lt;span style=&quot;font-family: calibri&quot;&gt;Dear Claims Review Department:&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;&lt;span style=&quot;font-family: calibri&quot;&gt;I am writing to you in regards to claims submitted for&amp;nbsp;{Replace(Fields.PT_NAME, 'Pt:', '')}. {Parameters.P_CARRIER_NAME.Value} has denied payment for this medical procedure stating that there was no referral for an out of network service, and therefore, was not payable. This patient is a student athlete that is away from home and they did not have access to an in-network facility/physician that could offer them the appropriate medical treatment needed for their care. A great deal of effort was exhausted in searching for an in-network facility/physician who could perform a similar service, but was not successful.&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;text-align: justify&quot;&gt;&lt;span style=&quot;font-family: calibri&quot;&gt;The patient should not be penalized for having received treatment, which was medically necessary. The medical provider has included a letter of medical necessity stating that the procedure and treatment they performed was appropriate and medically justified. Furthermore, this medical provider is willing to accept a negotiated fee for the service performed. Enclosed are the injury details and medical records.&lt;/span&gt;&lt;/p&gt;" Name="htbNoReferral" StyleName="" />
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="1.17928315848112in" />
+              <Column Width="1.17928315848112in" />
+              <Column Width="4.34143388271332in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.166666640900076in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="detailTableGroup5">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="group61" />
+            <TableGroup Name="group62" />
+            <TableGroup Name="group63" />
+          </ColumnGroups>
+          <Bindings>
+            <Binding Path="Visible" Expression="= IIf(Parameters.P_COVER_TYP_TEMP.Value = 'NO_REFERRAL' OR Parameters.P_COVER_TYP_TEMP.Value = 'SEC_NO_REFERRAL' , true, false)" />
+          </Bindings>
+        </Table>
+        <HtmlTextBox Width="6.70000076293945in" Height="0.200000445048014in" Left="0.0999999841054281in" Top="5.54791641235352in" Value="&lt;p&gt;To Whom It May Concern:&lt;/p&gt;&lt;p&gt;{Parameters.P_CONTENT.Value}&lt;/p&gt;" Name="htbCustomMsg">
+          <Style TextAlign="Justify">
+            <Font Name="Calibri" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="= IIf(Parameters.P_COVER_TYP_TEMP.Value = 'CUSTOM', true, false)" />
+          </Bindings>
+        </HtmlTextBox>
+      </Items>
+    </DetailSection>
+    <PageFooterSection Height="0.613933762321725cm" Name="pageFooterSection1">
+      <Style>
+        <Font Name="Calibri" Size="10.5pt" />
+        <Padding Right="0.05cm" />
+      </Style>
+      <Items>
+        <TextBox Width="2.27200065452256cm" Height="0.499900847673416cm" Left="15cm" Top="0.09cm" Value="='Page ' + PageNumber + ' of ' + PageCount" Format="" Name="tbPageNo">
+          <Style TextAlign="Left" VerticalAlign="Middle">
+            <Font Name="Calibri" Size="10.5pt" />
+            <Padding Left="0in" Right="0in" />
+          </Style>
+          <Bindings>
+            <Binding Path="Visible" Expression="= IIf(Parameters.P_FAX.Value = 'Y', True, False)" />
+          </Bindings>
+        </TextBox>
+      </Items>
+    </PageFooterSection>
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="False">
+    <Margins>
+      <MarginsU Left="2cm" Right="0.5cm" Top="0.5cm" Bottom="0.5cm" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <Groups>
+    <Group Name="group65">
+      <GroupHeader>
+        <GroupHeaderSection Height="0.0520833333333334in" Name="groupHeaderSection" />
+      </GroupHeader>
+      <GroupFooter>
+        <GroupFooterSection Height="0.300000508626302in" Name="groupFooterSection">
+          <Items>
+            <SubReport Width="6.70000076293945in" Height="0.200000445048014in" Left="0.0999999841054281in" Top="0.0479164123535156in" Name="SubRptARStuChart">
+              <ReportSource>
+                <UriReportSource Uri="Reports\AR_Stu_Chart_Client.trdx">
+                  <Parameters>
+                    <Parameter Name="P_PM_AR_Q_TXN_ID">
+                      <Value>
+                        <String>= Parameters.P_PM_AR_Q_TXN_ID.Value</String>
+                      </Value>
+                    </Parameter>
+                    <Parameter Name="P_FAX">
+                      <Value>
+                        <String>= Parameters.P_FAX.Value</String>
+                      </Value>
+                    </Parameter>
+                    <Parameter Name="P_EDI_CLM_BAT_ID" />
+                    <Parameter Name="P_EDI_CLM_HDR_ID" />
+                    <Parameter Name="P_ADD_PATH">
+                      <Value>
+                        <String>N</String>
+                      </Value>
+                    </Parameter>
+                  </Parameters>
+                </UriReportSource>
+              </ReportSource>
+              <Bindings>
+                <Binding Path="Visible" Expression="= IIf(Parameters.P_SHOW_STU_CHART.Value = 'Y', true, false)" />
+              </Bindings>
+            </SubReport>
+          </Items>
+        </GroupFooterSection>
+      </GroupFooter>
+    </Group>
+  </Groups>
+  <ReportParameters>
+    <ReportParameter Name="P_GRP_IMAGE">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_PM_AR_Q_TXN_ID" Type="Integer">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_COVER_TYP_TEMP">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_CARRIER_DETAILS">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_CARRIER_NAME">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_CONTENT">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_CONTENT2">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_COVERSHEET_TITLE">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_FAX">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_SHOW_STU_CHART">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

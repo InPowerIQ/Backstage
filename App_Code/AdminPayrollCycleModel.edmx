@@ -1,0 +1,1279 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="AdminPayrollCycleModel.Store" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityType Name="CLIENT_DEFAULT_PAYROLL_GL">
+          <Key>
+            <PropertyRef Name="CLI_DEF_PAY_GL_ID" />
+          </Key>
+          <Property Name="CLI_DEF_PAY_GL_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="GL_NUMBER" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="GL_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="GL_CATEGORY_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ER_LIABILITY_CLI_DEF_PAY_GL_ID" Type="number" Precision="10" Scale="0" />
+        </EntityType>
+        <EntityType Name="CLIENT_GL_CATEGORY">
+          <Key>
+            <PropertyRef Name="GL_CATEGORY_ID" />
+          </Key>
+          <Property Name="GL_CATEGORY_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CATEGORY_CODE" Type="varchar2" MaxLength="15" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DEDUCTIONS">
+          <Key>
+            <PropertyRef Name="DEDUCTION_ID" />
+          </Key>
+          <Property Name="DEDUCTION_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="DEDUCTION_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_INT_GL_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="DRAFT_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="DEDUCTION_CATEGORY" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="W2_TARGET_BOX" Type="varchar2" MaxLength="10" />
+          <Property Name="DEDUCTION_PRIORITY" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="INVOLUNTARY_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="USE_MAX_GARNISHMENT_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="IN_OUT_DED_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="NONCASH_EARN_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EARN_DED_FREQUENCIES">
+          <Key>
+            <PropertyRef Name="EARN_DED_FRQ_ID" />
+          </Key>
+          <Property Name="EARN_DED_FRQ_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="FRQ_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EARN_DEDUCTION_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="LIMIT_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EARNINGS">
+          <Key>
+            <PropertyRef Name="EARNING_ID" />
+          </Key>
+          <Property Name="EARNING_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="EARNING_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_INT_GL_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="TAXABLE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="WAGE_TYPE" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="W2_TARGET_BOX" Type="varchar2" MaxLength="10" />
+          <Property Name="IN_OUT_EARN_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="TIPS_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="NONCASH_EARN_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EMPLOYMENT_STATUS_CODES">
+          <Key>
+            <PropertyRef Name="EMP_STA_ID" />
+          </Key>
+          <Property Name="EMP_STA_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="EMP_STATUS_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="INCLUDED_EEOC_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PAY_ADDL_CHARGE_CODES">
+          <Key>
+            <PropertyRef Name="PAY_ADDL_CHG_CODE_ID" />
+          </Key>
+          <Property Name="PAY_ADDL_CHG_CODE_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PAY_ADDL_CHG_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_INT_GL_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="MASTER_TAX_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="TXN_CATEGORY" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="WIRE_TRANSFER_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PAY_INT_NAMED_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="PAY_INT_NAMED_ACC_ID" />
+          </Key>
+          <Property Name="PAY_INT_NAMED_ACC_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="NAME" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="PAY_INT_GL_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PAY_TIME_CODES">
+          <Key>
+            <PropertyRef Name="PAY_TIME_CODE_ID" />
+          </Key>
+          <Property Name="PAY_TIME_CODE_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PAY_TIME_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="RATE_FACTOR" Type="number" Precision="6" Scale="4" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PAY_INT_GL_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="TAXABLE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EMPOYER_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="W2_TARGET_BOX" Type="varchar2" MaxLength="10" />
+          <Property Name="SHOW_IN_CALENDAR_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="WORKED_HOURS_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="WAGE_TYPE" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="ALLOW_ONLINE_REQ_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PAYROLL_CYCLES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Name="PRC_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_PERIODS_PER_YEAR" Type="number" Precision="3" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PAYROLL_INTERFACE_GL">
+          <Key>
+            <PropertyRef Name="PAY_INT_GL_ID" />
+          </Key>
+          <Property Name="PAY_INT_GL_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="GL_ACCOUNT" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PAYROLL_SERVICES">
+          <Key>
+            <PropertyRef Name="PAY_SRV_ID" />
+          </Key>
+          <Property Name="PAY_SRV_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PAY_SRV_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="FEE_SCHEDULE_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DISPLAY_ORDER" Type="number" Precision="38" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_INT_GL_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="TXN_CATEGORY" Type="varchar2" MaxLength="10" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TAX_TYPE_CODES">
+          <Key>
+            <PropertyRef Name="TAX_TYP_ID" />
+          </Key>
+          <Property Name="TAX_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="SORT_ORDER" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="TAX_AUTHORITY" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="TAX_TYP_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_INT_GL_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="TAX_DEDUCTION_ORDER" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="ALLOW_OVERRIDE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="OFFSET_TAX_TYP_ID" Type="number" Precision="10" Scale="0" />
+        </EntityType>
+        <EntityType Name="WORKERS_COMP_CLASS">
+          <Key>
+            <PropertyRef Name="WRK_COMP_ID" />
+          </Key>
+          <Property Name="WRK_COMP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="WRK_COMP_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="TAXABLE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="DRAFT_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PAY_INT_GL_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="WY_WC_TAX_RATE" Type="number" Precision="8" Scale="6" />
+          <Property Name="WA_LI_EE_TAX_RATE" Type="number" Precision="8" Scale="6" />
+          <Property Name="WA_LI_ER_TAX_RATE" Type="number" Precision="8" Scale="6" />
+        </EntityType>
+        <Association Name="CDPG_CDPG_FK">
+          <End Role="CLIENT_DEFAULT_PAYROLL_GL" Type="Self.CLIENT_DEFAULT_PAYROLL_GL" Multiplicity="0..1" />
+          <End Role="CLIENT_DEFAULT_PAYROLL_GL1" Type="Self.CLIENT_DEFAULT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_DEFAULT_PAYROLL_GL">
+              <PropertyRef Name="CLI_DEF_PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_DEFAULT_PAYROLL_GL1">
+              <PropertyRef Name="ER_LIABILITY_CLI_DEF_PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CDPG_CGC_FK">
+          <End Role="CLIENT_GL_CATEGORY" Type="Self.CLIENT_GL_CATEGORY" Multiplicity="1" />
+          <End Role="CLIENT_DEFAULT_PAYROLL_GL" Type="Self.CLIENT_DEFAULT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_GL_CATEGORY">
+              <PropertyRef Name="GL_CATEGORY_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_DEFAULT_PAYROLL_GL">
+              <PropertyRef Name="GL_CATEGORY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PACC_PIA_FK">
+          <End Role="PAYROLL_INTERFACE_GL" Type="Self.PAYROLL_INTERFACE_GL" Multiplicity="1" />
+          <End Role="PAY_ADDL_CHARGE_CODES" Type="Self.PAY_ADDL_CHARGE_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="PAY_ADDL_CHARGE_CODES">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PINA_PIA_FK">
+          <End Role="PAYROLL_INTERFACE_GL" Type="Self.PAYROLL_INTERFACE_GL" Multiplicity="1" />
+          <End Role="PAY_INT_NAMED_ACCOUNTS" Type="Self.PAY_INT_NAMED_ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="PAY_INT_NAMED_ACCOUNTS">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PS2_PIA_FK">
+          <End Role="PAYROLL_INTERFACE_GL" Type="Self.PAYROLL_INTERFACE_GL" Multiplicity="1" />
+          <End Role="PAYROLL_SERVICES" Type="Self.PAYROLL_SERVICES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="PAYROLL_SERVICES">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTC_PIA_FK">
+          <End Role="PAYROLL_INTERFACE_GL" Type="Self.PAYROLL_INTERFACE_GL" Multiplicity="0..1" />
+          <End Role="PAY_TIME_CODES" Type="Self.PAY_TIME_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="PAY_TIME_CODES">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SD_PIA_FK">
+          <End Role="PAYROLL_INTERFACE_GL" Type="Self.PAYROLL_INTERFACE_GL" Multiplicity="1" />
+          <End Role="DEDUCTIONS" Type="Self.DEDUCTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="DEDUCTIONS">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SE_PIA_FK">
+          <End Role="PAYROLL_INTERFACE_GL" Type="Self.PAYROLL_INTERFACE_GL" Multiplicity="1" />
+          <End Role="EARNINGS" Type="Self.EARNINGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="EARNINGS">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="TTC_PIA_FK">
+          <End Role="PAYROLL_INTERFACE_GL" Type="Self.PAYROLL_INTERFACE_GL" Multiplicity="1" />
+          <End Role="TAX_TYPE_CODES" Type="Self.TAX_TYPE_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="TAX_TYPE_CODES">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="TTC_TTC_FK">
+          <End Role="TAX_TYPE_CODES" Type="Self.TAX_TYPE_CODES" Multiplicity="0..1" />
+          <End Role="TAX_TYPE_CODES1" Type="Self.TAX_TYPE_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAX_TYPE_CODES">
+              <PropertyRef Name="TAX_TYP_ID" />
+            </Principal>
+            <Dependent Role="TAX_TYPE_CODES1">
+              <PropertyRef Name="OFFSET_TAX_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="WCC_PIA_FK">
+          <End Role="PAYROLL_INTERFACE_GL" Type="Self.PAYROLL_INTERFACE_GL" Multiplicity="0..1" />
+          <End Role="WORKERS_COMP_CLASS" Type="Self.WORKERS_COMP_CLASS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="WORKERS_COMP_CLASS">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="AdminPayrollCycleModelStoreContainer">
+          <EntitySet Name="CLIENT_DEFAULT_PAYROLL_GL" EntityType="Self.CLIENT_DEFAULT_PAYROLL_GL" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="CLIENT_GL_CATEGORY" EntityType="Self.CLIENT_GL_CATEGORY" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="DEDUCTIONS" EntityType="Self.DEDUCTIONS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="EARN_DED_FREQUENCIES" EntityType="Self.EARN_DED_FREQUENCIES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="EARNINGS" EntityType="Self.EARNINGS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="EMPLOYMENT_STATUS_CODES" EntityType="Self.EMPLOYMENT_STATUS_CODES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PAY_ADDL_CHARGE_CODES" EntityType="Self.PAY_ADDL_CHARGE_CODES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PAY_INT_NAMED_ACCOUNTS" EntityType="Self.PAY_INT_NAMED_ACCOUNTS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PAY_TIME_CODES" EntityType="Self.PAY_TIME_CODES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PAYROLL_CYCLES" EntityType="Self.PAYROLL_CYCLES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PAYROLL_INTERFACE_GL" EntityType="Self.PAYROLL_INTERFACE_GL" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PAYROLL_SERVICES" EntityType="Self.PAYROLL_SERVICES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="TAX_TYPE_CODES" EntityType="Self.TAX_TYPE_CODES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="WORKERS_COMP_CLASS" EntityType="Self.WORKERS_COMP_CLASS" Schema="ECS" store:Type="Tables" />
+          <AssociationSet Name="CDPG_CDPG_FK" Association="Self.CDPG_CDPG_FK">
+            <End Role="CLIENT_DEFAULT_PAYROLL_GL" EntitySet="CLIENT_DEFAULT_PAYROLL_GL" />
+            <End Role="CLIENT_DEFAULT_PAYROLL_GL1" EntitySet="CLIENT_DEFAULT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="CDPG_CGC_FK" Association="Self.CDPG_CGC_FK">
+            <End Role="CLIENT_GL_CATEGORY" EntitySet="CLIENT_GL_CATEGORY" />
+            <End Role="CLIENT_DEFAULT_PAYROLL_GL" EntitySet="CLIENT_DEFAULT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="PACC_PIA_FK" Association="Self.PACC_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="PAY_ADDL_CHARGE_CODES" EntitySet="PAY_ADDL_CHARGE_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PINA_PIA_FK" Association="Self.PINA_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="PAY_INT_NAMED_ACCOUNTS" EntitySet="PAY_INT_NAMED_ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="PS2_PIA_FK" Association="Self.PS2_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="PAYROLL_SERVICES" EntitySet="PAYROLL_SERVICES" />
+          </AssociationSet>
+          <AssociationSet Name="PTC_PIA_FK" Association="Self.PTC_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="PAY_TIME_CODES" EntitySet="PAY_TIME_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="SD_PIA_FK" Association="Self.SD_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="DEDUCTIONS" EntitySet="DEDUCTIONS" />
+          </AssociationSet>
+          <AssociationSet Name="SE_PIA_FK" Association="Self.SE_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="EARNINGS" EntitySet="EARNINGS" />
+          </AssociationSet>
+          <AssociationSet Name="TTC_PIA_FK" Association="Self.TTC_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="TAX_TYPE_CODES" EntitySet="TAX_TYPE_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="TTC_TTC_FK" Association="Self.TTC_TTC_FK">
+            <End Role="TAX_TYPE_CODES" EntitySet="TAX_TYPE_CODES" />
+            <End Role="TAX_TYPE_CODES1" EntitySet="TAX_TYPE_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="WCC_PIA_FK" Association="Self.WCC_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="WORKERS_COMP_CLASS" EntitySet="WORKERS_COMP_CLASS" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AdminPayrollCycleModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="AdminPayrollCycleEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="PAY_INT_NAMED_ACCOUNTS" EntityType="AdminPayrollCycleModel.PAY_INT_NAMED_ACCOUNTS" />
+          <EntitySet Name="CLIENT_DEFAULT_PAYROLL_GL" EntityType="AdminPayrollCycleModel.CLIENT_DEFAULT_PAYROLL_GL" />
+          <EntitySet Name="CLIENT_GL_CATEGORY" EntityType="AdminPayrollCycleModel.CLIENT_GL_CATEGORY" />
+          <EntitySet Name="DEDUCTIONS" EntityType="AdminPayrollCycleModel.DEDUCTIONS" />
+          <EntitySet Name="EARNINGS" EntityType="AdminPayrollCycleModel.EARNINGS" />
+          <EntitySet Name="PAY_ADDL_CHARGE_CODES" EntityType="AdminPayrollCycleModel.PAY_ADDL_CHARGE_CODES" />
+          <EntitySet Name="PAYROLL_CYCLES" EntityType="AdminPayrollCycleModel.PAYROLL_CYCLES" />
+          <EntitySet Name="PAYROLL_INTERFACE_GL" EntityType="AdminPayrollCycleModel.PAYROLL_INTERFACE_GL" />
+          <EntitySet Name="PAYROLL_SERVICES" EntityType="AdminPayrollCycleModel.PAYROLL_SERVICES" />
+          <AssociationSet Name="CDPG_CDPG_FK" Association="AdminPayrollCycleModel.CDPG_CDPG_FK">
+            <End Role="CLIENT_DEFAULT_PAYROLL_GL" EntitySet="CLIENT_DEFAULT_PAYROLL_GL" />
+            <End Role="CLIENT_DEFAULT_PAYROLL_GL1" EntitySet="CLIENT_DEFAULT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="CDPG_CGC_FK" Association="AdminPayrollCycleModel.CDPG_CGC_FK">
+            <End Role="CLIENT_GL_CATEGORY" EntitySet="CLIENT_GL_CATEGORY" />
+            <End Role="CLIENT_DEFAULT_PAYROLL_GL" EntitySet="CLIENT_DEFAULT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="SD_PIA_FK" Association="AdminPayrollCycleModel.SD_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="DEDUCTIONS" EntitySet="DEDUCTIONS" />
+          </AssociationSet>
+          <AssociationSet Name="SE_PIA_FK" Association="AdminPayrollCycleModel.SE_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="EARNINGS" EntitySet="EARNINGS" />
+          </AssociationSet>
+          <AssociationSet Name="PACC_PIA_FK" Association="AdminPayrollCycleModel.PACC_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="PAY_ADDL_CHARGE_CODES" EntitySet="PAY_ADDL_CHARGE_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PINA_PIA_FK" Association="AdminPayrollCycleModel.PINA_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="PAY_INT_NAMED_ACCOUNTS" EntitySet="PAY_INT_NAMED_ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="PS2_PIA_FK" Association="AdminPayrollCycleModel.PS2_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="PAYROLL_SERVICES" EntitySet="PAYROLL_SERVICES" />
+          </AssociationSet>
+          <EntitySet Name="TAX_TYPE_CODES" EntityType="AdminPayrollCycleModel.TAX_TYPE_CODES" />
+          <AssociationSet Name="TTC_PIA_FK" Association="AdminPayrollCycleModel.TTC_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="TAX_TYPE_CODES" EntitySet="TAX_TYPE_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="TTC_TTC_FK" Association="AdminPayrollCycleModel.TTC_TTC_FK">
+            <End Role="TAX_TYPE_CODES" EntitySet="TAX_TYPE_CODES" />
+            <End Role="TAX_TYPE_CODES1" EntitySet="TAX_TYPE_CODES" />
+          </AssociationSet>
+          <EntitySet Name="EARN_DED_FREQUENCIES" EntityType="AdminPayrollCycleModel.EARN_DED_FREQUENCIES" />
+          <EntitySet Name="WORKERS_COMP_CLASS" EntityType="AdminPayrollCycleModel.WORKERS_COMP_CLASS" />
+          <AssociationSet Name="WCC_PIA_FK" Association="AdminPayrollCycleModel.WCC_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="WORKERS_COMP_CLASS" EntitySet="WORKERS_COMP_CLASS" />
+          </AssociationSet>
+          <EntitySet Name="PAY_TIME_CODES" EntityType="AdminPayrollCycleModel.PAY_TIME_CODES" />
+          <AssociationSet Name="PTC_PIA_FK" Association="AdminPayrollCycleModel.PTC_PIA_FK">
+            <End Role="PAYROLL_INTERFACE_GL" EntitySet="PAYROLL_INTERFACE_GL" />
+            <End Role="PAY_TIME_CODES" EntitySet="PAY_TIME_CODES" />
+          </AssociationSet>
+          <EntitySet Name="EMPLOYMENT_STATUS_CODES" EntityType="AdminPayrollCycleModel.EMPLOYMENT_STATUS_CODES" />
+        </EntityContainer>
+        <EntityType Name="PAY_INT_NAMED_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="PAY_INT_NAMED_ACC_ID" />
+          </Key>
+          <Property Name="PAY_INT_NAMED_ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="PAY_INT_GL_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PAYROLL_INTERFACE_GL" Relationship="AdminPayrollCycleModel.PINA_PIA_FK" FromRole="PAY_INT_NAMED_ACCOUNTS" ToRole="PAYROLL_INTERFACE_GL" />
+        </EntityType>
+        <EntityType Name="CLIENT_DEFAULT_PAYROLL_GL">
+          <Key>
+            <PropertyRef Name="CLI_DEF_PAY_GL_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLI_DEF_PAY_GL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="GL_NUMBER" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="GL_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GL_CATEGORY_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="ER_LIABILITY_CLI_DEF_PAY_GL_ID" />
+          <NavigationProperty Name="CLIENT_DEFAULT_PAYROLL_GL1" Relationship="AdminPayrollCycleModel.CDPG_CDPG_FK" FromRole="CLIENT_DEFAULT_PAYROLL_GL" ToRole="CLIENT_DEFAULT_PAYROLL_GL1" />
+          <NavigationProperty Name="CLIENT_DEFAULT_PAYROLL_GL2" Relationship="AdminPayrollCycleModel.CDPG_CDPG_FK" FromRole="CLIENT_DEFAULT_PAYROLL_GL1" ToRole="CLIENT_DEFAULT_PAYROLL_GL" />
+          <NavigationProperty Name="CLIENT_GL_CATEGORY" Relationship="AdminPayrollCycleModel.CDPG_CGC_FK" FromRole="CLIENT_DEFAULT_PAYROLL_GL" ToRole="CLIENT_GL_CATEGORY" />
+        </EntityType>
+        <EntityType Name="CLIENT_GL_CATEGORY">
+          <Key>
+            <PropertyRef Name="GL_CATEGORY_ID" />
+          </Key>
+          <Property Type="Int32" Name="GL_CATEGORY_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CATEGORY_CODE" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="CLIENT_DEFAULT_PAYROLL_GL" Relationship="AdminPayrollCycleModel.CDPG_CGC_FK" FromRole="CLIENT_GL_CATEGORY" ToRole="CLIENT_DEFAULT_PAYROLL_GL" />
+        </EntityType>
+        <EntityType Name="DEDUCTIONS">
+          <Key>
+            <PropertyRef Name="DEDUCTION_ID" />
+          </Key>
+          <Property Type="Int32" Name="DEDUCTION_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="DEDUCTION_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PAY_INT_GL_ID" Nullable="false" />
+          <Property Type="String" Name="EMPLOYEE_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYER_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DRAFT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEDUCTION_CATEGORY" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="W2_TARGET_BOX" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="DEDUCTION_PRIORITY" Nullable="false" />
+          <Property Type="String" Name="INVOLUNTARY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="USE_MAX_GARNISHMENT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="IN_OUT_DED_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NONCASH_EARN_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PAYROLL_INTERFACE_GL" Relationship="AdminPayrollCycleModel.SD_PIA_FK" FromRole="DEDUCTIONS" ToRole="PAYROLL_INTERFACE_GL" />
+        </EntityType>
+        <EntityType Name="EARNINGS">
+          <Key>
+            <PropertyRef Name="EARNING_ID" />
+          </Key>
+          <Property Type="Int32" Name="EARNING_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="EARNING_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PAY_INT_GL_ID" Nullable="false" />
+          <Property Type="String" Name="TAXABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYEE_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYER_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WAGE_TYPE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="W2_TARGET_BOX" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="IN_OUT_EARN_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TIPS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NONCASH_EARN_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PAYROLL_INTERFACE_GL" Relationship="AdminPayrollCycleModel.SE_PIA_FK" FromRole="EARNINGS" ToRole="PAYROLL_INTERFACE_GL" />
+        </EntityType>
+        <EntityType Name="PAY_ADDL_CHARGE_CODES">
+          <Key>
+            <PropertyRef Name="PAY_ADDL_CHG_CODE_ID" />
+          </Key>
+          <Property Type="Int32" Name="PAY_ADDL_CHG_CODE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PAY_ADDL_CHG_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PAY_INT_GL_ID" Nullable="false" />
+          <Property Type="String" Name="MASTER_TAX_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PAYROLL_INTERFACE_GL" Relationship="AdminPayrollCycleModel.PACC_PIA_FK" FromRole="PAY_ADDL_CHARGE_CODES" ToRole="PAYROLL_INTERFACE_GL" />
+          <Property Name="TXN_CATEGORY" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="WIRE_TRANSFER_FLAG" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="PAYROLL_CYCLES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Type="Int32" Name="PRC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PRC_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="PAY_PERIODS_PER_YEAR" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PAYROLL_INTERFACE_GL">
+          <Key>
+            <PropertyRef Name="PAY_INT_GL_ID" />
+          </Key>
+          <Property Type="Int32" Name="PAY_INT_GL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="GL_ACCOUNT" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="DEDUCTIONS" Relationship="AdminPayrollCycleModel.SD_PIA_FK" FromRole="PAYROLL_INTERFACE_GL" ToRole="DEDUCTIONS" />
+          <NavigationProperty Name="EARNINGS" Relationship="AdminPayrollCycleModel.SE_PIA_FK" FromRole="PAYROLL_INTERFACE_GL" ToRole="EARNINGS" />
+          <NavigationProperty Name="PAY_ADDL_CHARGE_CODES" Relationship="AdminPayrollCycleModel.PACC_PIA_FK" FromRole="PAYROLL_INTERFACE_GL" ToRole="PAY_ADDL_CHARGE_CODES" />
+          <NavigationProperty Name="PAY_INT_NAMED_ACCOUNTS" Relationship="AdminPayrollCycleModel.PINA_PIA_FK" FromRole="PAYROLL_INTERFACE_GL" ToRole="PAY_INT_NAMED_ACCOUNTS" />
+          <NavigationProperty Name="PAYROLL_SERVICES" Relationship="AdminPayrollCycleModel.PS2_PIA_FK" FromRole="PAYROLL_INTERFACE_GL" ToRole="PAYROLL_SERVICES" />
+          <NavigationProperty Name="TAX_TYPE_CODES" Relationship="AdminPayrollCycleModel.TTC_PIA_FK" FromRole="PAYROLL_INTERFACE_GL" ToRole="TAX_TYPE_CODES" />
+          <NavigationProperty Name="WORKERS_COMP_CLASS" Relationship="AdminPayrollCycleModel.WCC_PIA_FK" FromRole="PAYROLL_INTERFACE_GL" ToRole="WORKERS_COMP_CLASS" />
+          <NavigationProperty Name="PAY_TIME_CODES" Relationship="AdminPayrollCycleModel.PTC_PIA_FK" FromRole="PAYROLL_INTERFACE_GL" ToRole="PAY_TIME_CODES" />
+        </EntityType>
+        <EntityType Name="PAYROLL_SERVICES">
+          <Key>
+            <PropertyRef Name="PAY_SRV_ID" />
+          </Key>
+          <Property Type="Int32" Name="PAY_SRV_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PAY_SRV_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FEE_SCHEDULE_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="DISPLAY_ORDER" Nullable="false" Precision="38" Scale="0" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PAY_INT_GL_ID" Nullable="false" />
+          <NavigationProperty Name="PAYROLL_INTERFACE_GL" Relationship="AdminPayrollCycleModel.PS2_PIA_FK" FromRole="PAYROLL_SERVICES" ToRole="PAYROLL_INTERFACE_GL" />
+          <Property Name="TXN_CATEGORY" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <Association Name="CDPG_CDPG_FK">
+          <End Type="AdminPayrollCycleModel.CLIENT_DEFAULT_PAYROLL_GL" Role="CLIENT_DEFAULT_PAYROLL_GL" Multiplicity="0..1" />
+          <End Type="AdminPayrollCycleModel.CLIENT_DEFAULT_PAYROLL_GL" Role="CLIENT_DEFAULT_PAYROLL_GL1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_DEFAULT_PAYROLL_GL">
+              <PropertyRef Name="CLI_DEF_PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_DEFAULT_PAYROLL_GL1">
+              <PropertyRef Name="ER_LIABILITY_CLI_DEF_PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CDPG_CGC_FK">
+          <End Type="AdminPayrollCycleModel.CLIENT_GL_CATEGORY" Role="CLIENT_GL_CATEGORY" Multiplicity="1" />
+          <End Type="AdminPayrollCycleModel.CLIENT_DEFAULT_PAYROLL_GL" Role="CLIENT_DEFAULT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_GL_CATEGORY">
+              <PropertyRef Name="GL_CATEGORY_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_DEFAULT_PAYROLL_GL">
+              <PropertyRef Name="GL_CATEGORY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SD_PIA_FK">
+          <End Type="AdminPayrollCycleModel.PAYROLL_INTERFACE_GL" Role="PAYROLL_INTERFACE_GL" Multiplicity="1" />
+          <End Type="AdminPayrollCycleModel.DEDUCTIONS" Role="DEDUCTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="DEDUCTIONS">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SE_PIA_FK">
+          <End Type="AdminPayrollCycleModel.PAYROLL_INTERFACE_GL" Role="PAYROLL_INTERFACE_GL" Multiplicity="1" />
+          <End Type="AdminPayrollCycleModel.EARNINGS" Role="EARNINGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="EARNINGS">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PACC_PIA_FK">
+          <End Type="AdminPayrollCycleModel.PAYROLL_INTERFACE_GL" Role="PAYROLL_INTERFACE_GL" Multiplicity="1" />
+          <End Type="AdminPayrollCycleModel.PAY_ADDL_CHARGE_CODES" Role="PAY_ADDL_CHARGE_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="PAY_ADDL_CHARGE_CODES">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PINA_PIA_FK">
+          <End Type="AdminPayrollCycleModel.PAYROLL_INTERFACE_GL" Role="PAYROLL_INTERFACE_GL" Multiplicity="1" />
+          <End Type="AdminPayrollCycleModel.PAY_INT_NAMED_ACCOUNTS" Role="PAY_INT_NAMED_ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="PAY_INT_NAMED_ACCOUNTS">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PS2_PIA_FK">
+          <End Type="AdminPayrollCycleModel.PAYROLL_INTERFACE_GL" Role="PAYROLL_INTERFACE_GL" Multiplicity="1" />
+          <End Type="AdminPayrollCycleModel.PAYROLL_SERVICES" Role="PAYROLL_SERVICES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="PAYROLL_SERVICES">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TAX_TYPE_CODES">
+          <Key>
+            <PropertyRef Name="TAX_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="TAX_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int16" Name="SORT_ORDER" Nullable="false" />
+          <Property Type="String" Name="TAX_AUTHORITY" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TAX_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYEE_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYER_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PAY_INT_GL_ID" Nullable="false" />
+          <Property Type="Int16" Name="TAX_DEDUCTION_ORDER" Nullable="false" />
+          <Property Type="String" Name="ALLOW_OVERRIDE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="OFFSET_TAX_TYP_ID" />
+          <NavigationProperty Name="PAYROLL_INTERFACE_GL" Relationship="AdminPayrollCycleModel.TTC_PIA_FK" FromRole="TAX_TYPE_CODES" ToRole="PAYROLL_INTERFACE_GL" />
+          <NavigationProperty Name="TAX_TYPE_CODES1" Relationship="AdminPayrollCycleModel.TTC_TTC_FK" FromRole="TAX_TYPE_CODES" ToRole="TAX_TYPE_CODES1" />
+          <NavigationProperty Name="TAX_TYPE_CODES2" Relationship="AdminPayrollCycleModel.TTC_TTC_FK" FromRole="TAX_TYPE_CODES1" ToRole="TAX_TYPE_CODES" />
+        </EntityType>
+        <Association Name="TTC_PIA_FK">
+          <End Type="AdminPayrollCycleModel.PAYROLL_INTERFACE_GL" Role="PAYROLL_INTERFACE_GL" Multiplicity="1" />
+          <End Type="AdminPayrollCycleModel.TAX_TYPE_CODES" Role="TAX_TYPE_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="TAX_TYPE_CODES">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="TTC_TTC_FK">
+          <End Type="AdminPayrollCycleModel.TAX_TYPE_CODES" Role="TAX_TYPE_CODES" Multiplicity="0..1" />
+          <End Type="AdminPayrollCycleModel.TAX_TYPE_CODES" Role="TAX_TYPE_CODES1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAX_TYPE_CODES">
+              <PropertyRef Name="TAX_TYP_ID" />
+            </Principal>
+            <Dependent Role="TAX_TYPE_CODES1">
+              <PropertyRef Name="OFFSET_TAX_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="EARN_DED_FREQUENCIES">
+          <Key>
+            <PropertyRef Name="EARN_DED_FRQ_ID" />
+          </Key>
+          <Property Type="Int32" Name="EARN_DED_FRQ_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="FRQ_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="EARN_DEDUCTION_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LIMIT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="WORKERS_COMP_CLASS">
+          <Key>
+            <PropertyRef Name="WRK_COMP_ID" />
+          </Key>
+          <Property Type="Int32" Name="WRK_COMP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="WRK_COMP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="TAXABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYEE_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYER_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DRAFT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PAY_INT_GL_ID" />
+          <Property Type="Decimal" Name="WY_WC_TAX_RATE" Precision="8" Scale="6" />
+          <Property Type="Decimal" Name="WA_LI_EE_TAX_RATE" Precision="8" Scale="6" />
+          <Property Type="Decimal" Name="WA_LI_ER_TAX_RATE" Precision="8" Scale="6" />
+          <NavigationProperty Name="PAYROLL_INTERFACE_GL" Relationship="AdminPayrollCycleModel.WCC_PIA_FK" FromRole="WORKERS_COMP_CLASS" ToRole="PAYROLL_INTERFACE_GL" />
+        </EntityType>
+        <Association Name="WCC_PIA_FK">
+          <End Type="AdminPayrollCycleModel.PAYROLL_INTERFACE_GL" Role="PAYROLL_INTERFACE_GL" Multiplicity="0..1" />
+          <End Type="AdminPayrollCycleModel.WORKERS_COMP_CLASS" Role="WORKERS_COMP_CLASS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="WORKERS_COMP_CLASS">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PAY_TIME_CODES">
+          <Key>
+            <PropertyRef Name="PAY_TIME_CODE_ID" />
+          </Key>
+          <Property Type="Int32" Name="PAY_TIME_CODE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PAY_TIME_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="RATE_FACTOR" Nullable="false" Precision="6" Scale="4" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PAY_INT_GL_ID" />
+          <Property Type="String" Name="TAXABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYEE_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPOYER_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="W2_TARGET_BOX" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHOW_IN_CALENDAR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WORKED_HOURS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PAYROLL_INTERFACE_GL" Relationship="AdminPayrollCycleModel.PTC_PIA_FK" FromRole="PAY_TIME_CODES" ToRole="PAYROLL_INTERFACE_GL" />
+          <Property Name="WAGE_TYPE" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ALLOW_ONLINE_REQ_FLAG" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="PTC_PIA_FK">
+          <End Type="AdminPayrollCycleModel.PAYROLL_INTERFACE_GL" Role="PAYROLL_INTERFACE_GL" Multiplicity="0..1" />
+          <End Type="AdminPayrollCycleModel.PAY_TIME_CODES" Role="PAY_TIME_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_INTERFACE_GL">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Principal>
+            <Dependent Role="PAY_TIME_CODES">
+              <PropertyRef Name="PAY_INT_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="EMPLOYMENT_STATUS_CODES">
+          <Key>
+            <PropertyRef Name="EMP_STA_ID" />
+          </Key>
+          <Property Type="Int32" Name="EMP_STA_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="EMP_STATUS_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="INCLUDED_EEOC_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AdminPayrollCycleModelStoreContainer" CdmEntityContainer="AdminPayrollCycleEntities">
+          <EntitySetMapping Name="PAY_INT_NAMED_ACCOUNTS">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.PAY_INT_NAMED_ACCOUNTS">
+              <MappingFragment StoreEntitySet="PAY_INT_NAMED_ACCOUNTS">
+                <ScalarProperty Name="PAY_INT_NAMED_ACC_ID" ColumnName="PAY_INT_NAMED_ACC_ID" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="PAY_INT_GL_ID" ColumnName="PAY_INT_GL_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_DEFAULT_PAYROLL_GL">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.CLIENT_DEFAULT_PAYROLL_GL">
+              <MappingFragment StoreEntitySet="CLIENT_DEFAULT_PAYROLL_GL">
+                <ScalarProperty Name="ER_LIABILITY_CLI_DEF_PAY_GL_ID" ColumnName="ER_LIABILITY_CLI_DEF_PAY_GL_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GL_CATEGORY_ID" ColumnName="GL_CATEGORY_ID" />
+                <ScalarProperty Name="GL_TYPE" ColumnName="GL_TYPE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="GL_NUMBER" ColumnName="GL_NUMBER" />
+                <ScalarProperty Name="CLI_DEF_PAY_GL_ID" ColumnName="CLI_DEF_PAY_GL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_GL_CATEGORY">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.CLIENT_GL_CATEGORY">
+              <MappingFragment StoreEntitySet="CLIENT_GL_CATEGORY">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CATEGORY_CODE" ColumnName="CATEGORY_CODE" />
+                <ScalarProperty Name="GL_CATEGORY_ID" ColumnName="GL_CATEGORY_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DEDUCTIONS">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.DEDUCTIONS">
+              <MappingFragment StoreEntitySet="DEDUCTIONS">
+                <ScalarProperty Name="NONCASH_EARN_FLAG" ColumnName="NONCASH_EARN_FLAG" />
+                <ScalarProperty Name="IN_OUT_DED_FLAG" ColumnName="IN_OUT_DED_FLAG" />
+                <ScalarProperty Name="USE_MAX_GARNISHMENT_FLAG" ColumnName="USE_MAX_GARNISHMENT_FLAG" />
+                <ScalarProperty Name="INVOLUNTARY_FLAG" ColumnName="INVOLUNTARY_FLAG" />
+                <ScalarProperty Name="DEDUCTION_PRIORITY" ColumnName="DEDUCTION_PRIORITY" />
+                <ScalarProperty Name="W2_TARGET_BOX" ColumnName="W2_TARGET_BOX" />
+                <ScalarProperty Name="DEDUCTION_CATEGORY" ColumnName="DEDUCTION_CATEGORY" />
+                <ScalarProperty Name="DRAFT_FLAG" ColumnName="DRAFT_FLAG" />
+                <ScalarProperty Name="EMPLOYER_CONTRIB_FLAG" ColumnName="EMPLOYER_CONTRIB_FLAG" />
+                <ScalarProperty Name="EMPLOYEE_CONTRIB_FLAG" ColumnName="EMPLOYEE_CONTRIB_FLAG" />
+                <ScalarProperty Name="PAY_INT_GL_ID" ColumnName="PAY_INT_GL_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="DEDUCTION_CODE" ColumnName="DEDUCTION_CODE" />
+                <ScalarProperty Name="DEDUCTION_ID" ColumnName="DEDUCTION_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EARNINGS">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.EARNINGS">
+              <MappingFragment StoreEntitySet="EARNINGS">
+                <ScalarProperty Name="NONCASH_EARN_FLAG" ColumnName="NONCASH_EARN_FLAG" />
+                <ScalarProperty Name="TIPS_FLAG" ColumnName="TIPS_FLAG" />
+                <ScalarProperty Name="IN_OUT_EARN_FLAG" ColumnName="IN_OUT_EARN_FLAG" />
+                <ScalarProperty Name="W2_TARGET_BOX" ColumnName="W2_TARGET_BOX" />
+                <ScalarProperty Name="WAGE_TYPE" ColumnName="WAGE_TYPE" />
+                <ScalarProperty Name="EMPLOYER_CONTRIB_FLAG" ColumnName="EMPLOYER_CONTRIB_FLAG" />
+                <ScalarProperty Name="EMPLOYEE_CONTRIB_FLAG" ColumnName="EMPLOYEE_CONTRIB_FLAG" />
+                <ScalarProperty Name="TAXABLE_FLAG" ColumnName="TAXABLE_FLAG" />
+                <ScalarProperty Name="PAY_INT_GL_ID" ColumnName="PAY_INT_GL_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="EARNING_CODE" ColumnName="EARNING_CODE" />
+                <ScalarProperty Name="EARNING_ID" ColumnName="EARNING_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAY_ADDL_CHARGE_CODES">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.PAY_ADDL_CHARGE_CODES">
+              <MappingFragment StoreEntitySet="PAY_ADDL_CHARGE_CODES">
+                <ScalarProperty Name="WIRE_TRANSFER_FLAG" ColumnName="WIRE_TRANSFER_FLAG" />
+                <ScalarProperty Name="TXN_CATEGORY" ColumnName="TXN_CATEGORY" />
+                <ScalarProperty Name="MASTER_TAX_FLAG" ColumnName="MASTER_TAX_FLAG" />
+                <ScalarProperty Name="PAY_INT_GL_ID" ColumnName="PAY_INT_GL_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PAY_ADDL_CHG_CODE" ColumnName="PAY_ADDL_CHG_CODE" />
+                <ScalarProperty Name="PAY_ADDL_CHG_CODE_ID" ColumnName="PAY_ADDL_CHG_CODE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYROLL_CYCLES">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.PAYROLL_CYCLES">
+              <MappingFragment StoreEntitySet="PAYROLL_CYCLES">
+                <ScalarProperty Name="PAY_PERIODS_PER_YEAR" ColumnName="PAY_PERIODS_PER_YEAR" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PRC_CODE" ColumnName="PRC_CODE" />
+                <ScalarProperty Name="PRC_ID" ColumnName="PRC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYROLL_INTERFACE_GL">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.PAYROLL_INTERFACE_GL">
+              <MappingFragment StoreEntitySet="PAYROLL_INTERFACE_GL">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="GL_ACCOUNT" ColumnName="GL_ACCOUNT" />
+                <ScalarProperty Name="PAY_INT_GL_ID" ColumnName="PAY_INT_GL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYROLL_SERVICES">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.PAYROLL_SERVICES">
+              <MappingFragment StoreEntitySet="PAYROLL_SERVICES">
+                <ScalarProperty Name="TXN_CATEGORY" ColumnName="TXN_CATEGORY" />
+                <ScalarProperty Name="PAY_INT_GL_ID" ColumnName="PAY_INT_GL_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DISPLAY_ORDER" ColumnName="DISPLAY_ORDER" />
+                <ScalarProperty Name="FEE_SCHEDULE_TYPE" ColumnName="FEE_SCHEDULE_TYPE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PAY_SRV_CODE" ColumnName="PAY_SRV_CODE" />
+                <ScalarProperty Name="PAY_SRV_ID" ColumnName="PAY_SRV_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TAX_TYPE_CODES">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.TAX_TYPE_CODES">
+              <MappingFragment StoreEntitySet="TAX_TYPE_CODES">
+                <ScalarProperty Name="OFFSET_TAX_TYP_ID" ColumnName="OFFSET_TAX_TYP_ID" />
+                <ScalarProperty Name="ALLOW_OVERRIDE_FLAG" ColumnName="ALLOW_OVERRIDE_FLAG" />
+                <ScalarProperty Name="TAX_DEDUCTION_ORDER" ColumnName="TAX_DEDUCTION_ORDER" />
+                <ScalarProperty Name="PAY_INT_GL_ID" ColumnName="PAY_INT_GL_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="EMPLOYER_CONTRIB_FLAG" ColumnName="EMPLOYER_CONTRIB_FLAG" />
+                <ScalarProperty Name="EMPLOYEE_CONTRIB_FLAG" ColumnName="EMPLOYEE_CONTRIB_FLAG" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="TAX_TYP_CODE" ColumnName="TAX_TYP_CODE" />
+                <ScalarProperty Name="TAX_AUTHORITY" ColumnName="TAX_AUTHORITY" />
+                <ScalarProperty Name="SORT_ORDER" ColumnName="SORT_ORDER" />
+                <ScalarProperty Name="TAX_TYP_ID" ColumnName="TAX_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EARN_DED_FREQUENCIES">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.EARN_DED_FREQUENCIES">
+              <MappingFragment StoreEntitySet="EARN_DED_FREQUENCIES">
+                <ScalarProperty Name="LIMIT_FLAG" ColumnName="LIMIT_FLAG" />
+                <ScalarProperty Name="EARN_DEDUCTION_FLAG" ColumnName="EARN_DEDUCTION_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="FRQ_CODE" ColumnName="FRQ_CODE" />
+                <ScalarProperty Name="EARN_DED_FRQ_ID" ColumnName="EARN_DED_FRQ_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WORKERS_COMP_CLASS">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.WORKERS_COMP_CLASS">
+              <MappingFragment StoreEntitySet="WORKERS_COMP_CLASS">
+                <ScalarProperty Name="WA_LI_ER_TAX_RATE" ColumnName="WA_LI_ER_TAX_RATE" />
+                <ScalarProperty Name="WA_LI_EE_TAX_RATE" ColumnName="WA_LI_EE_TAX_RATE" />
+                <ScalarProperty Name="WY_WC_TAX_RATE" ColumnName="WY_WC_TAX_RATE" />
+                <ScalarProperty Name="PAY_INT_GL_ID" ColumnName="PAY_INT_GL_ID" />
+                <ScalarProperty Name="DRAFT_FLAG" ColumnName="DRAFT_FLAG" />
+                <ScalarProperty Name="EMPLOYER_CONTRIB_FLAG" ColumnName="EMPLOYER_CONTRIB_FLAG" />
+                <ScalarProperty Name="EMPLOYEE_CONTRIB_FLAG" ColumnName="EMPLOYEE_CONTRIB_FLAG" />
+                <ScalarProperty Name="TAXABLE_FLAG" ColumnName="TAXABLE_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="WRK_COMP_CODE" ColumnName="WRK_COMP_CODE" />
+                <ScalarProperty Name="WRK_COMP_ID" ColumnName="WRK_COMP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAY_TIME_CODES">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.PAY_TIME_CODES">
+              <MappingFragment StoreEntitySet="PAY_TIME_CODES">
+                <ScalarProperty Name="ALLOW_ONLINE_REQ_FLAG" ColumnName="ALLOW_ONLINE_REQ_FLAG" />
+                <ScalarProperty Name="WAGE_TYPE" ColumnName="WAGE_TYPE" />
+                <ScalarProperty Name="WORKED_HOURS_FLAG" ColumnName="WORKED_HOURS_FLAG" />
+                <ScalarProperty Name="SHOW_IN_CALENDAR_FLAG" ColumnName="SHOW_IN_CALENDAR_FLAG" />
+                <ScalarProperty Name="W2_TARGET_BOX" ColumnName="W2_TARGET_BOX" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="EMPOYER_CONTRIB_FLAG" ColumnName="EMPOYER_CONTRIB_FLAG" />
+                <ScalarProperty Name="EMPLOYEE_CONTRIB_FLAG" ColumnName="EMPLOYEE_CONTRIB_FLAG" />
+                <ScalarProperty Name="TAXABLE_FLAG" ColumnName="TAXABLE_FLAG" />
+                <ScalarProperty Name="PAY_INT_GL_ID" ColumnName="PAY_INT_GL_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="RATE_FACTOR" ColumnName="RATE_FACTOR" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PAY_TIME_CODE" ColumnName="PAY_TIME_CODE" />
+                <ScalarProperty Name="PAY_TIME_CODE_ID" ColumnName="PAY_TIME_CODE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EMPLOYMENT_STATUS_CODES">
+            <EntityTypeMapping TypeName="AdminPayrollCycleModel.EMPLOYMENT_STATUS_CODES">
+              <MappingFragment StoreEntitySet="EMPLOYMENT_STATUS_CODES">
+                <ScalarProperty Name="INCLUDED_EEOC_FLAG" ColumnName="INCLUDED_EEOC_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="EMP_STATUS_CODE" ColumnName="EMP_STATUS_CODE" />
+                <ScalarProperty Name="EMP_STA_ID" ColumnName="EMP_STA_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="UseLegacyProvider" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="AdminPayrollCycleModel">
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.PAY_INT_NAMED_ACCOUNTS" Width="1.5" PointX="6.375" PointY="10.875" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.CLIENT_DEFAULT_PAYROLL_GL" Width="1.5" PointX="8" PointY="1.25" Height="3.7109993489583331" />
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.CLIENT_GL_CATEGORY" Width="1.5" PointX="5.5" PointY="1.625" Height="2.7494921874999996" />
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.DEDUCTIONS" Width="1.5" PointX="3" PointY="6.25" Height="4.8648079427083326" />
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.EARNINGS" Width="1.5" PointX="3" PointY="11.875" Height="4.4802050781250014" />
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.PAY_ADDL_CHARGE_CODES" Width="1.5" PointX="3" PointY="17" Height="3.1340950520833317" />
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.PAYROLL_CYCLES" Width="1.5" PointX="8.25" PointY="6.75" Height="2.7494921874999996" />
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.PAYROLL_INTERFACE_GL" Width="1.5" PointX="0.5" PointY="0.5" Height="4.0956022135416656" />
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.PAYROLL_SERVICES" Width="1.5" PointX="3" PointY="25.75" Height="3.3263964843750031" />
+        <AssociationConnector Association="AdminPayrollCycleModel.CDPG_CDPG_FK" >
+          <ConnectorPoint PointX="8.5319230769230767" PointY="4.9609993489583335" />
+          <ConnectorPoint PointX="8.5319230769230767" PointY="5.2109993489583335" />
+          <ConnectorPoint PointX="8.9784615384615378" PointY="5.2109993489583335" />
+          <ConnectorPoint PointX="8.9784615384615378" PointY="4.9609993489583335" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollCycleModel.CDPG_CGC_FK" >
+          <ConnectorPoint PointX="7" PointY="2.99974609375" />
+          <ConnectorPoint PointX="8" PointY="2.99974609375" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollCycleModel.SD_PIA_FK" >
+          <ConnectorPoint PointX="0.72990215084257781" PointY="4.5956022135416656" />
+          <ConnectorPoint PointX="0.72990215084257781" PointY="8.6824039713541659" />
+          <ConnectorPoint PointX="0.87062456536080113" PointY="8.6824039713541659" />
+          <ConnectorPoint PointX="1.0372912320274679" PointY="8.6824039713541659" />
+          <ConnectorPoint PointX="1.0946803132123579" PointY="8.6824039713541659" />
+          <ConnectorPoint PointX="1.2613469798790244" PointY="8.6824039713541659" />
+          <ConnectorPoint PointX="1.3124540408305165" PointY="8.6824039713541659" />
+          <ConnectorPoint PointX="1.4791207074971831" PointY="8.6824039713541659" />
+          <ConnectorPoint PointX="1.5302277684486751" PointY="8.6824039713541659" />
+          <ConnectorPoint PointX="1.6968944351153417" PointY="8.6824039713541659" />
+          <ConnectorPoint PointX="1.7546997175576709" PointY="8.6824039713541659" />
+          <ConnectorPoint PointX="1.9213663842243374" PointY="8.6824039713541659" />
+          <ConnectorPoint PointX="3" PointY="8.6824039713541659" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollCycleModel.SE_PIA_FK" >
+          <ConnectorPoint PointX="1.6135611017820084" PointY="4.5956022135416656" />
+          <ConnectorPoint PointX="1.6135611017820084" PointY="14.115102539062502" />
+          <ConnectorPoint PointX="1.7546997175576709" PointY="14.115102539062502" />
+          <ConnectorPoint PointX="1.9213663842243374" PointY="14.115102539062502" />
+          <ConnectorPoint PointX="3" PointY="14.115102539062502" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollCycleModel.PACC_PIA_FK" >
+          <ConnectorPoint PointX="1.1780136465456912" PointY="4.5956022135416656" />
+          <ConnectorPoint PointX="1.1780136465456912" PointY="18.567047526041666" />
+          <ConnectorPoint PointX="1.7546997175576709" PointY="18.567047526041666" />
+          <ConnectorPoint PointX="1.9213663842243374" PointY="18.567047526041666" />
+          <ConnectorPoint PointX="3" PointY="18.567047526041666" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollCycleModel.PINA_PIA_FK" >
+          <ConnectorPoint PointX="1.3957873741638498" PointY="4.5956022135416656" />
+          <ConnectorPoint PointX="1.3957873741638498" PointY="11.494903971354166" />
+          <ConnectorPoint PointX="1.5302277684486751" PointY="11.494903971354166" />
+          <ConnectorPoint PointX="1.6968944351153417" PointY="11.494903971354166" />
+          <ConnectorPoint PointX="1.7546997175576709" PointY="11.494903971354166" />
+          <ConnectorPoint PointX="1.9213663842243374" PointY="11.494903971354166" />
+          <ConnectorPoint PointX="6.375" PointY="11.494903971354166" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollCycleModel.PS2_PIA_FK" >
+          <ConnectorPoint PointX="1.8380330508910041" PointY="4.5956022135416656" />
+          <ConnectorPoint PointX="1.8380330508910041" PointY="27.4131982421875" />
+          <ConnectorPoint PointX="3" PointY="27.4131982421875" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.TAX_TYPE_CODES" Width="1.5" PointX="3.25" PointY="1" Height="4.6725065104166674" />
+        <AssociationConnector Association="AdminPayrollCycleModel.TTC_PIA_FK" >
+          <ConnectorPoint PointX="2" PointY="2.7978011067708328" />
+          <ConnectorPoint PointX="3.25" PointY="2.7978011067708328" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollCycleModel.TTC_TTC_FK" >
+          <ConnectorPoint PointX="3.7819230769230767" PointY="5.6725065104166674" />
+          <ConnectorPoint PointX="3.7819230769230767" PointY="5.9225065104166674" />
+          <ConnectorPoint PointX="4.2284615384615378" PointY="5.9225065104166674" />
+          <ConnectorPoint PointX="4.2284615384615378" PointY="5.6725065104166674" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.EARN_DED_FREQUENCIES" Width="1.5" PointX="10.375" PointY="0.75" Height="2.9417936197916674" />
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.WORKERS_COMP_CLASS" Width="1.5" PointX="2.75" PointY="30" Height="4.2879036458333388" />
+        <AssociationConnector Association="AdminPayrollCycleModel.WCC_PIA_FK" >
+          <ConnectorPoint PointX="0.9539578986941345" PointY="4.5956022135416656" />
+          <ConnectorPoint PointX="0.9539578986941345" PointY="32.143951822916669" />
+          <ConnectorPoint PointX="2.75" PointY="32.143951822916669" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.PAY_TIME_CODES" Width="1.5" PointX="2.75" PointY="36" Height="4.2879036458333388" />
+        <AssociationConnector Association="AdminPayrollCycleModel.PTC_PIA_FK" >
+          <ConnectorPoint PointX="0.58369857542128889" PointY="4.5956022135416656" />
+          <ConnectorPoint PointX="0.58369857542128889" PointY="38.143951822916669" />
+          <ConnectorPoint PointX="2.75" PointY="38.143951822916669" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdminPayrollCycleModel.EMPLOYMENT_STATUS_CODES" Width="1.5" PointX="5.5" PointY="5.75" Height="2.7494921875000031" />
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

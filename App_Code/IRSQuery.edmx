@@ -1,0 +1,385 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="IRSQuery.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="IRSQueryStoreContainer">
+          <EntitySet Name="IRS_PAYEES" EntityType="IRSQuery.Store.IRS_PAYEES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="IRS_PAYERS" EntityType="IRSQuery.Store.IRS_PAYERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="IRS_PRINTS" EntityType="IRSQuery.Store.IRS_PRINTS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="IRS_PRINT_IRS_PAYEE_FK" Association="IRSQuery.Store.IRS_PRINT_IRS_PAYEE_FK">
+            <End Role="IRS_PAYEES" EntitySet="IRS_PAYEES" />
+            <End Role="IRS_PRINTS" EntitySet="IRS_PRINTS" />
+          </AssociationSet>
+          <AssociationSet Name="IRS_PRINT_IRS_PAYER_FK" Association="IRSQuery.Store.IRS_PRINT_IRS_PAYER_FK">
+            <End Role="IRS_PAYERS" EntitySet="IRS_PAYERS" />
+            <End Role="IRS_PRINTS" EntitySet="IRS_PRINTS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="IRS_PAYEES">
+          <Key>
+            <PropertyRef Name="IRS_PAYEE_ID" />
+          </Key>
+          <Property Name="IRS_PAYEE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="IRS_YEAR" Type="number" Nullable="false" Precision="4" />
+          <Property Name="PAYEE_TIN" Type="varchar2" Nullable="false" MaxLength="9" />
+          <Property Name="TIN_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FIRST_PAYEE_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="SECOND_PAYEE_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="ADDRESS" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="CITY" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" Nullable="false" MaxLength="9" />
+          <Property Name="PHONE" Type="varchar2" MaxLength="15" />
+          <Property Name="FOREIGN_CORP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="SECOND_TIN_NOTICE" Type="varchar2" MaxLength="1" />
+          <Property Name="GENERATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="USER_CAN_UPDATE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="W9_VERIFIED" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="W9_REQUEST_DATE" Type="date" />
+          <Property Name="ECS_ADDRESS" Type="varchar2" Nullable="false" MaxLength="180" />
+          <Property Name="ADDRESS_VERIFIED" Type="varchar2" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="IRS_PAYERS">
+          <Key>
+            <PropertyRef Name="IRS_PAYER_ID" />
+          </Key>
+          <Property Name="IRS_PAYER_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="IRS_YEAR" Type="number" Nullable="false" Precision="4" />
+          <Property Name="PAY_TIN" Type="varchar2" Nullable="false" MaxLength="9" />
+          <Property Name="FIRST_PAYER_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="SECOND_PAYER_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="TRANSFER_AGENT_INDICATOR" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ADDRESS" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="CITY" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" Nullable="false" MaxLength="9" />
+          <Property Name="COMBINED_FILER" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FOREIGN_CORP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PHONE" Type="varchar2" MaxLength="15" />
+          <Property Name="GENERATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="USER_CAN_UPDATE" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="IRS_PRINTS">
+          <Key>
+            <PropertyRef Name="IRS_PRT_ID" />
+          </Key>
+          <Property Name="IRS_PRT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="IRS_PAYER_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="IRS_PAYEE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="IRS_YEAR" Type="number" Nullable="false" Precision="4" />
+          <Property Name="IRS_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="VOID" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORRECTED" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRINTED" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRINTED_ON" Type="date" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAYEE_TIN" Type="varchar2" Nullable="false" MaxLength="9" />
+          <Property Name="FIRST_PAYEE_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="SECOND_PAYEE_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="PAYEE_ADDRESS" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYEE_CITY" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYEE_STATE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="PAYEE_ZIP" Type="varchar2" Nullable="false" MaxLength="9" />
+          <Property Name="PAYEE_PHONE" Type="varchar2" MaxLength="15" />
+          <Property Name="USER_CAN_UPDATE" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="IRS_PRINT_IRS_PAYEE_FK">
+          <End Role="IRS_PAYEES" Type="IRSQuery.Store.IRS_PAYEES" Multiplicity="1" />
+          <End Role="IRS_PRINTS" Type="IRSQuery.Store.IRS_PRINTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IRS_PAYEES">
+              <PropertyRef Name="IRS_PAYEE_ID" />
+            </Principal>
+            <Dependent Role="IRS_PRINTS">
+              <PropertyRef Name="IRS_PAYEE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="IRS_PRINT_IRS_PAYER_FK">
+          <End Role="IRS_PAYERS" Type="IRSQuery.Store.IRS_PAYERS" Multiplicity="1" />
+          <End Role="IRS_PRINTS" Type="IRSQuery.Store.IRS_PRINTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IRS_PAYERS">
+              <PropertyRef Name="IRS_PAYER_ID" />
+            </Principal>
+            <Dependent Role="IRS_PRINTS">
+              <PropertyRef Name="IRS_PAYER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="IRSQuery" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="IRSQueryEntity" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="IRS_PAYEES" EntityType="IRSQuery.IRS_PAYEES" />
+          <EntitySet Name="IRS_PAYERS" EntityType="IRSQuery.IRS_PAYERS" />
+          <EntitySet Name="IRS_PRINTS" EntityType="IRSQuery.IRS_PRINTS" />
+          <AssociationSet Name="IRS_PRINT_IRS_PAYEE_FK" Association="IRSQuery.IRS_PRINT_IRS_PAYEE_FK">
+            <End Role="IRS_PAYEES" EntitySet="IRS_PAYEES" />
+            <End Role="IRS_PRINTS" EntitySet="IRS_PRINTS" />
+          </AssociationSet>
+          <AssociationSet Name="IRS_PRINT_IRS_PAYER_FK" Association="IRSQuery.IRS_PRINT_IRS_PAYER_FK">
+            <End Role="IRS_PAYERS" EntitySet="IRS_PAYERS" />
+            <End Role="IRS_PRINTS" EntitySet="IRS_PRINTS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="IRS_PAYEES">
+          <Key>
+            <PropertyRef Name="IRS_PAYEE_ID" />
+          </Key>
+          <Property Name="IRS_PAYEE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IRS_YEAR" Type="Int16" Nullable="false" />
+          <Property Name="PAYEE_TIN" Type="String" Nullable="false" MaxLength="9" Unicode="false" FixedLength="false" />
+          <Property Name="TIN_TYPE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_PAYEE_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="SECOND_PAYEE_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="CITY" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="STATE" Type="String" Nullable="false" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP" Type="String" Nullable="false" MaxLength="9" Unicode="false" FixedLength="false" />
+          <Property Name="PHONE" Type="String" MaxLength="15" Unicode="false" FixedLength="false" />
+          <Property Name="FOREIGN_CORP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SECOND_TIN_NOTICE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="GENERATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="USER_CAN_UPDATE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="W9_VERIFIED" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="W9_REQUEST_DATE" Type="DateTime" />
+          <Property Name="ECS_ADDRESS" Type="String" Nullable="false" MaxLength="180" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_VERIFIED" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="IRS_PRINTS" Relationship="IRSQuery.IRS_PRINT_IRS_PAYEE_FK" FromRole="IRS_PAYEES" ToRole="IRS_PRINTS" />
+        </EntityType>
+        <EntityType Name="IRS_PAYERS">
+          <Key>
+            <PropertyRef Name="IRS_PAYER_ID" />
+          </Key>
+          <Property Name="IRS_PAYER_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IRS_YEAR" Type="Int16" Nullable="false" />
+          <Property Name="PAY_TIN" Type="String" Nullable="false" MaxLength="9" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_PAYER_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="SECOND_PAYER_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TRANSFER_AGENT_INDICATOR" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="CITY" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="STATE" Type="String" Nullable="false" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP" Type="String" Nullable="false" MaxLength="9" Unicode="false" FixedLength="false" />
+          <Property Name="COMBINED_FILER" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="FOREIGN_CORP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PHONE" Type="String" MaxLength="15" Unicode="false" FixedLength="false" />
+          <Property Name="GENERATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="USER_CAN_UPDATE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="IRS_PRINTS" Relationship="IRSQuery.IRS_PRINT_IRS_PAYER_FK" FromRole="IRS_PAYERS" ToRole="IRS_PRINTS" />
+        </EntityType>
+        <EntityType Name="IRS_PRINTS">
+          <Key>
+            <PropertyRef Name="IRS_PRT_ID" />
+          </Key>
+          <Property Name="IRS_PRT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IRS_PAYER_ID" Type="Int32" Nullable="false" />
+          <Property Name="IRS_PAYEE_ID" Type="Int32" Nullable="false" />
+          <Property Name="IRS_YEAR" Type="Int16" Nullable="false" />
+          <Property Name="IRS_AMOUNT" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="VOID" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CORRECTED" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PRINTED" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PRINTED_ON" Type="DateTime" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PAYEE_TIN" Type="String" Nullable="false" MaxLength="9" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_PAYEE_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="SECOND_PAYEE_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PAYEE_ADDRESS" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PAYEE_CITY" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PAYEE_STATE" Type="String" Nullable="false" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PAYEE_ZIP" Type="String" Nullable="false" MaxLength="9" Unicode="false" FixedLength="false" />
+          <Property Name="PAYEE_PHONE" Type="String" MaxLength="15" Unicode="false" FixedLength="false" />
+          <Property Name="USER_CAN_UPDATE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="IRS_PAYEES" Relationship="IRSQuery.IRS_PRINT_IRS_PAYEE_FK" FromRole="IRS_PRINTS" ToRole="IRS_PAYEES" />
+          <NavigationProperty Name="IRS_PAYERS" Relationship="IRSQuery.IRS_PRINT_IRS_PAYER_FK" FromRole="IRS_PRINTS" ToRole="IRS_PAYERS" />
+        </EntityType>
+        <Association Name="IRS_PRINT_IRS_PAYEE_FK">
+          <End Role="IRS_PAYEES" Type="IRSQuery.IRS_PAYEES" Multiplicity="1" />
+          <End Role="IRS_PRINTS" Type="IRSQuery.IRS_PRINTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IRS_PAYEES">
+              <PropertyRef Name="IRS_PAYEE_ID" />
+            </Principal>
+            <Dependent Role="IRS_PRINTS">
+              <PropertyRef Name="IRS_PAYEE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="IRS_PRINT_IRS_PAYER_FK">
+          <End Role="IRS_PAYERS" Type="IRSQuery.IRS_PAYERS" Multiplicity="1" />
+          <End Role="IRS_PRINTS" Type="IRSQuery.IRS_PRINTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IRS_PAYERS">
+              <PropertyRef Name="IRS_PAYER_ID" />
+            </Principal>
+            <Dependent Role="IRS_PRINTS">
+              <PropertyRef Name="IRS_PAYER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="IRSQueryStoreContainer" CdmEntityContainer="IRSQueryEntity">
+          <EntitySetMapping Name="IRS_PAYEES">
+            <EntityTypeMapping TypeName="IRSQuery.IRS_PAYEES">
+              <MappingFragment StoreEntitySet="IRS_PAYEES">
+                <ScalarProperty Name="IRS_PAYEE_ID" ColumnName="IRS_PAYEE_ID" />
+                <ScalarProperty Name="IRS_YEAR" ColumnName="IRS_YEAR" />
+                <ScalarProperty Name="PAYEE_TIN" ColumnName="PAYEE_TIN" />
+                <ScalarProperty Name="TIN_TYPE" ColumnName="TIN_TYPE" />
+                <ScalarProperty Name="FIRST_PAYEE_NAME" ColumnName="FIRST_PAYEE_NAME" />
+                <ScalarProperty Name="SECOND_PAYEE_NAME" ColumnName="SECOND_PAYEE_NAME" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+                <ScalarProperty Name="FOREIGN_CORP_FLAG" ColumnName="FOREIGN_CORP_FLAG" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="SECOND_TIN_NOTICE" ColumnName="SECOND_TIN_NOTICE" />
+                <ScalarProperty Name="GENERATE_FLAG" ColumnName="GENERATE_FLAG" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="USER_CAN_UPDATE" ColumnName="USER_CAN_UPDATE" />
+                <ScalarProperty Name="W9_VERIFIED" ColumnName="W9_VERIFIED" />
+                <ScalarProperty Name="W9_REQUEST_DATE" ColumnName="W9_REQUEST_DATE" />
+                <ScalarProperty Name="ECS_ADDRESS" ColumnName="ECS_ADDRESS" />
+                <ScalarProperty Name="ADDRESS_VERIFIED" ColumnName="ADDRESS_VERIFIED" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IRS_PAYERS">
+            <EntityTypeMapping TypeName="IRSQuery.IRS_PAYERS">
+              <MappingFragment StoreEntitySet="IRS_PAYERS">
+                <ScalarProperty Name="IRS_PAYER_ID" ColumnName="IRS_PAYER_ID" />
+                <ScalarProperty Name="IRS_YEAR" ColumnName="IRS_YEAR" />
+                <ScalarProperty Name="PAY_TIN" ColumnName="PAY_TIN" />
+                <ScalarProperty Name="FIRST_PAYER_NAME" ColumnName="FIRST_PAYER_NAME" />
+                <ScalarProperty Name="SECOND_PAYER_NAME" ColumnName="SECOND_PAYER_NAME" />
+                <ScalarProperty Name="TRANSFER_AGENT_INDICATOR" ColumnName="TRANSFER_AGENT_INDICATOR" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="COMBINED_FILER" ColumnName="COMBINED_FILER" />
+                <ScalarProperty Name="FOREIGN_CORP_FLAG" ColumnName="FOREIGN_CORP_FLAG" />
+                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+                <ScalarProperty Name="GENERATE_FLAG" ColumnName="GENERATE_FLAG" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="USER_CAN_UPDATE" ColumnName="USER_CAN_UPDATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IRS_PRINTS">
+            <EntityTypeMapping TypeName="IRSQuery.IRS_PRINTS">
+              <MappingFragment StoreEntitySet="IRS_PRINTS">
+                <ScalarProperty Name="IRS_PRT_ID" ColumnName="IRS_PRT_ID" />
+                <ScalarProperty Name="IRS_PAYER_ID" ColumnName="IRS_PAYER_ID" />
+                <ScalarProperty Name="IRS_PAYEE_ID" ColumnName="IRS_PAYEE_ID" />
+                <ScalarProperty Name="IRS_YEAR" ColumnName="IRS_YEAR" />
+                <ScalarProperty Name="IRS_AMOUNT" ColumnName="IRS_AMOUNT" />
+                <ScalarProperty Name="VOID" ColumnName="VOID" />
+                <ScalarProperty Name="CORRECTED" ColumnName="CORRECTED" />
+                <ScalarProperty Name="PRINTED" ColumnName="PRINTED" />
+                <ScalarProperty Name="PRINTED_ON" ColumnName="PRINTED_ON" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PAYEE_TIN" ColumnName="PAYEE_TIN" />
+                <ScalarProperty Name="FIRST_PAYEE_NAME" ColumnName="FIRST_PAYEE_NAME" />
+                <ScalarProperty Name="SECOND_PAYEE_NAME" ColumnName="SECOND_PAYEE_NAME" />
+                <ScalarProperty Name="PAYEE_ADDRESS" ColumnName="PAYEE_ADDRESS" />
+                <ScalarProperty Name="PAYEE_CITY" ColumnName="PAYEE_CITY" />
+                <ScalarProperty Name="PAYEE_STATE" ColumnName="PAYEE_STATE" />
+                <ScalarProperty Name="PAYEE_ZIP" ColumnName="PAYEE_ZIP" />
+                <ScalarProperty Name="PAYEE_PHONE" ColumnName="PAYEE_PHONE" />
+                <ScalarProperty Name="USER_CAN_UPDATE" ColumnName="USER_CAN_UPDATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="IRSQuery" ZoomLevel="99">
+        <EntityTypeShape EntityType="IRSQuery.IRS_PAYEES" Width="1.5" PointX="0.75" PointY="1.125" Height="6.0186165364583335" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRSQuery.IRS_PAYERS" Width="1.5" PointX="0.75" PointY="8.625" Height="5.057109375" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRSQuery.IRS_PRINTS" Width="1.5" PointX="3" PointY="1.25" Height="5.8263151041666656" IsExpanded="true" />
+        <AssociationConnector Association="IRSQuery.IRS_PRINT_IRS_PAYEE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="4.1631575520833328" />
+          <ConnectorPoint PointX="3" PointY="4.1631575520833328" />
+        </AssociationConnector>
+        <AssociationConnector Association="IRSQuery.IRS_PRINT_IRS_PAYER_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="11.1535546875" />
+          <ConnectorPoint PointX="3.75" PointY="11.1535546875" />
+          <ConnectorPoint PointX="3.75" PointY="7.0763151041666656" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

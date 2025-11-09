@@ -1,0 +1,1696 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="9.83337232801649in" Name="Report1" Zoom="1.5" SnapToGrid="False" SnapToSnapLines="False" ShowDimensions="False" xmlns="http://schemas.telerik.com/reporting/2017/3.0">
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="WITH PayrollInfo As&#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;SELECT &#xD;&#xA;&#x9;&#x9;ph.pay_hdr_id&#xD;&#xA;&#x9;&#x9;, ph.pay_end_date&#xD;&#xA;&#x9;&#x9;, pt.client_pay_info_id&#xD;&#xA;&#x9;FROM&#xD;&#xA;&#x9;&#x9;payroll_hdrs&#x9;&#x9;&#x9;ph&#x9;&#xD;&#xA;&#x9;&#x9;JOIN payroll_txns&#x9;&#x9;pt&#x9;ON&#x9;( ph.pay_txn_id = pt.pay_txn_id )&#xD;&#xA;&#x9;&#x9;JOIN client_payroll_cycles&#x9;cpc&#x9;ON&#x9;( pt.client_prc_id = cpc.client_prc_id )&#xD;&#xA;&#x9;&#x9;JOIN payroll_cycles&#x9;&#x9;pc&#x9;ON&#x9;( cpc.prc_id = pc.prc_id AND pc.prc_code = 'WEEKLY' )&#xD;&#xA;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;ph.pay_hdr_id = :P_PAY_HDR_ID&#xD;&#xA;&#x9;)&#xD;&#xA;, ProjectsLists AS&#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;SELECT UNIQUE&#xD;&#xA;&#x9;&#x9;ccc.project_info&#x9;&#x9;&#xD;&#xA;&#x9;FROM&#xD;&#xA;&#x9;&#x9;PayrollInfo&#x9;&#x9;&#x9;p&#xD;&#xA;&#x9;&#x9;JOIN client_cost_centers&#x9;ccc&#x9;ON&#x9;( p.client_pay_info_id = ccc.client_pay_info_id AND ccc.project_info IS NOT NULL )&#xD;&#xA;&#x9;)&#xD;&#xA;, ProjectEmployees AS&#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;SELECT UNIQUE&#xD;&#xA;&#x9;&#x9;p.pay_hdr_id&#xD;&#xA;&#x9;&#x9;, p.pay_end_date&#xD;&#xA;&#x9;&#x9;, ccc.project_info&#xD;&#xA;&#x9;&#x9;, pd.emp_pay_info_id&#xD;&#xA;&#x9;&#x9;, pd.last_name || NVL2(pd.suffix, ' ' || pd.suffix, NULL) || ', ' || pd.first_name || NVL2(pd.middle_initial, ' ' || pd.middle_initial, NULL )&#xD;&#xA;&#x9;&#x9;&#x9;|| CHR(10) || '*' || SUBSTR(pd.fid_ssn,-4) &#xD;&#xA;&#x9;&#x9;&#x9;|| CHR(10) || pd.address_1&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(pd.address_2, CHR(10) || pd.address_2, NULL )&#xD;&#xA;&#x9;&#x9;&#x9;|| NVL2(pd.address_3, CHR(10) || pd.address_3, NULL )&#xD;&#xA;&#x9;&#x9;&#x9;|| CHR(10) || TRIM(pd.city) || ', ' || pd.state || ' ' || pd.zip&#x9;employee_name&#xD;&#xA;&#x9;&#x9;, etfs.exemptions&#xD;&#xA;&#x9;&#x9;,&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;cpfsl.sel_list_value&#xD;&#xA;&#x9;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;emp_custom_pay_fields&#x9;&#x9;ecpf&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;JOIN client_custom_pay_fields&#x9;ccpf&#x9;ON&#x9;( ecpf.cust_pay_fld_id = ccpf.cust_pay_fld_id AND ccpf.cust_pay_fld_column_name = 'CERT_LABOR' )&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;JOIN custom_pay_field_sel_list&#x9;cpfsl&#x9;ON&#x9;( ecpf.cust_pay_sel_list_id = cpfsl.cust_pay_sel_list_id )&#xD;&#xA;&#x9;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;ecpf.emp_pay_info_id = pd.emp_pay_info_id &#xD;&#xA;&#x9;&#x9;&#x9;)&#x9;labor&#xD;&#xA;&#x9;&#x9;,&#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;cpfsl.sel_list_value&#xD;&#xA;&#x9;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;emp_custom_pay_fields&#x9;&#x9;ecpf&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;JOIN client_custom_pay_fields&#x9;ccpf&#x9;ON&#x9;( ecpf.cust_pay_fld_id = ccpf.cust_pay_fld_id AND ccpf.cust_pay_fld_column_name = 'CERT_CLASS' )&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;JOIN custom_pay_field_sel_list&#x9;cpfsl&#x9;ON&#x9;( ecpf.cust_pay_sel_list_id = cpfsl.cust_pay_sel_list_id )&#xD;&#xA;&#x9;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;ecpf.emp_pay_info_id = pd.emp_pay_info_id &#xD;&#xA;&#x9;&#x9;&#x9;)&#x9;class&#xD;&#xA;&#x9;FROM&#xD;&#xA;&#x9;&#x9;payrollInfo&#x9;&#x9;&#x9;p&#xD;&#xA;&#x9;&#x9;JOIN payroll_details&#x9;&#x9;pd&#x9;ON&#x9;( p.pay_hdr_id = pd.pay_hdr_id )&#xD;&#xA;&#x9;&#x9;JOIN emp_tax_filing_status&#x9;etfs&#x9;ON&#x9;( pd.emp_pay_info_id = etfs.emp_pay_info_id )&#xD;&#xA;&#x9;&#x9;JOIN payroll_detail_txns&#x9;pdt&#x9;ON&#x9;( pd.pay_det_id = pdt.pay_det_id AND pdt.rate_factor &lt;&gt; 0 AND pdt.hours &lt;&gt; 0 )&#xD;&#xA;&#x9;&#x9;JOIN pay_det_labor_dist_txns&#x9;pdldt&#x9;ON&#x9;( pdt.pay_det_txn_id = pdldt.pay_det_txn_id )&#xD;&#xA;&#x9;&#x9;JOIN client_cost_centers&#x9;ccc&#x9;ON&#x9;( pdldt.client_cost_center_id = ccc.client_cost_center_id AND ccc.project_info IS NOT NULL )&#xD;&#xA;&#x9;)&#xD;&#xA;, ProjectEmployeeAmt AS&#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;project_info&#xD;&#xA;&#x9;&#x9;, pay_hdr_id&#xD;&#xA;&#x9;&#x9;, pay_end_date&#xD;&#xA;&#x9;&#x9;, emp_pay_info_id&#xD;&#xA;&#x9;&#x9;, employee_name&#xD;&#xA;&#x9;&#x9;, exemptions&#xD;&#xA;&#x9;&#x9;, labor&#xD;&#xA;&#x9;&#x9;, class&#xD;&#xA;&#x9;&#x9;, SUM(gross_pay_period)&#x9;&#x9;gross_pay_period&#xD;&#xA;&#x9;&#x9;, SUM(fica_tax)&#x9;&#x9;&#x9;fica_tax&#xD;&#xA;&#x9;&#x9;, SUM(federal_tax)&#x9;&#x9;federal_tax&#xD;&#xA;&#x9;&#x9;, SUM(state_tax)&#x9;&#x9;state_tax&#xD;&#xA;&#x9;&#x9;, SUM(other_amt1)&#x9;&#x9;other_amt1&#xD;&#xA;&#x9;&#x9;, SUM(total_deductions)&#x9;&#x9;total_deductions&#xD;&#xA;&#x9;&#x9;, SUM(total_paid)&#x9;&#x9;total_paid&#xD;&#xA;&#x9;FROM&#xD;&#xA;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;pe.*&#xD;&#xA;&#x9;&#x9;&#x9;, pd.total_earnings&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;gross_pay_period&#xD;&#xA;&#x9;&#x9;&#x9;, &#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;SUM(ett.tax_amount)&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;employee_tax_txns&#x9;ett&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;JOIN tax_type_codes&#x9;ttc&#x9;ON&#x9;( ett.tax_typ_id = ttc.tax_typ_id AND ttc.tax_typ_code IN ( 'FICATIP', 'FICA', 'FICA_UC', 'MEDI', 'MEDI2', 'MEDI_UC' ) )&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;ett.emp_pay_det_id = pd.pay_det_id&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;)&#x9;fica_tax&#xD;&#xA;&#x9;&#x9;&#x9;, &#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;SUM(ett.tax_amount)&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;employee_tax_txns&#x9;ett&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;JOIN tax_type_codes&#x9;ttc&#x9;ON&#x9;( ett.tax_typ_id = ttc.tax_typ_id AND ttc.tax_typ_code IN ( 'FIT' ) )&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;ett.emp_pay_det_id = pd.pay_det_id&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;)&#x9;federal_tax&#xD;&#xA;&#x9;&#x9;&#x9;, &#x9;(&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;SUM(ett.tax_amount)&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;employee_tax_txns&#x9;ett&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;JOIN tax_type_codes&#x9;ttc&#x9;ON&#x9;( ett.tax_typ_id = ttc.tax_typ_id AND ttc.tax_typ_code NOT IN ( 'FICATIP', 'FICA', 'FICA_UC', 'MEDI', 'MEDI2', 'MEDI_UC', 'FIT' ) )&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;ett.emp_pay_det_id = pd.pay_det_id&#xD;&#xA;&#x9;&#x9;&#x9;&#x9;)&#x9;state_tax&#xD;&#xA;&#x9;&#x9;&#x9;, pd.total_deductions&#x9;&#x9;&#x9;&#x9;&#x9;other_amt1&#xD;&#xA;&#x9;&#x9;&#x9;, ( pd.total_deductions + pd.total_employee_taxes )&#x9;total_deductions&#xD;&#xA;&#x9;&#x9;&#x9;, pd.net_amount&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;total_paid&#xD;&#xA;&#x9;&#x9;&#x9;, pd.pay_det_id&#xD;&#xA;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;ProjectEmployees&#x9;&#x9;pe&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;JOIN payroll_details&#x9;&#x9;pd&#x9;ON&#x9;( pe.pay_hdr_id = pd.pay_hdr_id AND pe.emp_pay_info_id = pd.emp_pay_info_id )&#xD;&#xA;&#x9;&#x9;)&#xD;&#xA;&#x9;GROUP BY&#xD;&#xA;&#x9;&#x9;project_info&#xD;&#xA;&#x9;&#x9;, pay_hdr_id&#xD;&#xA;&#x9;&#x9;, pay_end_date&#xD;&#xA;&#x9;&#x9;, emp_pay_info_id&#xD;&#xA;&#x9;&#x9;, employee_name&#xD;&#xA;&#x9;&#x9;, exemptions&#xD;&#xA;&#x9;&#x9;, labor&#xD;&#xA;&#x9;&#x9;, class&#xD;&#xA;&#x9;)&#xD;&#xA;SELECT * FROM ProjectEmployeeAmt&#xD;&#xA;" Name="ProjectEmployees">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_PAY_HDR_ID">
+          <Value>
+            <String>= Parameters.P_PAY_HDR_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT &#xD;&#xA;&#x9;ph.pay_hdr_id&#xD;&#xA;&#x9;, pc.prc_code&#xD;&#xA;&#x9;, pt.check_date&#xD;&#xA;&#x9;, g.grp_num&#xD;&#xA;&#x9;, cpi.legal_name&#xD;&#xA;&#x9;, cpi.legal_address1&#x9;&#xD;&#xA;&#x9;&#x9;|| NVL2(cpi.legal_address2, CHR(10) || cpi.legal_address2, NULL )&#xD;&#xA;&#x9;&#x9;|| CHR(10) || TRIM(cpi.legal_city) || ', ' || ps.state_code || ' ' || cpi.legal_zip&#x9;legal_address&#xD;&#xA;FROM&#xD;&#xA;&#x9;payroll_hdrs&#x9;&#x9;&#x9;ph&#x9;&#xD;&#xA;&#x9;JOIN payroll_txns&#x9;&#x9;pt&#x9;ON&#x9;( ph.pay_txn_id = pt.pay_txn_id )&#xD;&#xA;&#x9;JOIN client_payroll_cycles&#x9;cpc&#x9;ON&#x9;( pt.client_prc_id = cpc.client_prc_id )&#xD;&#xA;&#x9;JOIN payroll_cycles&#x9;&#x9;pc&#x9;ON&#x9;( cpc.prc_id = pc.prc_id )&#xD;&#xA;&#x9;JOIN client_payroll_info&#x9;cpi&#x9;ON&#x9;( pt.client_pay_info_id = cpi.client_pay_info_id )&#xD;&#xA;&#x9;JOIN groups&#x9;&#x9;&#x9;g&#x9;ON&#x9;( cpi.grp_id = g.grp_id )&#xD;&#xA;&#x9;JOIN payroll_states&#x9;&#x9;ps&#x9;ON&#x9;( cpi.payroll_state_id = ps.payroll_state_id )&#xD;&#xA;WHERE&#xD;&#xA;&#x9;ph.pay_hdr_id = :P_PAY_HDR_ID&#xD;&#xA;" Name="PayrollInfo">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_PAY_HDR_ID">
+          <Value>
+            <String>= Parameters.P_PAY_HDR_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;project_info&#xD;&#xA;&#x9;, emp_pay_info_id&#xD;&#xA;&#x9;, ot_st&#xD;&#xA;&#x9;, hourly_rate&#xD;&#xA;&#x9;, SUM(NVL(MON,0))&#x9;MON&#xD;&#xA;&#x9;, SUM(NVL(TUE,0))&#x9;TUE&#xD;&#xA;&#x9;, SUM(NVL(WED,0))&#x9;WED&#xD;&#xA;&#x9;, SUM(NVL(THU,0))&#x9;THU&#xD;&#xA;&#x9;, SUM(NVL(FRI,0))&#x9;FRI&#xD;&#xA;&#x9;, SUM(NVL(SAT,0))&#x9;SAT&#xD;&#xA;&#x9;, SUM(NVL(SUN,0))&#x9;SUN&#xD;&#xA;&#x9;, SUM ( NVL(total_hours_this_job,0)  )&#x9;total_hours_this_job&#xD;&#xA;&#x9;, SUM ( NVL(total_amt_this_job,0) )&#x9;gross_this_job&#xD;&#xA;FROM&#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;SELECT &#xD;&#xA;&#x9;&#x9;project_info&#xD;&#xA;&#x9;&#x9;, emp_pay_info_id&#xD;&#xA;&#x9;&#x9;, pay_det_id&#xD;&#xA;&#x9;&#x9;, ot_st&#xD;&#xA;&#x9;&#x9;, hourly_rate&#xD;&#xA;&#x9;&#x9;, MON_hours&#x9;MON&#xD;&#xA;&#x9;&#x9;, TUE_hours&#x9;TUE&#xD;&#xA;&#x9;&#x9;, WED_hours&#x9;WED&#xD;&#xA;&#x9;&#x9;, THU_hours&#x9;THU&#xD;&#xA;&#x9;&#x9;, FRI_hours&#x9;FRI&#xD;&#xA;&#x9;&#x9;, SAT_hours&#x9;SAT&#xD;&#xA;&#x9;&#x9;, SUN_hours&#x9;SUN&#xD;&#xA;&#x9;&#x9;, ( NVL(MON_hours,0) + NVL(TUE_hours,0) + NVL(WED_hours,0) + NVL(THU_hours,0) + NVL(FRI_hours,0) + NVL(SAT_hours,0) + NVL(SUN_hours,0) ) total_hours_this_job&#xD;&#xA;  &#x9;&#x9;, ( NVL(MON_amt,0) + NVL(TUE_amt,0) + NVL(WED_amt,0) + NVL(THU_amt,0) + NVL(FRI_amt,0) + NVL(SAT_amt,0) + NVL(SUN_amt,0) ) total_amt_this_job&#xD;&#xA;&#x9;FROM&#xD;&#xA;&#x9;&#x9;(&#xD;&#xA;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;ccc.project_info&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;, pd.emp_pay_info_id&#xD;&#xA;&#x9;&#x9;&#x9;, CASE WHEN pdt.rate_factor &gt; 1 THEN 'OT' ELSE 'ST' END&#x9;&#x9;ot_st&#xD;&#xA;&#x9;&#x9;&#x9;, ccc.day_num&#xD;&#xA;&#x9;&#x9;&#x9;, pdldt.hours&#xD;&#xA;&#x9;&#x9;&#x9;, pdldt.amount&#xD;&#xA;&#x9;&#x9;&#x9;, pdt.hourly_rate&#xD;&#xA;&#x9;&#x9;&#x9;, pd.pay_det_id&#xD;&#xA;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;payroll_hdrs&#x9;&#x9;&#x9;ph&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;JOIN payroll_txns&#x9;&#x9;pt&#x9;ON&#x9;( ph.pay_txn_id = pt.pay_txn_id )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN client_payroll_cycles&#x9;cpc&#x9;ON&#x9;( pt.client_prc_id = cpc.client_prc_id )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN payroll_cycles&#x9;&#x9;pc&#x9;ON&#x9;( cpc.prc_id = pc.prc_id AND pc.prc_code = 'WEEKLY' )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN payroll_details&#x9;&#x9;pd&#x9;ON&#x9;( ph.pay_hdr_id = pd.pay_hdr_id )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN emp_tax_filing_status&#x9;etfs&#x9;ON&#x9;( pd.emp_pay_info_id = etfs.emp_pay_info_id )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN payroll_detail_txns&#x9;pdt&#x9;ON&#x9;( pd.pay_det_id = pdt.pay_det_id AND pdt.rate_factor &lt;&gt; 0 AND pdt.hours &lt;&gt; 0 )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN pay_det_labor_dist_txns&#x9;pdldt&#x9;ON&#x9;( pdt.pay_det_txn_id = pdldt.pay_det_txn_id )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN client_cost_centers&#x9;ccc&#x9;ON&#x9;( pdldt.client_cost_center_id = ccc.client_cost_center_id AND ccc.project_info IS NOT NULL )&#xD;&#xA;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;ph.pay_hdr_id = :P_PAY_HDR_ID&#xD;&#xA;&#x9;&#x9;) q&#xD;&#xA;&#x9;&#x9;PIVOT &#x9;( &#xD;&#xA;&#x9;&#x9;&#x9;SUM(hours) AS hours&#xD;&#xA;&#x9;&#x9;&#x9;, SUM(amount) AS amt&#xD;&#xA;&#x9;&#x9;&#x9;FOR day_num IN ( '1-MON' AS MON, '2-TUE' AS TUE, '3-WED' AS WED, '4-THR' AS THU, '5-FRI' AS FRI, '6-SAT' AS SAT, '7-SUN' AS SUN )&#xD;&#xA;&#x9;&#x9;&#x9;)&#xD;&#xA;&#x9;)&#xD;&#xA;GROUP BY&#xD;&#xA;&#x9;project_info&#xD;&#xA;&#x9;, emp_pay_info_id&#xD;&#xA;&#x9;, ot_st&#xD;&#xA;&#x9;, hourly_rate&#xD;&#xA;" Name="WorkHours">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_PAY_HDR_ID">
+          <Value>
+            <String>= Parameters.P_PAY_HDR_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <PageHeaderSection Height="0.464504718780517in" Name="pageHeaderSection1">
+      <Style Visible="False" />
+    </PageHeaderSection>
+    <DetailSection Height="8.00885857476129in" Name="detailSection1">
+      <Style>
+        <Font Name="Segoe UI" Size="5pt" />
+      </Style>
+      <Items>
+        <List DataSourceName="ProjectEmployees" Width="9.83333333333333in" Height="5.02083333333333in" Left="0.00003936555650499in" Top="0in" KeepTogether="False" NoDataMessage="" Name="ListProject">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <Panel Width="944px" Height="482px" Left="0in" Top="0in" CanShrink="True" KeepTogether="True" Name="PanelProject">
+                    <Style BackgroundColor="White" />
+                    <Items>
+                      <Table DataSourceName="PayrollInfo" Width="9.82999882817261in" Height="1.20083323789356in" Left="0in" Top="0in" Name="tablePayrollInfo" StyleName="Normal.TableNormal">
+                        <Body>
+                          <Cells>
+                            <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.91803837582469in" Height="0.607162537276745in" Left="0in" Top="0in" Value="= Fields.GRP_NUM" Name="textBox106" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" Bold="True" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="3.15697661519051in" Height="0.607162537276745in" Left="0in" Top="0in" Value="= Fields.LEGAL_NAME" Name="textBox107" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" Bold="True" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="3.01545151472092in" Height="0.607162537276745in" Left="0in" Top="0in" Value="= Fields.LEGAL_ADDRESS" Name="textBox108" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" Bold="True" />
+                                    <Padding Left="5pt" Right="5pt" Top="5pt" Bottom="5pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.874281757920981in" Height="0.607162537276745in" Left="0in" Top="0in" Value="= Fields.PAY_HDR_ID" Name="textBox109" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" Bold="True" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.82323110088706in" Height="0.607162537276745in" Left="0in" Top="0in" Value="= Fields.CHECK_DATE" Format="{0:d}" Name="textBox110" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" Bold="True" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="1.04202041573822in" Height="0.607162537276745in" Left="0in" Top="0in" Value="= Fields.PRC_CODE" Name="textBox111" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" Bold="True" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                          </Cells>
+                          <Columns>
+                            <Column Width="0.918038559342775in" />
+                            <Column Width="3.15697653180634in" />
+                            <Column Width="3.01545086229427in" />
+                            <Column Width="0.874281580459268in" />
+                            <Column Width="0.823231002750259in" />
+                            <Column Width="1.0420205844765in" />
+                          </Columns>
+                          <Rows>
+                            <Row Height="0.607162370457147in" />
+                          </Rows>
+                        </Body>
+                        <Corner />
+                        <Style BackgroundColor="White">
+                          <Font Name="Segoe UI" Size="5pt" Bold="True" />
+                          <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                          <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                          <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        </Style>
+                        <RowGroups>
+                          <TableGroup Name="detail">
+                            <Groupings>
+                              <Grouping />
+                            </Groupings>
+                          </TableGroup>
+                        </RowGroups>
+                        <ColumnGroups>
+                          <TableGroup Name="group2">
+                            <ReportItem>
+                              <TextBox Width="9.82999978028238in" Height="0.305720338523388in" Left="0in" Top="0in" Value="CERTIFIED PAYROLL WORKSHEET" Name="textBox4" StyleName="Normal.TableHeader">
+                                <Style TextAlign="Center">
+                                  <Font Name="Arial" Size="8pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                            <ChildGroups>
+                              <TableGroup Name="group9">
+                                <ReportItem>
+                                  <TextBox Width="0.918038559342775in" Height="0.287950495158614in" Left="0in" Top="0in" Value="GROUP#" Name="textBox35" StyleName="Normal.TableHeader">
+                                    <Style TextAlign="Center">
+                                      <Font Name="Arial" Size="8pt" />
+                                    </Style>
+                                  </TextBox>
+                                </ReportItem>
+                              </TableGroup>
+                              <TableGroup Name="group10">
+                                <ReportItem>
+                                  <TextBox Width="3.15697653180634in" Height="0.287950495158614in" Left="0in" Top="0in" Value="GROUP NAME" Name="textBox36" StyleName="Normal.TableHeader">
+                                    <Style TextAlign="Center">
+                                      <Font Name="Arial" Size="8pt" />
+                                    </Style>
+                                  </TextBox>
+                                </ReportItem>
+                              </TableGroup>
+                              <TableGroup Name="group11">
+                                <ReportItem>
+                                  <TextBox Width="3.01545086229427in" Height="0.287950495158614in" Left="0in" Top="0in" Value="ADDRESS" Name="textBox99" StyleName="Normal.TableHeader">
+                                    <Style TextAlign="Center">
+                                      <Font Name="Arial" Size="8pt" />
+                                    </Style>
+                                  </TextBox>
+                                </ReportItem>
+                              </TableGroup>
+                              <TableGroup Name="group12">
+                                <ReportItem>
+                                  <TextBox Width="0.874281580459268in" Height="0.287950495158614in" Left="0in" Top="0in" Value="PAYROLL#" Name="textBox103" StyleName="Normal.TableHeader">
+                                    <Style TextAlign="Center">
+                                      <Font Name="Arial" Size="8pt" />
+                                    </Style>
+                                  </TextBox>
+                                </ReportItem>
+                              </TableGroup>
+                              <TableGroup Name="group13">
+                                <ReportItem>
+                                  <TextBox Width="0.823231002750259in" Height="0.287950495158614in" Left="0in" Top="0in" Value="CHECK DATE" Name="textBox104" StyleName="Normal.TableHeader">
+                                    <Style TextAlign="Center">
+                                      <Font Name="Arial" Size="8pt" />
+                                    </Style>
+                                  </TextBox>
+                                </ReportItem>
+                              </TableGroup>
+                              <TableGroup Name="group14">
+                                <ReportItem>
+                                  <TextBox Width="1.0420205844765in" Height="0.287950495158614in" Left="0in" Top="0in" Value="TYPE" Name="textBox105" StyleName="Normal.TableHeader">
+                                    <Style TextAlign="Center">
+                                      <Font Name="Arial" Size="8pt" />
+                                    </Style>
+                                  </TextBox>
+                                </ReportItem>
+                              </TableGroup>
+                            </ChildGroups>
+                          </TableGroup>
+                        </ColumnGroups>
+                      </Table>
+                      <Table Width="9.83in" Height="0.9in" Left="0in" Top="1.20632849799262in" Name="tableProjectInfo">
+                        <Body>
+                          <Cells>
+                            <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="1.57791191503406in" Height="0.25182463824749in" Left="0in" Top="0in" Name="textBox77">
+                                  <Style Visible="False">
+                                    <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="1.6007726547122in" Height="0.25182463824749in" Left="0in" Top="0in" Name="textBox79">
+                                  <Style Visible="False">
+                                    <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="2.05027272313833in" Height="0.25182463824749in" Left="0in" Top="0in" Name="textBox93">
+                                  <Style Visible="False">
+                                    <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="4.601042560637in" Height="0.25182463824749in" Left="0in" Top="0in" Name="textBox97" StyleName="">
+                                  <Style Visible="False">
+                                    <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                          </Cells>
+                          <Columns>
+                            <Column Width="1.57791191503406in" />
+                            <Column Width="1.6007726547122in" />
+                            <Column Width="4.601042560637in" />
+                            <Column Width="2.05027301609516in" />
+                          </Columns>
+                          <Rows>
+                            <Row Height="0.25182463824749in" />
+                          </Rows>
+                        </Body>
+                        <Corner />
+                        <Style BackgroundColor="White">
+                          <Font Name="Arial" Bold="True" />
+                          <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                          <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                          <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        </Style>
+                        <RowGroups>
+                          <TableGroup Name="detailTableGroup4">
+                            <Groupings>
+                              <Grouping />
+                            </Groupings>
+                          </TableGroup>
+                        </RowGroups>
+                        <ColumnGroups>
+                          <TableGroup Name="tableGroup">
+                            <ReportItem>
+                              <TextBox Width="1.57791191503406in" Height="0.251824799180031in" Left="0.0999999046325684in" Top="0.100000061094761in" Value="PAYROLL NO." Name="textBox8">
+                                <Style VerticalAlign="Middle">
+                                  <Font Name="Arial" Size="8pt" />
+                                  <BorderStyle Top="None" Bottom="None" Left="None" Right="Solid" />
+                                  <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                  <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                            <ChildGroups>
+                              <TableGroup Name="group3">
+                                <ReportItem>
+                                  <TextBox Width="1.57791191503406in" Height="0.396350562572479in" Left="0in" Top="0in" Value="= ReportItem.Parent.DataObject.PAY_HDR_ID&#xD;&#xA;" Name="textBox76" StyleName="">
+                                    <Style TextAlign="Center" VerticalAlign="Middle">
+                                      <Font Name="Arial" Size="8pt" Bold="True" />
+                                      <BorderStyle Top="None" Bottom="None" Left="None" Right="Solid" />
+                                      <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                      <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                    </Style>
+                                  </TextBox>
+                                </ReportItem>
+                              </TableGroup>
+                            </ChildGroups>
+                          </TableGroup>
+                          <TableGroup Name="tableGroup2">
+                            <ReportItem>
+                              <TextBox Width="1.6007726547122in" Height="0.251824799180031in" Left="0in" Top="0in" Value="FOR WEEK ENDING" Name="textBox78">
+                                <Style VerticalAlign="Middle">
+                                  <Font Name="Arial" Size="8pt" />
+                                  <BorderStyle Top="None" Bottom="None" Left="None" Right="Solid" />
+                                  <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                  <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                            <ChildGroups>
+                              <TableGroup Name="group30">
+                                <ReportItem>
+                                  <TextBox Width="1.6007726547122in" Height="0.396350562572479in" Left="0in" Top="0in" Value="= ReportItem.Parent.DataObject.PAY_END_DATE&#xD;&#xA;" Format="{0:d}" Name="textBox102" StyleName="">
+                                    <Style TextAlign="Center" VerticalAlign="Middle">
+                                      <Font Name="Arial" Size="8pt" Bold="True" />
+                                      <BorderStyle Top="None" Bottom="None" Left="None" Right="Solid" />
+                                      <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                      <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                    </Style>
+                                  </TextBox>
+                                </ReportItem>
+                              </TableGroup>
+                            </ChildGroups>
+                          </TableGroup>
+                          <TableGroup Name="group1">
+                            <ReportItem>
+                              <TextBox Width="4.601042560637in" Height="0.251824799180031in" Left="0in" Top="0in" Value="PROJECT AND LOCATION" Name="textBox96" StyleName="">
+                                <Style VerticalAlign="Middle">
+                                  <Font Name="Arial" Size="8pt" />
+                                  <BorderStyle Top="None" Bottom="None" Left="None" Right="Solid" />
+                                  <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                  <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                            <ChildGroups>
+                              <TableGroup Name="group36">
+                                <ReportItem>
+                                  <TextBox Width="4.601042560637in" Height="0.396350562572479in" Left="0in" Top="0in" Value="= Substr(ReportItem.Parent.DataObject.PROJECT_INFO, IndexOfSubstr(ReportItem.Parent.DataObject.PROJECT_INFO, &quot;~&quot;)+1, Len(ReportItem.Parent.DataObject.PROJECT_INFO) )" Name="textBox98" StyleName="">
+                                    <Style TextAlign="Center" VerticalAlign="Middle">
+                                      <Font Name="Arial" Size="8pt" Bold="True" />
+                                      <BorderStyle Top="None" Bottom="None" Left="None" Right="Solid" />
+                                      <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                      <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                    </Style>
+                                  </TextBox>
+                                </ReportItem>
+                              </TableGroup>
+                            </ChildGroups>
+                          </TableGroup>
+                          <TableGroup Name="tableGroup5">
+                            <ReportItem>
+                              <TextBox Width="2.05027272313833in" Height="0.251824799180031in" Left="0in" Top="0in" Value="PROJECT OR CONTRACT NO." Name="textBox80">
+                                <Style VerticalAlign="Middle">
+                                  <Font Name="Arial" Size="8pt" />
+                                  <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                                  <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                  <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                            <ChildGroups>
+                              <TableGroup Name="group37">
+                                <ReportItem>
+                                  <TextBox Width="2.05027272313833in" Height="0.396350562572479in" Left="0in" Top="0in" Value="= Substr(ReportItem.Parent.DataObject.PROJECT_INFO, 0, IndexOfSubstr(ReportItem.Parent.DataObject.PROJECT_INFO, &quot;~&quot;) )" Name="textBox101" StyleName="">
+                                    <Style TextAlign="Center" VerticalAlign="Middle">
+                                      <Font Name="Arial" Size="8pt" Bold="True" />
+                                      <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                                      <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                      <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                    </Style>
+                                  </TextBox>
+                                </ReportItem>
+                              </TableGroup>
+                            </ChildGroups>
+                          </TableGroup>
+                        </ColumnGroups>
+                      </Table>
+                      <Table DataSourceName="ProjectEmployees" Width="9.83262461315737in" Height="1.3833332391658in" Left="0.00000000993410746in" Top="2.10632684495714in" RowHeadersPrintOnEveryPage="False" ColumnHeadersPrintOnEveryPage="True" Name="table_Employees" StyleName="Normal.TableNormal">
+                        <Body>
+                          <Cells>
+                            <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="1.57638548498187in" Height="60px" Left="0in" Top="0in" Value="= Fields.EMPLOYEE_NAME" Name="textBox14" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Left" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                    <Padding Left="5pt" Right="5pt" Top="5pt" Bottom="5pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.277773567391383in" Height="60px" Left="0in" Top="0in" Value="= Fields.EXEMPTIONS" Name="textBox15" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.499995891721034in" Height="60px" Left="0in" Top="0in" Value="= Fields.LABOR + &quot; / &#xD;&#xA;&quot; + Fields.CLASS" Name="textBox16" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="6pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.504166300909922in" Height="60px" Left="0in" Top="0in" Value="= Fields.GROSS_PAY_PERIOD" Format="{0:#.00}" Name="textBox18" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.399999838018898in" Height="60px" Left="0in" Top="0in" Value="= Fields.FICA_TAX" Format="{0:#.00}" Name="textBox19" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.500000008400995in" Height="60px" Left="0in" Top="0in" Value="= Fields.FEDERAL_TAX" Format="{0:#.00}" Name="textBox20" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.399999584456378in" Height="60px" Left="0in" Top="0in" Value="= Fields.STATE_TAX" Format="{0:#.00}" Name="textBox21" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.351388589791205in" Height="60px" Left="0in" Top="0in" Value="= Fields.OTHER_AMT1" Format="{0:#.00}" Name="textBox22" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.500000003088098in" Height="60px" Left="0in" Top="0in" Value="= Fields.TOTAL_DEDUCTIONS" Format="{0:#.00}" Name="textBox23" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="10" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.499999996712126in" Height="60px" Left="0in" Top="0in" Value="= Fields.TOTAL_PAID" Format="{0:#.00}" Name="textBox24" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="1.57638548498187in" Height="0.233333246917495in" Left="0in" Top="0in" Value="TOTAL" Name="textBox25" StyleName="Normal.TableBody">
+                                  <Style VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.277773567391383in" Height="0.233333246917495in" Left="0in" Top="0in" Name="textBox26" StyleName="Normal.TableBody">
+                                  <Style VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="1" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.499995891721034in" Height="0.233333246917495in" Left="0in" Top="0in" Name="textBox27" StyleName="Normal.TableBody">
+                                  <Style VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="1" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.504166300909922in" Height="0.233333246917495in" Left="0in" Top="0in" Value="=Sum(Fields.GROSS_PAY_PERIOD)" Format="{0:#.00}" Name="textBox29" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="7pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="1" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.400000019161505in" Height="0.233333326870633in" Left="0in" Top="0in" Value="=Sum(Fields.FICA_TAX)" Format="{0:#.00}" Name="textBox30" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="7pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="1" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.500000008400995in" Height="0.233333246917495in" Left="0in" Top="0in" Value="=Sum(Fields.FEDERAL_TAX)" Format="{0:#.00}" Name="textBox31" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="7pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="1" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.399999988691011in" Height="0.233333326870633in" Left="0in" Top="0in" Value="=Sum(Fields.STATE_TAX)" Format="{0:#.00}" Name="textBox32" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="7pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="1" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.351388589791205in" Height="0.233333246917495in" Left="0in" Top="0in" Value="=Sum(Fields.OTHER_AMT1)" Format="{0:#.00}" Name="textBox33" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="7pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="1" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.500000003088098in" Height="0.233333246917495in" Left="0in" Top="0in" Value="=Sum(Fields.TOTAL_DEDUCTIONS)" Format="{0:#.00}" Name="textBox34" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="7pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="1" ColumnIndex="10" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.499999996712126in" Height="0.233333246917495in" Left="0in" Top="0in" Value="=Sum(Fields.TOTAL_PAID)" Format="{0:#.00}" Name="textBox37" StyleName="Normal.TableBody">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="7pt" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <Table DataSourceName="WorkHours" Width="415px" Height="60px" Left="2.69996070861816in" Top="0.30000008477105in" Name="table_HoursType" StyleName="Normal.TableBody">
+                                  <Body>
+                                    <Cells>
+                                      <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                                        <ReportItem>
+                                          <TextBox Width="0.257453801189604in" Height="38px" Left="0in" Top="0in" Value="= Fields.OT_ST" Name="textBox40" StyleName="Normal.TableBody">
+                                            <Style TextAlign="Center" VerticalAlign="Middle">
+                                              <Font Name="Segoe UI" Size="7pt" />
+                                            </Style>
+                                          </TextBox>
+                                        </ReportItem>
+                                      </TableCell>
+                                      <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                                        <ReportItem>
+                                          <Table DataSourceName="WorkHours" Width="390px" Height="38px" Left="0.199971304999457in" Top="0.0666667090521918in" Name="table_WorkHours" StyleName="Normal.TableBody">
+                                            <Body>
+                                              <Cells>
+                                                <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                                                  <ReportItem>
+                                                    <TextBox Width="0.386184038479407in" Height="0.293572017025967in" Left="0in" Top="0in" Value="= Fields.MON" Format="{0:#.00}" Name="textBox51" StyleName="Normal.TableBody">
+                                                      <Style VerticalAlign="Middle">
+                                                        <Font Name="Arial" Size="8pt" />
+                                                      </Style>
+                                                    </TextBox>
+                                                  </ReportItem>
+                                                </TableCell>
+                                                <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                                                  <ReportItem>
+                                                    <TextBox Width="0.386184038479407in" Height="0.293572017025967in" Left="0in" Top="0in" Value="= Fields.TUE" Format="{0:#.00}" Name="textBox52" StyleName="Normal.TableBody">
+                                                      <Style VerticalAlign="Middle">
+                                                        <Font Name="Arial" Size="8pt" />
+                                                      </Style>
+                                                    </TextBox>
+                                                  </ReportItem>
+                                                </TableCell>
+                                                <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                                                  <ReportItem>
+                                                    <TextBox Width="0.386184038479407in" Height="0.293572017025967in" Left="0in" Top="0in" Value="= Fields.WED" Format="{0:#.00}" Name="textBox53" StyleName="Normal.TableBody">
+                                                      <Style VerticalAlign="Middle">
+                                                        <Font Name="Arial" Size="8pt" />
+                                                      </Style>
+                                                    </TextBox>
+                                                  </ReportItem>
+                                                </TableCell>
+                                                <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                                                  <ReportItem>
+                                                    <TextBox Width="0.386184038479407in" Height="0.293572017025967in" Left="0in" Top="0in" Value="= Fields.THU" Format="{0:#.00}" Name="textBox54" StyleName="Normal.TableBody">
+                                                      <Style VerticalAlign="Middle">
+                                                        <Font Name="Arial" Size="8pt" />
+                                                      </Style>
+                                                    </TextBox>
+                                                  </ReportItem>
+                                                </TableCell>
+                                                <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                                                  <ReportItem>
+                                                    <TextBox Width="0.386184038479407in" Height="0.293572017025967in" Left="0in" Top="0in" Value="= Fields.FRI" Format="{0:#.00}" Name="textBox55" StyleName="Normal.TableBody">
+                                                      <Style VerticalAlign="Middle">
+                                                        <Font Name="Arial" Size="8pt" />
+                                                      </Style>
+                                                    </TextBox>
+                                                  </ReportItem>
+                                                </TableCell>
+                                                <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                                                  <ReportItem>
+                                                    <TextBox Width="0.386184159639631in" Height="0.293572017025967in" Left="0in" Top="0in" Value="= Fields.SAT" Format="{0:#.00}" Name="textBox56" StyleName="Normal.TableBody">
+                                                      <Style VerticalAlign="Middle">
+                                                        <Font Name="Arial" Size="8pt" />
+                                                      </Style>
+                                                    </TextBox>
+                                                  </ReportItem>
+                                                </TableCell>
+                                                <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                                                  <ReportItem>
+                                                    <TextBox Width="0.386184159639631in" Height="0.293572017025967in" Left="0in" Top="0in" Value="= Fields.SUN" Format="{0:#.00}" Name="textBox57" StyleName="Normal.TableBody">
+                                                      <Style VerticalAlign="Middle">
+                                                        <Font Name="Arial" Size="8pt" />
+                                                      </Style>
+                                                    </TextBox>
+                                                  </ReportItem>
+                                                </TableCell>
+                                                <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                                                  <ReportItem>
+                                                    <TextBox Width="0.386183887029127in" Height="0.293572017025967in" Left="0in" Top="0in" Value="= Fields.TOTAL_HOURS_THIS_JOB" Format="{0:#.00}" Name="textBox58" StyleName="Normal.TableBody">
+                                                      <Style VerticalAlign="Middle">
+                                                        <Font Name="Arial" Size="8pt" />
+                                                      </Style>
+                                                    </TextBox>
+                                                  </ReportItem>
+                                                </TableCell>
+                                                <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                                                  <ReportItem>
+                                                    <TextBox Width="0.487811356446507in" Height="0.293572017025967in" Left="0in" Top="0in" Value="= Fields.HOURLY_RATE" Format="{0:#.0000}" Name="textBox59" StyleName="Normal.TableBody">
+                                                      <Style VerticalAlign="Middle">
+                                                        <Font Name="Arial" Size="8pt" />
+                                                      </Style>
+                                                    </TextBox>
+                                                  </ReportItem>
+                                                </TableCell>
+                                                <TableCell RowIndex="0" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                                                  <ReportItem>
+                                                    <TextBox Width="0.488178744535946in" Height="0.293572017025967in" Left="0in" Top="0in" Value="= Fields.GROSS_THIS_JOB" Format="{0:#.00}" Name="textBox60" StyleName="Normal.TableBody">
+                                                      <Style VerticalAlign="Middle">
+                                                        <Font Name="Arial" Size="8pt" />
+                                                      </Style>
+                                                    </TextBox>
+                                                  </ReportItem>
+                                                </TableCell>
+                                              </Cells>
+                                              <Columns>
+                                                <Column Width="0.386184064375065in" />
+                                                <Column Width="0.386184064375065in" />
+                                                <Column Width="0.386184064375065in" />
+                                                <Column Width="0.386184064375065in" />
+                                                <Column Width="0.386184064375065in" />
+                                                <Column Width="0.386184185535297in" />
+                                                <Column Width="0.386184185535297in" />
+                                                <Column Width="0.386183912924775in" />
+                                                <Column Width="0.487811419446866in" />
+                                                <Column Width="0.488178746980824in" />
+                                              </Columns>
+                                              <Rows>
+                                                <Row Height="0.293571978129636in" />
+                                              </Rows>
+                                            </Body>
+                                            <Corner />
+                                            <Style>
+                                              <Font Name="Segoe UI" Size="6pt" />
+                                            </Style>
+                                            <RowGroups>
+                                              <TableGroup Name="detail">
+                                                <Groupings>
+                                                  <Grouping />
+                                                </Groupings>
+                                              </TableGroup>
+                                            </RowGroups>
+                                            <ColumnGroups>
+                                              <TableGroup Name="mON">
+                                                <ReportItem>
+                                                  <TextBox Width="0.386184038479407in" Height="0.103760157220725in" Left="0in" Top="0in" Value="MON" Name="textBox17" StyleName="Normal.TableHeader">
+                                                    <Style Visible="False">
+                                                      <Font Name="Segoe UI" Size="5pt" />
+                                                    </Style>
+                                                  </TextBox>
+                                                </ReportItem>
+                                              </TableGroup>
+                                              <TableGroup Name="tUE">
+                                                <ReportItem>
+                                                  <TextBox Width="0.386184038479407in" Height="0.103760157220725in" Left="0in" Top="0in" Value="TUE" Name="textBox42" StyleName="Normal.TableHeader">
+                                                    <Style Visible="False">
+                                                      <Font Name="Segoe UI" Size="5pt" />
+                                                    </Style>
+                                                  </TextBox>
+                                                </ReportItem>
+                                              </TableGroup>
+                                              <TableGroup Name="wED">
+                                                <ReportItem>
+                                                  <TextBox Width="0.386184038479407in" Height="0.103760157220725in" Left="0in" Top="0in" Value="WED" Name="textBox43" StyleName="Normal.TableHeader">
+                                                    <Style Visible="False">
+                                                      <Font Name="Segoe UI" Size="5pt" />
+                                                    </Style>
+                                                  </TextBox>
+                                                </ReportItem>
+                                              </TableGroup>
+                                              <TableGroup Name="tHU">
+                                                <ReportItem>
+                                                  <TextBox Width="0.386184038479407in" Height="0.103760157220725in" Left="0in" Top="0in" Value="THU" Name="textBox44" StyleName="Normal.TableHeader">
+                                                    <Style Visible="False">
+                                                      <Font Name="Segoe UI" Size="5pt" />
+                                                    </Style>
+                                                  </TextBox>
+                                                </ReportItem>
+                                              </TableGroup>
+                                              <TableGroup Name="fRI">
+                                                <ReportItem>
+                                                  <TextBox Width="0.386184038479407in" Height="0.103760157220725in" Left="0in" Top="0in" Value="FRI" Name="textBox45" StyleName="Normal.TableHeader">
+                                                    <Style Visible="False">
+                                                      <Font Name="Segoe UI" Size="5pt" />
+                                                    </Style>
+                                                  </TextBox>
+                                                </ReportItem>
+                                              </TableGroup>
+                                              <TableGroup Name="sAT">
+                                                <ReportItem>
+                                                  <TextBox Width="0.386184159639631in" Height="0.103760157220725in" Left="0in" Top="0in" Value="SAT" Name="textBox46" StyleName="Normal.TableHeader">
+                                                    <Style Visible="False">
+                                                      <Font Name="Segoe UI" Size="5pt" />
+                                                    </Style>
+                                                  </TextBox>
+                                                </ReportItem>
+                                              </TableGroup>
+                                              <TableGroup Name="sUN">
+                                                <ReportItem>
+                                                  <TextBox Width="0.386184159639631in" Height="0.103760157220725in" Left="0in" Top="0in" Value="SUN" Name="textBox47" StyleName="Normal.TableHeader">
+                                                    <Style Visible="False">
+                                                      <Font Name="Segoe UI" Size="5pt" />
+                                                    </Style>
+                                                  </TextBox>
+                                                </ReportItem>
+                                              </TableGroup>
+                                              <TableGroup Name="gROSS_THIS_JOB">
+                                                <ReportItem>
+                                                  <TextBox Width="0.386183887029127in" Height="0.103760157220725in" Left="0in" Top="0in" Value="TOTAL_HOURS_THIS_JOB" Name="textBox48" StyleName="Normal.TableHeader">
+                                                    <Style Visible="False">
+                                                      <Font Name="Segoe UI" Size="5pt" />
+                                                    </Style>
+                                                  </TextBox>
+                                                </ReportItem>
+                                              </TableGroup>
+                                              <TableGroup Name="hOURLY_RATE">
+                                                <ReportItem>
+                                                  <TextBox Width="0.487811356446507in" Height="0.103760157220725in" Left="0in" Top="0in" Value="HOURLY_RATE" Name="textBox49" StyleName="Normal.TableHeader">
+                                                    <Style Visible="False">
+                                                      <Font Name="Segoe UI" Size="5pt" />
+                                                    </Style>
+                                                  </TextBox>
+                                                </ReportItem>
+                                              </TableGroup>
+                                              <TableGroup Name="tOTAL_HOURS_THIS_JOB">
+                                                <ReportItem>
+                                                  <TextBox Width="0.488178744535946in" Height="0.103760157220725in" Left="0in" Top="0in" Value="GROSS_THIS_JOB" Name="textBox50" StyleName="Normal.TableHeader">
+                                                    <Style Visible="False">
+                                                      <Font Name="Segoe UI" Size="5pt" />
+                                                    </Style>
+                                                  </TextBox>
+                                                </ReportItem>
+                                              </TableGroup>
+                                            </ColumnGroups>
+                                            <Filters>
+                                              <Filter Expression="= Fields.PROJECT_INFO" Operator="Equal" Value="= ReportItem.DataObject.PROJECT_INFO" />
+                                              <Filter Expression="= Fields.EMP_PAY_INFO_ID" Operator="Equal" Value="= ReportItem.DataObject.EMP_PAY_INFO_ID" />
+                                              <Filter Expression="= Fields.OT_ST" Operator="Equal" Value="= ReportItem.DataObject.OT_ST" />
+                                            </Filters>
+                                          </Table>
+                                        </ReportItem>
+                                      </TableCell>
+                                    </Cells>
+                                    <Columns>
+                                      <Column Width="0.257453793925497in" />
+                                      <Column Width="390px" />
+                                    </Columns>
+                                    <Rows>
+                                      <Row Height="38px" />
+                                    </Rows>
+                                  </Body>
+                                  <Corner />
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                  </Style>
+                                  <RowGroups>
+                                    <TableGroup Name="detail">
+                                      <Groupings>
+                                        <Grouping Expression="= Fields.OT_ST" />
+                                      </Groupings>
+                                      <Sortings>
+                                        <Sorting Expression="= Fields.OT_ST" Direction="Asc" />
+                                      </Sortings>
+                                    </TableGroup>
+                                  </RowGroups>
+                                  <ColumnGroups>
+                                    <TableGroup Name="oT_ST">
+                                      <ReportItem>
+                                        <TextBox Width="0.257453801189604in" Height="0.227667820132776in" Left="0in" Top="0in" Name="textBox38" StyleName="Normal.TableHeader">
+                                          <Style Visible="False">
+                                            <Font Name="Segoe UI" Size="5pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableGroup>
+                                    <TableGroup Name="eMP_PAY_INFO_ID">
+                                      <ReportItem>
+                                        <TextBox Width="390px" Height="0.227667820132776in" Left="0in" Top="0in" Name="textBox39" StyleName="Normal.TableHeader">
+                                          <Style Visible="False">
+                                            <Font Name="Segoe UI" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableGroup>
+                                  </ColumnGroups>
+                                  <Filters>
+                                    <Filter Expression="= Fields.PROJECT_INFO" Operator="Equal" Value="= ReportItem.DataObject.PROJECT_INFO" />
+                                    <Filter Expression="= Fields.EMP_PAY_INFO_ID" Operator="Equal" Value="= ReportItem.DataObject.EMP_PAY_INFO_ID" />
+                                  </Filters>
+                                </Table>
+                              </ReportItem>
+                            </TableCell>
+                            <TableCell RowIndex="1" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <Table DataSourceName="WorkHours" Width="415px" Height="0.233333246917495in" Left="4.89996083577474in" Top="0.5in" Name="table_Total_Hours" StyleName="Normal.TableBody">
+                                  <Body>
+                                    <Cells>
+                                      <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                                        <ReportItem>
+                                          <TextBox Width="0.257788603067672in" Height="0.116666623458747in" Left="0in" Top="0in" Format="{0:#.00}" Name="textBox71" StyleName="Normal.TableBody">
+                                            <Style TextAlign="Right" VerticalAlign="Middle">
+                                              <Font Name="Arial" Size="7pt" />
+                                            </Style>
+                                          </TextBox>
+                                        </ReportItem>
+                                      </TableCell>
+                                      <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                                        <ReportItem>
+                                          <TextBox Width="0.38668285628916in" Height="0.116666623458747in" Left="0in" Top="0in" Value="= Sum(Fields.MON)" Format="{0:#.00}" Name="textBox72" StyleName="Normal.TableBody">
+                                            <Style TextAlign="Right" VerticalAlign="Middle">
+                                              <Font Name="Arial" Size="7pt" />
+                                            </Style>
+                                          </TextBox>
+                                        </ReportItem>
+                                      </TableCell>
+                                      <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                                        <ReportItem>
+                                          <TextBox Width="0.38668285628916in" Height="0.116666623458747in" Left="0in" Top="0in" Value="= SUM(Fields.TUE)" Format="{0:#.00}" Name="textBox73" StyleName="Normal.TableBody">
+                                            <Style TextAlign="Right" VerticalAlign="Middle">
+                                              <Font Name="Arial" Size="7pt" />
+                                            </Style>
+                                          </TextBox>
+                                        </ReportItem>
+                                      </TableCell>
+                                      <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                                        <ReportItem>
+                                          <TextBox Width="0.38668285628916in" Height="0.116666623458747in" Left="0in" Top="0in" Value="= Sum(Fields.WED)" Format="{0:#.00}" Name="textBox74" StyleName="Normal.TableBody">
+                                            <Style TextAlign="Right" VerticalAlign="Middle">
+                                              <Font Name="Arial" Size="7pt" />
+                                            </Style>
+                                          </TextBox>
+                                        </ReportItem>
+                                      </TableCell>
+                                      <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                                        <ReportItem>
+                                          <TextBox Width="0.38668285628916in" Height="0.116666623458747in" Left="0in" Top="0in" Value="= Sum(Fields.THU)" Format="{0:#.00}" Name="textBox75" StyleName="Normal.TableBody">
+                                            <Style TextAlign="Right" VerticalAlign="Middle">
+                                              <Font Name="Arial" Size="7pt" />
+                                            </Style>
+                                          </TextBox>
+                                        </ReportItem>
+                                      </TableCell>
+                                      <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                                        <ReportItem>
+                                          <TextBox Width="0.38668285628916in" Height="0.116666623458747in" Left="0in" Top="0in" Value="= Sum(Fields.FRI)&#xD;&#xA;" Format="{0:#.00}" Name="textBox81" StyleName="Normal.TableBody">
+                                            <Style TextAlign="Right" VerticalAlign="Middle">
+                                              <Font Name="Arial" Size="7pt" />
+                                            </Style>
+                                          </TextBox>
+                                        </ReportItem>
+                                      </TableCell>
+                                      <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                                        <ReportItem>
+                                          <TextBox Width="0.386682824080928in" Height="0.116666623458747in" Left="0in" Top="0in" Value="= Sum(Fields.SAT)&#xD;&#xA;" Format="{0:#.00}" Name="textBox82" StyleName="Normal.TableBody">
+                                            <Style TextAlign="Right" VerticalAlign="Middle">
+                                              <Font Name="Arial" Size="7pt" />
+                                            </Style>
+                                          </TextBox>
+                                        </ReportItem>
+                                      </TableCell>
+                                      <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                                        <ReportItem>
+                                          <TextBox Width="0.386682824080928in" Height="0.116666623458747in" Left="0in" Top="0in" Value="= Sum(Fields.SUN)&#xD;&#xA;" Format="{0:#.00}" Name="textBox83" StyleName="Normal.TableBody">
+                                            <Style TextAlign="Right" VerticalAlign="Middle">
+                                              <Font Name="Arial" Size="7pt" />
+                                            </Style>
+                                          </TextBox>
+                                        </ReportItem>
+                                      </TableCell>
+                                      <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                                        <ReportItem>
+                                          <TextBox Width="0.386682824080928in" Height="0.116666623458747in" Left="0in" Top="0in" Value="= Sum(Fields.TOTAL_HOURS_THIS_JOB)&#xD;&#xA;" Format="{0:#.00}" Name="textBox84" StyleName="Normal.TableBody">
+                                            <Style TextAlign="Right" VerticalAlign="Middle">
+                                              <Font Name="Arial" Size="7pt" />
+                                            </Style>
+                                          </TextBox>
+                                        </ReportItem>
+                                      </TableCell>
+                                      <TableCell RowIndex="0" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                                        <ReportItem>
+                                          <TextBox Width="0.485832323962609in" Height="0.116666623458747in" Left="0in" Top="0in" Format="{0:#.00}" Name="textBox85" StyleName="Normal.TableBody">
+                                            <Style TextAlign="Right" VerticalAlign="Middle">
+                                              <Font Name="Arial" Size="7pt" />
+                                            </Style>
+                                          </TextBox>
+                                        </ReportItem>
+                                      </TableCell>
+                                      <TableCell RowIndex="0" ColumnIndex="10" RowSpan="1" ColumnSpan="1">
+                                        <ReportItem>
+                                          <TextBox Width="0.485832291754376in" Height="0.116666623458747in" Left="0in" Top="0in" Value="= Sum(Fields.GROSS_THIS_JOB)" Format="{0:#.00}" Name="textBox86" StyleName="Normal.TableBody">
+                                            <Style TextAlign="Right" VerticalAlign="Middle">
+                                              <Font Name="Arial" Size="7pt" />
+                                            </Style>
+                                          </TextBox>
+                                        </ReportItem>
+                                      </TableCell>
+                                    </Cells>
+                                    <Columns>
+                                      <Column Width="0.25778864180514in" />
+                                      <Column Width="0.38668293855153in" />
+                                      <Column Width="0.38668293855153in" />
+                                      <Column Width="0.38668293855153in" />
+                                      <Column Width="0.38668293855153in" />
+                                      <Column Width="0.38668293855153in" />
+                                      <Column Width="0.386682874135052in" />
+                                      <Column Width="0.386682874135052in" />
+                                      <Column Width="0.386682874135052in" />
+                                      <Column Width="0.485832427317898in" />
+                                      <Column Width="0.485832362901419in" />
+                                    </Columns>
+                                    <Rows>
+                                      <Row Height="0.116666623458747in" />
+                                    </Rows>
+                                  </Body>
+                                  <Corner />
+                                  <Style VerticalAlign="Middle">
+                                    <Font Name="Arial" Size="8pt" />
+                                  </Style>
+                                  <RowGroups>
+                                    <TableGroup Name="detail">
+                                      <Groupings>
+                                        <Grouping Expression="= Fields.PROJECT_INFO" />
+                                      </Groupings>
+                                    </TableGroup>
+                                  </RowGroups>
+                                  <ColumnGroups>
+                                    <TableGroup Name="oT_ST1">
+                                      <ReportItem>
+                                        <TextBox Width="0.257788603067672in" Height="0.116666623458747in" Left="0in" Top="0in" Name="textBox41" StyleName="Normal.TableHeader">
+                                          <Style Visible="False">
+                                            <Font Name="Segoe UI" Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableGroup>
+                                    <TableGroup Name="mON1">
+                                      <ReportItem>
+                                        <TextBox Width="0.38668285628916in" Height="0.116666623458747in" Left="0in" Top="0in" Value="MON" Name="textBox61" StyleName="Normal.TableHeader">
+                                          <Style Visible="False">
+                                            <Font Name="Segoe UI" Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableGroup>
+                                    <TableGroup Name="tUE1">
+                                      <ReportItem>
+                                        <TextBox Width="0.38668285628916in" Height="0.116666623458747in" Left="0in" Top="0in" Value="TUE" Name="textBox62" StyleName="Normal.TableHeader">
+                                          <Style Visible="False">
+                                            <Font Name="Segoe UI" Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableGroup>
+                                    <TableGroup Name="wED1">
+                                      <ReportItem>
+                                        <TextBox Width="0.38668285628916in" Height="0.116666623458747in" Left="0in" Top="0in" Value="WED" Name="textBox63" StyleName="Normal.TableHeader">
+                                          <Style Visible="False">
+                                            <Font Name="Segoe UI" Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableGroup>
+                                    <TableGroup Name="tHU1">
+                                      <ReportItem>
+                                        <TextBox Width="0.38668285628916in" Height="0.116666623458747in" Left="0in" Top="0in" Value="THU" Name="textBox64" StyleName="Normal.TableHeader">
+                                          <Style Visible="False">
+                                            <Font Name="Segoe UI" Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableGroup>
+                                    <TableGroup Name="fRI1">
+                                      <ReportItem>
+                                        <TextBox Width="0.38668285628916in" Height="0.116666623458747in" Left="0in" Top="0in" Value="FRI" Name="textBox65" StyleName="Normal.TableHeader">
+                                          <Style Visible="False">
+                                            <Font Name="Segoe UI" Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableGroup>
+                                    <TableGroup Name="sAT1">
+                                      <ReportItem>
+                                        <TextBox Width="0.386682824080928in" Height="0.116666623458747in" Left="0in" Top="0in" Value="SAT" Name="textBox66" StyleName="Normal.TableHeader">
+                                          <Style Visible="False">
+                                            <Font Name="Segoe UI" Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableGroup>
+                                    <TableGroup Name="sUN1">
+                                      <ReportItem>
+                                        <TextBox Width="0.386682824080928in" Height="0.116666623458747in" Left="0in" Top="0in" Value="SUN" Name="textBox67" StyleName="Normal.TableHeader">
+                                          <Style Visible="False">
+                                            <Font Name="Segoe UI" Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableGroup>
+                                    <TableGroup Name="tOTAL_HOURS_THIS_JOB1">
+                                      <ReportItem>
+                                        <TextBox Width="0.386682824080928in" Height="0.116666623458747in" Left="0in" Top="0in" Value="TOTAL_HOURS_THIS_JOB" Name="textBox68" StyleName="Normal.TableHeader">
+                                          <Style Visible="False">
+                                            <Font Name="Segoe UI" Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableGroup>
+                                    <TableGroup Name="hOURLY_RATE1">
+                                      <ReportItem>
+                                        <TextBox Width="0.485832323962609in" Height="0.116666623458747in" Left="0in" Top="0in" Value="HOURLY_RATE" Name="textBox69" StyleName="Normal.TableHeader">
+                                          <Style Visible="False">
+                                            <Font Name="Segoe UI" Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableGroup>
+                                    <TableGroup Name="gROSS_THIS_JOB1">
+                                      <ReportItem>
+                                        <TextBox Width="0.485832291754376in" Height="0.116666623458747in" Left="0in" Top="0in" Value="GROSS_THIS_JOB" Name="textBox70" StyleName="Normal.TableHeader">
+                                          <Style Visible="False">
+                                            <Font Name="Segoe UI" Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableGroup>
+                                  </ColumnGroups>
+                                  <Filters>
+                                    <Filter Expression="= Fields.PROJECT_INFO" Operator="Equal" Value="= ReportItem.DataObject.PROJECT_INFO&#xD;&#xA;" />
+                                  </Filters>
+                                </Table>
+                              </ReportItem>
+                            </TableCell>
+                          </Cells>
+                          <Columns>
+                            <Column Width="1.57638526753637in" />
+                            <Column Width="0.277773490270362in" />
+                            <Column Width="0.499995850188369in" />
+                            <Column Width="415px" />
+                            <Column Width="0.504166068594924in" />
+                            <Column Width="0.399999837603344in" />
+                            <Column Width="0.500000062567193in" />
+                            <Column Width="0.399999837603344in" />
+                            <Column Width="0.351388436531608in" />
+                            <Column Width="0.49999962301462in" />
+                            <Column Width="0.49999962301462in" />
+                          </Columns>
+                          <Rows>
+                            <Row Height="60px" />
+                            <Row Height="0.233333246917495in" />
+                          </Rows>
+                        </Body>
+                        <Corner />
+                        <Style>
+                          <Font Name="Segoe UI" Size="5pt" />
+                        </Style>
+                        <RowGroups>
+                          <TableGroup Name="detail">
+                            <Groupings>
+                              <Grouping />
+                            </Groupings>
+                            <Sortings>
+                              <Sorting Expression="= Fields.EMPLOYEE_NAME" Direction="Asc" />
+                            </Sortings>
+                          </TableGroup>
+                          <TableGroup Name="group" />
+                        </RowGroups>
+                        <ColumnGroups>
+                          <TableGroup Name="eMPLOYEE_NAME">
+                            <ReportItem>
+                              <TextBox Width="1.57638548498187in" Height="0.524999991083808in" Left="0in" Top="0in" Value="NAME OF WORKER" Name="textBox1" StyleName="Normal.TableHeader">
+                                <Style TextAlign="Center">
+                                  <Font Name="Segoe UI" Size="6pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                          </TableGroup>
+                          <TableGroup Name="eXEMPTIONS">
+                            <ReportItem>
+                              <TextBox Width="0.277773567391383in" Height="0.524999991083808in" Left="0in" Top="0in" Value="NO. OF&#xD;&#xA;EXEMPTS" Angle="270" Name="textBox2" StyleName="Normal.TableHeader">
+                                <Style TextAlign="Center">
+                                  <Font Name="Segoe UI" Size="6pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                          </TableGroup>
+                          <TableGroup Name="cLASS">
+                            <ReportItem>
+                              <TextBox Width="0.499995891721034in" Height="0.524999991083808in" Left="0in" Top="0in" Value="WORK CLASS" Name="textBox3" StyleName="Normal.TableHeader">
+                                <Style TextAlign="Center">
+                                  <Font Name="Segoe UI" Size="6pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                          </TableGroup>
+                          <TableGroup Name="lABOR">
+                            <ReportItem>
+                              <Table DataSourceName="WorkHours" Width="415px" Height="0.524999991083808in" Left="4.89996083577474in" Top="0.5in" Name="table_Header_Hours" StyleName="Normal.TableHeader">
+                                <Body>
+                                  <Cells>
+                                    <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                                      <ReportItem>
+                                        <TextBox Width="0.257788506442976in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= Fields.OT_ST" Name="textBox113" StyleName="Normal.TableBody">
+                                          <Style Visible="False">
+                                            <Font Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableCell>
+                                    <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                                      <ReportItem>
+                                        <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= Fields.MON" Name="textBox114" StyleName="Normal.TableBody">
+                                          <Style Visible="False">
+                                            <Font Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableCell>
+                                    <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                                      <ReportItem>
+                                        <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= Fields.TUE" Name="textBox115" StyleName="Normal.TableBody">
+                                          <Style Visible="False">
+                                            <Font Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableCell>
+                                    <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                                      <ReportItem>
+                                        <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= Fields.WED" Name="textBox116" StyleName="Normal.TableBody">
+                                          <Style Visible="False">
+                                            <Font Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableCell>
+                                    <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                                      <ReportItem>
+                                        <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= Fields.THU" Name="textBox117" StyleName="Normal.TableBody">
+                                          <Style Visible="False">
+                                            <Font Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableCell>
+                                    <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                                      <ReportItem>
+                                        <TextBox Width="0.386682791872696in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= Fields.FRI" Name="textBox118" StyleName="Normal.TableBody">
+                                          <Style Visible="False">
+                                            <Font Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableCell>
+                                    <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                                      <ReportItem>
+                                        <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= Fields.SAT" Name="textBox119" StyleName="Normal.TableBody">
+                                          <Style Visible="False">
+                                            <Font Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableCell>
+                                    <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                                      <ReportItem>
+                                        <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= Fields.SUN" Name="textBox120" StyleName="Normal.TableBody">
+                                          <Style Visible="False">
+                                            <Font Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableCell>
+                                    <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                                      <ReportItem>
+                                        <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= Fields.TOTAL_HOURS_THIS_JOB" Name="textBox121" StyleName="Normal.TableBody">
+                                          <Style Visible="False">
+                                            <Font Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableCell>
+                                    <TableCell RowIndex="0" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                                      <ReportItem>
+                                        <TextBox Width="0.485832323962609in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= Fields.HOURLY_RATE" Format="{0:#.0000}" Name="textBox122" StyleName="Normal.TableBody">
+                                          <Style Visible="False">
+                                            <Font Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableCell>
+                                    <TableCell RowIndex="0" ColumnIndex="10" RowSpan="1" ColumnSpan="1">
+                                      <ReportItem>
+                                        <TextBox Width="0.485832323962609in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= Fields.GROSS_THIS_JOB" Name="textBox123" StyleName="Normal.TableBody">
+                                          <Style Visible="False">
+                                            <Font Size="6pt" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                    </TableCell>
+                                  </Cells>
+                                  <Columns>
+                                    <Column Width="0.257788561284542in" />
+                                    <Column Width="0.386682906343291in" />
+                                    <Column Width="0.386682906343291in" />
+                                    <Column Width="0.386682906343291in" />
+                                    <Column Width="0.386682906343291in" />
+                                    <Column Width="0.386682874135052in" />
+                                    <Column Width="0.386682906343291in" />
+                                    <Column Width="0.386682906343291in" />
+                                    <Column Width="0.386682906343291in" />
+                                    <Column Width="0.485832427317898in" />
+                                    <Column Width="0.485832427317898in" />
+                                  </Columns>
+                                  <Rows>
+                                    <Row Height="0.262499995541904in" />
+                                  </Rows>
+                                </Body>
+                                <Corner />
+                                <Style TextAlign="Center">
+                                  <Font Name="Segoe UI" Size="6pt" />
+                                </Style>
+                                <RowGroups>
+                                  <TableGroup Name="detail">
+                                    <Groupings>
+                                      <Grouping />
+                                    </Groupings>
+                                  </TableGroup>
+                                </RowGroups>
+                                <ColumnGroups>
+                                  <TableGroup Name="oT_ST2">
+                                    <ReportItem>
+                                      <TextBox Width="0.257788506442976in" Height="0.262499995541904in" Left="0in" Top="0in" Value="OT&#xD;&#xA;OR&#xD;&#xA;ST" Name="textBox28" StyleName="Normal.TableHeader">
+                                        <Style>
+                                          <Font Name="Segoe UI" Size="6pt" />
+                                        </Style>
+                                      </TextBox>
+                                    </ReportItem>
+                                  </TableGroup>
+                                  <TableGroup Name="mON2">
+                                    <ReportItem>
+                                      <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= &quot;MON&#xD;&#xA;&quot; + Format(&quot;{0:M/dd}&quot;, AddDays(ReportItem.Parent.DataObject.pay_end_date, -6))" Name="textBox87" StyleName="Normal.TableHeader">
+                                        <Style>
+                                          <Font Name="Segoe UI" Size="6pt" />
+                                        </Style>
+                                      </TextBox>
+                                    </ReportItem>
+                                  </TableGroup>
+                                  <TableGroup Name="tUE2">
+                                    <ReportItem>
+                                      <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= &quot;TUE&#xD;&#xA;&quot; + Format(&quot;{0:M/dd}&quot;, AddDays(ReportItem.Parent.DataObject.pay_end_date, -5))" Name="textBox88" StyleName="Normal.TableHeader">
+                                        <Style>
+                                          <Font Name="Segoe UI" Size="6pt" />
+                                        </Style>
+                                      </TextBox>
+                                    </ReportItem>
+                                  </TableGroup>
+                                  <TableGroup Name="wED2">
+                                    <ReportItem>
+                                      <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= &quot;WED&#xD;&#xA;&quot; + Format(&quot;{0:M/dd}&quot;, AddDays(ReportItem.Parent.DataObject.pay_end_date, -4))" Name="textBox89" StyleName="Normal.TableHeader">
+                                        <Style>
+                                          <Font Name="Segoe UI" Size="6pt" />
+                                        </Style>
+                                      </TextBox>
+                                    </ReportItem>
+                                  </TableGroup>
+                                  <TableGroup Name="tHU2">
+                                    <ReportItem>
+                                      <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= &quot;THU&#xD;&#xA;&quot; + Format(&quot;{0:M/dd}&quot;, AddDays(ReportItem.Parent.DataObject.pay_end_date, -3))" Name="textBox90" StyleName="Normal.TableHeader">
+                                        <Style>
+                                          <Font Name="Segoe UI" Size="6pt" />
+                                        </Style>
+                                      </TextBox>
+                                    </ReportItem>
+                                  </TableGroup>
+                                  <TableGroup Name="fRI2">
+                                    <ReportItem>
+                                      <TextBox Width="0.386682791872696in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= &quot;FRI&#xD;&#xA;&quot; + Format(&quot;{0:M/dd}&quot;, AddDays(ReportItem.Parent.DataObject.pay_end_date, -2))" Name="textBox91" StyleName="Normal.TableHeader">
+                                        <Style>
+                                          <Font Name="Segoe UI" Size="6pt" />
+                                        </Style>
+                                      </TextBox>
+                                    </ReportItem>
+                                  </TableGroup>
+                                  <TableGroup Name="sAT2">
+                                    <ReportItem>
+                                      <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= &quot;SAT&#xD;&#xA;&quot; + Format(&quot;{0:M/dd}&quot;, AddDays(ReportItem.Parent.DataObject.pay_end_date, -1))" Name="textBox92" StyleName="Normal.TableHeader">
+                                        <Style>
+                                          <Font Name="Segoe UI" Size="6pt" />
+                                        </Style>
+                                      </TextBox>
+                                    </ReportItem>
+                                  </TableGroup>
+                                  <TableGroup Name="sUN2">
+                                    <ReportItem>
+                                      <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="= &quot;SUN&#xD;&#xA;&quot; + Format(&quot;{0:M/dd}&quot;, ReportItem.Parent.DataObject.pay_end_date)" Format="{0:D2}" Name="textBox94" StyleName="Normal.TableHeader">
+                                        <Style>
+                                          <Font Name="Segoe UI" Size="6pt" />
+                                        </Style>
+                                      </TextBox>
+                                    </ReportItem>
+                                  </TableGroup>
+                                  <TableGroup Name="tOTAL_HOURS_THIS_JOB2">
+                                    <ReportItem>
+                                      <TextBox Width="0.386682824080928in" Height="0.262499995541904in" Left="0in" Top="0in" Value="TOTAL&#xD;&#xA;HOURS" Name="textBox95" StyleName="Normal.TableHeader">
+                                        <Style>
+                                          <Font Name="Segoe UI" Size="6pt" />
+                                        </Style>
+                                      </TextBox>
+                                    </ReportItem>
+                                  </TableGroup>
+                                  <TableGroup Name="hOURLY_RATE2">
+                                    <ReportItem>
+                                      <TextBox Width="0.485832323962609in" Height="0.262499995541904in" Left="0in" Top="0in" Value="RATE OF PAY" Name="textBox100" StyleName="Normal.TableHeader">
+                                        <Style>
+                                          <Font Name="Segoe UI" Size="6pt" />
+                                        </Style>
+                                      </TextBox>
+                                    </ReportItem>
+                                  </TableGroup>
+                                  <TableGroup Name="gROSS_THIS_JOB2">
+                                    <ReportItem>
+                                      <TextBox Width="0.485832323962609in" Height="0.262499995541904in" Left="0in" Top="0in" Value="GROSS JOB" Name="textBox112" StyleName="Normal.TableHeader">
+                                        <Style>
+                                          <Font Name="Segoe UI" Size="6pt" />
+                                        </Style>
+                                      </TextBox>
+                                    </ReportItem>
+                                  </TableGroup>
+                                </ColumnGroups>
+                                <Filters>
+                                  <Filter Expression="1" Operator="Equal" Value="2" />
+                                </Filters>
+                              </Table>
+                            </ReportItem>
+                          </TableGroup>
+                          <TableGroup Name="gROSS_PAY_PERIOD">
+                            <ReportItem>
+                              <TextBox Width="0.504166300909922in" Height="0.524999991083808in" Left="0in" Top="0in" Value="GROSS&#xD;&#xA;PERIOD" Name="textBox5" StyleName="Normal.TableHeader">
+                                <Style TextAlign="Center">
+                                  <Font Name="Segoe UI" Size="6pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                          </TableGroup>
+                          <TableGroup Name="fICA_TAX">
+                            <ReportItem>
+                              <TextBox Width="0.39999977153292in" Height="0.52499998544719in" Left="0in" Top="0in" Value="FICA" Name="textBox6" StyleName="Normal.TableHeader">
+                                <Style TextAlign="Center">
+                                  <Font Name="Segoe UI" Size="6pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                          </TableGroup>
+                          <TableGroup Name="fEDERAL_TAX">
+                            <ReportItem>
+                              <TextBox Width="0.500000008400995in" Height="0.524999991083808in" Left="0in" Top="0in" Value="FED" Name="textBox7" StyleName="Normal.TableHeader">
+                                <Style TextAlign="Center">
+                                  <Font Name="Segoe UI" Size="6pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                          </TableGroup>
+                          <TableGroup Name="sTATE_TAX">
+                            <ReportItem>
+                              <TextBox Width="0.399999735309702in" Height="0.52499998544719in" Left="0in" Top="0in" Value="STATE" Name="textBox9" StyleName="Normal.TableHeader">
+                                <Style TextAlign="Center">
+                                  <Font Name="Segoe UI" Size="6pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                          </TableGroup>
+                          <TableGroup Name="oTHER_AMT1">
+                            <ReportItem>
+                              <TextBox Width="0.351388589791205in" Height="0.524999991083808in" Left="0in" Top="0in" Value="OTHER" Name="textBox11" StyleName="Normal.TableHeader">
+                                <Style TextAlign="Center">
+                                  <Font Name="Segoe UI" Size="6pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                          </TableGroup>
+                          <TableGroup Name="tOTAL_DEDUCTIONS">
+                            <ReportItem>
+                              <TextBox Width="0.500000003088098in" Height="0.524999991083808in" Left="0in" Top="0in" Value="TOT&#xD;&#xA;DED" Name="textBox12" StyleName="Normal.TableHeader">
+                                <Style TextAlign="Center">
+                                  <Font Name="Segoe UI" Size="6pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                          </TableGroup>
+                          <TableGroup Name="tOTAL_PAID">
+                            <ReportItem>
+                              <TextBox Width="0.499999996712126in" Height="0.524999991083808in" Left="0in" Top="0in" Value="NET&#xD;&#xA;PAID" Name="textBox13" StyleName="Normal.TableHeader">
+                                <Style TextAlign="Center">
+                                  <Font Name="Segoe UI" Size="6pt" />
+                                </Style>
+                              </TextBox>
+                            </ReportItem>
+                          </TableGroup>
+                        </ColumnGroups>
+                        <Filters>
+                          <Filter Expression="= Fields.PROJECT_INFO" Operator="Equal" Value="= ReportItem.DataObject.PROJECT_INFO&#xD;&#xA;" />
+                        </Filters>
+                      </Table>
+                      <Panel Width="1.96850395202637in" Height="0.40332465701633in" Left="0.00000000993410746in" Top="3.83549107445611in" Name="panel1" />
+                    </Items>
+                  </Panel>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="944px" />
+            </Columns>
+            <Rows>
+              <Row Height="482px" />
+            </Rows>
+          </Body>
+          <Corner />
+          <Style>
+            <Padding Bottom="0in" />
+          </Style>
+          <RowGroups>
+            <TableGroup Name="ProjectGroup">
+              <ChildGroups>
+                <TableGroup Name="Project">
+                  <Groupings>
+                    <Grouping Expression="= Fields.PROJECT_INFO" />
+                  </Groupings>
+                  <Sortings>
+                    <Sorting Expression="= Fields.PROJECT_INFO" Direction="Asc" />
+                  </Sortings>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="ColumnGroup" />
+          </ColumnGroups>
+        </List>
+      </Items>
+    </DetailSection>
+    <PageFooterSection Height="1in" Name="pageFooterSection1" />
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="True" ColumnCount="1" ColumnSpacing="0in" ContinuousPaper="False">
+    <Margins>
+      <MarginsU Left="0in" Right="0in" Top="0in" Bottom="0in" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="0, 63, 89">
+        <Font Name="Segoe UI" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="187, 220, 235" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="BlueOpal.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="0, 63, 89">
+        <Font Name="Segoe UI" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="187, 220, 235" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="BlueOpal.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style BackgroundColor="233, 244, 249" Color="0, 63, 89" VerticalAlign="Middle">
+        <Font Name="Segoe UI" Size="10pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="187, 220, 235" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="BlueOpal.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="Black">
+        <Font Name="Verdana" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="Aspect.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style>
+        <Font Name="Verdana" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Aspect.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style BackgroundColor="50, 50, 50" Color="227, 222, 209" VerticalAlign="Middle">
+        <Font Name="Verdana" Size="10pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Aspect.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="58, 29, 20">
+        <Font Name="Gill Sans MT" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="Solstice.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="58, 29, 20">
+        <Font Name="Gill Sans MT" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Solstice.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style BackgroundColor="79, 39, 28" Color="231, 222, 201" VerticalAlign="Middle">
+        <Font Name="Gill Sans MT" Size="10pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Solstice.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="Black">
+        <Font Name="Tahoma" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="Normal.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style>
+        <Font Name="Tahoma" Size="9pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style VerticalAlign="Middle">
+        <Font Name="Tahoma" Size="10pt" />
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <ReportParameters>
+    <ReportParameter Name="P_PAY_HDR_ID" Type="Integer" Text="P_PAY_HDR_ID">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

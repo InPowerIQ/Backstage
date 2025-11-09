@@ -1,0 +1,693 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ARQueueModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ARQueueModelStoreContainer">
+          <EntitySet Name="AR_ACTIONS" EntityType="ARQueueModel.Store.AR_ACTIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="AR_COMPLAINT_ADDRESSES" EntityType="ARQueueModel.Store.AR_COMPLAINT_ADDRESSES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="AR_RESPONSES" EntityType="ARQueueModel.Store.AR_RESPONSES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLAIM_ALLOCATION_CODES" EntityType="ARQueueModel.Store.CLAIM_ALLOCATION_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_AR_CAT_ALLOC_CODES" EntityType="ARQueueModel.Store.PM_AR_CAT_ALLOC_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_AR_CAT_CLM_RES_PATTERNS" EntityType="ARQueueModel.Store.PM_AR_CAT_CLM_RES_PATTERNS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_AR_CATEGORIES" EntityType="ARQueueModel.Store.PM_AR_CATEGORIES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="AA_PAC2_FK" Association="ARQueueModel.Store.AA_PAC2_FK">
+            <End Role="PM_AR_CATEGORIES" EntitySet="PM_AR_CATEGORIES" />
+            <End Role="AR_ACTIONS" EntitySet="AR_ACTIONS" />
+          </AssociationSet>
+          <AssociationSet Name="AR3_PAC2_FK" Association="ARQueueModel.Store.AR3_PAC2_FK">
+            <End Role="PM_AR_CATEGORIES" EntitySet="PM_AR_CATEGORIES" />
+            <End Role="AR_RESPONSES" EntitySet="AR_RESPONSES" />
+          </AssociationSet>
+          <AssociationSet Name="AR3_PAC2_NEXT_FK" Association="ARQueueModel.Store.AR3_PAC2_NEXT_FK">
+            <End Role="PM_AR_CATEGORIES" EntitySet="PM_AR_CATEGORIES" />
+            <End Role="AR_RESPONSES" EntitySet="AR_RESPONSES" />
+          </AssociationSet>
+          <AssociationSet Name="PACAC_CAC_FK" Association="ARQueueModel.Store.PACAC_CAC_FK">
+            <End Role="CLAIM_ALLOCATION_CODES" EntitySet="CLAIM_ALLOCATION_CODES" />
+            <End Role="PM_AR_CAT_ALLOC_CODES" EntitySet="PM_AR_CAT_ALLOC_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PACAC_PAC2_FK" Association="ARQueueModel.Store.PACAC_PAC2_FK">
+            <End Role="PM_AR_CATEGORIES" EntitySet="PM_AR_CATEGORIES" />
+            <End Role="PM_AR_CAT_ALLOC_CODES" EntitySet="PM_AR_CAT_ALLOC_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PACCRP_PAC2_FK" Association="ARQueueModel.Store.PACCRP_PAC2_FK">
+            <End Role="PM_AR_CATEGORIES" EntitySet="PM_AR_CATEGORIES" />
+            <End Role="PM_AR_CAT_CLM_RES_PATTERNS" EntitySet="PM_AR_CAT_CLM_RES_PATTERNS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="AR_ACTIONS">
+          <Key>
+            <PropertyRef Name="AR_ACTION_ID" />
+          </Key>
+          <Property Name="AR_ACTION_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACTION_CODE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="PM_AR_CAT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="AR_COMPLAINT_ADDRESSES">
+          <Key>
+            <PropertyRef Name="AR_COMP_ADD_ID" />
+          </Key>
+          <Property Name="AR_COMP_ADD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="STATE_CODE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="ADDRESS1" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ADDRESS2" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="STATE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="RECIPIENT_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+        </EntityType>
+        <EntityType Name="AR_RESPONSES">
+          <Key>
+            <PropertyRef Name="AR_RESP_ID" />
+          </Key>
+          <Property Name="AR_RESP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="AR_RESP_CODE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="NEXT_ACTION_IN_DAYS" Type="number" Nullable="false" Precision="3" />
+          <Property Name="ALLOWED_TO_EDIT_DAYS" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="PM_AR_CAT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="NEXT_PM_AR_CAT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="NEED_OUTBOUND_ACTION" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ATHLETIC_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COUNSEL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CARRY_OVER_RESP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="HEALTH_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="RECIPIENT" Type="varchar2" MaxLength="20" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="NO_INS_CHECK_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="AR_RPT_RESP_WEIGHT" Type="number" Nullable="false" Precision="4" Scale="2" />
+          <Property Name="AR_RPT_NEG_RESP" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="NUTRITION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="CLAIM_ALLOCATION_CODES">
+          <Key>
+            <PropertyRef Name="CLM_ALLOC_ID" />
+          </Key>
+          <Property Name="CLM_ALLOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ALLOCATION_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ALLOCATION_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="1000" />
+          <Property Name="PR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ON_SCREEN_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="AR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CLIENT_EXCLUDE_REASON_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="AR_RPT_ALLOC_WEIGHT" Type="number" Nullable="false" Precision="4" Scale="2" />
+        </EntityType>
+        <EntityType Name="PM_AR_CAT_ALLOC_CODES">
+          <Key>
+            <PropertyRef Name="PM_AR_CAT_ALLOC_CODE_ID" />
+          </Key>
+          <Property Name="PM_AR_CAT_ALLOC_CODE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PM_AR_CAT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLM_ALLOC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="HEALTH_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ATHLETIC_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COUNSEL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="NUTRITION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PM_AR_CAT_CLM_RES_PATTERNS">
+          <Key>
+            <PropertyRef Name="PM_AR_CAT_CLAIM_RESP_ID" />
+          </Key>
+          <Property Name="PM_AR_CAT_CLAIM_RESP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="RESPONSE_PATTERN" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PM_AR_CAT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="PM_AR_CATEGORIES">
+          <Key>
+            <PropertyRef Name="PM_AR_CAT_ID" />
+          </Key>
+          <Property Name="PM_AR_CAT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CATEGORY_CODE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="PRIORITY" Type="number" Nullable="false" Precision="3" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="DEF_TO_ACC_MGR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SYS_DEFINED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="AR_COMBINE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="AR_RPT_DAILY_WRK_GOAL" Type="number" Nullable="false" Precision="6" Scale="2" />
+          <Property Name="AR_RPT_GOAL_AGE" Type="number" Nullable="false" Precision="6" Scale="2" />
+        </EntityType>
+        <Association Name="AA_PAC2_FK">
+          <End Role="PM_AR_CATEGORIES" Type="ARQueueModel.Store.PM_AR_CATEGORIES" Multiplicity="1" />
+          <End Role="AR_ACTIONS" Type="ARQueueModel.Store.AR_ACTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_AR_CATEGORIES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Principal>
+            <Dependent Role="AR_ACTIONS">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AR3_PAC2_FK">
+          <End Role="PM_AR_CATEGORIES" Type="ARQueueModel.Store.PM_AR_CATEGORIES" Multiplicity="1" />
+          <End Role="AR_RESPONSES" Type="ARQueueModel.Store.AR_RESPONSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_AR_CATEGORIES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Principal>
+            <Dependent Role="AR_RESPONSES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AR3_PAC2_NEXT_FK">
+          <End Role="PM_AR_CATEGORIES" Type="ARQueueModel.Store.PM_AR_CATEGORIES" Multiplicity="1" />
+          <End Role="AR_RESPONSES" Type="ARQueueModel.Store.AR_RESPONSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_AR_CATEGORIES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Principal>
+            <Dependent Role="AR_RESPONSES">
+              <PropertyRef Name="NEXT_PM_AR_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PACAC_CAC_FK">
+          <End Role="CLAIM_ALLOCATION_CODES" Type="ARQueueModel.Store.CLAIM_ALLOCATION_CODES" Multiplicity="1" />
+          <End Role="PM_AR_CAT_ALLOC_CODES" Type="ARQueueModel.Store.PM_AR_CAT_ALLOC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_ALLOCATION_CODES">
+              <PropertyRef Name="CLM_ALLOC_ID" />
+            </Principal>
+            <Dependent Role="PM_AR_CAT_ALLOC_CODES">
+              <PropertyRef Name="CLM_ALLOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PACAC_PAC2_FK">
+          <End Role="PM_AR_CATEGORIES" Type="ARQueueModel.Store.PM_AR_CATEGORIES" Multiplicity="1" />
+          <End Role="PM_AR_CAT_ALLOC_CODES" Type="ARQueueModel.Store.PM_AR_CAT_ALLOC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_AR_CATEGORIES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Principal>
+            <Dependent Role="PM_AR_CAT_ALLOC_CODES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PACCRP_PAC2_FK">
+          <End Role="PM_AR_CATEGORIES" Type="ARQueueModel.Store.PM_AR_CATEGORIES" Multiplicity="1" />
+          <End Role="PM_AR_CAT_CLM_RES_PATTERNS" Type="ARQueueModel.Store.PM_AR_CAT_CLM_RES_PATTERNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_AR_CATEGORIES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Principal>
+            <Dependent Role="PM_AR_CAT_CLM_RES_PATTERNS">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ARQueueModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ARQueueEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="PM_AR_CAT_ALLOC_CODES" EntityType="ARQueueModel.PM_AR_CAT_ALLOC_CODES" />
+          <EntitySet Name="PM_AR_CAT_CLM_RES_PATTERNS" EntityType="ARQueueModel.PM_AR_CAT_CLM_RES_PATTERNS" />
+          <EntitySet Name="PM_AR_CATEGORIES" EntityType="ARQueueModel.PM_AR_CATEGORIES" />
+          <AssociationSet Name="PACAC_PAC2_FK" Association="ARQueueModel.PACAC_PAC2_FK">
+            <End Role="PM_AR_CATEGORIES" EntitySet="PM_AR_CATEGORIES" />
+            <End Role="PM_AR_CAT_ALLOC_CODES" EntitySet="PM_AR_CAT_ALLOC_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PACCRP_PAC2_FK" Association="ARQueueModel.PACCRP_PAC2_FK">
+            <End Role="PM_AR_CATEGORIES" EntitySet="PM_AR_CATEGORIES" />
+            <End Role="PM_AR_CAT_CLM_RES_PATTERNS" EntitySet="PM_AR_CAT_CLM_RES_PATTERNS" />
+          </AssociationSet>
+          <EntitySet Name="AR_ACTIONS" EntityType="ARQueueModel.AR_ACTIONS" />
+          <AssociationSet Name="AA_PAC2_FK" Association="ARQueueModel.AA_PAC2_FK">
+            <End Role="PM_AR_CATEGORIES" EntitySet="PM_AR_CATEGORIES" />
+            <End Role="AR_ACTIONS" EntitySet="AR_ACTIONS" />
+          </AssociationSet>
+          <EntitySet Name="AR_COMPLAINT_ADDRESSES" EntityType="ARQueueModel.AR_COMPLAINT_ADDRESSES" />
+          <EntitySet Name="CLAIM_ALLOCATION_CODES" EntityType="ARQueueModel.CLAIM_ALLOCATION_CODES" />
+          <AssociationSet Name="PACAC_CAC_FK" Association="ARQueueModel.PACAC_CAC_FK">
+            <End Role="CLAIM_ALLOCATION_CODES" EntitySet="CLAIM_ALLOCATION_CODES" />
+            <End Role="PM_AR_CAT_ALLOC_CODES" EntitySet="PM_AR_CAT_ALLOC_CODES" />
+          </AssociationSet>
+          <EntitySet Name="AR_RESPONSES" EntityType="ARQueueModel.AR_RESPONSES" />
+          <AssociationSet Name="AR3_PAC2_FK" Association="ARQueueModel.AR3_PAC2_FK">
+            <End Role="PM_AR_CATEGORIES" EntitySet="PM_AR_CATEGORIES" />
+            <End Role="AR_RESPONSES" EntitySet="AR_RESPONSES" />
+          </AssociationSet>
+          <AssociationSet Name="AR3_PAC2_NEXT_FK" Association="ARQueueModel.AR3_PAC2_NEXT_FK">
+            <End Role="PM_AR_CATEGORIES" EntitySet="PM_AR_CATEGORIES" />
+            <End Role="AR_RESPONSES" EntitySet="AR_RESPONSES" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="PM_AR_CAT_ALLOC_CODES">
+          <Key>
+            <PropertyRef Name="PM_AR_CAT_ALLOC_CODE_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_AR_CAT_ALLOC_CODE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PM_AR_CAT_ID" Nullable="false" />
+          <Property Type="Int32" Name="CLM_ALLOC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PM_AR_CATEGORIES" Relationship="ARQueueModel.PACAC_PAC2_FK" FromRole="PM_AR_CAT_ALLOC_CODES" ToRole="PM_AR_CATEGORIES" />
+          <Property Type="String" Name="HEALTH_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ATHLETIC_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="COUNSEL_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLAIM_ALLOCATION_CODES" Relationship="ARQueueModel.PACAC_CAC_FK" FromRole="PM_AR_CAT_ALLOC_CODES" ToRole="CLAIM_ALLOCATION_CODES" />
+          <Property Type="String" Name="NUTRITION_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="PM_AR_CAT_CLM_RES_PATTERNS">
+          <Key>
+            <PropertyRef Name="PM_AR_CAT_CLAIM_RESP_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_AR_CAT_CLAIM_RESP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="RESPONSE_PATTERN" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PM_AR_CAT_ID" Nullable="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PM_AR_CATEGORIES" Relationship="ARQueueModel.PACCRP_PAC2_FK" FromRole="PM_AR_CAT_CLM_RES_PATTERNS" ToRole="PM_AR_CATEGORIES" />
+        </EntityType>
+        <EntityType Name="PM_AR_CATEGORIES">
+          <Key>
+            <PropertyRef Name="PM_AR_CAT_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_AR_CAT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CATEGORY_CODE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="PRIORITY" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEF_TO_ACC_MGR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SYS_DEFINED_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AR_COMBINE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PM_AR_CAT_ALLOC_CODES" Relationship="ARQueueModel.PACAC_PAC2_FK" FromRole="PM_AR_CATEGORIES" ToRole="PM_AR_CAT_ALLOC_CODES" />
+          <NavigationProperty Name="PM_AR_CAT_CLM_RES_PATTERNS" Relationship="ARQueueModel.PACCRP_PAC2_FK" FromRole="PM_AR_CATEGORIES" ToRole="PM_AR_CAT_CLM_RES_PATTERNS" />
+          <NavigationProperty Name="AR_ACTIONS" Relationship="ARQueueModel.AA_PAC2_FK" FromRole="PM_AR_CATEGORIES" ToRole="AR_ACTIONS" />
+          <Property Type="Decimal" Name="AR_RPT_DAILY_WRK_GOAL" Nullable="false" Precision="6" Scale="2" />
+          <Property Type="Decimal" Name="AR_RPT_GOAL_AGE" Nullable="false" Precision="6" Scale="2" />
+          <NavigationProperty Name="AR_RESPONSES" Relationship="ARQueueModel.AR3_PAC2_FK" FromRole="PM_AR_CATEGORIES" ToRole="AR_RESPONSES" />
+          <NavigationProperty Name="AR_RESPONSES1" Relationship="ARQueueModel.AR3_PAC2_NEXT_FK" FromRole="PM_AR_CATEGORIES" ToRole="AR_RESPONSES" />
+          </EntityType>
+        <Association Name="PACAC_PAC2_FK">
+          <End Type="ARQueueModel.PM_AR_CATEGORIES" Role="PM_AR_CATEGORIES" Multiplicity="1" />
+          <End Type="ARQueueModel.PM_AR_CAT_ALLOC_CODES" Role="PM_AR_CAT_ALLOC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_AR_CATEGORIES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Principal>
+            <Dependent Role="PM_AR_CAT_ALLOC_CODES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PACCRP_PAC2_FK">
+          <End Type="ARQueueModel.PM_AR_CATEGORIES" Role="PM_AR_CATEGORIES" Multiplicity="1" />
+          <End Type="ARQueueModel.PM_AR_CAT_CLM_RES_PATTERNS" Role="PM_AR_CAT_CLM_RES_PATTERNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_AR_CATEGORIES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Principal>
+            <Dependent Role="PM_AR_CAT_CLM_RES_PATTERNS">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AR_ACTIONS">
+          <Key>
+            <PropertyRef Name="AR_ACTION_ID" />
+          </Key>
+          <Property Type="Int32" Name="AR_ACTION_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="ACTION_CODE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PM_AR_CAT_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PM_AR_CATEGORIES" Relationship="ARQueueModel.AA_PAC2_FK" FromRole="AR_ACTIONS" ToRole="PM_AR_CATEGORIES" />
+        </EntityType>
+        <Association Name="AA_PAC2_FK">
+          <End Type="ARQueueModel.PM_AR_CATEGORIES" Role="PM_AR_CATEGORIES" Multiplicity="1" />
+          <End Type="ARQueueModel.AR_ACTIONS" Role="AR_ACTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_AR_CATEGORIES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Principal>
+            <Dependent Role="AR_ACTIONS">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AR_COMPLAINT_ADDRESSES">
+          <Key>
+            <PropertyRef Name="AR_COMP_ADD_ID" />
+          </Key>
+          <Property Type="Int32" Name="AR_COMP_ADD_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="STATE_CODE" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS1" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CITY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ZIP" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="RECIPIENT_NAME" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="CLAIM_ALLOCATION_CODES">
+          <Key>
+            <PropertyRef Name="CLM_ALLOC_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLM_ALLOC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="ALLOCATION_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ALLOCATION_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="ON_SCREEN_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CLIENT_EXCLUDE_REASON_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PM_AR_CAT_ALLOC_CODES" Relationship="ARQueueModel.PACAC_CAC_FK" FromRole="CLAIM_ALLOCATION_CODES" ToRole="PM_AR_CAT_ALLOC_CODES" />
+          <Property Type="Decimal" Name="AR_RPT_ALLOC_WEIGHT" Nullable="false" Precision="4" Scale="2" />
+        </EntityType>
+        <Association Name="PACAC_CAC_FK">
+          <End Type="ARQueueModel.CLAIM_ALLOCATION_CODES" Role="CLAIM_ALLOCATION_CODES" Multiplicity="1" />
+          <End Type="ARQueueModel.PM_AR_CAT_ALLOC_CODES" Role="PM_AR_CAT_ALLOC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_ALLOCATION_CODES">
+              <PropertyRef Name="CLM_ALLOC_ID" />
+            </Principal>
+            <Dependent Role="PM_AR_CAT_ALLOC_CODES">
+              <PropertyRef Name="CLM_ALLOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AR_RESPONSES">
+          <Key>
+            <PropertyRef Name="AR_RESP_ID" />
+          </Key>
+          <Property Type="Int32" Name="AR_RESP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="AR_RESP_CODE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="NEXT_ACTION_IN_DAYS" Nullable="false" />
+          <Property Type="String" Name="ALLOWED_TO_EDIT_DAYS" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PM_AR_CAT_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="NEXT_PM_AR_CAT_ID" Nullable="false" />
+          <Property Type="String" Name="NEED_OUTBOUND_ACTION" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ATHLETIC_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="COUNSEL_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CARRY_OVER_RESP_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HEALTH_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RECIPIENT" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NO_INS_CHECK_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="AR_RPT_RESP_WEIGHT" Nullable="false" Precision="4" Scale="2" />
+          <Property Type="String" Name="AR_RPT_NEG_RESP" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NUTRITION_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PM_AR_CATEGORIES" Relationship="ARQueueModel.AR3_PAC2_FK" FromRole="AR_RESPONSES" ToRole="PM_AR_CATEGORIES" />
+          <NavigationProperty Name="PM_AR_CATEGORIES1" Relationship="ARQueueModel.AR3_PAC2_NEXT_FK" FromRole="AR_RESPONSES" ToRole="PM_AR_CATEGORIES" />
+        </EntityType>
+        <Association Name="AR3_PAC2_FK">
+          <End Type="ARQueueModel.PM_AR_CATEGORIES" Role="PM_AR_CATEGORIES" Multiplicity="1" />
+          <End Type="ARQueueModel.AR_RESPONSES" Role="AR_RESPONSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_AR_CATEGORIES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Principal>
+            <Dependent Role="AR_RESPONSES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AR3_PAC2_NEXT_FK">
+          <End Type="ARQueueModel.PM_AR_CATEGORIES" Role="PM_AR_CATEGORIES" Multiplicity="1" />
+          <End Type="ARQueueModel.AR_RESPONSES" Role="AR_RESPONSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_AR_CATEGORIES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Principal>
+            <Dependent Role="AR_RESPONSES">
+              <PropertyRef Name="NEXT_PM_AR_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ARQueueModelStoreContainer" CdmEntityContainer="ARQueueEntities">
+          <EntitySetMapping Name="PM_AR_CAT_ALLOC_CODES">
+            <EntityTypeMapping TypeName="ARQueueModel.PM_AR_CAT_ALLOC_CODES">
+              <MappingFragment StoreEntitySet="PM_AR_CAT_ALLOC_CODES">
+                <ScalarProperty Name="NUTRITION_FLAG" ColumnName="NUTRITION_FLAG" />
+                <ScalarProperty Name="COUNSEL_FLAG" ColumnName="COUNSEL_FLAG" />
+                <ScalarProperty Name="ATHLETIC_FLAG" ColumnName="ATHLETIC_FLAG" />
+                <ScalarProperty Name="HEALTH_FLAG" ColumnName="HEALTH_FLAG" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLM_ALLOC_ID" ColumnName="CLM_ALLOC_ID" />
+                <ScalarProperty Name="PM_AR_CAT_ID" ColumnName="PM_AR_CAT_ID" />
+                <ScalarProperty Name="PM_AR_CAT_ALLOC_CODE_ID" ColumnName="PM_AR_CAT_ALLOC_CODE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_AR_CAT_CLM_RES_PATTERNS">
+            <EntityTypeMapping TypeName="ARQueueModel.PM_AR_CAT_CLM_RES_PATTERNS">
+              <MappingFragment StoreEntitySet="PM_AR_CAT_CLM_RES_PATTERNS">
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="PM_AR_CAT_ID" ColumnName="PM_AR_CAT_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="RESPONSE_PATTERN" ColumnName="RESPONSE_PATTERN" />
+                <ScalarProperty Name="PM_AR_CAT_CLAIM_RESP_ID" ColumnName="PM_AR_CAT_CLAIM_RESP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_AR_CATEGORIES">
+            <EntityTypeMapping TypeName="ARQueueModel.PM_AR_CATEGORIES">
+              <MappingFragment StoreEntitySet="PM_AR_CATEGORIES">
+                <ScalarProperty Name="AR_RPT_GOAL_AGE" ColumnName="AR_RPT_GOAL_AGE" />
+                <ScalarProperty Name="AR_RPT_DAILY_WRK_GOAL" ColumnName="AR_RPT_DAILY_WRK_GOAL" />
+                <ScalarProperty Name="AR_COMBINE_FLAG" ColumnName="AR_COMBINE_FLAG" />
+                <ScalarProperty Name="SYS_DEFINED_FLAG" ColumnName="SYS_DEFINED_FLAG" />
+                <ScalarProperty Name="DEF_TO_ACC_MGR_FLAG" ColumnName="DEF_TO_ACC_MGR_FLAG" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PRIORITY" ColumnName="PRIORITY" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CATEGORY_CODE" ColumnName="CATEGORY_CODE" />
+                <ScalarProperty Name="PM_AR_CAT_ID" ColumnName="PM_AR_CAT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AR_ACTIONS">
+            <EntityTypeMapping TypeName="ARQueueModel.AR_ACTIONS">
+              <MappingFragment StoreEntitySet="AR_ACTIONS">
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PM_AR_CAT_ID" ColumnName="PM_AR_CAT_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ACTION_CODE" ColumnName="ACTION_CODE" />
+                <ScalarProperty Name="AR_ACTION_ID" ColumnName="AR_ACTION_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AR_COMPLAINT_ADDRESSES">
+            <EntityTypeMapping TypeName="ARQueueModel.AR_COMPLAINT_ADDRESSES">
+              <MappingFragment StoreEntitySet="AR_COMPLAINT_ADDRESSES">
+                <ScalarProperty Name="RECIPIENT_NAME" ColumnName="RECIPIENT_NAME" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="ADDRESS2" ColumnName="ADDRESS2" />
+                <ScalarProperty Name="ADDRESS1" ColumnName="ADDRESS1" />
+                <ScalarProperty Name="STATE_CODE" ColumnName="STATE_CODE" />
+                <ScalarProperty Name="AR_COMP_ADD_ID" ColumnName="AR_COMP_ADD_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLAIM_ALLOCATION_CODES">
+            <EntityTypeMapping TypeName="ARQueueModel.CLAIM_ALLOCATION_CODES">
+              <MappingFragment StoreEntitySet="CLAIM_ALLOCATION_CODES">
+                <ScalarProperty Name="AR_RPT_ALLOC_WEIGHT" ColumnName="AR_RPT_ALLOC_WEIGHT" />
+                <ScalarProperty Name="CLIENT_EXCLUDE_REASON_FLAG" ColumnName="CLIENT_EXCLUDE_REASON_FLAG" />
+                <ScalarProperty Name="AR_FLAG" ColumnName="AR_FLAG" />
+                <ScalarProperty Name="ON_SCREEN_FLAG" ColumnName="ON_SCREEN_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PR_FLAG" ColumnName="PR_FLAG" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ALLOCATION_CODE" ColumnName="ALLOCATION_CODE" />
+                <ScalarProperty Name="ALLOCATION_TYPE" ColumnName="ALLOCATION_TYPE" />
+                <ScalarProperty Name="CLM_ALLOC_ID" ColumnName="CLM_ALLOC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AR_RESPONSES">
+            <EntityTypeMapping TypeName="ARQueueModel.AR_RESPONSES">
+              <MappingFragment StoreEntitySet="AR_RESPONSES">
+                <ScalarProperty Name="NUTRITION_FLAG" ColumnName="NUTRITION_FLAG" />
+                <ScalarProperty Name="AR_RPT_NEG_RESP" ColumnName="AR_RPT_NEG_RESP" />
+                <ScalarProperty Name="AR_RPT_RESP_WEIGHT" ColumnName="AR_RPT_RESP_WEIGHT" />
+                <ScalarProperty Name="NO_INS_CHECK_FLAG" ColumnName="NO_INS_CHECK_FLAG" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="RECIPIENT" ColumnName="RECIPIENT" />
+                <ScalarProperty Name="HEALTH_FLAG" ColumnName="HEALTH_FLAG" />
+                <ScalarProperty Name="CARRY_OVER_RESP_FLAG" ColumnName="CARRY_OVER_RESP_FLAG" />
+                <ScalarProperty Name="COUNSEL_FLAG" ColumnName="COUNSEL_FLAG" />
+                <ScalarProperty Name="ATHLETIC_FLAG" ColumnName="ATHLETIC_FLAG" />
+                <ScalarProperty Name="NEED_OUTBOUND_ACTION" ColumnName="NEED_OUTBOUND_ACTION" />
+                <ScalarProperty Name="NEXT_PM_AR_CAT_ID" ColumnName="NEXT_PM_AR_CAT_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PM_AR_CAT_ID" ColumnName="PM_AR_CAT_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ALLOWED_TO_EDIT_DAYS" ColumnName="ALLOWED_TO_EDIT_DAYS" />
+                <ScalarProperty Name="NEXT_ACTION_IN_DAYS" ColumnName="NEXT_ACTION_IN_DAYS" />
+                <ScalarProperty Name="AR_RESP_CODE" ColumnName="AR_RESP_CODE" />
+                <ScalarProperty Name="AR_RESP_ID" ColumnName="AR_RESP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ARQueueModel">
+        <EntityTypeShape EntityType="ARQueueModel.PM_AR_CAT_ALLOC_CODES" Width="1.5" PointX="3" PointY="9.75" Height="2.7494921874999996" />
+        <EntityTypeShape EntityType="ARQueueModel.PM_AR_CAT_CLM_RES_PATTERNS" Width="1.5" PointX="3" PointY="13.875" Height="2.7494921874999996" />
+        <EntityTypeShape EntityType="ARQueueModel.PM_AR_CATEGORIES" Width="1.5" PointX="0.75" PointY="9.625" Height="4.2879036458333317" />
+        <AssociationConnector Association="ARQueueModel.PACAC_PAC2_FK" >
+          <ConnectorPoint PointX="2.25" PointY="11.605499674479166" />
+          <ConnectorPoint PointX="3" PointY="11.605499674479166" />
+        </AssociationConnector>
+        <AssociationConnector Association="ARQueueModel.PACCRP_PAC2_FK" >
+          <ConnectorPoint PointX="2.25" PointY="14.086253255208334" />
+          <ConnectorPoint PointX="3" PointY="14.086253255208334" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="ARQueueModel.AR_ACTIONS" Width="1.5" PointX="3" PointY="5.25" Height="3.1340950520833317" />
+        <AssociationConnector Association="ARQueueModel.AA_PAC2_FK" >
+          <ConnectorPoint PointX="1.5" PointY="9.625" />
+          <ConnectorPoint PointX="1.5" PointY="6.8170475260416659" />
+          <ConnectorPoint PointX="3" PointY="6.8170475260416659" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="ARQueueModel.AR_COMPLAINT_ADDRESSES" Width="1.5" PointX="0.75" PointY="0.75" Height="3.5186979166666674" />
+        <EntityTypeShape EntityType="ARQueueModel.CLAIM_ALLOCATION_CODES" Width="1.5" PointX="5.375" PointY="1" Height="3.7109993489583313" />
+        <AssociationConnector Association="ARQueueModel.PACAC_CAC_FK" >
+          <ConnectorPoint PointX="6.125" PointY="4.90330078125" />
+          <ConnectorPoint PointX="6.125" PointY="11.605499674479166" />
+          <ConnectorPoint PointX="4.5" PointY="11.605499674479166" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="ARQueueModel.AR_RESPONSES" Width="1.5" PointX="3" PointY="18" Height="5.8263151041666674" />
+        <AssociationConnector Association="ARQueueModel.AR3_PAC2_FK" >
+          <ConnectorPoint PointX="1.5" PointY="14.297506510416666" />
+          <ConnectorPoint PointX="1.5" PointY="20.913157552083334" />
+          <ConnectorPoint PointX="3" PointY="20.913157552083334" />
+        </AssociationConnector>
+        <AssociationConnector Association="ARQueueModel.AR3_PAC2_NEXT_FK" >
+          <ConnectorPoint PointX="1.9062525" PointY="14.297506510416666" />
+          <ConnectorPoint PointX="1.9062525" PointY="19.425326276041673" />
+          <ConnectorPoint PointX="3" PointY="19.425326276041673" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,1860 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PayLeaveWorkCompModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="PayLeaveWorkCompModelStoreContainer">
+          <EntitySet Name="CLIENT_IP_ADDRESSES" EntityType="PayLeaveWorkCompModel.Store.CLIENT_IP_ADDRESSES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_LEAVE_INFO" EntityType="PayLeaveWorkCompModel.Store.CLIENT_LEAVE_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_LEAVE_PAY_TIMES" EntityType="PayLeaveWorkCompModel.Store.CLIENT_LEAVE_PAY_TIMES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_PAY_TIME_CODES" EntityType="PayLeaveWorkCompModel.Store.CLIENT_PAY_TIME_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_PAYROLL_GL" EntityType="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_GL" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_PAYROLL_INFO" EntityType="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_TIMESHEET_INFO" EntityType="PayLeaveWorkCompModel.Store.CLIENT_TIMESHEET_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_WORK_COMP_CLASS" EntityType="PayLeaveWorkCompModel.Store.CLIENT_WORK_COMP_CLASS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUPS" EntityType="PayLeaveWorkCompModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="LEAVE_ACCRUAL_CLASSES" EntityType="PayLeaveWorkCompModel.Store.LEAVE_ACCRUAL_CLASSES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="LEAVE_ACCRUAL_TIERS" EntityType="PayLeaveWorkCompModel.Store.LEAVE_ACCRUAL_TIERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="OT_CALC_PAY_TIME_CODES" EntityType="PayLeaveWorkCompModel.Store.OT_CALC_PAY_TIME_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="WORKERS_COMP_CLASS" EntityType="PayLeaveWorkCompModel.Store.WORKERS_COMP_CLASS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="CIA1_CPI_FK" Association="PayLeaveWorkCompModel.Store.CIA1_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_IP_ADDRESSES" EntitySet="CLIENT_IP_ADDRESSES" />
+          </AssociationSet>
+          <AssociationSet Name="CLI_CPI_FK" Association="PayLeaveWorkCompModel.Store.CLI_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_LEAVE_INFO" EntitySet="CLIENT_LEAVE_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CLI_CPTC_CARRYOVER_FK" Association="PayLeaveWorkCompModel.Store.CLI_CPTC_CARRYOVER_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="CLIENT_LEAVE_INFO" EntitySet="CLIENT_LEAVE_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CLI_CPTC_FK" Association="PayLeaveWorkCompModel.Store.CLI_CPTC_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="CLIENT_LEAVE_INFO" EntitySet="CLIENT_LEAVE_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CLI_LAC_FK" Association="PayLeaveWorkCompModel.Store.CLI_LAC_FK">
+            <End Role="LEAVE_ACCRUAL_CLASSES" EntitySet="LEAVE_ACCRUAL_CLASSES" />
+            <End Role="CLIENT_LEAVE_INFO" EntitySet="CLIENT_LEAVE_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CLPT_CLI_FK" Association="PayLeaveWorkCompModel.Store.CLPT_CLI_FK">
+            <End Role="CLIENT_LEAVE_INFO" EntitySet="CLIENT_LEAVE_INFO" />
+            <End Role="CLIENT_LEAVE_PAY_TIMES" EntitySet="CLIENT_LEAVE_PAY_TIMES" />
+          </AssociationSet>
+          <AssociationSet Name="CLPT_CPTC_FK" Association="PayLeaveWorkCompModel.Store.CLPT_CPTC_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="CLIENT_LEAVE_PAY_TIMES" EntitySet="CLIENT_LEAVE_PAY_TIMES" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_GRP_FK" Association="PayLeaveWorkCompModel.Store.CPI_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CPTC_CPI_FK" Association="PayLeaveWorkCompModel.Store.CPTC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="CPTC_PG_FK" Association="PayLeaveWorkCompModel.Store.CPTC_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="CTI1_CPI_FK" Association="PayLeaveWorkCompModel.Store.CTI1_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_TIMESHEET_INFO" EntitySet="CLIENT_TIMESHEET_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI1_CPTC_FK" Association="PayLeaveWorkCompModel.Store.CTI1_CPTC_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="CLIENT_TIMESHEET_INFO" EntitySet="CLIENT_TIMESHEET_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CWCC_CPI_FK" Association="PayLeaveWorkCompModel.Store.CWCC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_WORK_COMP_CLASS" EntitySet="CLIENT_WORK_COMP_CLASS" />
+          </AssociationSet>
+          <AssociationSet Name="CWCC_PG_FK" Association="PayLeaveWorkCompModel.Store.CWCC_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_WORK_COMP_CLASS" EntitySet="CLIENT_WORK_COMP_CLASS" />
+          </AssociationSet>
+          <AssociationSet Name="CWCC_WCC_FK" Association="PayLeaveWorkCompModel.Store.CWCC_WCC_FK">
+            <End Role="WORKERS_COMP_CLASS" EntitySet="WORKERS_COMP_CLASS" />
+            <End Role="CLIENT_WORK_COMP_CLASS" EntitySet="CLIENT_WORK_COMP_CLASS" />
+          </AssociationSet>
+          <AssociationSet Name="LAC_CPI_FK" Association="PayLeaveWorkCompModel.Store.LAC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="LEAVE_ACCRUAL_CLASSES" EntitySet="LEAVE_ACCRUAL_CLASSES" />
+          </AssociationSet>
+          <AssociationSet Name="LAT1_CLI_FK" Association="PayLeaveWorkCompModel.Store.LAT1_CLI_FK">
+            <End Role="CLIENT_LEAVE_INFO" EntitySet="CLIENT_LEAVE_INFO" />
+            <End Role="LEAVE_ACCRUAL_TIERS" EntitySet="LEAVE_ACCRUAL_TIERS" />
+          </AssociationSet>
+          <AssociationSet Name="OCPC_CPTC_FK" Association="PayLeaveWorkCompModel.Store.OCPC_CPTC_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="OT_CALC_PAY_TIME_CODES" EntitySet="OT_CALC_PAY_TIME_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="OCPC_CTI1_FK" Association="PayLeaveWorkCompModel.Store.OCPC_CTI1_FK">
+            <End Role="CLIENT_TIMESHEET_INFO" EntitySet="CLIENT_TIMESHEET_INFO" />
+            <End Role="OT_CALC_PAY_TIME_CODES" EntitySet="OT_CALC_PAY_TIME_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PG_CPI_FK" Association="PayLeaveWorkCompModel.Store.PG_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="PG_PG_FK" Association="PayLeaveWorkCompModel.Store.PG_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_PAYROLL_GL1" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CLIENT_IP_ADDRESSES">
+          <Key>
+            <PropertyRef Name="CLIENT_IP_ADD_ID" />
+          </Key>
+          <Property Name="CLIENT_IP_ADD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ALLOWED_IP_ADDRESS" Type="varchar2" Nullable="false" MaxLength="15" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="IP_ADDRESS_CHECK_METHOD" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLIENT_LEAVE_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_LEAVE_INFO_ID" />
+          </Key>
+          <Property Name="CLIENT_LEAVE_INFO_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACCRUAL_TYPE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLI_PAY_TIME_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ACCRUAL_WAITING_PERIOD_DAYS" Type="number" Nullable="false" Precision="5" />
+          <Property Name="WAITING_DAYS_TO_AVAIL" Type="number" Nullable="false" Precision="5" />
+          <Property Name="PRINT_ON_CHECK_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRINT_BEFORE_AVAILABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="LEAVE_ACCR_CLS_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="YTD_TYPE" Type="varchar2" MaxLength="12" />
+          <Property Name="ACCRUE_ON_THIS_MONTH" Type="number" Precision="2" />
+          <Property Name="ACCRUE_ON_THIS_DAY" Type="number" />
+          <Property Name="CARRYOVER_YTD_TYPE" Type="varchar2" MaxLength="12" />
+          <Property Name="CARRYOVER_CLI_PAY_TIME_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="CLIENT_LEAVE_PAY_TIMES">
+          <Key>
+            <PropertyRef Name="CLI_LEAVE_PAY_TIME_ID" />
+          </Key>
+          <Property Name="CLI_LEAVE_PAY_TIME_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_LEAVE_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLI_PAY_TIME_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAY_TIME_CODES">
+          <Key>
+            <PropertyRef Name="CLI_PAY_TIME_ID" />
+          </Key>
+          <Property Name="CLI_PAY_TIME_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLIENT_PAY_TIME_DESC" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CLIENT_RATE_FACTOR" Type="number" Nullable="false" Precision="6" Scale="4" />
+          <Property Name="ACCRUE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PAY_TIME_CODE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_GL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="TAXABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="W2_TARGET_BOX" Type="varchar2" MaxLength="10" />
+          <Property Name="CLI_RATE_SCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="WC_REDUCTION_FACTOR" Type="number" Nullable="false" Precision="8" Scale="4" />
+          <Property Name="SAVINGS_EXCLUDE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="TIME_CLOCK_PAY_TIME_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="ADDITIONAL_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="DEFAULT_HOUR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DEFAULT_SALARY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="INCLUDE_IN_AVG_HOURS_REPORT" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_GL">
+          <Key>
+            <PropertyRef Name="PAY_GL_ID" />
+          </Key>
+          <Property Name="PAY_GL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GL_NUMBER" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="GL_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GL_CATEGORY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ER_LIABILITY_PAY_GL_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+          </Key>
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PAYROLL_PROCESS_LEVEL" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="LEGAL_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="LEGAL_ADDRESS1" Type="varchar2" MaxLength="60" />
+          <Property Name="LEGAL_ADDRESS2" Type="varchar2" MaxLength="60" />
+          <Property Name="LEGAL_CITY" Type="varchar2" MaxLength="30" />
+          <Property Name="LEGAL_ZIP" Type="varchar2" MaxLength="8" />
+          <Property Name="BUSINESS_PHONE" Type="varchar2" MaxLength="15" />
+          <Property Name="BUSINESS_FAX" Type="varchar2" MaxLength="15" />
+          <Property Name="CONTACT_FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_LAST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_MIDDLE_INITIAL" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_TITLE" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_PHONE" Type="varchar2" MaxLength="10" />
+          <Property Name="CONTACT_FAX" Type="varchar2" MaxLength="10" />
+          <Property Name="CONTACT_EMAIL" Type="varchar2" MaxLength="60" />
+          <Property Name="PAYROLL_STATE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SERVICE_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NO_OF_RATES" Type="number" Nullable="false" Precision="3" />
+          <Property Name="EEOC_INFO_REQUIRED" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="WORK_HOURS_PER_YEAR" Type="number" Nullable="false" Precision="4" />
+          <Property Name="INCLUDE_DATA_IN_MT_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="CONTACT_PHONE_EXT" Type="varchar2" MaxLength="10" />
+          <Property Name="BUSINESS_PHONE_EXT" Type="varchar2" MaxLength="10" />
+          <Property Name="ALLOWED_IP_ADDRESS" Type="varchar2" MaxLength="15" />
+          <Property Name="IP_ADDRESS_CHECK_METHOD" Type="varchar2" MaxLength="10" />
+          <Property Name="HOLD_CLIENT_PAYROLL_GEN_REQ" Type="varchar2" MaxLength="1" />
+          <Property Name="MANUAL_EXAMINE_NEEDED" Type="varchar2" MaxLength="1" />
+          <Property Name="PRINT_ACH_STUB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CHECK_HANDLING_INSTRUCTION" Type="varchar2" MaxLength="512" />
+          <Property Name="TIMESHEET_IMPORT_FORMAT" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="SHIP_TO_ADDRESS" Type="varchar2" MaxLength="500" />
+          <Property Name="SHIP_TO_CONTACT_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="SHIP_TO_CONTACT_EMAIL" Type="varchar2" MaxLength="200" />
+          <Property Name="SHIP_TO_CONTACT_PHONE" Type="varchar2" MaxLength="60" />
+          <Property Name="TERM_BUSINESS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="W2_EMPLOYMENT_CODE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACH_THROUGH" Type="varchar2" MaxLength="20" />
+          <Property Name="HOLD_REASON" Type="varchar2" MaxLength="4000" />
+          <Property Name="WEB_KEY" Type="varchar2" MaxLength="60" />
+          <Property Name="NETTIME_DATA_EXCHG_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FTP_SITE_NAME" Type="varchar2" MaxLength="128" />
+          <Property Name="FTP_USERNAME" Type="varchar2" MaxLength="60" />
+          <Property Name="FTP_PASSWORD" Type="varchar2" MaxLength="60" />
+          <Property Name="USE_CLIENT_BANK_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACH_METHOD_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="BLOCK_DIRECT_DEPOSIT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="WEBSERVICE_KEY" Type="varchar2" MaxLength="80" />
+          <Property Name="SSO_WEBKEY" Type="varchar2" MaxLength="80" />
+          <Property Name="CLIENT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="USERNAME" Type="varchar2" MaxLength="20" />
+          <Property Name="PASSWORD" Type="varchar2" MaxLength="20" />
+          <Property Name="LABOUR_LVL_COST_CEN_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="LABOUR_LVL_DEPART_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="LABOUR_LVL_WORKSITE_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="PSD_CODE" Type="varchar2" MaxLength="6" />
+          <Property Name="BUSINESS_DESC" Type="varchar2" MaxLength="40" />
+          <Property Name="NAICS_CODE" Type="varchar2" MaxLength="6" />
+        </EntityType>
+        <EntityType Name="CLIENT_TIMESHEET_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_TIME_INFO_ID" />
+          </Key>
+          <Property Name="CLIENT_TIME_INFO_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="WORKWEEK_BEGINNING_DAY" Type="number" Nullable="false" Precision="1" />
+          <Property Name="WORKWEEK_BEGINNING_TIME" Type="date" Nullable="false" />
+          <Property Name="DAILY_OT_CALC_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DAILY_HOURS" Type="number" Nullable="false" Precision="5" Scale="3" />
+          <Property Name="WEEKLY_HOURS" Type="number" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="ROUNDING_TO_MINUTES" Type="number" Nullable="false" Precision="2" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="WEEKLY_OT_CALC_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="OT_CLI_PAY_TIME_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="AUTO_LUNCH_DEDUCT_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="DEDUCT_LUNCH_MINUTES" Type="number" Precision="5" Scale="3" />
+          <Property Name="MIN_HOURS_WORKED_DAY" Type="number" Precision="5" Scale="3" />
+        </EntityType>
+        <EntityType Name="CLIENT_WORK_COMP_CLASS">
+          <Key>
+            <PropertyRef Name="CLI_WRK_COMP_ID" />
+          </Key>
+          <Property Name="CLI_WRK_COMP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="WRK_COMP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="RATE_FACTOR" Type="number" Nullable="false" Precision="8" Scale="6" />
+          <Property Name="TAXABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PAY_GL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="DRAFT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="WY_WC_TAX_RATE" Type="number" Precision="8" Scale="6" />
+          <Property Name="WA_LI_EE_TAX_RATE" Type="number" Precision="8" Scale="6" />
+          <Property Name="WA_LI_ER_TAX_RATE" Type="number" Precision="8" Scale="6" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="LEAVE_ACCRUAL_CLASSES">
+          <Key>
+            <PropertyRef Name="LEAVE_ACCR_CLS_ID" />
+          </Key>
+          <Property Name="LEAVE_ACCR_CLS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LEAVE_ACCR_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="LEAVE_ACCRUAL_TIERS">
+          <Key>
+            <PropertyRef Name="LEAVE_ACCR_TIER_ID" />
+          </Key>
+          <Property Name="LEAVE_ACCR_TIER_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="TIER_TO_MONTHS" Type="number" Nullable="false" Precision="8" Scale="2" />
+          <Property Name="ACCRUAL_FACTOR_PER_HOUR" Type="number" Nullable="false" Precision="10" Scale="6" />
+          <Property Name="CLIENT_LEAVE_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_PERIOD_LIMIT" Type="number" Nullable="false" Precision="12" Scale="6" />
+          <Property Name="YTD_LIMIT" Type="number" Nullable="false" Precision="12" Scale="6" />
+          <Property Name="MAX_BALANCE_LIMIT" Type="number" Nullable="false" Precision="12" Scale="6" />
+          <Property Name="CARRYOVER_LIMIT" Type="number" Nullable="false" Precision="12" Scale="6" />
+          <Property Name="EXCESS_CARRYOVER_LIMIT" Type="number" Nullable="false" Precision="12" Scale="6" />
+        </EntityType>
+        <EntityType Name="OT_CALC_PAY_TIME_CODES">
+          <Key>
+            <PropertyRef Name="OT_CLI_PAY_TIME_ID" />
+          </Key>
+          <Property Name="OT_CLI_PAY_TIME_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_TIME_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLI_PAY_TIME_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_TIME_OT_CALC_SEQ" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="WORKERS_COMP_CLASS">
+          <Key>
+            <PropertyRef Name="WRK_COMP_ID" />
+          </Key>
+          <Property Name="WRK_COMP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="WRK_COMP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="TAXABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DRAFT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PAY_INT_GL_ID" Type="number" Precision="10" />
+          <Property Name="WY_WC_TAX_RATE" Type="number" Precision="8" Scale="6" />
+          <Property Name="WA_LI_EE_TAX_RATE" Type="number" Precision="8" Scale="6" />
+          <Property Name="WA_LI_ER_TAX_RATE" Type="number" Precision="8" Scale="6" />
+        </EntityType>
+        <Association Name="CIA1_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_IP_ADDRESSES" Type="PayLeaveWorkCompModel.Store.CLIENT_IP_ADDRESSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_IP_ADDRESSES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLI_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_LEAVE_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_LEAVE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_LEAVE_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLI_CPTC_CARRYOVER_FK">
+          <End Role="CLIENT_PAY_TIME_CODES" Type="PayLeaveWorkCompModel.Store.CLIENT_PAY_TIME_CODES" Multiplicity="0..1" />
+          <End Role="CLIENT_LEAVE_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_LEAVE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_LEAVE_INFO">
+              <PropertyRef Name="CARRYOVER_CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLI_CPTC_FK">
+          <End Role="CLIENT_PAY_TIME_CODES" Type="PayLeaveWorkCompModel.Store.CLIENT_PAY_TIME_CODES" Multiplicity="1" />
+          <End Role="CLIENT_LEAVE_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_LEAVE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_LEAVE_INFO">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLI_LAC_FK">
+          <End Role="LEAVE_ACCRUAL_CLASSES" Type="PayLeaveWorkCompModel.Store.LEAVE_ACCRUAL_CLASSES" Multiplicity="1" />
+          <End Role="CLIENT_LEAVE_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_LEAVE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LEAVE_ACCRUAL_CLASSES">
+              <PropertyRef Name="LEAVE_ACCR_CLS_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_LEAVE_INFO">
+              <PropertyRef Name="LEAVE_ACCR_CLS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLPT_CLI_FK">
+          <End Role="CLIENT_LEAVE_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_LEAVE_INFO" Multiplicity="1" />
+          <End Role="CLIENT_LEAVE_PAY_TIMES" Type="PayLeaveWorkCompModel.Store.CLIENT_LEAVE_PAY_TIMES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_LEAVE_INFO">
+              <PropertyRef Name="CLIENT_LEAVE_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_LEAVE_PAY_TIMES">
+              <PropertyRef Name="CLIENT_LEAVE_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLPT_CPTC_FK">
+          <End Role="CLIENT_PAY_TIME_CODES" Type="PayLeaveWorkCompModel.Store.CLIENT_PAY_TIME_CODES" Multiplicity="1" />
+          <End Role="CLIENT_LEAVE_PAY_TIMES" Type="PayLeaveWorkCompModel.Store.CLIENT_LEAVE_PAY_TIMES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_LEAVE_PAY_TIMES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_GRP_FK">
+          <End Role="GROUPS" Type="PayLeaveWorkCompModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPTC_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_PAY_TIME_CODES" Type="PayLeaveWorkCompModel.Store.CLIENT_PAY_TIME_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPTC_PG_FK">
+          <End Role="CLIENT_PAYROLL_GL" Type="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_GL" Multiplicity="1" />
+          <End Role="CLIENT_PAY_TIME_CODES" Type="PayLeaveWorkCompModel.Store.CLIENT_PAY_TIME_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI1_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_TIMESHEET_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_TIMESHEET_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TIMESHEET_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI1_CPTC_FK">
+          <End Role="CLIENT_PAY_TIME_CODES" Type="PayLeaveWorkCompModel.Store.CLIENT_PAY_TIME_CODES" Multiplicity="1" />
+          <End Role="CLIENT_TIMESHEET_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_TIMESHEET_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TIMESHEET_INFO">
+              <PropertyRef Name="OT_CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CWCC_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_WORK_COMP_CLASS" Type="PayLeaveWorkCompModel.Store.CLIENT_WORK_COMP_CLASS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_WORK_COMP_CLASS">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CWCC_PG_FK">
+          <End Role="CLIENT_PAYROLL_GL" Type="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_GL" Multiplicity="1" />
+          <End Role="CLIENT_WORK_COMP_CLASS" Type="PayLeaveWorkCompModel.Store.CLIENT_WORK_COMP_CLASS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_WORK_COMP_CLASS">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CWCC_WCC_FK">
+          <End Role="WORKERS_COMP_CLASS" Type="PayLeaveWorkCompModel.Store.WORKERS_COMP_CLASS" Multiplicity="1" />
+          <End Role="CLIENT_WORK_COMP_CLASS" Type="PayLeaveWorkCompModel.Store.CLIENT_WORK_COMP_CLASS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WORKERS_COMP_CLASS">
+              <PropertyRef Name="WRK_COMP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_WORK_COMP_CLASS">
+              <PropertyRef Name="WRK_COMP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="LAC_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="LEAVE_ACCRUAL_CLASSES" Type="PayLeaveWorkCompModel.Store.LEAVE_ACCRUAL_CLASSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="LEAVE_ACCRUAL_CLASSES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="LAT1_CLI_FK">
+          <End Role="CLIENT_LEAVE_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_LEAVE_INFO" Multiplicity="1" />
+          <End Role="LEAVE_ACCRUAL_TIERS" Type="PayLeaveWorkCompModel.Store.LEAVE_ACCRUAL_TIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_LEAVE_INFO">
+              <PropertyRef Name="CLIENT_LEAVE_INFO_ID" />
+            </Principal>
+            <Dependent Role="LEAVE_ACCRUAL_TIERS">
+              <PropertyRef Name="CLIENT_LEAVE_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="OCPC_CPTC_FK">
+          <End Role="CLIENT_PAY_TIME_CODES" Type="PayLeaveWorkCompModel.Store.CLIENT_PAY_TIME_CODES" Multiplicity="1" />
+          <End Role="OT_CALC_PAY_TIME_CODES" Type="PayLeaveWorkCompModel.Store.OT_CALC_PAY_TIME_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="OT_CALC_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="OCPC_CTI1_FK">
+          <End Role="CLIENT_TIMESHEET_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_TIMESHEET_INFO" Multiplicity="1" />
+          <End Role="OT_CALC_PAY_TIME_CODES" Type="PayLeaveWorkCompModel.Store.OT_CALC_PAY_TIME_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_TIMESHEET_INFO">
+              <PropertyRef Name="CLIENT_TIME_INFO_ID" />
+            </Principal>
+            <Dependent Role="OT_CALC_PAY_TIME_CODES">
+              <PropertyRef Name="CLIENT_TIME_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PG_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_GL" Type="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PG_PG_FK">
+          <End Role="CLIENT_PAYROLL_GL" Type="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_GL" Multiplicity="0..1" />
+          <End Role="CLIENT_PAYROLL_GL1" Type="PayLeaveWorkCompModel.Store.CLIENT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL1">
+              <PropertyRef Name="ER_LIABILITY_PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" xmlns:cg="http://schemas.microsoft.com/ado/2006/04/codegeneration" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" Namespace="PayLeaveWorkCompModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation">
+        <EntityContainer Name="PayLeaveEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CLIENT_IP_ADDRESSES" EntityType="PayLeaveWorkCompModel.CLIENT_IP_ADDRESSES" />
+          <EntitySet Name="CLIENT_LEAVE_INFO" EntityType="PayLeaveWorkCompModel.CLIENT_LEAVE_INFO" />
+          <EntitySet Name="CLIENT_LEAVE_PAY_TIMES" EntityType="PayLeaveWorkCompModel.CLIENT_LEAVE_PAY_TIMES" />
+          <EntitySet Name="CLIENT_PAY_TIME_CODES" EntityType="PayLeaveWorkCompModel.CLIENT_PAY_TIME_CODES" />
+          <EntitySet Name="CLIENT_PAYROLL_GL" EntityType="PayLeaveWorkCompModel.CLIENT_PAYROLL_GL" />
+          <EntitySet Name="CLIENT_TIMESHEET_INFO" EntityType="PayLeaveWorkCompModel.CLIENT_TIMESHEET_INFO" />
+          <EntitySet Name="GROUPS" EntityType="PayLeaveWorkCompModel.GROUPS" />
+          <EntitySet Name="LEAVE_ACCRUAL_CLASSES" EntityType="PayLeaveWorkCompModel.LEAVE_ACCRUAL_CLASSES" />
+          <EntitySet Name="LEAVE_ACCRUAL_TIERS" EntityType="PayLeaveWorkCompModel.LEAVE_ACCRUAL_TIERS" />
+          <AssociationSet Name="CLI_CPTC_CARRYOVER_FK" Association="PayLeaveWorkCompModel.CLI_CPTC_CARRYOVER_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="CLIENT_LEAVE_INFO" EntitySet="CLIENT_LEAVE_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CLI_CPTC_FK" Association="PayLeaveWorkCompModel.CLI_CPTC_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="CLIENT_LEAVE_INFO" EntitySet="CLIENT_LEAVE_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CLI_LAC_FK" Association="PayLeaveWorkCompModel.CLI_LAC_FK">
+            <End Role="LEAVE_ACCRUAL_CLASSES" EntitySet="LEAVE_ACCRUAL_CLASSES" />
+            <End Role="CLIENT_LEAVE_INFO" EntitySet="CLIENT_LEAVE_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CLPT_CLI_FK" Association="PayLeaveWorkCompModel.CLPT_CLI_FK">
+            <End Role="CLIENT_LEAVE_INFO" EntitySet="CLIENT_LEAVE_INFO" />
+            <End Role="CLIENT_LEAVE_PAY_TIMES" EntitySet="CLIENT_LEAVE_PAY_TIMES" />
+          </AssociationSet>
+          <AssociationSet Name="LAT1_CLI_FK" Association="PayLeaveWorkCompModel.LAT1_CLI_FK">
+            <End Role="CLIENT_LEAVE_INFO" EntitySet="CLIENT_LEAVE_INFO" />
+            <End Role="LEAVE_ACCRUAL_TIERS" EntitySet="LEAVE_ACCRUAL_TIERS" />
+          </AssociationSet>
+          <AssociationSet Name="CLPT_CPTC_FK" Association="PayLeaveWorkCompModel.CLPT_CPTC_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="CLIENT_LEAVE_PAY_TIMES" EntitySet="CLIENT_LEAVE_PAY_TIMES" />
+          </AssociationSet>
+          <AssociationSet Name="CPTC_PG_FK" Association="PayLeaveWorkCompModel.CPTC_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="CTI1_CPTC_FK" Association="PayLeaveWorkCompModel.CTI1_CPTC_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="CLIENT_TIMESHEET_INFO" EntitySet="CLIENT_TIMESHEET_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="PG_PG_FK" Association="PayLeaveWorkCompModel.PG_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_PAYROLL_GL1" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+          <EntitySet Name="OT_CALC_PAY_TIME_CODES" EntityType="PayLeaveWorkCompModel.OT_CALC_PAY_TIME_CODES" />
+          <AssociationSet Name="OCPC_CPTC_FK" Association="PayLeaveWorkCompModel.OCPC_CPTC_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="OT_CALC_PAY_TIME_CODES" EntitySet="OT_CALC_PAY_TIME_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="OCPC_CTI1_FK" Association="PayLeaveWorkCompModel.OCPC_CTI1_FK">
+            <End Role="CLIENT_TIMESHEET_INFO" EntitySet="CLIENT_TIMESHEET_INFO" />
+            <End Role="OT_CALC_PAY_TIME_CODES" EntitySet="OT_CALC_PAY_TIME_CODES" />
+          </AssociationSet>
+          <EntitySet Name="CLIENT_PAYROLL_INFO" EntityType="PayLeaveWorkCompModel.CLIENT_PAYROLL_INFO" />
+          <AssociationSet Name="CIA1_CPI_FK" Association="PayLeaveWorkCompModel.CIA1_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_IP_ADDRESSES" EntitySet="CLIENT_IP_ADDRESSES" />
+          </AssociationSet>
+          <AssociationSet Name="CLI_CPI_FK" Association="PayLeaveWorkCompModel.CLI_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_LEAVE_INFO" EntitySet="CLIENT_LEAVE_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CPTC_CPI_FK" Association="PayLeaveWorkCompModel.CPTC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="PG_CPI_FK" Association="PayLeaveWorkCompModel.PG_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_GRP_FK" Association="PayLeaveWorkCompModel.CPI_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTI1_CPI_FK" Association="PayLeaveWorkCompModel.CTI1_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_TIMESHEET_INFO" EntitySet="CLIENT_TIMESHEET_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="LAC_CPI_FK" Association="PayLeaveWorkCompModel.LAC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="LEAVE_ACCRUAL_CLASSES" EntitySet="LEAVE_ACCRUAL_CLASSES" />
+          </AssociationSet>
+          <EntitySet Name="CLIENT_WORK_COMP_CLASS" EntityType="PayLeaveWorkCompModel.CLIENT_WORK_COMP_CLASS" />
+          <AssociationSet Name="CWCC_PG_FK" Association="PayLeaveWorkCompModel.CWCC_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_WORK_COMP_CLASS" EntitySet="CLIENT_WORK_COMP_CLASS" />
+          </AssociationSet>
+          <AssociationSet Name="CWCC_CPI_FK" Association="PayLeaveWorkCompModel.CWCC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_WORK_COMP_CLASS" EntitySet="CLIENT_WORK_COMP_CLASS" />
+          </AssociationSet>
+          <EntitySet Name="WORKERS_COMP_CLASS" EntityType="PayLeaveWorkCompModel.WORKERS_COMP_CLASS" />
+          <AssociationSet Name="CWCC_WCC_FK" Association="PayLeaveWorkCompModel.CWCC_WCC_FK">
+            <End Role="WORKERS_COMP_CLASS" EntitySet="WORKERS_COMP_CLASS" />
+            <End Role="CLIENT_WORK_COMP_CLASS" EntitySet="CLIENT_WORK_COMP_CLASS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CLIENT_IP_ADDRESSES">
+          <Key>
+            <PropertyRef Name="CLIENT_IP_ADD_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLIENT_IP_ADD_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="ALLOWED_IP_ADDRESS" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" />
+          <Property Type="String" Name="ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="IP_ADDRESS_CHECK_METHOD" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLeaveWorkCompModel.CIA1_CPI_FK" FromRole="CLIENT_IP_ADDRESSES" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="CLIENT_LEAVE_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_LEAVE_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLIENT_LEAVE_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="ACCRUAL_TYPE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="CLI_PAY_TIME_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="ACCRUAL_WAITING_PERIOD_DAYS" Nullable="false" />
+          <Property Type="Int16" Name="WAITING_DAYS_TO_AVAIL" Nullable="false" />
+          <Property Type="String" Name="PRINT_ON_CHECK_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRINT_BEFORE_AVAILABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="LEAVE_ACCR_CLS_ID" Nullable="false" />
+          <Property Type="String" Name="YTD_TYPE" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="ACCRUE_ON_THIS_MONTH" />
+          <Property Type="Decimal" Name="ACCRUE_ON_THIS_DAY" Precision="38" Scale="0" />
+          <Property Type="String" Name="CARRYOVER_YTD_TYPE" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CARRYOVER_CLI_PAY_TIME_ID" />
+          <NavigationProperty Name="CLIENT_PAY_TIME_CODES" Relationship="PayLeaveWorkCompModel.CLI_CPTC_CARRYOVER_FK" FromRole="CLIENT_LEAVE_INFO" ToRole="CLIENT_PAY_TIME_CODES" />
+          <NavigationProperty Name="CLIENT_PAY_TIME_CODES1" Relationship="PayLeaveWorkCompModel.CLI_CPTC_FK" FromRole="CLIENT_LEAVE_INFO" ToRole="CLIENT_PAY_TIME_CODES" />
+          <NavigationProperty Name="LEAVE_ACCRUAL_CLASSES" Relationship="PayLeaveWorkCompModel.CLI_LAC_FK" FromRole="CLIENT_LEAVE_INFO" ToRole="LEAVE_ACCRUAL_CLASSES" />
+          <NavigationProperty Name="CLIENT_LEAVE_PAY_TIMES" Relationship="PayLeaveWorkCompModel.CLPT_CLI_FK" FromRole="CLIENT_LEAVE_INFO" ToRole="CLIENT_LEAVE_PAY_TIMES" />
+          <NavigationProperty Name="LEAVE_ACCRUAL_TIERS" Relationship="PayLeaveWorkCompModel.LAT1_CLI_FK" FromRole="CLIENT_LEAVE_INFO" ToRole="LEAVE_ACCRUAL_TIERS" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLeaveWorkCompModel.CLI_CPI_FK" FromRole="CLIENT_LEAVE_INFO" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="CLIENT_LEAVE_PAY_TIMES">
+          <Key>
+            <PropertyRef Name="CLI_LEAVE_PAY_TIME_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLI_LEAVE_PAY_TIME_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="CLIENT_LEAVE_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="CLI_PAY_TIME_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="CLIENT_LEAVE_INFO" Relationship="PayLeaveWorkCompModel.CLPT_CLI_FK" FromRole="CLIENT_LEAVE_PAY_TIMES" ToRole="CLIENT_LEAVE_INFO" />
+          <NavigationProperty Name="CLIENT_PAY_TIME_CODES" Relationship="PayLeaveWorkCompModel.CLPT_CPTC_FK" FromRole="CLIENT_LEAVE_PAY_TIMES" ToRole="CLIENT_PAY_TIME_CODES" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAY_TIME_CODES">
+          <Key>
+            <PropertyRef Name="CLI_PAY_TIME_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLI_PAY_TIME_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="String" Name="CLIENT_PAY_TIME_DESC" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="CLIENT_RATE_FACTOR" Nullable="false" Precision="6" Scale="4" />
+          <Property Type="String" Name="ACCRUE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PAY_TIME_CODE_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PAY_GL_ID" Nullable="false" />
+          <Property Type="String" Name="TAXABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYEE_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYER_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="W2_TARGET_BOX" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CLI_RATE_SCH_ID" Nullable="false" />
+          <Property Type="Decimal" Name="WC_REDUCTION_FACTOR" Nullable="false" Precision="8" Scale="4" />
+          <Property Type="String" Name="SAVINGS_EXCLUDE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TIME_CLOCK_PAY_TIME_CODE" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="ADDITIONAL_AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="String" Name="DEFAULT_HOUR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEFAULT_SALARY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="INCLUDE_IN_AVG_HOURS_REPORT" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLIENT_LEAVE_INFO" Relationship="PayLeaveWorkCompModel.CLI_CPTC_CARRYOVER_FK" FromRole="CLIENT_PAY_TIME_CODES" ToRole="CLIENT_LEAVE_INFO" />
+          <NavigationProperty Name="CLIENT_LEAVE_INFO1" Relationship="PayLeaveWorkCompModel.CLI_CPTC_FK" FromRole="CLIENT_PAY_TIME_CODES" ToRole="CLIENT_LEAVE_INFO" />
+          <NavigationProperty Name="CLIENT_LEAVE_PAY_TIMES" Relationship="PayLeaveWorkCompModel.CLPT_CPTC_FK" FromRole="CLIENT_PAY_TIME_CODES" ToRole="CLIENT_LEAVE_PAY_TIMES" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL" Relationship="PayLeaveWorkCompModel.CPTC_PG_FK" FromRole="CLIENT_PAY_TIME_CODES" ToRole="CLIENT_PAYROLL_GL" />
+          <NavigationProperty Name="CLIENT_TIMESHEET_INFO" Relationship="PayLeaveWorkCompModel.CTI1_CPTC_FK" FromRole="CLIENT_PAY_TIME_CODES" ToRole="CLIENT_TIMESHEET_INFO" />
+          <NavigationProperty Name="OT_CALC_PAY_TIME_CODES" Relationship="PayLeaveWorkCompModel.OCPC_CPTC_FK" FromRole="CLIENT_PAY_TIME_CODES" ToRole="OT_CALC_PAY_TIME_CODES" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLeaveWorkCompModel.CPTC_CPI_FK" FromRole="CLIENT_PAY_TIME_CODES" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_GL">
+          <Key>
+            <PropertyRef Name="PAY_GL_ID" />
+          </Key>
+          <Property Type="Int32" Name="PAY_GL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="GL_NUMBER" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="GL_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="GL_CATEGORY_ID" Nullable="false" />
+          <Property Type="Int32" Name="ER_LIABILITY_PAY_GL_ID" />
+          <NavigationProperty Name="CLIENT_PAY_TIME_CODES" Relationship="PayLeaveWorkCompModel.CPTC_PG_FK" FromRole="CLIENT_PAYROLL_GL" ToRole="CLIENT_PAY_TIME_CODES" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL1" Relationship="PayLeaveWorkCompModel.PG_PG_FK" FromRole="CLIENT_PAYROLL_GL" ToRole="CLIENT_PAYROLL_GL1" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL2" Relationship="PayLeaveWorkCompModel.PG_PG_FK" FromRole="CLIENT_PAYROLL_GL1" ToRole="CLIENT_PAYROLL_GL" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLeaveWorkCompModel.PG_CPI_FK" FromRole="CLIENT_PAYROLL_GL" ToRole="CLIENT_PAYROLL_INFO" />
+          <NavigationProperty Name="CLIENT_WORK_COMP_CLASS" Relationship="PayLeaveWorkCompModel.CWCC_PG_FK" FromRole="CLIENT_PAYROLL_GL" ToRole="CLIENT_WORK_COMP_CLASS" />
+        </EntityType>
+        <EntityType Name="CLIENT_TIMESHEET_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_TIME_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLIENT_TIME_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int16" Name="WORKWEEK_BEGINNING_DAY" Nullable="false" />
+          <Property Type="DateTime" Name="WORKWEEK_BEGINNING_TIME" Nullable="false" />
+          <Property Type="String" Name="DAILY_OT_CALC_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="DAILY_HOURS" Nullable="false" Precision="5" Scale="3" />
+          <Property Type="Decimal" Name="WEEKLY_HOURS" Nullable="false" Precision="6" Scale="3" />
+          <Property Type="Int16" Name="ROUNDING_TO_MINUTES" Nullable="false" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="WEEKLY_OT_CALC_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="OT_CLI_PAY_TIME_ID" Nullable="false" />
+          <Property Type="String" Name="AUTO_LUNCH_DEDUCT_FLAG" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="DEDUCT_LUNCH_MINUTES" Precision="5" Scale="3" />
+          <Property Type="Decimal" Name="MIN_HOURS_WORKED_DAY" Precision="5" Scale="3" />
+          <NavigationProperty Name="CLIENT_PAY_TIME_CODES" Relationship="PayLeaveWorkCompModel.CTI1_CPTC_FK" FromRole="CLIENT_TIMESHEET_INFO" ToRole="CLIENT_PAY_TIME_CODES" />
+          <NavigationProperty Name="OT_CALC_PAY_TIME_CODES" Relationship="PayLeaveWorkCompModel.OCPC_CTI1_FK" FromRole="CLIENT_TIMESHEET_INFO" ToRole="OT_CALC_PAY_TIME_CODES" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLeaveWorkCompModel.CTI1_CPI_FK" FromRole="CLIENT_TIMESHEET_INFO" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="GRP_NUM" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TAX_ID" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="COBRA_ADMIN" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MBI_GRP_NUM" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MPI_C_CODE" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AMD_OFFICE_KEY" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SCHOOL_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="K_12_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CORPORATE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACA_REPORT_BASIS" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AUTO_GEN_ACA_REP_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLeaveWorkCompModel.CPI_GRP_FK" FromRole="GROUPS" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="LEAVE_ACCRUAL_CLASSES">
+          <Key>
+            <PropertyRef Name="LEAVE_ACCR_CLS_ID" />
+          </Key>
+          <Property Type="Int32" Name="LEAVE_ACCR_CLS_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="LEAVE_ACCR_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLIENT_LEAVE_INFO" Relationship="PayLeaveWorkCompModel.CLI_LAC_FK" FromRole="LEAVE_ACCRUAL_CLASSES" ToRole="CLIENT_LEAVE_INFO" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLeaveWorkCompModel.LAC_CPI_FK" FromRole="LEAVE_ACCRUAL_CLASSES" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="LEAVE_ACCRUAL_TIERS">
+          <Key>
+            <PropertyRef Name="LEAVE_ACCR_TIER_ID" />
+          </Key>
+          <Property Type="Int32" Name="LEAVE_ACCR_TIER_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Decimal" Name="TIER_TO_MONTHS" Nullable="false" Precision="8" Scale="2" />
+          <Property Type="Decimal" Name="ACCRUAL_FACTOR_PER_HOUR" Nullable="false" Precision="10" Scale="6" />
+          <Property Type="Int32" Name="CLIENT_LEAVE_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="PAY_PERIOD_LIMIT" Nullable="false" Precision="12" Scale="6" />
+          <Property Type="Decimal" Name="YTD_LIMIT" Nullable="false" Precision="12" Scale="6" />
+          <Property Type="Decimal" Name="MAX_BALANCE_LIMIT" Nullable="false" Precision="12" Scale="6" />
+          <Property Type="Decimal" Name="CARRYOVER_LIMIT" Nullable="false" Precision="12" Scale="6" />
+          <Property Type="Decimal" Name="EXCESS_CARRYOVER_LIMIT" Nullable="false" Precision="12" Scale="6" />
+          <NavigationProperty Name="CLIENT_LEAVE_INFO" Relationship="PayLeaveWorkCompModel.LAT1_CLI_FK" FromRole="LEAVE_ACCRUAL_TIERS" ToRole="CLIENT_LEAVE_INFO" />
+        </EntityType>
+        <Association Name="CLI_CPTC_CARRYOVER_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAY_TIME_CODES" Role="CLIENT_PAY_TIME_CODES" Multiplicity="0..1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_LEAVE_INFO" Role="CLIENT_LEAVE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_LEAVE_INFO">
+              <PropertyRef Name="CARRYOVER_CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLI_CPTC_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAY_TIME_CODES" Role="CLIENT_PAY_TIME_CODES" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_LEAVE_INFO" Role="CLIENT_LEAVE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_LEAVE_INFO">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLI_LAC_FK">
+          <End Type="PayLeaveWorkCompModel.LEAVE_ACCRUAL_CLASSES" Role="LEAVE_ACCRUAL_CLASSES" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_LEAVE_INFO" Role="CLIENT_LEAVE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LEAVE_ACCRUAL_CLASSES">
+              <PropertyRef Name="LEAVE_ACCR_CLS_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_LEAVE_INFO">
+              <PropertyRef Name="LEAVE_ACCR_CLS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLPT_CLI_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_LEAVE_INFO" Role="CLIENT_LEAVE_INFO" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_LEAVE_PAY_TIMES" Role="CLIENT_LEAVE_PAY_TIMES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_LEAVE_INFO">
+              <PropertyRef Name="CLIENT_LEAVE_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_LEAVE_PAY_TIMES">
+              <PropertyRef Name="CLIENT_LEAVE_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="LAT1_CLI_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_LEAVE_INFO" Role="CLIENT_LEAVE_INFO" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.LEAVE_ACCRUAL_TIERS" Role="LEAVE_ACCRUAL_TIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_LEAVE_INFO">
+              <PropertyRef Name="CLIENT_LEAVE_INFO_ID" />
+            </Principal>
+            <Dependent Role="LEAVE_ACCRUAL_TIERS">
+              <PropertyRef Name="CLIENT_LEAVE_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLPT_CPTC_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAY_TIME_CODES" Role="CLIENT_PAY_TIME_CODES" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_LEAVE_PAY_TIMES" Role="CLIENT_LEAVE_PAY_TIMES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_LEAVE_PAY_TIMES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPTC_PG_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAYROLL_GL" Role="CLIENT_PAYROLL_GL" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAY_TIME_CODES" Role="CLIENT_PAY_TIME_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI1_CPTC_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAY_TIME_CODES" Role="CLIENT_PAY_TIME_CODES" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_TIMESHEET_INFO" Role="CLIENT_TIMESHEET_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TIMESHEET_INFO">
+              <PropertyRef Name="OT_CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PG_PG_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAYROLL_GL" Role="CLIENT_PAYROLL_GL" Multiplicity="0..1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAYROLL_GL" Role="CLIENT_PAYROLL_GL1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL1">
+              <PropertyRef Name="ER_LIABILITY_PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="OT_CALC_PAY_TIME_CODES">
+          <Key>
+            <PropertyRef Name="OT_CLI_PAY_TIME_ID" />
+          </Key>
+          <Property Type="Int32" Name="OT_CLI_PAY_TIME_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="CLIENT_TIME_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="CLI_PAY_TIME_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PAY_TIME_OT_CALC_SEQ" />
+          <NavigationProperty Name="CLIENT_PAY_TIME_CODES" Relationship="PayLeaveWorkCompModel.OCPC_CPTC_FK" FromRole="OT_CALC_PAY_TIME_CODES" ToRole="CLIENT_PAY_TIME_CODES" />
+          <NavigationProperty Name="CLIENT_TIMESHEET_INFO" Relationship="PayLeaveWorkCompModel.OCPC_CTI1_FK" FromRole="OT_CALC_PAY_TIME_CODES" ToRole="CLIENT_TIMESHEET_INFO" />
+        </EntityType>
+        <Association Name="OCPC_CPTC_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAY_TIME_CODES" Role="CLIENT_PAY_TIME_CODES" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.OT_CALC_PAY_TIME_CODES" Role="OT_CALC_PAY_TIME_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="OT_CALC_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="OCPC_CTI1_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_TIMESHEET_INFO" Role="CLIENT_TIMESHEET_INFO" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.OT_CALC_PAY_TIME_CODES" Role="OT_CALC_PAY_TIME_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_TIMESHEET_INFO">
+              <PropertyRef Name="CLIENT_TIME_INFO_ID" />
+            </Principal>
+            <Dependent Role="OT_CALC_PAY_TIME_CODES">
+              <PropertyRef Name="CLIENT_TIME_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CLIENT_PAYROLL_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PAYROLL_PROCESS_LEVEL" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ADDRESS1" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ADDRESS2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_CITY" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ZIP" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_PHONE" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_FAX" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_FIRST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_LAST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_MIDDLE_INITIAL" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_TITLE" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_PHONE" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_FAX" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_EMAIL" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PAYROLL_STATE_ID" Nullable="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="SERVICE_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="NO_OF_RATES" Nullable="false" />
+          <Property Type="String" Name="EEOC_INFO_REQUIRED" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="WORK_HOURS_PER_YEAR" Nullable="false" />
+          <Property Type="String" Name="INCLUDE_DATA_IN_MT_FLAG" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_PHONE_EXT" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_PHONE_EXT" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ALLOWED_IP_ADDRESS" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="IP_ADDRESS_CHECK_METHOD" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HOLD_CLIENT_PAYROLL_GEN_REQ" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MANUAL_EXAMINE_NEEDED" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRINT_ACH_STUB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CHECK_HANDLING_INSTRUCTION" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TIMESHEET_IMPORT_FORMAT" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_ADDRESS" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_EMAIL" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_PHONE" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TERM_BUSINESS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="W2_EMPLOYMENT_CODE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACH_THROUGH" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HOLD_REASON" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEB_KEY" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NETTIME_DATA_EXCHG_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_SITE_NAME" MaxLength="128" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_USERNAME" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_PASSWORD" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="USE_CLIENT_BANK_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ACH_METHOD_ID" Nullable="false" />
+          <Property Type="String" Name="BLOCK_DIRECT_DEPOSIT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEBSERVICE_KEY" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SSO_WEBKEY" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CLIENT_ID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="USERNAME" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PASSWORD" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_COST_CEN_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_DEPART_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_WORKSITE_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PSD_CODE" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_DESC" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAICS_CODE" MaxLength="6" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLIENT_IP_ADDRESSES" Relationship="PayLeaveWorkCompModel.CIA1_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_IP_ADDRESSES" />
+          <NavigationProperty Name="CLIENT_LEAVE_INFO" Relationship="PayLeaveWorkCompModel.CLI_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_LEAVE_INFO" />
+          <NavigationProperty Name="CLIENT_PAY_TIME_CODES" Relationship="PayLeaveWorkCompModel.CPTC_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_PAY_TIME_CODES" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL" Relationship="PayLeaveWorkCompModel.PG_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_PAYROLL_GL" />
+          <NavigationProperty Name="GROUPS" Relationship="PayLeaveWorkCompModel.CPI_GRP_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="GROUPS" />
+          <NavigationProperty Name="CLIENT_TIMESHEET_INFO" Relationship="PayLeaveWorkCompModel.CTI1_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_TIMESHEET_INFO" />
+          <NavigationProperty Name="LEAVE_ACCRUAL_CLASSES" Relationship="PayLeaveWorkCompModel.LAC_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="LEAVE_ACCRUAL_CLASSES" />
+          <NavigationProperty Name="CLIENT_WORK_COMP_CLASS" Relationship="PayLeaveWorkCompModel.CWCC_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_WORK_COMP_CLASS" />
+        </EntityType>
+        <Association Name="CIA1_CPI_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_IP_ADDRESSES" Role="CLIENT_IP_ADDRESSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_IP_ADDRESSES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLI_CPI_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_LEAVE_INFO" Role="CLIENT_LEAVE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_LEAVE_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPTC_CPI_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAY_TIME_CODES" Role="CLIENT_PAY_TIME_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PG_CPI_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAYROLL_GL" Role="CLIENT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_GRP_FK">
+          <End Type="PayLeaveWorkCompModel.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTI1_CPI_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_TIMESHEET_INFO" Role="CLIENT_TIMESHEET_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TIMESHEET_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="LAC_CPI_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.LEAVE_ACCRUAL_CLASSES" Role="LEAVE_ACCRUAL_CLASSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="LEAVE_ACCRUAL_CLASSES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CLIENT_WORK_COMP_CLASS">
+          <Key>
+            <PropertyRef Name="CLI_WRK_COMP_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLI_WRK_COMP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="WRK_COMP_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="RATE_FACTOR" Nullable="false" Precision="8" Scale="6" />
+          <Property Type="String" Name="TAXABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYEE_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYER_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PAY_GL_ID" Nullable="false" />
+          <Property Type="String" Name="DRAFT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="WY_WC_TAX_RATE" Precision="8" Scale="6" />
+          <Property Type="Decimal" Name="WA_LI_EE_TAX_RATE" Precision="8" Scale="6" />
+          <Property Type="Decimal" Name="WA_LI_ER_TAX_RATE" Precision="8" Scale="6" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL" Relationship="PayLeaveWorkCompModel.CWCC_PG_FK" FromRole="CLIENT_WORK_COMP_CLASS" ToRole="CLIENT_PAYROLL_GL" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLeaveWorkCompModel.CWCC_CPI_FK" FromRole="CLIENT_WORK_COMP_CLASS" ToRole="CLIENT_PAYROLL_INFO" />
+          <NavigationProperty Name="WORKERS_COMP_CLASS" Relationship="PayLeaveWorkCompModel.CWCC_WCC_FK" FromRole="CLIENT_WORK_COMP_CLASS" ToRole="WORKERS_COMP_CLASS" />
+        </EntityType>
+        <Association Name="CWCC_PG_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAYROLL_GL" Role="CLIENT_PAYROLL_GL" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_WORK_COMP_CLASS" Role="CLIENT_WORK_COMP_CLASS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_WORK_COMP_CLASS">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CWCC_CPI_FK">
+          <End Type="PayLeaveWorkCompModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_WORK_COMP_CLASS" Role="CLIENT_WORK_COMP_CLASS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_WORK_COMP_CLASS">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="WORKERS_COMP_CLASS">
+          <Key>
+            <PropertyRef Name="WRK_COMP_ID" />
+          </Key>
+          <Property Type="Int32" Name="WRK_COMP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="WRK_COMP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="TAXABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYEE_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYER_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DRAFT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PAY_INT_GL_ID" />
+          <Property Type="Decimal" Name="WY_WC_TAX_RATE" Precision="8" Scale="6" />
+          <Property Type="Decimal" Name="WA_LI_EE_TAX_RATE" Precision="8" Scale="6" />
+          <Property Type="Decimal" Name="WA_LI_ER_TAX_RATE" Precision="8" Scale="6" />
+          <NavigationProperty Name="CLIENT_WORK_COMP_CLASS" Relationship="PayLeaveWorkCompModel.CWCC_WCC_FK" FromRole="WORKERS_COMP_CLASS" ToRole="CLIENT_WORK_COMP_CLASS" />
+        </EntityType>
+        <Association Name="CWCC_WCC_FK">
+          <End Type="PayLeaveWorkCompModel.WORKERS_COMP_CLASS" Role="WORKERS_COMP_CLASS" Multiplicity="1" />
+          <End Type="PayLeaveWorkCompModel.CLIENT_WORK_COMP_CLASS" Role="CLIENT_WORK_COMP_CLASS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WORKERS_COMP_CLASS">
+              <PropertyRef Name="WRK_COMP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_WORK_COMP_CLASS">
+              <PropertyRef Name="WRK_COMP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs" Space="C-S">
+        <Alias Key="Model" Value="PayLeaveWorkCompModel" />
+        <Alias Key="Target" Value="PayLeaveWorkCompModel.Store" />
+        <EntityContainerMapping CdmEntityContainer="PayLeaveEntities" StorageEntityContainer="PayLeaveWorkCompModelStoreContainer">
+          <EntitySetMapping Name="CLIENT_IP_ADDRESSES">
+            <EntityTypeMapping TypeName="PayLeaveWorkCompModel.CLIENT_IP_ADDRESSES">
+              <MappingFragment StoreEntitySet="CLIENT_IP_ADDRESSES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="IP_ADDRESS_CHECK_METHOD" ColumnName="IP_ADDRESS_CHECK_METHOD" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="ALLOWED_IP_ADDRESS" ColumnName="ALLOWED_IP_ADDRESS" />
+                <ScalarProperty Name="CLIENT_IP_ADD_ID" ColumnName="CLIENT_IP_ADD_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_LEAVE_INFO">
+            <EntityTypeMapping TypeName="PayLeaveWorkCompModel.CLIENT_LEAVE_INFO">
+              <MappingFragment StoreEntitySet="CLIENT_LEAVE_INFO">
+                <ScalarProperty Name="CARRYOVER_CLI_PAY_TIME_ID" ColumnName="CARRYOVER_CLI_PAY_TIME_ID" />
+                <ScalarProperty Name="CARRYOVER_YTD_TYPE" ColumnName="CARRYOVER_YTD_TYPE" />
+                <ScalarProperty Name="ACCRUE_ON_THIS_DAY" ColumnName="ACCRUE_ON_THIS_DAY" />
+                <ScalarProperty Name="ACCRUE_ON_THIS_MONTH" ColumnName="ACCRUE_ON_THIS_MONTH" />
+                <ScalarProperty Name="YTD_TYPE" ColumnName="YTD_TYPE" />
+                <ScalarProperty Name="LEAVE_ACCR_CLS_ID" ColumnName="LEAVE_ACCR_CLS_ID" />
+                <ScalarProperty Name="PRINT_BEFORE_AVAILABLE_FLAG" ColumnName="PRINT_BEFORE_AVAILABLE_FLAG" />
+                <ScalarProperty Name="PRINT_ON_CHECK_FLAG" ColumnName="PRINT_ON_CHECK_FLAG" />
+                <ScalarProperty Name="WAITING_DAYS_TO_AVAIL" ColumnName="WAITING_DAYS_TO_AVAIL" />
+                <ScalarProperty Name="ACCRUAL_WAITING_PERIOD_DAYS" ColumnName="ACCRUAL_WAITING_PERIOD_DAYS" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLI_PAY_TIME_ID" ColumnName="CLI_PAY_TIME_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ACCRUAL_TYPE" ColumnName="ACCRUAL_TYPE" />
+                <ScalarProperty Name="CLIENT_LEAVE_INFO_ID" ColumnName="CLIENT_LEAVE_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_LEAVE_PAY_TIMES">
+            <EntityTypeMapping TypeName="PayLeaveWorkCompModel.CLIENT_LEAVE_PAY_TIMES">
+              <MappingFragment StoreEntitySet="CLIENT_LEAVE_PAY_TIMES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLI_PAY_TIME_ID" ColumnName="CLI_PAY_TIME_ID" />
+                <ScalarProperty Name="CLIENT_LEAVE_INFO_ID" ColumnName="CLIENT_LEAVE_INFO_ID" />
+                <ScalarProperty Name="CLI_LEAVE_PAY_TIME_ID" ColumnName="CLI_LEAVE_PAY_TIME_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_PAY_TIME_CODES">
+            <EntityTypeMapping TypeName="PayLeaveWorkCompModel.CLIENT_PAY_TIME_CODES">
+              <MappingFragment StoreEntitySet="CLIENT_PAY_TIME_CODES">
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="INCLUDE_IN_AVG_HOURS_REPORT" ColumnName="INCLUDE_IN_AVG_HOURS_REPORT" />
+                <ScalarProperty Name="DEFAULT_SALARY_FLAG" ColumnName="DEFAULT_SALARY_FLAG" />
+                <ScalarProperty Name="DEFAULT_HOUR_FLAG" ColumnName="DEFAULT_HOUR_FLAG" />
+                <ScalarProperty Name="ADDITIONAL_AMOUNT" ColumnName="ADDITIONAL_AMOUNT" />
+                <ScalarProperty Name="TIME_CLOCK_PAY_TIME_CODE" ColumnName="TIME_CLOCK_PAY_TIME_CODE" />
+                <ScalarProperty Name="SAVINGS_EXCLUDE_FLAG" ColumnName="SAVINGS_EXCLUDE_FLAG" />
+                <ScalarProperty Name="WC_REDUCTION_FACTOR" ColumnName="WC_REDUCTION_FACTOR" />
+                <ScalarProperty Name="CLI_RATE_SCH_ID" ColumnName="CLI_RATE_SCH_ID" />
+                <ScalarProperty Name="W2_TARGET_BOX" ColumnName="W2_TARGET_BOX" />
+                <ScalarProperty Name="EMPLOYER_CONTRIB_FLAG" ColumnName="EMPLOYER_CONTRIB_FLAG" />
+                <ScalarProperty Name="EMPLOYEE_CONTRIB_FLAG" ColumnName="EMPLOYEE_CONTRIB_FLAG" />
+                <ScalarProperty Name="TAXABLE_FLAG" ColumnName="TAXABLE_FLAG" />
+                <ScalarProperty Name="PAY_GL_ID" ColumnName="PAY_GL_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PAY_TIME_CODE_ID" ColumnName="PAY_TIME_CODE_ID" />
+                <ScalarProperty Name="ACCRUE_FLAG" ColumnName="ACCRUE_FLAG" />
+                <ScalarProperty Name="CLIENT_RATE_FACTOR" ColumnName="CLIENT_RATE_FACTOR" />
+                <ScalarProperty Name="CLIENT_PAY_TIME_DESC" ColumnName="CLIENT_PAY_TIME_DESC" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="CLI_PAY_TIME_ID" ColumnName="CLI_PAY_TIME_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_PAYROLL_GL">
+            <EntityTypeMapping TypeName="PayLeaveWorkCompModel.CLIENT_PAYROLL_GL">
+              <MappingFragment StoreEntitySet="CLIENT_PAYROLL_GL">
+                <ScalarProperty Name="ER_LIABILITY_PAY_GL_ID" ColumnName="ER_LIABILITY_PAY_GL_ID" />
+                <ScalarProperty Name="GL_CATEGORY_ID" ColumnName="GL_CATEGORY_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GL_TYPE" ColumnName="GL_TYPE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="GL_NUMBER" ColumnName="GL_NUMBER" />
+                <ScalarProperty Name="PAY_GL_ID" ColumnName="PAY_GL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_TIMESHEET_INFO">
+            <EntityTypeMapping TypeName="PayLeaveWorkCompModel.CLIENT_TIMESHEET_INFO">
+              <MappingFragment StoreEntitySet="CLIENT_TIMESHEET_INFO">
+                <ScalarProperty Name="MIN_HOURS_WORKED_DAY" ColumnName="MIN_HOURS_WORKED_DAY" />
+                <ScalarProperty Name="DEDUCT_LUNCH_MINUTES" ColumnName="DEDUCT_LUNCH_MINUTES" />
+                <ScalarProperty Name="AUTO_LUNCH_DEDUCT_FLAG" ColumnName="AUTO_LUNCH_DEDUCT_FLAG" />
+                <ScalarProperty Name="OT_CLI_PAY_TIME_ID" ColumnName="OT_CLI_PAY_TIME_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="WEEKLY_OT_CALC_FLAG" ColumnName="WEEKLY_OT_CALC_FLAG" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="ROUNDING_TO_MINUTES" ColumnName="ROUNDING_TO_MINUTES" />
+                <ScalarProperty Name="WEEKLY_HOURS" ColumnName="WEEKLY_HOURS" />
+                <ScalarProperty Name="DAILY_HOURS" ColumnName="DAILY_HOURS" />
+                <ScalarProperty Name="DAILY_OT_CALC_FLAG" ColumnName="DAILY_OT_CALC_FLAG" />
+                <ScalarProperty Name="WORKWEEK_BEGINNING_TIME" ColumnName="WORKWEEK_BEGINNING_TIME" />
+                <ScalarProperty Name="WORKWEEK_BEGINNING_DAY" ColumnName="WORKWEEK_BEGINNING_DAY" />
+                <ScalarProperty Name="CLIENT_TIME_INFO_ID" ColumnName="CLIENT_TIME_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="PayLeaveWorkCompModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LEAVE_ACCRUAL_CLASSES">
+            <EntityTypeMapping TypeName="PayLeaveWorkCompModel.LEAVE_ACCRUAL_CLASSES">
+              <MappingFragment StoreEntitySet="LEAVE_ACCRUAL_CLASSES">
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="LEAVE_ACCR_CODE" ColumnName="LEAVE_ACCR_CODE" />
+                <ScalarProperty Name="LEAVE_ACCR_CLS_ID" ColumnName="LEAVE_ACCR_CLS_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LEAVE_ACCRUAL_TIERS">
+            <EntityTypeMapping TypeName="PayLeaveWorkCompModel.LEAVE_ACCRUAL_TIERS">
+              <MappingFragment StoreEntitySet="LEAVE_ACCRUAL_TIERS">
+                <ScalarProperty Name="EXCESS_CARRYOVER_LIMIT" ColumnName="EXCESS_CARRYOVER_LIMIT" />
+                <ScalarProperty Name="CARRYOVER_LIMIT" ColumnName="CARRYOVER_LIMIT" />
+                <ScalarProperty Name="MAX_BALANCE_LIMIT" ColumnName="MAX_BALANCE_LIMIT" />
+                <ScalarProperty Name="YTD_LIMIT" ColumnName="YTD_LIMIT" />
+                <ScalarProperty Name="PAY_PERIOD_LIMIT" ColumnName="PAY_PERIOD_LIMIT" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLIENT_LEAVE_INFO_ID" ColumnName="CLIENT_LEAVE_INFO_ID" />
+                <ScalarProperty Name="ACCRUAL_FACTOR_PER_HOUR" ColumnName="ACCRUAL_FACTOR_PER_HOUR" />
+                <ScalarProperty Name="TIER_TO_MONTHS" ColumnName="TIER_TO_MONTHS" />
+                <ScalarProperty Name="LEAVE_ACCR_TIER_ID" ColumnName="LEAVE_ACCR_TIER_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OT_CALC_PAY_TIME_CODES">
+            <EntityTypeMapping TypeName="PayLeaveWorkCompModel.OT_CALC_PAY_TIME_CODES">
+              <MappingFragment StoreEntitySet="OT_CALC_PAY_TIME_CODES">
+                <ScalarProperty Name="PAY_TIME_OT_CALC_SEQ" ColumnName="PAY_TIME_OT_CALC_SEQ" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLI_PAY_TIME_ID" ColumnName="CLI_PAY_TIME_ID" />
+                <ScalarProperty Name="CLIENT_TIME_INFO_ID" ColumnName="CLIENT_TIME_INFO_ID" />
+                <ScalarProperty Name="OT_CLI_PAY_TIME_ID" ColumnName="OT_CLI_PAY_TIME_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_PAYROLL_INFO">
+            <EntityTypeMapping TypeName="PayLeaveWorkCompModel.CLIENT_PAYROLL_INFO">
+              <MappingFragment StoreEntitySet="CLIENT_PAYROLL_INFO">
+                <ScalarProperty Name="NAICS_CODE" ColumnName="NAICS_CODE" />
+                <ScalarProperty Name="BUSINESS_DESC" ColumnName="BUSINESS_DESC" />
+                <ScalarProperty Name="PSD_CODE" ColumnName="PSD_CODE" />
+                <ScalarProperty Name="LABOUR_LVL_WORKSITE_STRATUS" ColumnName="LABOUR_LVL_WORKSITE_STRATUS" />
+                <ScalarProperty Name="LABOUR_LVL_DEPART_STRATUS" ColumnName="LABOUR_LVL_DEPART_STRATUS" />
+                <ScalarProperty Name="LABOUR_LVL_COST_CEN_STRATUS" ColumnName="LABOUR_LVL_COST_CEN_STRATUS" />
+                <ScalarProperty Name="PASSWORD" ColumnName="PASSWORD" />
+                <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+                <ScalarProperty Name="CLIENT_ID" ColumnName="CLIENT_ID" />
+                <ScalarProperty Name="SSO_WEBKEY" ColumnName="SSO_WEBKEY" />
+                <ScalarProperty Name="WEBSERVICE_KEY" ColumnName="WEBSERVICE_KEY" />
+                <ScalarProperty Name="BLOCK_DIRECT_DEPOSIT_FLAG" ColumnName="BLOCK_DIRECT_DEPOSIT_FLAG" />
+                <ScalarProperty Name="ACH_METHOD_ID" ColumnName="ACH_METHOD_ID" />
+                <ScalarProperty Name="USE_CLIENT_BANK_FLAG" ColumnName="USE_CLIENT_BANK_FLAG" />
+                <ScalarProperty Name="FTP_PASSWORD" ColumnName="FTP_PASSWORD" />
+                <ScalarProperty Name="FTP_USERNAME" ColumnName="FTP_USERNAME" />
+                <ScalarProperty Name="FTP_SITE_NAME" ColumnName="FTP_SITE_NAME" />
+                <ScalarProperty Name="NETTIME_DATA_EXCHG_FLAG" ColumnName="NETTIME_DATA_EXCHG_FLAG" />
+                <ScalarProperty Name="WEB_KEY" ColumnName="WEB_KEY" />
+                <ScalarProperty Name="HOLD_REASON" ColumnName="HOLD_REASON" />
+                <ScalarProperty Name="ACH_THROUGH" ColumnName="ACH_THROUGH" />
+                <ScalarProperty Name="W2_EMPLOYMENT_CODE" ColumnName="W2_EMPLOYMENT_CODE" />
+                <ScalarProperty Name="TERM_BUSINESS_FLAG" ColumnName="TERM_BUSINESS_FLAG" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_PHONE" ColumnName="SHIP_TO_CONTACT_PHONE" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_EMAIL" ColumnName="SHIP_TO_CONTACT_EMAIL" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_NAME" ColumnName="SHIP_TO_CONTACT_NAME" />
+                <ScalarProperty Name="SHIP_TO_ADDRESS" ColumnName="SHIP_TO_ADDRESS" />
+                <ScalarProperty Name="TIMESHEET_IMPORT_FORMAT" ColumnName="TIMESHEET_IMPORT_FORMAT" />
+                <ScalarProperty Name="CHECK_HANDLING_INSTRUCTION" ColumnName="CHECK_HANDLING_INSTRUCTION" />
+                <ScalarProperty Name="PRINT_ACH_STUB_FLAG" ColumnName="PRINT_ACH_STUB_FLAG" />
+                <ScalarProperty Name="MANUAL_EXAMINE_NEEDED" ColumnName="MANUAL_EXAMINE_NEEDED" />
+                <ScalarProperty Name="HOLD_CLIENT_PAYROLL_GEN_REQ" ColumnName="HOLD_CLIENT_PAYROLL_GEN_REQ" />
+                <ScalarProperty Name="IP_ADDRESS_CHECK_METHOD" ColumnName="IP_ADDRESS_CHECK_METHOD" />
+                <ScalarProperty Name="ALLOWED_IP_ADDRESS" ColumnName="ALLOWED_IP_ADDRESS" />
+                <ScalarProperty Name="BUSINESS_PHONE_EXT" ColumnName="BUSINESS_PHONE_EXT" />
+                <ScalarProperty Name="CONTACT_PHONE_EXT" ColumnName="CONTACT_PHONE_EXT" />
+                <ScalarProperty Name="INCLUDE_DATA_IN_MT_FLAG" ColumnName="INCLUDE_DATA_IN_MT_FLAG" />
+                <ScalarProperty Name="WORK_HOURS_PER_YEAR" ColumnName="WORK_HOURS_PER_YEAR" />
+                <ScalarProperty Name="EEOC_INFO_REQUIRED" ColumnName="EEOC_INFO_REQUIRED" />
+                <ScalarProperty Name="NO_OF_RATES" ColumnName="NO_OF_RATES" />
+                <ScalarProperty Name="SERVICE_TYPE" ColumnName="SERVICE_TYPE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PAYROLL_STATE_ID" ColumnName="PAYROLL_STATE_ID" />
+                <ScalarProperty Name="CONTACT_EMAIL" ColumnName="CONTACT_EMAIL" />
+                <ScalarProperty Name="CONTACT_FAX" ColumnName="CONTACT_FAX" />
+                <ScalarProperty Name="CONTACT_PHONE" ColumnName="CONTACT_PHONE" />
+                <ScalarProperty Name="CONTACT_TITLE" ColumnName="CONTACT_TITLE" />
+                <ScalarProperty Name="CONTACT_MIDDLE_INITIAL" ColumnName="CONTACT_MIDDLE_INITIAL" />
+                <ScalarProperty Name="CONTACT_LAST_NAME" ColumnName="CONTACT_LAST_NAME" />
+                <ScalarProperty Name="CONTACT_FIRST_NAME" ColumnName="CONTACT_FIRST_NAME" />
+                <ScalarProperty Name="BUSINESS_FAX" ColumnName="BUSINESS_FAX" />
+                <ScalarProperty Name="BUSINESS_PHONE" ColumnName="BUSINESS_PHONE" />
+                <ScalarProperty Name="LEGAL_ZIP" ColumnName="LEGAL_ZIP" />
+                <ScalarProperty Name="LEGAL_CITY" ColumnName="LEGAL_CITY" />
+                <ScalarProperty Name="LEGAL_ADDRESS2" ColumnName="LEGAL_ADDRESS2" />
+                <ScalarProperty Name="LEGAL_ADDRESS1" ColumnName="LEGAL_ADDRESS1" />
+                <ScalarProperty Name="LEGAL_NAME" ColumnName="LEGAL_NAME" />
+                <ScalarProperty Name="PAYROLL_PROCESS_LEVEL" ColumnName="PAYROLL_PROCESS_LEVEL" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_WORK_COMP_CLASS">
+            <EntityTypeMapping TypeName="PayLeaveWorkCompModel.CLIENT_WORK_COMP_CLASS">
+              <MappingFragment StoreEntitySet="CLIENT_WORK_COMP_CLASS">
+                <ScalarProperty Name="WA_LI_ER_TAX_RATE" ColumnName="WA_LI_ER_TAX_RATE" />
+                <ScalarProperty Name="WA_LI_EE_TAX_RATE" ColumnName="WA_LI_EE_TAX_RATE" />
+                <ScalarProperty Name="WY_WC_TAX_RATE" ColumnName="WY_WC_TAX_RATE" />
+                <ScalarProperty Name="DRAFT_FLAG" ColumnName="DRAFT_FLAG" />
+                <ScalarProperty Name="PAY_GL_ID" ColumnName="PAY_GL_ID" />
+                <ScalarProperty Name="EMPLOYER_CONTRIB_FLAG" ColumnName="EMPLOYER_CONTRIB_FLAG" />
+                <ScalarProperty Name="EMPLOYEE_CONTRIB_FLAG" ColumnName="EMPLOYEE_CONTRIB_FLAG" />
+                <ScalarProperty Name="TAXABLE_FLAG" ColumnName="TAXABLE_FLAG" />
+                <ScalarProperty Name="RATE_FACTOR" ColumnName="RATE_FACTOR" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="WRK_COMP_ID" ColumnName="WRK_COMP_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLI_WRK_COMP_ID" ColumnName="CLI_WRK_COMP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WORKERS_COMP_CLASS">
+            <EntityTypeMapping TypeName="PayLeaveWorkCompModel.WORKERS_COMP_CLASS">
+              <MappingFragment StoreEntitySet="WORKERS_COMP_CLASS">
+                <ScalarProperty Name="WA_LI_ER_TAX_RATE" ColumnName="WA_LI_ER_TAX_RATE" />
+                <ScalarProperty Name="WA_LI_EE_TAX_RATE" ColumnName="WA_LI_EE_TAX_RATE" />
+                <ScalarProperty Name="WY_WC_TAX_RATE" ColumnName="WY_WC_TAX_RATE" />
+                <ScalarProperty Name="PAY_INT_GL_ID" ColumnName="PAY_INT_GL_ID" />
+                <ScalarProperty Name="DRAFT_FLAG" ColumnName="DRAFT_FLAG" />
+                <ScalarProperty Name="EMPLOYER_CONTRIB_FLAG" ColumnName="EMPLOYER_CONTRIB_FLAG" />
+                <ScalarProperty Name="EMPLOYEE_CONTRIB_FLAG" ColumnName="EMPLOYEE_CONTRIB_FLAG" />
+                <ScalarProperty Name="TAXABLE_FLAG" ColumnName="TAXABLE_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="WRK_COMP_CODE" ColumnName="WRK_COMP_CODE" />
+                <ScalarProperty Name="WRK_COMP_ID" ColumnName="WRK_COMP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="PayLeaveWorkCompModel" ZoomLevel="72" >
+        <EntityTypeShape EntityType="PayLeaveWorkCompModel.CLIENT_IP_ADDRESSES" Width="1.5" PointX="5.25" PointY="10.25" Height="3.5186979166666674" />
+        <EntityTypeShape EntityType="PayLeaveWorkCompModel.CLIENT_LEAVE_INFO" Width="1.5" PointX="7.5" PointY="20.5" Height="6.0186165364583317" />
+        <EntityTypeShape EntityType="PayLeaveWorkCompModel.CLIENT_LEAVE_PAY_TIMES" Width="1.5" PointX="12.75" PointY="22" Height="2.9417936197916674" />
+        <EntityTypeShape EntityType="PayLeaveWorkCompModel.CLIENT_PAY_TIME_CODES" Width="1.5" PointX="10.5" PointY="19.875" Height="6.9801236979166674" />
+        <EntityTypeShape EntityType="PayLeaveWorkCompModel.CLIENT_PAYROLL_GL" Width="1.5" PointX="5.25" PointY="29.125" Height="4.2879036458333317" />
+        <EntityTypeShape EntityType="PayLeaveWorkCompModel.CLIENT_TIMESHEET_INFO" Width="1.5" PointX="12.75" PointY="15.75" Height="4.8648079427083317" />
+        <EntityTypeShape EntityType="PayLeaveWorkCompModel.GROUPS" Width="1.5" PointX="0.75" PointY="14.125" Height="5.0571093750000031" />
+        <EntityTypeShape EntityType="PayLeaveWorkCompModel.LEAVE_ACCRUAL_CLASSES" Width="1.5" PointX="5.25" PointY="34.125" Height="3.326396484374996" />
+        <EntityTypeShape EntityType="PayLeaveWorkCompModel.LEAVE_ACCRUAL_TIERS" Width="1.5" PointX="9.75" PointY="28.25" Height="3.9033007812500031" />
+        <AssociationConnector Association="PayLeaveWorkCompModel.CLI_CPTC_CARRYOVER_FK" >
+          <ConnectorPoint PointX="10.5" PointY="24.547047988573709" />
+          <ConnectorPoint PointX="10.333333333333334" PointY="24.547047988573709" />
+          <ConnectorPoint PointX="10.166666666666666" PointY="24.547047988573709" />
+          <ConnectorPoint PointX="9" PointY="24.547047988573709" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.CLI_CPTC_FK" >
+          <ConnectorPoint PointX="10.5" PointY="22.461023994286855" />
+          <ConnectorPoint PointX="10.333333333333334" PointY="22.461023994286855" />
+          <ConnectorPoint PointX="10.166666666666666" PointY="22.461023994286855" />
+          <ConnectorPoint PointX="9" PointY="22.461023994286855" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.CLI_LAC_FK" >
+          <ConnectorPoint PointX="6.75" PointY="35.788198242187505" />
+          <ConnectorPoint PointX="8.0273446875" PointY="35.788198242187505" />
+          <ConnectorPoint PointX="8.0273446875" PointY="26.518616536458335" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.CLPT_CLI_FK" >
+          <ConnectorPoint PointX="8.25" PointY="20.5" />
+          <ConnectorPoint PointX="8.25" PointY="20.25" />
+          <ConnectorPoint PointX="10.25" PointY="20.25" />
+          <ConnectorPoint PointX="10.25" PointY="27.297425130208332" />
+          <ConnectorPoint PointX="12.375" PointY="27.297425130208332" />
+          <ConnectorPoint PointX="12.375" PointY="23.960719603034974" />
+          <ConnectorPoint PointX="12.75" PointY="23.960719603034974" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.LAT1_CLI_FK" >
+          <ConnectorPoint PointX="8.54492484375" PointY="26.518616536458335" />
+          <ConnectorPoint PointX="8.54492484375" PointY="30.201650390625" />
+          <ConnectorPoint PointX="9.75" PointY="30.201650390625" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.CLPT_CPTC_FK" >
+          <ConnectorPoint PointX="12" PointY="22.914268725321453" />
+          <ConnectorPoint PointX="12.75" PointY="22.914268725321453" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.CPTC_PG_FK" >
+          <ConnectorPoint PointX="6" PointY="29.125" />
+          <ConnectorPoint PointX="6" PointY="26.814270833333332" />
+          <ConnectorPoint PointX="7.9440113541666664" PointY="26.814270833333332" />
+          <ConnectorPoint PointX="8.1106780208333333" PointY="26.814270833333332" />
+          <ConnectorPoint PointX="8.4615915104166657" PointY="26.814270833333332" />
+          <ConnectorPoint PointX="8.6282581770833335" PointY="26.814270833333332" />
+          <ConnectorPoint PointX="10.166666666666666" PointY="26.814270833333332" />
+          <ConnectorPoint PointX="10.333333333333334" PointY="26.814270833333332" />
+          <ConnectorPoint PointX="10.5" PointY="26.814270833333332" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.CTI1_CPTC_FK" >
+          <ConnectorPoint PointX="12" PointY="20.3410546875" />
+          <ConnectorPoint PointX="12.75" PointY="20.3410546875" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.PG_PG_FK" >
+          <ConnectorPoint PointX="5.7819230769230767" PointY="33.412903645833339" />
+          <ConnectorPoint PointX="5.7819230769230767" PointY="33.662903645833339" />
+          <ConnectorPoint PointX="6.2284615384615378" PointY="33.662903645833339" />
+          <ConnectorPoint PointX="6.2284615384615378" PointY="33.412903645833339" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PayLeaveWorkCompModel.OT_CALC_PAY_TIME_CODES" Width="1.5" PointX="15" PointY="19.875" Height="3.1340950520833388" />
+        <AssociationConnector Association="PayLeaveWorkCompModel.OCPC_CPTC_FK" >
+          <ConnectorPoint PointX="12" PointY="21.4035546875" />
+          <ConnectorPoint PointX="15" PointY="21.4035546875" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.OCPC_CTI1_FK" >
+          <ConnectorPoint PointX="14.25" PointY="20.3410546875" />
+          <ConnectorPoint PointX="15" PointY="20.3410546875" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PayLeaveWorkCompModel.CLIENT_PAYROLL_INFO" Width="1.5" PointX="3" PointY="9.25" Height="14.864482421875003" />
+        <AssociationConnector Association="PayLeaveWorkCompModel.CIA1_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="12.009348958333334" />
+          <ConnectorPoint PointX="5.25" PointY="12.009348958333334" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.CLI_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="22.3072412109375" />
+          <ConnectorPoint PointX="5.541666666666667" PointY="22.3072412109375" />
+          <ConnectorPoint PointX="5.708333333333333" PointY="22.3072412109375" />
+          <ConnectorPoint PointX="7.5" PointY="22.3072412109375" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.CPTC_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="20" />
+          <ConnectorPoint PointX="5.541666666666667" PointY="20" />
+          <ConnectorPoint PointX="5.708333333333333" PointY="20" />
+          <ConnectorPoint PointX="10.5" PointY="20" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.PG_CPI_FK" >
+          <ConnectorPoint PointX="3.5273446875" PointY="24.114482421875003" />
+          <ConnectorPoint PointX="3.5273446875" PointY="31.268951822916669" />
+          <ConnectorPoint PointX="3.9615915104166661" PointY="31.268951822916669" />
+          <ConnectorPoint PointX="4.1282581770833326" PointY="31.268951822916669" />
+          <ConnectorPoint PointX="5.25" PointY="31.268951822916669" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.CPI_GRP_FK" >
+          <ConnectorPoint PointX="2.25" PointY="16.6535546875" />
+          <ConnectorPoint PointX="3" PointY="16.6535546875" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.CTI1_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="19.711253255208334" />
+          <ConnectorPoint PointX="5.541666666666667" PointY="19.711253255208334" />
+          <ConnectorPoint PointX="5.708333333333333" PointY="19.711253255208334" />
+          <ConnectorPoint PointX="12.75" PointY="19.711253255208334" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.LAC_CPI_FK" >
+          <ConnectorPoint PointX="4.04492484375" PointY="24.114482421875003" />
+          <ConnectorPoint PointX="4.04492484375" PointY="35.7881982421875" />
+          <ConnectorPoint PointX="5.25" PointY="35.7881982421875" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PayLeaveWorkCompModel.CLIENT_WORK_COMP_CLASS" Width="1.5" PointX="7.5" PointY="14.875" Height="4.8648079427083388" />
+        <AssociationConnector Association="PayLeaveWorkCompModel.CWCC_PG_FK" >
+          <ConnectorPoint PointX="5.625" PointY="29.125" />
+          <ConnectorPoint PointX="5.625" PointY="18.0042840553927" />
+          <ConnectorPoint PointX="7.5" PointY="18.0042840553927" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLeaveWorkCompModel.CWCC_CPI_FK" >
+          <ConnectorPoint PointX="4.5" PointY="16.377142027696351" />
+          <ConnectorPoint PointX="7.5" PointY="16.377142027696351" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PayLeaveWorkCompModel.WORKERS_COMP_CLASS" Width="1.5" PointX="0.75" PointY="1" Height="4.2879036458333388" />
+        <AssociationConnector Association="PayLeaveWorkCompModel.CWCC_WCC_FK" >
+          <ConnectorPoint PointX="2.25" PointY="3.1439518229166694" />
+          <ConnectorPoint PointX="8.25" PointY="3.1439518229166694" />
+          <ConnectorPoint PointX="8.25" PointY="14.875" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

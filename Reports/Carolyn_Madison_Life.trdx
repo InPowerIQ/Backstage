@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="32.8137519864389cm" Name="Carolyn_Madison_Life" xmlns="http://schemas.telerik.com/reporting/2012/3.9">
+  <DataSources>
+    <SqlDataSource ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;    &#x9; decode(try_id,418,'IHC/MADISON LIFE PREM','UNUM LIFE NEW 2007')  treaty&#xD;&#xA;&#x9;,grp_num&#xD;&#xA;&#x9;,grp_name&#xD;&#xA;&#x9;,TO_CHAR(receipt_date, 'YYYY-MM') &#x9;Receipt_month&#xD;&#xA;&#x9;,count(distinct pty_id )  &#x9;&#x9;lives&#x9;&#x9;&#x9;&#x9;&#x9; &#xD;&#xA;&#x9;,sum(BIL_BENEFIT_AMT   ) &#x9;&#x9;Benefit     &#xD;&#xA;&#x9;,sum(premium_amount   ) &#x9;&#x9;premium_amount&#xD;&#xA;FROM&#xD;&#xA;    (  &#xD;&#xA;&#x9; -- ****[  Get premium amount for fees associated with treaty ]**** &#xD;&#xA;     SELECT&#xD;&#xA;&#x9; tft.try_id&#xD;&#xA;&#x9;,g.grp_num&#xD;&#xA;&#x9;,g.name&#x9;&#x9;&#x9;&#x9;grp_name&#xD;&#xA;&#x9;,rb.rec_bch_date&#x9;&#x9;&#x9;receipt_date&#xD;&#xA;&#x9;,pty.pty_id&#xD;&#xA;&#x9;,'****'||  substr(pty.fid_ssn,-4) &#x9;&#x9;fid_ssn&#xD;&#xA;&#x9;,pty_pkg.get_pty_name ( pty.pty_id) &#x9;Pty_name&#xD;&#xA;&#x9;,DECODE(bh.bil_typ_id, 7, bd.BIL_BENEFIT_AMT, 0 ) BIL_BENEFIT_AMT&#xD;&#xA;    &#x9;,SUM(ba.amount)&#x9;&#x9;&#x9;&#x9;&#x9;  premium_amount&#xD;&#xA;     FROM&#xD;&#xA;        reporting_locations     rl&#xD;&#xA;        JOIN bill_hdrs      &#x9;  bh  &#x9;ON ( rl.rep_loc_id = bh.rep_loc_id AND bh.bil_sta_id =21 )&#xD;&#xA;        LEFT JOIN bill_hdrs   bh_orig  ON ( bh.cr_for_bil_hdr_id = bh_orig.bil_hdr_id )&#xD;&#xA;        JOIN bill_details       bd   ON ( bh.bil_hdr_id = bd.bil_hdr_id AND bd.bil_receivable_flag = 'Y' )&#xD;&#xA;        JOIN fee_types&#x9;ft&#x9;ON ( ft.fee_typ_id = bd.fee_typ_id )&#xD;&#xA;        JOIN treaty_fee_types   &#x9;tft &#x9;ON ( bd.fee_typ_id = tft.fee_typ_id )&#xD;&#xA;        JOIN bill_applications  &#x9;ba  &#x9;ON ( bd.bil_dtl_id = ba.bil_dtl_id )&#xD;&#xA;        JOIN receipt_hdrs       &#x9;rh  &#x9;ON ( ba.rec_hdr_id = rh.rec_hdr_id )&#xD;&#xA;        JOIN receipt_batches    &#x9;rb  &#x9;ON ( rh.rec_bch_id = rb.rec_bch_id )&#xD;&#xA;        JOIN plans          &#x9;&#x9;pln &#x9;ON ( bd.pln_id = pln.pln_id )&#xD;&#xA;        JOIN plan_funding_types &#x9;pft &#x9;ON ( pln.pln_fnd_id = pft.pln_fnd_id )&#xD;&#xA;        JOIN plan_participant_coverages ppc &#x9;on ( bd.prt_cvg_id = ppc.prt_cvg_id )&#xD;&#xA;        JOIN plan_participants &#x9;&#x9;pp  &#x9;ON ( ppc.pln_prt_id = pp.pln_prt_id)&#xD;&#xA;        JOIN parties &#x9;&#x9;&#x9;pty &#x9;On ( pp.pty_id = pty.pty_id )&#xD;&#xA;       JOIN groups &#x9;&#x9;&#x9;g &#x9;on ( g.grp_id = rl.grp_id )&#x9;&#x9;&#x9;&#x9;&#xD;&#xA;    WHERE&#xD;&#xA;        tft.try_id = 418   /*--IHC/MADISON LIFE PREM*/&#xD;&#xA;&#x9;AND (&#xD;&#xA;&#x9;( :P_REP_TYPE = 'LESS_THAN_250000' AND NVL(bd.bil_benefit_amt,0) &lt;= 250000 )&#xD;&#xA;&#x9;OR&#xD;&#xA;&#x9;( :P_REP_TYPE = 'GREATER_THAN_250000' AND NVL(bd.bil_benefit_amt,0) &gt;= 250000 ) )&#xD;&#xA;&#x9;AND DECODE(pft.pln_fnd_typ_code,  'FULL-INS', &#xD;&#xA;&#x9;DECODE(bh_orig.bill_date,            NULL,&#xD;&#xA;&#x9;DECODE(bh.bil_typ_id,bil_pkg.get_bil_typ_id('DEBIT'), bh.bil_period_start_date, bh.bill_date),bh_orig.bill_date),&#xD;&#xA;&#x9;pln.effective_date ) BETWEEN '01-SEP-06' AND  '31-dec-2020'&#xD;&#xA;  &#x9;AND rb.rec_bch_date BETWEEN :P_FROM_RECV_DATE and :P_TO_RECV_DATE&#xD;&#xA;&#x9;AND exists (&#xD;&#xA;                    Select 1 from plan_fund_allocations&#xD;&#xA;&#x9;                where pln_id = pln.pln_id and try_id  = tft.try_id and fnd_all_type ='TRY ALL'&#xD;&#xA;&#x9;                )&#xD;&#xA;&#x9;AND exists (&#xD;&#xA;&#x9;                Select 1 from plan_types &#xD;&#xA;&#x9;&#x9;            where pln.pln_typ_id  = pln_typ_id &#xD;&#xA;&#x9;&#x9;            and (pln_typ_code = 'LIFE'  OR pln_typ_code like 'AD%D')&#xD;&#xA;&#x9;&#x9;  )&#xD;&#xA;   GROUP BY&#xD;&#xA;&#x9;tft.try_id&#xD;&#xA;&#x9;,g.grp_num&#xD;&#xA;&#x9;,g.name&#x9;&#xD;&#xA;        ,rb.rec_bch_date&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;,pty.pty_id&#xD;&#xA;&#x9;,'****'||  substr(pty.fid_ssn,-4)&#xD;&#xA;&#x9;,pty_pkg.get_pty_name ( pty.pty_id)&#xD;&#xA;&#x9;,DECODE(bh.bil_typ_id, 7, bd.BIL_BENEFIT_AMT, 0 )&#xD;&#xA;   UNION ALL&#xD;&#xA;   -- ****[  TRUE UP ]**** &#xD;&#xA;   SELECT&#xD;&#xA;&#x9;tft.try_id&#xD;&#xA;&#x9;,g.grp_num&#xD;&#xA;&#x9;,g.name&#x9;&#x9;&#x9;&#x9;&#x9;grp_name&#xD;&#xA;&#x9;,rb.rec_bch_date&#x9;&#x9;&#x9;receipt_date&#xD;&#xA;&#x9;,pty.pty_id&#xD;&#xA;&#x9;,'****'||  substr(pty.fid_ssn,-4) &#x9;fid_ssn&#xD;&#xA;&#x9;,pty_pkg.get_pty_name ( pty.pty_id) &#x9;Pty_name&#xD;&#xA;&#x9;,DECODE(bh.bil_typ_id, 7, bd.BIL_BENEFIT_AMT, 0 ) BIL_BENEFIT_AMT      &#xD;&#xA;    &#x9;,SUM(ba.amount)&#x9;&#x9;&#x9;&#x9;premium_amount&#xD;&#xA;    FROM&#xD;&#xA;&#x9;reporting_locations     &#x9;rl&#xD;&#xA;        JOIN bill_hdrs      &#x9;&#x9;bh  &#x9;ON  ( rl.rep_loc_id = bh.rep_loc_id AND bh.bil_sta_id =21 )&#xD;&#xA;&#x9;LEFT JOIN bill_hdrs     &#x9;bh_orig ON  ( bh.cr_for_bil_hdr_id = bh_orig.bil_hdr_id )&#xD;&#xA;        JOIN bill_details       &#x9;bd  &#x9;ON  ( bh.bil_hdr_id = bd.bil_hdr_id AND bd.bil_receivable_flag = 'Y' )&#xD;&#xA;        JOIN fee_types&#x9;&#x9;    &#x9;ft&#x9;ON  ( ft.fee_typ_id = bd.fee_typ_id )&#xD;&#xA;&#x9;JOIN treaty_fee_types   &#x9;tft &#x9;ON  ( bd.fee_typ_id = tft.fee_typ_id )&#xD;&#xA;        JOIN bill_applications  &#x9;ba  &#x9;ON  ( bd.bil_dtl_id = ba.bil_dtl_id )&#xD;&#xA;        JOIN receipt_hdrs       &#x9;rh  &#x9;ON  ( ba.rec_hdr_id = rh.rec_hdr_id )&#xD;&#xA;&#x9;JOIN receipt_batches    &#x9;rb  &#x9;ON  ( rh.rec_bch_id = rb.rec_bch_id )&#xD;&#xA;        JOIN plans      &#x9;    &#x9;pln &#x9;ON  ( bd.pln_id = pln.pln_id )&#xD;&#xA;&#x9;JOIN plan_funding_types &#x9;pft &#x9;ON  ( pln.pln_fnd_id = pft.pln_fnd_id )&#xD;&#xA;        JOIN plan_participant_coverages ppc &#x9;on  ( bd.prt_cvg_id = ppc.prt_cvg_id )&#xD;&#xA;        JOIN plan_participants &#x9;&#x9;pp  &#x9;ON  ( ppc.pln_prt_id = pp.pln_prt_id)&#xD;&#xA;        JOIN parties &#x9;&#x9;&#x9;pty &#x9;On  ( pp.pty_id = pty.pty_id )&#xD;&#xA;        JOIN groups &#x9;&#x9;&#x9;g &#x9;On  ( g.grp_id = rl.grp_id )&#x9;&#x9;&#xD;&#xA;    WHERE&#xD;&#xA;        tft.try_id = 418 &#xD;&#xA;&#x9;AND (&#xD;&#xA;&#x9;( :P_REP_TYPE = 'LESS_THAN_250000' AND NVL(bd.bil_benefit_amt,0) &lt;= 250000 )&#xD;&#xA;&#x9;OR&#xD;&#xA;&#x9;( :P_REP_TYPE = 'GREATER_THAN_250000' AND NVL(bd.bil_benefit_amt,0) &gt;= 250000 ) )&#xD;&#xA;        AND DECODE(pft.pln_fnd_typ_code, 'FULL-INS', &#xD;&#xA;&#x9;DECODE(bh_orig.bill_date, NULL, DECODE(bh.bil_typ_id, bil_pkg.get_bil_typ_id('DEBIT'), bh.bil_period_start_date, bh.bill_date), bh_orig.bill_date),&#xD;&#xA;&#x9;pln.effective_date ) BETWEEN '01-SEP-06' AND  '31-dec-2020'&#xD;&#xA;&#x9;AND ( ( rb.rec_bch_date &lt; :P_FROM_RECV_DATE OR rb.rec_bch_date &gt; :P_TO_RECV_DATE )&#xD;&#xA;        AND ( rb.rec_bch_date &gt; '01-DEC-05' ))&#xD;&#xA;&#x9;AND ba.gl_date BETWEEN :P_FROM_RECV_DATE and :P_TO_RECV_DATE&#xD;&#xA;&#x9;AND exists ( Select 1 from plan_fund_allocations&#xD;&#xA;&#x9;           where pln_id = pln.pln_id and try_id  = tft.try_id and fnd_all_type ='TRY ALL'&#xD;&#xA;&#x9;)&#xD;&#xA;&#x9;AND exists ( Select 1 from plan_types &#xD;&#xA;&#x9;&#x9;        where pln.pln_typ_id  = pln_typ_id &#xD;&#xA;&#x9;&#x9;        and (pln_typ_code = 'LIFE'  OR pln_typ_code like 'AD%D')&#xD;&#xA;&#x9; )&#xD;&#xA;    GROUP BY&#xD;&#xA;&#x9;tft.try_id&#xD;&#xA;&#x9;,g.grp_num&#xD;&#xA;&#x9;,g.name&#x9;&#xD;&#xA;&#x9;,rb.rec_bch_date&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;,pty.pty_id&#xD;&#xA;&#x9;&#x9;,'****'||  substr(pty.fid_ssn,-4)&#xD;&#xA;&#x9;&#x9;,pty_pkg.get_pty_name ( pty.pty_id)&#xD;&#xA;&#x9;&#x9;,DECODE(bh.bil_typ_id, 7, bd.BIL_BENEFIT_AMT, 0 )     &#xD;&#xA;   &#x9; )&#xD;&#xA;GROUP BY    -- Main level&#xD;&#xA;&#x9;decode(try_id,418,'IHC/MADISON LIFE PREM','UNUM LIFE NEW 2007') &#xD;&#xA;&#x9;,grp_num&#xD;&#xA;&#x9;,grp_name&#xD;&#xA;&#x9;,TO_CHAR(receipt_date, 'YYYY-MM')&#xD;&#xA;" Name="sdsCarolynLifeReport">
+      <Parameters>
+        <SqlDataSourceParameter DbType="String" Name="P_REP_TYPE">
+          <Value>
+            <String>= Parameters.P_REP_TYPE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="DateTime" Name="P_FROM_RECV_DATE">
+          <Value>
+            <String>= Parameters.P_FROM_RECV_DATE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="DateTime" Name="P_TO_RECV_DATE">
+          <Value>
+            <String>= Parameters.P_TO_RECV_DATE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <DetailSection Height="1.27000006560484cm" Name="detailSection1">
+      <Items>
+        <Table DataSourceName="sdsCarolynLifeReport" Width="32.4679156432945cm" Height="1cm" Left="0cm" Top="0cm" Name="tblCarolynLife" StyleName="Normal.TableNormal">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.71979143382641cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.TREATY" TextWrap="False" Name="txtTreaty" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.08478870701152cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.GRP_NUM" TextWrap="False" Name="txtGrpNum" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="9.14375070247249cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.GRP_NAME" TextWrap="False" Name="txtGrpName" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3.5345864876926cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.RECEIPT_MONTH" TextWrap="False" Name="txtReceipt" StyleName="Normal.TableBody">
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="4.75166336037406cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.LIVES" TextWrap="False" Name="txtLives" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.89958463440498cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.BENEFIT" TextWrap="False" Name="txtBenefit" StyleName="Normal.TableBody">
+                    <Style VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="5.33375138014624cm" Height="0.5cm" Left="0cm" Top="0cm" Value="= Fields.PREMIUM_AMOUNT" TextWrap="False" Name="txtPremium" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <Font Name="Calibri" Size="11pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="3.71979246606874cm" />
+              <Column Width="3.0847879532064cm" />
+              <Column Width="9.14374876723392cm" />
+              <Column Width="3.53458698934207cm" />
+              <Column Width="4.75166433708647cm" />
+              <Column Width="2.89958126695563cm" />
+              <Column Width="5.33375168625787cm" />
+            </Columns>
+            <Rows>
+              <Row Height="0.5cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="Detail">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="3.71979143382641cm" Height="0.5cm" Left="0cm" Top="0cm" Value="TREATY" TextWrap="False" Name="txtTreatyHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="3.08478870701152cm" Height="0.5cm" Left="0cm" Top="0cm" Value="GRP_NUM" TextWrap="False" Name="txtGrpNumHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="9.14375070247249cm" Height="0.5cm" Left="0cm" Top="0cm" Value="GRP_NAME" TextWrap="False" Name="txtGrpNameHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="3.5345864876926cm" Height="0.5cm" Left="0cm" Top="0cm" Value="RECEIPT_MONTH" TextWrap="False" Name="txtReceiptHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="4.75166336037406cm" Height="0.5cm" Left="0cm" Top="0cm" Value="LIVES" TextWrap="False" Name="txtLivesHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="2.89958463440498cm" Height="0.5cm" Left="0cm" Top="0cm" Value="BENEFIT" TextWrap="False" Name="txtBenefitHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="5.33375138014624cm" Height="0.5cm" Left="0cm" Top="0cm" Value="PREMIUM_AMOUNT" TextWrap="False" Name="txtPremiumHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Name="Calibri" Size="11pt" Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+  </Items>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="Black">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="Normal.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style VerticalAlign="Middle">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="10pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style>
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <PageSettings>
+    <PageSettings PaperKind="A4" Landscape="False" ColumnCount="1" ColumnSpacing="0cm">
+      <Margins>
+        <MarginsU Left="2cm" Right="2cm" Top="2cm" Bottom="2cm" />
+      </Margins>
+    </PageSettings>
+  </PageSettings>
+  <ReportParameters>
+    <ReportParameter Name="P_FROM_RECV_DATE" Type="DateTime">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_TO_RECV_DATE" Type="DateTime">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_REP_TYPE" MultiValue="True">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

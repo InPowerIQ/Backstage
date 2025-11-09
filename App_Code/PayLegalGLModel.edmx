@@ -1,0 +1,1822 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PayLegalGLModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="PayLegalGLModelStoreContainer">
+          <EntitySet Name="ACH_METHODS" EntityType="PayLegalGLModel.Store.ACH_METHODS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_COST_CENTERS" EntityType="PayLegalGLModel.Store.CLIENT_COST_CENTERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_GL_CATEGORY" EntityType="PayLegalGLModel.Store.CLIENT_GL_CATEGORY" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_PAYROLL_CYCLES" EntityType="PayLegalGLModel.Store.CLIENT_PAYROLL_CYCLES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_PAYROLL_GL" EntityType="PayLegalGLModel.Store.CLIENT_PAYROLL_GL" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_PAYROLL_INFO" EntityType="PayLegalGLModel.Store.CLIENT_PAYROLL_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_SPECIAL_GL" EntityType="PayLegalGLModel.Store.CLIENT_SPECIAL_GL" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLIENT_WORK_SITES" EntityType="PayLegalGLModel.Store.CLIENT_WORK_SITES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUPS" EntityType="PayLegalGLModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PAYROLL_CYCLES" EntityType="PayLegalGLModel.Store.PAYROLL_CYCLES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PAYROLL_SCHEDULES" EntityType="PayLegalGLModel.Store.PAYROLL_SCHEDULES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PAYROLL_STATES" EntityType="PayLegalGLModel.Store.PAYROLL_STATES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="REPORTING_LOCATIONS" EntityType="PayLegalGLModel.Store.REPORTING_LOCATIONS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="CCC_CPI_FK" Association="PayLegalGLModel.Store.CCC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_COST_CENTERS" EntitySet="CLIENT_COST_CENTERS" />
+          </AssociationSet>
+          <AssociationSet Name="CPC_CPI_FK" Association="PayLegalGLModel.Store.CPC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAYROLL_CYCLES" EntitySet="CLIENT_PAYROLL_CYCLES" />
+          </AssociationSet>
+          <AssociationSet Name="CPC_PRC_FK" Association="PayLegalGLModel.Store.CPC_PRC_FK">
+            <End Role="PAYROLL_CYCLES" EntitySet="PAYROLL_CYCLES" />
+            <End Role="CLIENT_PAYROLL_CYCLES" EntitySet="CLIENT_PAYROLL_CYCLES" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_AM1_FK" Association="PayLegalGLModel.Store.CPI_AM1_FK">
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_GRP_FK" Association="PayLegalGLModel.Store.CPI_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_PS_FK" Association="PayLegalGLModel.Store.CPI_PS_FK">
+            <End Role="PAYROLL_STATES" EntitySet="PAYROLL_STATES" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CSG_CCC_FK" Association="PayLegalGLModel.Store.CSG_CCC_FK">
+            <End Role="CLIENT_COST_CENTERS" EntitySet="CLIENT_COST_CENTERS" />
+            <End Role="CLIENT_SPECIAL_GL" EntitySet="CLIENT_SPECIAL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="CSG_CWS_FK" Association="PayLegalGLModel.Store.CSG_CWS_FK">
+            <End Role="CLIENT_WORK_SITES" EntitySet="CLIENT_WORK_SITES" />
+            <End Role="CLIENT_SPECIAL_GL" EntitySet="CLIENT_SPECIAL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="CSG_PG_FK" Association="PayLegalGLModel.Store.CSG_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_SPECIAL_GL" EntitySet="CLIENT_SPECIAL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="CSG_REP_LOC_FK" Association="PayLegalGLModel.Store.CSG_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="CLIENT_SPECIAL_GL" EntitySet="CLIENT_SPECIAL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="CWS_CPI_FK" Association="PayLegalGLModel.Store.CWS_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_WORK_SITES" EntitySet="CLIENT_WORK_SITES" />
+          </AssociationSet>
+          <AssociationSet Name="PG_CGC_FK" Association="PayLegalGLModel.Store.PG_CGC_FK">
+            <End Role="CLIENT_GL_CATEGORY" EntitySet="CLIENT_GL_CATEGORY" />
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="PG_CPI_FK" Association="PayLegalGLModel.Store.PG_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="PG_PG_FK" Association="PayLegalGLModel.Store.PG_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_PAYROLL_GL1" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="PRS_CPC_FK" Association="PayLegalGLModel.Store.PRS_CPC_FK">
+            <End Role="CLIENT_PAYROLL_CYCLES" EntitySet="CLIENT_PAYROLL_CYCLES" />
+            <End Role="PAYROLL_SCHEDULES" EntitySet="PAYROLL_SCHEDULES" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_GRP_FK" Association="PayLegalGLModel.Store.REP_LOC_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_COBRA_FK" Association="PayLegalGLModel.Store.REP_LOC_REP_LOC_COBRA_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_FK" Association="PayLegalGLModel.Store.REP_LOC_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACH_METHODS">
+          <Key>
+            <PropertyRef Name="ACH_METHOD_ID" />
+          </Key>
+          <Property Name="ACH_METHOD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="INVOICE_ACH_ENTITY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INVOICE_BNK_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="EE_DD_ACH_ENTITY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="EE_DD_BNK_ACC_ID" Type="number" Precision="10" />
+          <Property Name="INVOL_ACH_ENTITY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INVOL_BNK_ACC_ID" Type="number" Precision="10" />
+          <Property Name="OTHER_ACH_ENTITY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="OTHER_BNK_ACC_ID" Type="number" Precision="10" />
+          <Property Name="VENDOR_ACH_ENTITY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="VENDOR_BNK_ACC_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLIENT_COST_CENTERS">
+          <Key>
+            <PropertyRef Name="CLIENT_COST_CENTER_ID" />
+          </Key>
+          <Property Name="CLIENT_COST_CENTER_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="COST_CENTER_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PROJECT_INFO" Type="varchar2" MaxLength="60" />
+          <Property Name="DAY_NUM" Type="varchar2" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="CLIENT_GL_CATEGORY">
+          <Key>
+            <PropertyRef Name="GL_CATEGORY_ID" />
+          </Key>
+          <Property Name="GL_CATEGORY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CATEGORY_CODE" Type="varchar2" Nullable="false" MaxLength="15" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_CYCLES">
+          <Key>
+            <PropertyRef Name="CLIENT_PRC_ID" />
+          </Key>
+          <Property Name="CLIENT_PRC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PAYROLL_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="FIRST_CHECK_DATE" Type="date" Nullable="false" />
+          <Property Name="FIRST_CHECK_PERIOD_START_DATE" Type="date" Nullable="false" />
+          <Property Name="FIRST_CHECK_PERIOD_END_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PRC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_PERIODS_PER_YEAR" Type="number" Nullable="false" Precision="3" />
+          <Property Name="DAYS_TO_PROCESS" Type="number" Nullable="false" Precision="2" />
+          <Property Name="DAYS_TO_DEBIT" Type="number" Nullable="false" Precision="2" />
+          <Property Name="CHECK_DATE_HOLIDAY" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="CHECK_DATE_SATURDAY" Type="varchar2" MaxLength="10" />
+          <Property Name="CHECK_DATE_SUNDAY" Type="varchar2" MaxLength="10" />
+          <Property Name="FIRST_CHECK_DOM" Type="number" Precision="2" />
+          <Property Name="SECOND_CHECK_DOM" Type="number" Precision="2" />
+          <Property Name="PERIOD_START_MTD" Type="number" Nullable="false" Precision="1" />
+          <Property Name="PERIOD_START_YTD" Type="number" Nullable="false" Precision="2" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_GL">
+          <Key>
+            <PropertyRef Name="PAY_GL_ID" />
+          </Key>
+          <Property Name="PAY_GL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GL_NUMBER" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="GL_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GL_CATEGORY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ER_LIABILITY_PAY_GL_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+          </Key>
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PAYROLL_PROCESS_LEVEL" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="LEGAL_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="LEGAL_ADDRESS1" Type="varchar2" MaxLength="60" />
+          <Property Name="LEGAL_ADDRESS2" Type="varchar2" MaxLength="60" />
+          <Property Name="LEGAL_CITY" Type="varchar2" MaxLength="30" />
+          <Property Name="LEGAL_ZIP" Type="varchar2" MaxLength="8" />
+          <Property Name="BUSINESS_PHONE" Type="varchar2" MaxLength="15" />
+          <Property Name="BUSINESS_FAX" Type="varchar2" MaxLength="15" />
+          <Property Name="CONTACT_FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_LAST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_MIDDLE_INITIAL" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_TITLE" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_PHONE" Type="varchar2" MaxLength="10" />
+          <Property Name="CONTACT_FAX" Type="varchar2" MaxLength="10" />
+          <Property Name="CONTACT_EMAIL" Type="varchar2" MaxLength="60" />
+          <Property Name="PAYROLL_STATE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SERVICE_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NO_OF_RATES" Type="number" Nullable="false" Precision="3" />
+          <Property Name="EEOC_INFO_REQUIRED" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="WORK_HOURS_PER_YEAR" Type="number" Nullable="false" Precision="4" />
+          <Property Name="INCLUDE_DATA_IN_MT_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="CONTACT_PHONE_EXT" Type="varchar2" MaxLength="10" />
+          <Property Name="BUSINESS_PHONE_EXT" Type="varchar2" MaxLength="10" />
+          <Property Name="ALLOWED_IP_ADDRESS" Type="varchar2" MaxLength="15" />
+          <Property Name="IP_ADDRESS_CHECK_METHOD" Type="varchar2" MaxLength="10" />
+          <Property Name="HOLD_CLIENT_PAYROLL_GEN_REQ" Type="varchar2" MaxLength="1" />
+          <Property Name="MANUAL_EXAMINE_NEEDED" Type="varchar2" MaxLength="1" />
+          <Property Name="PRINT_ACH_STUB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CHECK_HANDLING_INSTRUCTION" Type="varchar2" MaxLength="512" />
+          <Property Name="TIMESHEET_IMPORT_FORMAT" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="SHIP_TO_ADDRESS" Type="varchar2" MaxLength="500" />
+          <Property Name="SHIP_TO_CONTACT_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="SHIP_TO_CONTACT_EMAIL" Type="varchar2" MaxLength="200" />
+          <Property Name="SHIP_TO_CONTACT_PHONE" Type="varchar2" MaxLength="60" />
+          <Property Name="TERM_BUSINESS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="W2_EMPLOYMENT_CODE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACH_THROUGH" Type="varchar2" MaxLength="20" />
+          <Property Name="HOLD_REASON" Type="varchar2" MaxLength="4000" />
+          <Property Name="WEB_KEY" Type="varchar2" MaxLength="60" />
+          <Property Name="NETTIME_DATA_EXCHG_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FTP_SITE_NAME" Type="varchar2" MaxLength="128" />
+          <Property Name="FTP_USERNAME" Type="varchar2" MaxLength="60" />
+          <Property Name="FTP_PASSWORD" Type="varchar2" MaxLength="60" />
+          <Property Name="USE_CLIENT_BANK_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACH_METHOD_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="BLOCK_DIRECT_DEPOSIT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="WEBSERVICE_KEY" Type="varchar2" MaxLength="80" />
+          <Property Name="SSO_WEBKEY" Type="varchar2" MaxLength="80" />
+          <Property Name="CLIENT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="USERNAME" Type="varchar2" MaxLength="20" />
+          <Property Name="PASSWORD" Type="varchar2" MaxLength="20" />
+          <Property Name="LABOUR_LVL_COST_CEN_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="LABOUR_LVL_DEPART_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="LABOUR_LVL_WORKSITE_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="PSD_CODE" Type="varchar2" MaxLength="6" />
+          <Property Name="BUSINESS_DESC" Type="varchar2" MaxLength="40" />
+          <Property Name="NAICS_CODE" Type="varchar2" MaxLength="6" />
+        </EntityType>
+        <EntityType Name="CLIENT_SPECIAL_GL">
+          <Key>
+            <PropertyRef Name="CLI_SPECIAL_GL_ID" />
+          </Key>
+          <Property Name="CLI_SPECIAL_GL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GL_NUMBER" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="PAY_GL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLIENT_COST_CENTER_ID" Type="number" Precision="10" />
+          <Property Name="CLIENT_WORK_SITE_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" StoreGeneratedPattern="Identity" />
+        </EntityType>
+        <EntityType Name="CLIENT_WORK_SITES">
+          <Key>
+            <PropertyRef Name="CLIENT_WORK_SITE_ID" />
+          </Key>
+          <Property Name="CLIENT_WORK_SITE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="WORK_SITE_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ADDRESS1" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="ADDRESS2" Type="varchar2" MaxLength="40" />
+          <Property Name="CITY" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="TAX_LOCATION_ID" Type="varchar2" MaxLength="30" />
+          <Property Name="COUNTY_NAME" Type="varchar2" MaxLength="128" />
+          <Property Name="MUNI_LOCATION_ID" Type="varchar2" MaxLength="30" />
+          <Property Name="MUNI_NAME" Type="varchar2" MaxLength="128" />
+          <Property Name="SCHOOL_LOCATION_ID" Type="varchar2" MaxLength="30" />
+          <Property Name="SCHOOL_DIST_NAME" Type="varchar2" MaxLength="128" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DAY_LIGHT_SAVINGS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="WRK_TIME_ZONE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLOSE_DATE" Type="date" />
+          <Property Name="MASTER_TAX_COMMENTS" Type="varchar2" MaxLength="50" />
+          <Property Name="MT_REPORT_UNIT_NUM" Type="varchar2" MaxLength="5" />
+          <Property Name="MT_ALT_WORKSITE_ID" Type="varchar2" MaxLength="21" />
+          <Property Name="MT_GEO_ID" Type="number" Precision="10" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PAYROLL_CYCLES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Name="PRC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_PERIODS_PER_YEAR" Type="number" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="PAYROLL_SCHEDULES">
+          <Key>
+            <PropertyRef Name="PAYROLL_SCH_ID" />
+          </Key>
+          <Property Name="PAYROLL_SCH_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PAYROLL_CHECK_DATE" Type="date" Nullable="false" />
+          <Property Name="PAYROLL_DATE" Type="date" Nullable="false" />
+          <Property Name="PAYROLL_STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="PAY_PERIOD_START_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_PERIOD_END_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PRC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_PERIOD_NUMBER" Type="number" Nullable="false" Precision="3" />
+          <Property Name="PAY_PERIOD_NUMBER_MTD" Type="number" Nullable="false" Precision="3" />
+          <Property Name="CLIENT_DEBIT_DATE" Type="date" Nullable="false" />
+          <Property Name="SYSTEM_CHECK_DATE" Type="date" />
+        </EntityType>
+        <EntityType Name="PAYROLL_STATES">
+          <Key>
+            <PropertyRef Name="PAYROLL_STATE_ID" />
+          </Key>
+          <Property Name="PAYROLL_STATE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="STATE_CODE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="SCHOOL_TAX_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="STATE_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="INCOME_TAX_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="UNEMPLOYMENT_TAX_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MUNICIPAL_TAX_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="STATE_NUMBER" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="DISABILITY_TAX_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="WORKERS_COMP_TAX" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_125_SIT" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_125_SUI" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_125_SDI" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_125_LOCAL" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_SAV_SIT" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_SAV_SUI" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_SAV_SDI" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRE_TAX_SAV_LOCAL" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SUTA_TAX_LIMIT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="SUPP_CALC_METHOD" Type="varchar2" Nullable="false" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="REP_LOC_ID" />
+          </Key>
+          <Property Name="REP_LOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REP_LOC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PARENT_REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="BIL_RATE_BREAK" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BIL_CENSUS_BREAK" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COBRA_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BILL_REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="BALANCE_FORWARD_DATE" Type="date" />
+          <Property Name="BALANCE_FORWARD_ADJ_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="BAL_FWD_CURR_MONTH_DAY" Type="number" />
+          <Property Name="REP_LOC_SUMMARY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_ADJ_DETAILS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="CCC_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_COST_CENTERS" Type="PayLegalGLModel.Store.CLIENT_COST_CENTERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_COST_CENTERS">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPC_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_CYCLES" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_CYCLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_CYCLES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPC_PRC_FK">
+          <End Role="PAYROLL_CYCLES" Type="PayLegalGLModel.Store.PAYROLL_CYCLES" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_CYCLES" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_CYCLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_CYCLES">
+              <PropertyRef Name="PRC_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_CYCLES">
+              <PropertyRef Name="PRC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_AM1_FK">
+          <End Role="ACH_METHODS" Type="PayLegalGLModel.Store.ACH_METHODS" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_METHODS">
+              <PropertyRef Name="ACH_METHOD_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="ACH_METHOD_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_GRP_FK">
+          <End Role="GROUPS" Type="PayLegalGLModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_PS_FK">
+          <End Role="PAYROLL_STATES" Type="PayLegalGLModel.Store.PAYROLL_STATES" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_STATES">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSG_CCC_FK">
+          <End Role="CLIENT_COST_CENTERS" Type="PayLegalGLModel.Store.CLIENT_COST_CENTERS" Multiplicity="0..1" />
+          <End Role="CLIENT_SPECIAL_GL" Type="PayLegalGLModel.Store.CLIENT_SPECIAL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_COST_CENTERS">
+              <PropertyRef Name="CLIENT_COST_CENTER_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_SPECIAL_GL">
+              <PropertyRef Name="CLIENT_COST_CENTER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSG_CWS_FK">
+          <End Role="CLIENT_WORK_SITES" Type="PayLegalGLModel.Store.CLIENT_WORK_SITES" Multiplicity="0..1" />
+          <End Role="CLIENT_SPECIAL_GL" Type="PayLegalGLModel.Store.CLIENT_SPECIAL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_WORK_SITES">
+              <PropertyRef Name="CLIENT_WORK_SITE_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_SPECIAL_GL">
+              <PropertyRef Name="CLIENT_WORK_SITE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSG_PG_FK">
+          <End Role="CLIENT_PAYROLL_GL" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_GL" Multiplicity="1" />
+          <End Role="CLIENT_SPECIAL_GL" Type="PayLegalGLModel.Store.CLIENT_SPECIAL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_SPECIAL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSG_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="PayLegalGLModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="CLIENT_SPECIAL_GL" Type="PayLegalGLModel.Store.CLIENT_SPECIAL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_SPECIAL_GL">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CWS_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_WORK_SITES" Type="PayLegalGLModel.Store.CLIENT_WORK_SITES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_WORK_SITES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PG_CGC_FK">
+          <End Role="CLIENT_GL_CATEGORY" Type="PayLegalGLModel.Store.CLIENT_GL_CATEGORY" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_GL" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_GL_CATEGORY">
+              <PropertyRef Name="GL_CATEGORY_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="GL_CATEGORY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PG_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_GL" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PG_PG_FK">
+          <End Role="CLIENT_PAYROLL_GL" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_GL" Multiplicity="0..1" />
+          <End Role="CLIENT_PAYROLL_GL1" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL1">
+              <PropertyRef Name="ER_LIABILITY_PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRS_CPC_FK">
+          <End Role="CLIENT_PAYROLL_CYCLES" Type="PayLegalGLModel.Store.CLIENT_PAYROLL_CYCLES" Multiplicity="1" />
+          <End Role="PAYROLL_SCHEDULES" Type="PayLegalGLModel.Store.PAYROLL_SCHEDULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_CYCLES">
+              <PropertyRef Name="CLIENT_PRC_ID" />
+            </Principal>
+            <Dependent Role="PAYROLL_SCHEDULES">
+              <PropertyRef Name="CLIENT_PRC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_GRP_FK">
+          <End Role="GROUPS" Type="PayLegalGLModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="REPORTING_LOCATIONS" Type="PayLegalGLModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_COBRA_FK">
+          <End Role="REPORTING_LOCATIONS" Type="PayLegalGLModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="PayLegalGLModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="BILL_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="PayLegalGLModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="PayLegalGLModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="PARENT_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PayLegalGLModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="PayLegalGLEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ACH_METHODS" EntityType="PayLegalGLModel.ACH_METHODS" />
+          <EntitySet Name="CLIENT_GL_CATEGORY" EntityType="PayLegalGLModel.CLIENT_GL_CATEGORY" />
+          <EntitySet Name="CLIENT_PAYROLL_CYCLES" EntityType="PayLegalGLModel.CLIENT_PAYROLL_CYCLES" />
+          <EntitySet Name="CLIENT_PAYROLL_GL" EntityType="PayLegalGLModel.CLIENT_PAYROLL_GL" />
+          <EntitySet Name="CLIENT_SPECIAL_GL" EntityType="PayLegalGLModel.CLIENT_SPECIAL_GL" />
+          <EntitySet Name="CLIENT_WORK_SITES" EntityType="PayLegalGLModel.CLIENT_WORK_SITES" />
+          <EntitySet Name="GROUPS" EntityType="PayLegalGLModel.GROUPS" />
+          <EntitySet Name="PAYROLL_CYCLES" EntityType="PayLegalGLModel.PAYROLL_CYCLES" />
+          <EntitySet Name="PAYROLL_SCHEDULES" EntityType="PayLegalGLModel.PAYROLL_SCHEDULES" />
+          <EntitySet Name="REPORTING_LOCATIONS" EntityType="PayLegalGLModel.REPORTING_LOCATIONS" />
+          <AssociationSet Name="PG_CGC_FK" Association="PayLegalGLModel.PG_CGC_FK">
+            <End Role="CLIENT_GL_CATEGORY" EntitySet="CLIENT_GL_CATEGORY" />
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="CPC_PRC_FK" Association="PayLegalGLModel.CPC_PRC_FK">
+            <End Role="PAYROLL_CYCLES" EntitySet="PAYROLL_CYCLES" />
+            <End Role="CLIENT_PAYROLL_CYCLES" EntitySet="CLIENT_PAYROLL_CYCLES" />
+          </AssociationSet>
+          <AssociationSet Name="PRS_CPC_FK" Association="PayLegalGLModel.PRS_CPC_FK">
+            <End Role="CLIENT_PAYROLL_CYCLES" EntitySet="CLIENT_PAYROLL_CYCLES" />
+            <End Role="PAYROLL_SCHEDULES" EntitySet="PAYROLL_SCHEDULES" />
+          </AssociationSet>
+          <AssociationSet Name="CSG_PG_FK" Association="PayLegalGLModel.CSG_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_SPECIAL_GL" EntitySet="CLIENT_SPECIAL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="PG_PG_FK" Association="PayLegalGLModel.PG_PG_FK">
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+            <End Role="CLIENT_PAYROLL_GL1" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="CSG_CWS_FK" Association="PayLegalGLModel.CSG_CWS_FK">
+            <End Role="CLIENT_WORK_SITES" EntitySet="CLIENT_WORK_SITES" />
+            <End Role="CLIENT_SPECIAL_GL" EntitySet="CLIENT_SPECIAL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="CSG_REP_LOC_FK" Association="PayLegalGLModel.CSG_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="CLIENT_SPECIAL_GL" EntitySet="CLIENT_SPECIAL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_GRP_FK" Association="PayLegalGLModel.REP_LOC_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_COBRA_FK" Association="PayLegalGLModel.REP_LOC_REP_LOC_COBRA_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_FK" Association="PayLegalGLModel.REP_LOC_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <EntitySet Name="PAYROLL_STATES" EntityType="PayLegalGLModel.PAYROLL_STATES" />
+          <EntitySet Name="CLIENT_PAYROLL_INFO" EntityType="PayLegalGLModel.CLIENT_PAYROLL_INFO" />
+          <AssociationSet Name="CPI_AM1_FK" Association="PayLegalGLModel.CPI_AM1_FK">
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CPC_CPI_FK" Association="PayLegalGLModel.CPC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAYROLL_CYCLES" EntitySet="CLIENT_PAYROLL_CYCLES" />
+          </AssociationSet>
+          <AssociationSet Name="PG_CPI_FK" Association="PayLegalGLModel.PG_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_PAYROLL_GL" EntitySet="CLIENT_PAYROLL_GL" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_GRP_FK" Association="PayLegalGLModel.CPI_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_PS_FK" Association="PayLegalGLModel.CPI_PS_FK">
+            <End Role="PAYROLL_STATES" EntitySet="PAYROLL_STATES" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CWS_CPI_FK" Association="PayLegalGLModel.CWS_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_WORK_SITES" EntitySet="CLIENT_WORK_SITES" />
+          </AssociationSet>
+          <EntitySet Name="CLIENT_COST_CENTERS" EntityType="PayLegalGLModel.CLIENT_COST_CENTERS" />
+          <AssociationSet Name="CCC_CPI_FK" Association="PayLegalGLModel.CCC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_COST_CENTERS" EntitySet="CLIENT_COST_CENTERS" />
+          </AssociationSet>
+          <AssociationSet Name="CSG_CCC_FK" Association="PayLegalGLModel.CSG_CCC_FK">
+            <End Role="CLIENT_COST_CENTERS" EntitySet="CLIENT_COST_CENTERS" />
+            <End Role="CLIENT_SPECIAL_GL" EntitySet="CLIENT_SPECIAL_GL" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACH_METHODS">
+          <Key>
+            <PropertyRef Name="ACH_METHOD_ID" />
+          </Key>
+          <Property Name="ACH_METHOD_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="INVOICE_ACH_ENTITY_ID" Type="Int32" Nullable="false" />
+          <Property Name="INVOICE_BNK_ACC_ID" Type="Int32" Nullable="false" />
+          <Property Name="EE_DD_ACH_ENTITY_ID" Type="Int32" Nullable="false" />
+          <Property Name="EE_DD_BNK_ACC_ID" Type="Int32" />
+          <Property Name="INVOL_ACH_ENTITY_ID" Type="Int32" Nullable="false" />
+          <Property Name="INVOL_BNK_ACC_ID" Type="Int32" />
+          <Property Name="OTHER_ACH_ENTITY_ID" Type="Int32" Nullable="false" />
+          <Property Name="OTHER_BNK_ACC_ID" Type="Int32" />
+          <Property Name="VENDOR_ACH_ENTITY_ID" Type="Int32" Nullable="false" />
+          <Property Name="VENDOR_BNK_ACC_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLegalGLModel.CPI_AM1_FK" FromRole="ACH_METHODS" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="CLIENT_GL_CATEGORY">
+          <Key>
+            <PropertyRef Name="GL_CATEGORY_ID" />
+          </Key>
+          <Property Name="GL_CATEGORY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CATEGORY_CODE" Type="String" Nullable="false" MaxLength="15" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL" Relationship="PayLegalGLModel.PG_CGC_FK" FromRole="CLIENT_GL_CATEGORY" ToRole="CLIENT_PAYROLL_GL" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_CYCLES">
+          <Key>
+            <PropertyRef Name="CLIENT_PRC_ID" />
+          </Key>
+          <Property Name="CLIENT_PRC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PAYROLL_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_CHECK_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="FIRST_CHECK_PERIOD_START_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="FIRST_CHECK_PERIOD_END_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="PRC_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PAY_PERIODS_PER_YEAR" Type="Int16" Nullable="false" />
+          <Property Name="DAYS_TO_PROCESS" Type="Int16" Nullable="false" />
+          <Property Name="DAYS_TO_DEBIT" Type="Int16" Nullable="false" />
+          <Property Name="CHECK_DATE_HOLIDAY" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CHECK_DATE_SATURDAY" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CHECK_DATE_SUNDAY" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_CHECK_DOM" Type="Int16" />
+          <Property Name="SECOND_CHECK_DOM" Type="Int16" />
+          <Property Name="PERIOD_START_MTD" Type="Int16" Nullable="false" />
+          <Property Name="PERIOD_START_YTD" Type="Int16" Nullable="false" />
+          <Property Name="ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PAYROLL_CYCLES" Relationship="PayLegalGLModel.CPC_PRC_FK" FromRole="CLIENT_PAYROLL_CYCLES" ToRole="PAYROLL_CYCLES" />
+          <NavigationProperty Name="PAYROLL_SCHEDULES" Relationship="PayLegalGLModel.PRS_CPC_FK" FromRole="CLIENT_PAYROLL_CYCLES" ToRole="PAYROLL_SCHEDULES" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLegalGLModel.CPC_CPI_FK" FromRole="CLIENT_PAYROLL_CYCLES" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_GL">
+          <Key>
+            <PropertyRef Name="PAY_GL_ID" />
+          </Key>
+          <Property Name="PAY_GL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GL_NUMBER" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="GL_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="GL_CATEGORY_ID" Type="Int32" Nullable="false" />
+          <Property Name="ER_LIABILITY_PAY_GL_ID" Type="Int32" />
+          <NavigationProperty Name="CLIENT_GL_CATEGORY" Relationship="PayLegalGLModel.PG_CGC_FK" FromRole="CLIENT_PAYROLL_GL" ToRole="CLIENT_GL_CATEGORY" />
+          <NavigationProperty Name="CLIENT_SPECIAL_GL" Relationship="PayLegalGLModel.CSG_PG_FK" FromRole="CLIENT_PAYROLL_GL" ToRole="CLIENT_SPECIAL_GL" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL1" Relationship="PayLegalGLModel.PG_PG_FK" FromRole="CLIENT_PAYROLL_GL" ToRole="CLIENT_PAYROLL_GL1" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL2" Relationship="PayLegalGLModel.PG_PG_FK" FromRole="CLIENT_PAYROLL_GL1" ToRole="CLIENT_PAYROLL_GL" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLegalGLModel.PG_CPI_FK" FromRole="CLIENT_PAYROLL_GL" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="CLIENT_SPECIAL_GL">
+          <Key>
+            <PropertyRef Name="CLI_SPECIAL_GL_ID" />
+          </Key>
+          <Property Name="CLI_SPECIAL_GL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GL_NUMBER" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="REP_LOC_ID" Type="Int32" />
+          <Property Name="PAY_GL_ID" Type="Int32" Nullable="false" />
+          <Property Name="CLIENT_COST_CENTER_ID" Type="Int32" />
+          <Property Name="CLIENT_WORK_SITE_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORG_ID" Type="Decimal" Nullable="false" Precision="38" Scale="0" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL" Relationship="PayLegalGLModel.CSG_PG_FK" FromRole="CLIENT_SPECIAL_GL" ToRole="CLIENT_PAYROLL_GL" />
+          <NavigationProperty Name="CLIENT_WORK_SITES" Relationship="PayLegalGLModel.CSG_CWS_FK" FromRole="CLIENT_SPECIAL_GL" ToRole="CLIENT_WORK_SITES" />
+          <NavigationProperty Name="REPORTING_LOCATIONS" Relationship="PayLegalGLModel.CSG_REP_LOC_FK" FromRole="CLIENT_SPECIAL_GL" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="CLIENT_COST_CENTERS" Relationship="PayLegalGLModel.CSG_CCC_FK" FromRole="CLIENT_SPECIAL_GL" ToRole="CLIENT_COST_CENTERS" />
+        </EntityType>
+        <EntityType Name="CLIENT_WORK_SITES">
+          <Key>
+            <PropertyRef Name="CLIENT_WORK_SITE_ID" />
+          </Key>
+          <Property Name="CLIENT_WORK_SITE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="WORK_SITE_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS1" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS2" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="CITY" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="STATE" Type="String" Nullable="false" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_LOCATION_ID" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="COUNTY_NAME" Type="String" MaxLength="128" Unicode="false" FixedLength="false" />
+          <Property Name="MUNI_LOCATION_ID" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="MUNI_NAME" Type="String" MaxLength="128" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_LOCATION_ID" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_DIST_NAME" Type="String" MaxLength="128" Unicode="false" FixedLength="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DAY_LIGHT_SAVINGS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="WRK_TIME_ZONE_ID" Type="Int32" Nullable="false" />
+          <Property Name="CLOSE_DATE" Type="DateTime" />
+          <Property Name="MASTER_TAX_COMMENTS" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="MT_REPORT_UNIT_NUM" Type="String" MaxLength="5" Unicode="false" FixedLength="false" />
+          <Property Name="MT_ALT_WORKSITE_ID" Type="String" MaxLength="21" Unicode="false" FixedLength="false" />
+          <Property Name="MT_GEO_ID" Type="Int32" />
+          <Property Name="ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CLIENT_SPECIAL_GL" Relationship="PayLegalGLModel.CSG_CWS_FK" FromRole="CLIENT_WORK_SITES" ToRole="CLIENT_SPECIAL_GL" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLegalGLModel.CWS_CPI_FK" FromRole="CLIENT_WORK_SITES" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_ID" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_GRP_NUM" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="MPI_C_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_OFFICE_KEY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="K_12_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CORPORATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_REPORT_BASIS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="REPORTING_LOCATIONS" Relationship="PayLegalGLModel.REP_LOC_GRP_FK" FromRole="GROUPS" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLegalGLModel.CPI_GRP_FK" FromRole="GROUPS" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="PAYROLL_CYCLES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Name="PRC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PAY_PERIODS_PER_YEAR" Type="Int16" Nullable="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_CYCLES" Relationship="PayLegalGLModel.CPC_PRC_FK" FromRole="PAYROLL_CYCLES" ToRole="CLIENT_PAYROLL_CYCLES" />
+        </EntityType>
+        <EntityType Name="PAYROLL_SCHEDULES">
+          <Key>
+            <PropertyRef Name="PAYROLL_SCH_ID" />
+          </Key>
+          <Property Name="PAYROLL_SCH_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PAYROLL_CHECK_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PAYROLL_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PAYROLL_STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="PAY_PERIOD_START_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PAY_PERIOD_END_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PRC_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PAY_PERIOD_NUMBER" Type="Int16" Nullable="false" />
+          <Property Name="PAY_PERIOD_NUMBER_MTD" Type="Int16" Nullable="false" />
+          <Property Name="CLIENT_DEBIT_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="SYSTEM_CHECK_DATE" Type="DateTime" />
+          <NavigationProperty Name="CLIENT_PAYROLL_CYCLES" Relationship="PayLegalGLModel.PRS_CPC_FK" FromRole="PAYROLL_SCHEDULES" ToRole="CLIENT_PAYROLL_CYCLES" />
+        </EntityType>
+        <EntityType Name="REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="REP_LOC_ID" />
+          </Key>
+          <Property Name="REP_LOC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="REP_LOC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="BILLABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="INTERFACE_PTY_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PARENT_REP_LOC_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="BIL_RATE_BREAK" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="BIL_CENSUS_BREAK" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="COBRA_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="BILL_REP_LOC_ID" Type="Int32" />
+          <Property Name="BALANCE_FORWARD_DATE" Type="DateTime" />
+          <Property Name="BALANCE_FORWARD_ADJ_AMT" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="BAL_FWD_CURR_MONTH_DAY" Type="Decimal" Precision="38" Scale="0" />
+          <Property Name="REP_LOC_SUMMARY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SHOW_ADJ_DETAILS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CLIENT_SPECIAL_GL" Relationship="PayLegalGLModel.CSG_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="CLIENT_SPECIAL_GL" />
+          <NavigationProperty Name="GROUPS" Relationship="PayLegalGLModel.REP_LOC_GRP_FK" FromRole="REPORTING_LOCATIONS" ToRole="GROUPS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS1" Relationship="PayLegalGLModel.REP_LOC_REP_LOC_COBRA_FK" FromRole="REPORTING_LOCATIONS" ToRole="REPORTING_LOCATIONS1" />
+          <NavigationProperty Name="REPORTING_LOCATIONS2" Relationship="PayLegalGLModel.REP_LOC_REP_LOC_COBRA_FK" FromRole="REPORTING_LOCATIONS1" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS11" Relationship="PayLegalGLModel.REP_LOC_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="REPORTING_LOCATIONS1" />
+          <NavigationProperty Name="REPORTING_LOCATIONS3" Relationship="PayLegalGLModel.REP_LOC_REP_LOC_FK" FromRole="REPORTING_LOCATIONS1" ToRole="REPORTING_LOCATIONS" />
+        </EntityType>
+        <Association Name="PG_CGC_FK">
+          <End Role="CLIENT_GL_CATEGORY" Type="PayLegalGLModel.CLIENT_GL_CATEGORY" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_GL" Type="PayLegalGLModel.CLIENT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_GL_CATEGORY">
+              <PropertyRef Name="GL_CATEGORY_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="GL_CATEGORY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPC_PRC_FK">
+          <End Role="PAYROLL_CYCLES" Type="PayLegalGLModel.PAYROLL_CYCLES" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_CYCLES" Type="PayLegalGLModel.CLIENT_PAYROLL_CYCLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_CYCLES">
+              <PropertyRef Name="PRC_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_CYCLES">
+              <PropertyRef Name="PRC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRS_CPC_FK">
+          <End Role="CLIENT_PAYROLL_CYCLES" Type="PayLegalGLModel.CLIENT_PAYROLL_CYCLES" Multiplicity="1" />
+          <End Role="PAYROLL_SCHEDULES" Type="PayLegalGLModel.PAYROLL_SCHEDULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_CYCLES">
+              <PropertyRef Name="CLIENT_PRC_ID" />
+            </Principal>
+            <Dependent Role="PAYROLL_SCHEDULES">
+              <PropertyRef Name="CLIENT_PRC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSG_PG_FK">
+          <End Role="CLIENT_PAYROLL_GL" Type="PayLegalGLModel.CLIENT_PAYROLL_GL" Multiplicity="1" />
+          <End Role="CLIENT_SPECIAL_GL" Type="PayLegalGLModel.CLIENT_SPECIAL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_SPECIAL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PG_PG_FK">
+          <End Role="CLIENT_PAYROLL_GL" Type="PayLegalGLModel.CLIENT_PAYROLL_GL" Multiplicity="0..1" />
+          <End Role="CLIENT_PAYROLL_GL1" Type="PayLegalGLModel.CLIENT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="PAY_GL_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL1">
+              <PropertyRef Name="ER_LIABILITY_PAY_GL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSG_CWS_FK">
+          <End Role="CLIENT_WORK_SITES" Type="PayLegalGLModel.CLIENT_WORK_SITES" Multiplicity="0..1" />
+          <End Role="CLIENT_SPECIAL_GL" Type="PayLegalGLModel.CLIENT_SPECIAL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_WORK_SITES">
+              <PropertyRef Name="CLIENT_WORK_SITE_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_SPECIAL_GL">
+              <PropertyRef Name="CLIENT_WORK_SITE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSG_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="PayLegalGLModel.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="CLIENT_SPECIAL_GL" Type="PayLegalGLModel.CLIENT_SPECIAL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_SPECIAL_GL">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_GRP_FK">
+          <End Role="GROUPS" Type="PayLegalGLModel.GROUPS" Multiplicity="1" />
+          <End Role="REPORTING_LOCATIONS" Type="PayLegalGLModel.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_COBRA_FK">
+          <End Role="REPORTING_LOCATIONS" Type="PayLegalGLModel.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="PayLegalGLModel.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="BILL_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="PayLegalGLModel.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="PayLegalGLModel.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="PARENT_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PAYROLL_STATES">
+          <Key>
+            <PropertyRef Name="PAYROLL_STATE_ID" />
+          </Key>
+          <Property Type="Int32" Name="PAYROLL_STATE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="STATE_CODE" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SCHOOL_TAX_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="INCOME_TAX_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="UNEMPLOYMENT_TAX_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MUNICIPAL_TAX_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE_NUMBER" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DISABILITY_TAX_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WORKERS_COMP_TAX" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_125_SIT" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_125_SUI" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_125_SDI" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_125_LOCAL" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_SAV_SIT" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_SAV_SUI" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_SAV_SDI" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_SAV_LOCAL" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="SUTA_TAX_LIMIT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="String" Name="SUPP_CALC_METHOD" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLegalGLModel.CPI_PS_FK" FromRole="PAYROLL_STATES" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PAYROLL_PROCESS_LEVEL" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ADDRESS1" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ADDRESS2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_CITY" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ZIP" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_PHONE" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_FAX" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_FIRST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_LAST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_MIDDLE_INITIAL" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_TITLE" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_PHONE" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_FAX" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_EMAIL" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PAYROLL_STATE_ID" Nullable="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="SERVICE_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="NO_OF_RATES" Nullable="false" />
+          <Property Type="String" Name="EEOC_INFO_REQUIRED" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="WORK_HOURS_PER_YEAR" Nullable="false" />
+          <Property Type="String" Name="INCLUDE_DATA_IN_MT_FLAG" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_PHONE_EXT" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_PHONE_EXT" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ALLOWED_IP_ADDRESS" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="IP_ADDRESS_CHECK_METHOD" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HOLD_CLIENT_PAYROLL_GEN_REQ" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MANUAL_EXAMINE_NEEDED" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRINT_ACH_STUB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CHECK_HANDLING_INSTRUCTION" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TIMESHEET_IMPORT_FORMAT" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_ADDRESS" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_EMAIL" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_PHONE" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TERM_BUSINESS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="W2_EMPLOYMENT_CODE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACH_THROUGH" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HOLD_REASON" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEB_KEY" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NETTIME_DATA_EXCHG_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_SITE_NAME" MaxLength="128" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_USERNAME" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_PASSWORD" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="USE_CLIENT_BANK_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ACH_METHOD_ID" Nullable="false" />
+          <Property Type="String" Name="BLOCK_DIRECT_DEPOSIT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEBSERVICE_KEY" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SSO_WEBKEY" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CLIENT_ID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="USERNAME" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PASSWORD" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_COST_CEN_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_DEPART_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_WORKSITE_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PSD_CODE" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_DESC" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAICS_CODE" MaxLength="6" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ACH_METHODS" Relationship="PayLegalGLModel.CPI_AM1_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="ACH_METHODS" />
+          <NavigationProperty Name="CLIENT_PAYROLL_CYCLES" Relationship="PayLegalGLModel.CPC_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_PAYROLL_CYCLES" />
+          <NavigationProperty Name="CLIENT_PAYROLL_GL" Relationship="PayLegalGLModel.PG_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_PAYROLL_GL" />
+          <NavigationProperty Name="GROUPS" Relationship="PayLegalGLModel.CPI_GRP_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="GROUPS" />
+          <NavigationProperty Name="PAYROLL_STATES" Relationship="PayLegalGLModel.CPI_PS_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="PAYROLL_STATES" />
+          <NavigationProperty Name="CLIENT_WORK_SITES" Relationship="PayLegalGLModel.CWS_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_WORK_SITES" />
+          <NavigationProperty Name="CLIENT_COST_CENTERS" Relationship="PayLegalGLModel.CCC_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_COST_CENTERS" />
+        </EntityType>
+        <Association Name="CPI_AM1_FK">
+          <End Type="PayLegalGLModel.ACH_METHODS" Role="ACH_METHODS" Multiplicity="1" />
+          <End Type="PayLegalGLModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_METHODS">
+              <PropertyRef Name="ACH_METHOD_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="ACH_METHOD_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPC_CPI_FK">
+          <End Type="PayLegalGLModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayLegalGLModel.CLIENT_PAYROLL_CYCLES" Role="CLIENT_PAYROLL_CYCLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_CYCLES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PG_CPI_FK">
+          <End Type="PayLegalGLModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayLegalGLModel.CLIENT_PAYROLL_GL" Role="CLIENT_PAYROLL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_GL">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_GRP_FK">
+          <End Type="PayLegalGLModel.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="PayLegalGLModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_PS_FK">
+          <End Type="PayLegalGLModel.PAYROLL_STATES" Role="PAYROLL_STATES" Multiplicity="1" />
+          <End Type="PayLegalGLModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_STATES">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CWS_CPI_FK">
+          <End Type="PayLegalGLModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayLegalGLModel.CLIENT_WORK_SITES" Role="CLIENT_WORK_SITES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_WORK_SITES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CLIENT_COST_CENTERS">
+          <Key>
+            <PropertyRef Name="CLIENT_COST_CENTER_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLIENT_COST_CENTER_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="COST_CENTER_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROJECT_INFO" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DAY_NUM" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayLegalGLModel.CCC_CPI_FK" FromRole="CLIENT_COST_CENTERS" ToRole="CLIENT_PAYROLL_INFO" />
+          <NavigationProperty Name="CLIENT_SPECIAL_GL" Relationship="PayLegalGLModel.CSG_CCC_FK" FromRole="CLIENT_COST_CENTERS" ToRole="CLIENT_SPECIAL_GL" />
+        </EntityType>
+        <Association Name="CCC_CPI_FK">
+          <End Type="PayLegalGLModel.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayLegalGLModel.CLIENT_COST_CENTERS" Role="CLIENT_COST_CENTERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_COST_CENTERS">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSG_CCC_FK">
+          <End Type="PayLegalGLModel.CLIENT_COST_CENTERS" Role="CLIENT_COST_CENTERS" Multiplicity="0..1" />
+          <End Type="PayLegalGLModel.CLIENT_SPECIAL_GL" Role="CLIENT_SPECIAL_GL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_COST_CENTERS">
+              <PropertyRef Name="CLIENT_COST_CENTER_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_SPECIAL_GL">
+              <PropertyRef Name="CLIENT_COST_CENTER_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PayLegalGLModelStoreContainer" CdmEntityContainer="PayLegalGLEntities">
+          <EntitySetMapping Name="ACH_METHODS">
+            <EntityTypeMapping TypeName="PayLegalGLModel.ACH_METHODS">
+              <MappingFragment StoreEntitySet="ACH_METHODS">
+                <ScalarProperty Name="ACH_METHOD_ID" ColumnName="ACH_METHOD_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="INVOICE_ACH_ENTITY_ID" ColumnName="INVOICE_ACH_ENTITY_ID" />
+                <ScalarProperty Name="INVOICE_BNK_ACC_ID" ColumnName="INVOICE_BNK_ACC_ID" />
+                <ScalarProperty Name="EE_DD_ACH_ENTITY_ID" ColumnName="EE_DD_ACH_ENTITY_ID" />
+                <ScalarProperty Name="EE_DD_BNK_ACC_ID" ColumnName="EE_DD_BNK_ACC_ID" />
+                <ScalarProperty Name="INVOL_ACH_ENTITY_ID" ColumnName="INVOL_ACH_ENTITY_ID" />
+                <ScalarProperty Name="INVOL_BNK_ACC_ID" ColumnName="INVOL_BNK_ACC_ID" />
+                <ScalarProperty Name="OTHER_ACH_ENTITY_ID" ColumnName="OTHER_ACH_ENTITY_ID" />
+                <ScalarProperty Name="OTHER_BNK_ACC_ID" ColumnName="OTHER_BNK_ACC_ID" />
+                <ScalarProperty Name="VENDOR_ACH_ENTITY_ID" ColumnName="VENDOR_ACH_ENTITY_ID" />
+                <ScalarProperty Name="VENDOR_BNK_ACC_ID" ColumnName="VENDOR_BNK_ACC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_GL_CATEGORY">
+            <EntityTypeMapping TypeName="PayLegalGLModel.CLIENT_GL_CATEGORY">
+              <MappingFragment StoreEntitySet="CLIENT_GL_CATEGORY">
+                <ScalarProperty Name="GL_CATEGORY_ID" ColumnName="GL_CATEGORY_ID" />
+                <ScalarProperty Name="CATEGORY_CODE" ColumnName="CATEGORY_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_PAYROLL_CYCLES">
+            <EntityTypeMapping TypeName="PayLegalGLModel.CLIENT_PAYROLL_CYCLES">
+              <MappingFragment StoreEntitySet="CLIENT_PAYROLL_CYCLES">
+                <ScalarProperty Name="CLIENT_PRC_ID" ColumnName="CLIENT_PRC_ID" />
+                <ScalarProperty Name="PAYROLL_NAME" ColumnName="PAYROLL_NAME" />
+                <ScalarProperty Name="FIRST_CHECK_DATE" ColumnName="FIRST_CHECK_DATE" />
+                <ScalarProperty Name="FIRST_CHECK_PERIOD_START_DATE" ColumnName="FIRST_CHECK_PERIOD_START_DATE" />
+                <ScalarProperty Name="FIRST_CHECK_PERIOD_END_DATE" ColumnName="FIRST_CHECK_PERIOD_END_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="PRC_ID" ColumnName="PRC_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PAY_PERIODS_PER_YEAR" ColumnName="PAY_PERIODS_PER_YEAR" />
+                <ScalarProperty Name="DAYS_TO_PROCESS" ColumnName="DAYS_TO_PROCESS" />
+                <ScalarProperty Name="DAYS_TO_DEBIT" ColumnName="DAYS_TO_DEBIT" />
+                <ScalarProperty Name="CHECK_DATE_HOLIDAY" ColumnName="CHECK_DATE_HOLIDAY" />
+                <ScalarProperty Name="CHECK_DATE_SATURDAY" ColumnName="CHECK_DATE_SATURDAY" />
+                <ScalarProperty Name="CHECK_DATE_SUNDAY" ColumnName="CHECK_DATE_SUNDAY" />
+                <ScalarProperty Name="FIRST_CHECK_DOM" ColumnName="FIRST_CHECK_DOM" />
+                <ScalarProperty Name="SECOND_CHECK_DOM" ColumnName="SECOND_CHECK_DOM" />
+                <ScalarProperty Name="PERIOD_START_MTD" ColumnName="PERIOD_START_MTD" />
+                <ScalarProperty Name="PERIOD_START_YTD" ColumnName="PERIOD_START_YTD" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_PAYROLL_GL">
+            <EntityTypeMapping TypeName="PayLegalGLModel.CLIENT_PAYROLL_GL">
+              <MappingFragment StoreEntitySet="CLIENT_PAYROLL_GL">
+                <ScalarProperty Name="PAY_GL_ID" ColumnName="PAY_GL_ID" />
+                <ScalarProperty Name="GL_NUMBER" ColumnName="GL_NUMBER" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="GL_TYPE" ColumnName="GL_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="GL_CATEGORY_ID" ColumnName="GL_CATEGORY_ID" />
+                <ScalarProperty Name="ER_LIABILITY_PAY_GL_ID" ColumnName="ER_LIABILITY_PAY_GL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_SPECIAL_GL">
+            <EntityTypeMapping TypeName="PayLegalGLModel.CLIENT_SPECIAL_GL">
+              <MappingFragment StoreEntitySet="CLIENT_SPECIAL_GL">
+                <ScalarProperty Name="CLI_SPECIAL_GL_ID" ColumnName="CLI_SPECIAL_GL_ID" />
+                <ScalarProperty Name="GL_NUMBER" ColumnName="GL_NUMBER" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="PAY_GL_ID" ColumnName="PAY_GL_ID" />
+                <ScalarProperty Name="CLIENT_COST_CENTER_ID" ColumnName="CLIENT_COST_CENTER_ID" />
+                <ScalarProperty Name="CLIENT_WORK_SITE_ID" ColumnName="CLIENT_WORK_SITE_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_WORK_SITES">
+            <EntityTypeMapping TypeName="PayLegalGLModel.CLIENT_WORK_SITES">
+              <MappingFragment StoreEntitySet="CLIENT_WORK_SITES">
+                <ScalarProperty Name="CLIENT_WORK_SITE_ID" ColumnName="CLIENT_WORK_SITE_ID" />
+                <ScalarProperty Name="WORK_SITE_CODE" ColumnName="WORK_SITE_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ADDRESS1" ColumnName="ADDRESS1" />
+                <ScalarProperty Name="ADDRESS2" ColumnName="ADDRESS2" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="TAX_LOCATION_ID" ColumnName="TAX_LOCATION_ID" />
+                <ScalarProperty Name="COUNTY_NAME" ColumnName="COUNTY_NAME" />
+                <ScalarProperty Name="MUNI_LOCATION_ID" ColumnName="MUNI_LOCATION_ID" />
+                <ScalarProperty Name="MUNI_NAME" ColumnName="MUNI_NAME" />
+                <ScalarProperty Name="SCHOOL_LOCATION_ID" ColumnName="SCHOOL_LOCATION_ID" />
+                <ScalarProperty Name="SCHOOL_DIST_NAME" ColumnName="SCHOOL_DIST_NAME" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DAY_LIGHT_SAVINGS_FLAG" ColumnName="DAY_LIGHT_SAVINGS_FLAG" />
+                <ScalarProperty Name="WRK_TIME_ZONE_ID" ColumnName="WRK_TIME_ZONE_ID" />
+                <ScalarProperty Name="CLOSE_DATE" ColumnName="CLOSE_DATE" />
+                <ScalarProperty Name="MASTER_TAX_COMMENTS" ColumnName="MASTER_TAX_COMMENTS" />
+                <ScalarProperty Name="MT_REPORT_UNIT_NUM" ColumnName="MT_REPORT_UNIT_NUM" />
+                <ScalarProperty Name="MT_ALT_WORKSITE_ID" ColumnName="MT_ALT_WORKSITE_ID" />
+                <ScalarProperty Name="MT_GEO_ID" ColumnName="MT_GEO_ID" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="PayLegalGLModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYROLL_CYCLES">
+            <EntityTypeMapping TypeName="PayLegalGLModel.PAYROLL_CYCLES">
+              <MappingFragment StoreEntitySet="PAYROLL_CYCLES">
+                <ScalarProperty Name="PRC_ID" ColumnName="PRC_ID" />
+                <ScalarProperty Name="PRC_CODE" ColumnName="PRC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PAY_PERIODS_PER_YEAR" ColumnName="PAY_PERIODS_PER_YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYROLL_SCHEDULES">
+            <EntityTypeMapping TypeName="PayLegalGLModel.PAYROLL_SCHEDULES">
+              <MappingFragment StoreEntitySet="PAYROLL_SCHEDULES">
+                <ScalarProperty Name="PAYROLL_SCH_ID" ColumnName="PAYROLL_SCH_ID" />
+                <ScalarProperty Name="PAYROLL_CHECK_DATE" ColumnName="PAYROLL_CHECK_DATE" />
+                <ScalarProperty Name="PAYROLL_DATE" ColumnName="PAYROLL_DATE" />
+                <ScalarProperty Name="PAYROLL_STATUS" ColumnName="PAYROLL_STATUS" />
+                <ScalarProperty Name="PAY_PERIOD_START_DATE" ColumnName="PAY_PERIOD_START_DATE" />
+                <ScalarProperty Name="PAY_PERIOD_END_DATE" ColumnName="PAY_PERIOD_END_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLIENT_PRC_ID" ColumnName="CLIENT_PRC_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PAY_PERIOD_NUMBER" ColumnName="PAY_PERIOD_NUMBER" />
+                <ScalarProperty Name="PAY_PERIOD_NUMBER_MTD" ColumnName="PAY_PERIOD_NUMBER_MTD" />
+                <ScalarProperty Name="CLIENT_DEBIT_DATE" ColumnName="CLIENT_DEBIT_DATE" />
+                <ScalarProperty Name="SYSTEM_CHECK_DATE" ColumnName="SYSTEM_CHECK_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REPORTING_LOCATIONS">
+            <EntityTypeMapping TypeName="PayLegalGLModel.REPORTING_LOCATIONS">
+              <MappingFragment StoreEntitySet="REPORTING_LOCATIONS">
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="REP_LOC_CODE" ColumnName="REP_LOC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="PARENT_REP_LOC_ID" ColumnName="PARENT_REP_LOC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="BIL_RATE_BREAK" ColumnName="BIL_RATE_BREAK" />
+                <ScalarProperty Name="BIL_CENSUS_BREAK" ColumnName="BIL_CENSUS_BREAK" />
+                <ScalarProperty Name="COBRA_FLAG" ColumnName="COBRA_FLAG" />
+                <ScalarProperty Name="BILL_REP_LOC_ID" ColumnName="BILL_REP_LOC_ID" />
+                <ScalarProperty Name="BALANCE_FORWARD_DATE" ColumnName="BALANCE_FORWARD_DATE" />
+                <ScalarProperty Name="BALANCE_FORWARD_ADJ_AMT" ColumnName="BALANCE_FORWARD_ADJ_AMT" />
+                <ScalarProperty Name="BAL_FWD_CURR_MONTH_DAY" ColumnName="BAL_FWD_CURR_MONTH_DAY" />
+                <ScalarProperty Name="REP_LOC_SUMMARY_FLAG" ColumnName="REP_LOC_SUMMARY_FLAG" />
+                <ScalarProperty Name="PORTAL_VIEW_FLAG" ColumnName="PORTAL_VIEW_FLAG" />
+                <ScalarProperty Name="SHOW_ADJ_DETAILS_FLAG" ColumnName="SHOW_ADJ_DETAILS_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYROLL_STATES">
+            <EntityTypeMapping TypeName="PayLegalGLModel.PAYROLL_STATES">
+              <MappingFragment StoreEntitySet="PAYROLL_STATES">
+                <ScalarProperty Name="SUPP_CALC_METHOD" ColumnName="SUPP_CALC_METHOD" />
+                <ScalarProperty Name="SUTA_TAX_LIMIT" ColumnName="SUTA_TAX_LIMIT" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PRE_TAX_SAV_LOCAL" ColumnName="PRE_TAX_SAV_LOCAL" />
+                <ScalarProperty Name="PRE_TAX_SAV_SDI" ColumnName="PRE_TAX_SAV_SDI" />
+                <ScalarProperty Name="PRE_TAX_SAV_SUI" ColumnName="PRE_TAX_SAV_SUI" />
+                <ScalarProperty Name="PRE_TAX_SAV_SIT" ColumnName="PRE_TAX_SAV_SIT" />
+                <ScalarProperty Name="PRE_TAX_125_LOCAL" ColumnName="PRE_TAX_125_LOCAL" />
+                <ScalarProperty Name="PRE_TAX_125_SDI" ColumnName="PRE_TAX_125_SDI" />
+                <ScalarProperty Name="PRE_TAX_125_SUI" ColumnName="PRE_TAX_125_SUI" />
+                <ScalarProperty Name="PRE_TAX_125_SIT" ColumnName="PRE_TAX_125_SIT" />
+                <ScalarProperty Name="WORKERS_COMP_TAX" ColumnName="WORKERS_COMP_TAX" />
+                <ScalarProperty Name="DISABILITY_TAX_FLAG" ColumnName="DISABILITY_TAX_FLAG" />
+                <ScalarProperty Name="STATE_NUMBER" ColumnName="STATE_NUMBER" />
+                <ScalarProperty Name="MUNICIPAL_TAX_FLAG" ColumnName="MUNICIPAL_TAX_FLAG" />
+                <ScalarProperty Name="UNEMPLOYMENT_TAX_FLAG" ColumnName="UNEMPLOYMENT_TAX_FLAG" />
+                <ScalarProperty Name="INCOME_TAX_FLAG" ColumnName="INCOME_TAX_FLAG" />
+                <ScalarProperty Name="STATE_NAME" ColumnName="STATE_NAME" />
+                <ScalarProperty Name="SCHOOL_TAX_FLAG" ColumnName="SCHOOL_TAX_FLAG" />
+                <ScalarProperty Name="STATE_CODE" ColumnName="STATE_CODE" />
+                <ScalarProperty Name="PAYROLL_STATE_ID" ColumnName="PAYROLL_STATE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_PAYROLL_INFO">
+            <EntityTypeMapping TypeName="PayLegalGLModel.CLIENT_PAYROLL_INFO">
+              <MappingFragment StoreEntitySet="CLIENT_PAYROLL_INFO">
+                <ScalarProperty Name="NAICS_CODE" ColumnName="NAICS_CODE" />
+                <ScalarProperty Name="BUSINESS_DESC" ColumnName="BUSINESS_DESC" />
+                <ScalarProperty Name="PSD_CODE" ColumnName="PSD_CODE" />
+                <ScalarProperty Name="LABOUR_LVL_WORKSITE_STRATUS" ColumnName="LABOUR_LVL_WORKSITE_STRATUS" />
+                <ScalarProperty Name="LABOUR_LVL_DEPART_STRATUS" ColumnName="LABOUR_LVL_DEPART_STRATUS" />
+                <ScalarProperty Name="LABOUR_LVL_COST_CEN_STRATUS" ColumnName="LABOUR_LVL_COST_CEN_STRATUS" />
+                <ScalarProperty Name="PASSWORD" ColumnName="PASSWORD" />
+                <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+                <ScalarProperty Name="CLIENT_ID" ColumnName="CLIENT_ID" />
+                <ScalarProperty Name="SSO_WEBKEY" ColumnName="SSO_WEBKEY" />
+                <ScalarProperty Name="WEBSERVICE_KEY" ColumnName="WEBSERVICE_KEY" />
+                <ScalarProperty Name="BLOCK_DIRECT_DEPOSIT_FLAG" ColumnName="BLOCK_DIRECT_DEPOSIT_FLAG" />
+                <ScalarProperty Name="ACH_METHOD_ID" ColumnName="ACH_METHOD_ID" />
+                <ScalarProperty Name="USE_CLIENT_BANK_FLAG" ColumnName="USE_CLIENT_BANK_FLAG" />
+                <ScalarProperty Name="FTP_PASSWORD" ColumnName="FTP_PASSWORD" />
+                <ScalarProperty Name="FTP_USERNAME" ColumnName="FTP_USERNAME" />
+                <ScalarProperty Name="FTP_SITE_NAME" ColumnName="FTP_SITE_NAME" />
+                <ScalarProperty Name="NETTIME_DATA_EXCHG_FLAG" ColumnName="NETTIME_DATA_EXCHG_FLAG" />
+                <ScalarProperty Name="WEB_KEY" ColumnName="WEB_KEY" />
+                <ScalarProperty Name="HOLD_REASON" ColumnName="HOLD_REASON" />
+                <ScalarProperty Name="ACH_THROUGH" ColumnName="ACH_THROUGH" />
+                <ScalarProperty Name="W2_EMPLOYMENT_CODE" ColumnName="W2_EMPLOYMENT_CODE" />
+                <ScalarProperty Name="TERM_BUSINESS_FLAG" ColumnName="TERM_BUSINESS_FLAG" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_PHONE" ColumnName="SHIP_TO_CONTACT_PHONE" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_EMAIL" ColumnName="SHIP_TO_CONTACT_EMAIL" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_NAME" ColumnName="SHIP_TO_CONTACT_NAME" />
+                <ScalarProperty Name="SHIP_TO_ADDRESS" ColumnName="SHIP_TO_ADDRESS" />
+                <ScalarProperty Name="TIMESHEET_IMPORT_FORMAT" ColumnName="TIMESHEET_IMPORT_FORMAT" />
+                <ScalarProperty Name="CHECK_HANDLING_INSTRUCTION" ColumnName="CHECK_HANDLING_INSTRUCTION" />
+                <ScalarProperty Name="PRINT_ACH_STUB_FLAG" ColumnName="PRINT_ACH_STUB_FLAG" />
+                <ScalarProperty Name="MANUAL_EXAMINE_NEEDED" ColumnName="MANUAL_EXAMINE_NEEDED" />
+                <ScalarProperty Name="HOLD_CLIENT_PAYROLL_GEN_REQ" ColumnName="HOLD_CLIENT_PAYROLL_GEN_REQ" />
+                <ScalarProperty Name="IP_ADDRESS_CHECK_METHOD" ColumnName="IP_ADDRESS_CHECK_METHOD" />
+                <ScalarProperty Name="ALLOWED_IP_ADDRESS" ColumnName="ALLOWED_IP_ADDRESS" />
+                <ScalarProperty Name="BUSINESS_PHONE_EXT" ColumnName="BUSINESS_PHONE_EXT" />
+                <ScalarProperty Name="CONTACT_PHONE_EXT" ColumnName="CONTACT_PHONE_EXT" />
+                <ScalarProperty Name="INCLUDE_DATA_IN_MT_FLAG" ColumnName="INCLUDE_DATA_IN_MT_FLAG" />
+                <ScalarProperty Name="WORK_HOURS_PER_YEAR" ColumnName="WORK_HOURS_PER_YEAR" />
+                <ScalarProperty Name="EEOC_INFO_REQUIRED" ColumnName="EEOC_INFO_REQUIRED" />
+                <ScalarProperty Name="NO_OF_RATES" ColumnName="NO_OF_RATES" />
+                <ScalarProperty Name="SERVICE_TYPE" ColumnName="SERVICE_TYPE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PAYROLL_STATE_ID" ColumnName="PAYROLL_STATE_ID" />
+                <ScalarProperty Name="CONTACT_EMAIL" ColumnName="CONTACT_EMAIL" />
+                <ScalarProperty Name="CONTACT_FAX" ColumnName="CONTACT_FAX" />
+                <ScalarProperty Name="CONTACT_PHONE" ColumnName="CONTACT_PHONE" />
+                <ScalarProperty Name="CONTACT_TITLE" ColumnName="CONTACT_TITLE" />
+                <ScalarProperty Name="CONTACT_MIDDLE_INITIAL" ColumnName="CONTACT_MIDDLE_INITIAL" />
+                <ScalarProperty Name="CONTACT_LAST_NAME" ColumnName="CONTACT_LAST_NAME" />
+                <ScalarProperty Name="CONTACT_FIRST_NAME" ColumnName="CONTACT_FIRST_NAME" />
+                <ScalarProperty Name="BUSINESS_FAX" ColumnName="BUSINESS_FAX" />
+                <ScalarProperty Name="BUSINESS_PHONE" ColumnName="BUSINESS_PHONE" />
+                <ScalarProperty Name="LEGAL_ZIP" ColumnName="LEGAL_ZIP" />
+                <ScalarProperty Name="LEGAL_CITY" ColumnName="LEGAL_CITY" />
+                <ScalarProperty Name="LEGAL_ADDRESS2" ColumnName="LEGAL_ADDRESS2" />
+                <ScalarProperty Name="LEGAL_ADDRESS1" ColumnName="LEGAL_ADDRESS1" />
+                <ScalarProperty Name="LEGAL_NAME" ColumnName="LEGAL_NAME" />
+                <ScalarProperty Name="PAYROLL_PROCESS_LEVEL" ColumnName="PAYROLL_PROCESS_LEVEL" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_COST_CENTERS">
+            <EntityTypeMapping TypeName="PayLegalGLModel.CLIENT_COST_CENTERS">
+              <MappingFragment StoreEntitySet="CLIENT_COST_CENTERS">
+                <ScalarProperty Name="DAY_NUM" ColumnName="DAY_NUM" />
+                <ScalarProperty Name="PROJECT_INFO" ColumnName="PROJECT_INFO" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="COST_CENTER_CODE" ColumnName="COST_CENTER_CODE" />
+                <ScalarProperty Name="CLIENT_COST_CENTER_ID" ColumnName="CLIENT_COST_CENTER_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="PayLegalGLModel">
+        <EntityTypeShape EntityType="PayLegalGLModel.ACH_METHODS" Width="1.5" PointX="0.75" PointY="9.375" Height="4.6725065104166674" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayLegalGLModel.CLIENT_GL_CATEGORY" Width="1.5" PointX="6" PointY="5.25" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayLegalGLModel.CLIENT_PAYROLL_CYCLES" Width="1.5" PointX="5.25" PointY="16.625" Height="6.0186165364583317" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayLegalGLModel.CLIENT_PAYROLL_GL" Width="1.5" PointX="8.25" PointY="15.5" Height="4.2879036458333317" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayLegalGLModel.CLIENT_SPECIAL_GL" Width="1.5" PointX="7.5" PointY="21.875" Height="4.0956022135416674" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayLegalGLModel.CLIENT_WORK_SITES" Width="1.5" PointX="5.25" PointY="28.125" Height="6.787822265624996" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayLegalGLModel.GROUPS" Width="1.5" PointX="0.75" PointY="15" Height="5.2494108072916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayLegalGLModel.PAYROLL_CYCLES" Width="1.5" PointX="3" PointY="6.125" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayLegalGLModel.PAYROLL_SCHEDULES" Width="1.5" PointX="7.5" PointY="9.5" Height="4.2879036458333317" IsExpanded="true" />
+        <EntityTypeShape EntityType="PayLegalGLModel.REPORTING_LOCATIONS" Width="1.5" PointX="3" PointY="29.125" Height="6.4032194010416674" IsExpanded="true" />
+        <AssociationConnector Association="PayLegalGLModel.PG_CGC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7" PointY="7.9994921875" />
+          <ConnectorPoint PointX="7" PointY="15.9375" />
+          <ConnectorPoint PointX="7.104166666666667" PointY="15.9375" />
+          <ConnectorPoint PointX="7.270833333333333" PointY="15.9375" />
+          <ConnectorPoint PointX="8.25" PointY="15.9375" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.CPC_PRC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="3.75" PointY="9.0667936197916674" />
+          <ConnectorPoint PointX="3.75" PointY="19.634308268229169" />
+          <ConnectorPoint PointX="5.25" PointY="19.634308268229169" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.PRS_CPC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="16.688460538461534" />
+          <ConnectorPoint PointX="7.1875" PointY="16.250960538461534" />
+          <ConnectorPoint PointX="7.1875" PointY="11.643951822916666" />
+          <ConnectorPoint PointX="7.5" PointY="11.643951822916666" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.CSG_PG_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="8.625" PointY="19.787903645833332" />
+          <ConnectorPoint PointX="8.625" PointY="21.875" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.PG_PG_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="8.7819230769230767" PointY="15.5" />
+          <ConnectorPoint PointX="8.7819230769230767" PointY="15.25" />
+          <ConnectorPoint PointX="9.2284615384615378" PointY="15.25" />
+          <ConnectorPoint PointX="9.2284615384615378" PointY="15.5" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.CSG_CWS_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="32.5990411743164" />
+          <ConnectorPoint PointX="8.25" PointY="32.5990411743164" />
+          <ConnectorPoint PointX="8.25" PointY="25.970602213541671" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.CSG_REP_LOC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="3.2347090384615385" PointY="29.125" />
+          <ConnectorPoint PointX="3.2347090384615385" PointY="24.338359375" />
+          <ConnectorPoint PointX="7.5" PointY="24.338359375" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.REP_LOC_GRP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.5" PointY="20.249410807291667" />
+          <ConnectorPoint PointX="1.5" PointY="32.326609700520834" />
+          <ConnectorPoint PointX="3" PointY="32.326609700520834" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.REP_LOC_REP_LOC_COBRA_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="3.5319230769230767" PointY="35.528219401041667" />
+          <ConnectorPoint PointX="3.5319230769230767" PointY="35.778219401041667" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="35.778219401041667" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="35.528219401041667" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.REP_LOC_REP_LOC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="3.5319230769230767" PointY="29.125" />
+          <ConnectorPoint PointX="3.5319230769230767" PointY="28.875" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="28.875" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="29.125" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PayLegalGLModel.PAYROLL_STATES" Width="1.5" PointX="8.375" PointY="1.125" Height="6.0186165364583317" />
+        <EntityTypeShape EntityType="PayLegalGLModel.CLIENT_PAYROLL_INFO" Width="1.5" PointX="10.625" PointY="3.375" Height="14.672180989583332" />
+        <AssociationConnector Association="PayLegalGLModel.CPI_AM1_FK" >
+          <ConnectorPoint PointX="2.25" PointY="13.948955078125" />
+          <ConnectorPoint PointX="3.6666666666666665" PointY="13.948955078125" />
+          <ConnectorPoint PointX="3.8333333333333335" PointY="13.948955078125" />
+          <ConnectorPoint PointX="6.916666666666667" PointY="13.948955078125" />
+          <ConnectorPoint PointX="7.083333333333333" PointY="13.948955078125" />
+          <ConnectorPoint PointX="7.104166666666667" PointY="13.948955078125" />
+          <ConnectorPoint PointX="7.270833333333333" PointY="13.948955078125" />
+          <ConnectorPoint PointX="10.625" PointY="13.948955078125" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.CPC_CPI_FK" >
+          <ConnectorPoint PointX="11.5468738125" PointY="18.047180989583332" />
+          <ConnectorPoint PointX="11.5468738125" PointY="20.831451822916666" />
+          <ConnectorPoint PointX="11.138017739583335" PointY="20.831451822916666" />
+          <ConnectorPoint PointX="10.971351072916667" PointY="20.831451822916666" />
+          <ConnectorPoint PointX="8.7083333333333339" PointY="20.831451822916666" />
+          <ConnectorPoint PointX="8.5416666666666661" PointY="20.831451822916666" />
+          <ConnectorPoint PointX="6.75" PointY="20.831451822916666" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.PG_CPI_FK" >
+          <ConnectorPoint PointX="10.625" PointY="16.773590494791666" />
+          <ConnectorPoint PointX="9.75" PointY="16.773590494791666" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.CPI_GRP_FK" >
+          <ConnectorPoint PointX="2.25" PointY="15.0625" />
+          <ConnectorPoint PointX="3.6666666666666665" PointY="15.0625" />
+          <ConnectorPoint PointX="3.8333333333333335" PointY="15.0625" />
+          <ConnectorPoint PointX="6.916666666666667" PointY="15.0625" />
+          <ConnectorPoint PointX="7.083333333333333" PointY="15.0625" />
+          <ConnectorPoint PointX="7.104166666666667" PointY="15.0625" />
+          <ConnectorPoint PointX="7.270833333333333" PointY="15.0625" />
+          <ConnectorPoint PointX="10.625" PointY="15.0625" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.CPI_PS_FK" >
+          <ConnectorPoint PointX="9.875" PointY="5.2593082682291659" />
+          <ConnectorPoint PointX="10.625" PointY="5.2593082682291659" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.CWS_CPI_FK" >
+          <ConnectorPoint PointX="11.05468440625" PointY="18.047180989583332" />
+          <ConnectorPoint PointX="11.05468440625" PointY="30.330768087158205" />
+          <ConnectorPoint PointX="8.3333333333333339" PointY="30.330768087158205" />
+          <ConnectorPoint PointX="8.1666666666666661" PointY="30.330768087158205" />
+          <ConnectorPoint PointX="6.75" PointY="30.330768087158205" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PayLegalGLModel.CLIENT_COST_CENTERS" Width="1.5" PointX="12.875" PointY="8.875" Height="3.7109993489583388" />
+        <AssociationConnector Association="PayLegalGLModel.CCC_CPI_FK" >
+          <ConnectorPoint PointX="12.125" PointY="10.730499674479169" />
+          <ConnectorPoint PointX="12.875" PointY="10.730499674479169" />
+        </AssociationConnector>
+        <AssociationConnector Association="PayLegalGLModel.CSG_CCC_FK" >
+          <ConnectorPoint PointX="13.625" PointY="12.585999348958339" />
+          <ConnectorPoint PointX="13.625" PointY="23.922801106770834" />
+          <ConnectorPoint PointX="11.138017739583335" PointY="23.922801106770834" />
+          <ConnectorPoint PointX="10.971351072916667" PointY="23.922801106770834" />
+          <ConnectorPoint PointX="9" PointY="23.922801106770834" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

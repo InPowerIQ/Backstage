@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ucAddressModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ucAddressModelStoreContainer">
+          <EntitySet Name="ADDRESS_TYPES" EntityType="ucAddressModel.Store.ADDRESS_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ADDRESSES" EntityType="ucAddressModel.Store.ADDRESSES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="ADD_1_ADD_TYPE_FK" Association="ucAddressModel.Store.ADD_1_ADD_TYPE_FK">
+            <End Role="ADDRESS_TYPES" EntitySet="ADDRESS_TYPES" />
+            <End Role="ADDRESSES" EntitySet="ADDRESSES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ADDRESS_TYPES">
+          <Key>
+            <PropertyRef Name="ADD_TYPE_ID" />
+          </Key>
+          <Property Name="ADD_TYPE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ADD_TYPE_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="REQUIRED" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ADDRESSES">
+          <Key>
+            <PropertyRef Name="ADD_ID" />
+          </Key>
+          <Property Name="ADD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ADD_TYPE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ADDRESS_1" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="ADDRESS_3" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="STATE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="BNK_ACC_ID" Type="number" Precision="10" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+        </EntityType>
+        <Association Name="ADD_1_ADD_TYPE_FK">
+          <End Role="ADDRESS_TYPES" Type="ucAddressModel.Store.ADDRESS_TYPES" Multiplicity="1" />
+          <End Role="ADDRESSES" Type="ucAddressModel.Store.ADDRESSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADDRESS_TYPES">
+              <PropertyRef Name="ADD_TYPE_ID" />
+            </Principal>
+            <Dependent Role="ADDRESSES">
+              <PropertyRef Name="ADD_TYPE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ucAddressModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ucAddress" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ADDRESS_TYPES" EntityType="ucAddressModel.ADDRESS_TYPES" />
+          <EntitySet Name="ADDRESSES" EntityType="ucAddressModel.ADDRESSES" />
+          <AssociationSet Name="ADD_1_ADD_TYPE_FK" Association="ucAddressModel.ADD_1_ADD_TYPE_FK">
+            <End Role="ADDRESS_TYPES" EntitySet="ADDRESS_TYPES" />
+            <End Role="ADDRESSES" EntitySet="ADDRESSES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ADDRESS_TYPES">
+          <Key>
+            <PropertyRef Name="ADD_TYPE_ID" />
+          </Key>
+          <Property Name="ADD_TYPE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADD_TYPE_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="REQUIRED" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ADDRESSES" Relationship="ucAddressModel.ADD_1_ADD_TYPE_FK" FromRole="ADDRESS_TYPES" ToRole="ADDRESSES" />
+        </EntityType>
+        <EntityType Name="ADDRESSES">
+          <Key>
+            <PropertyRef Name="ADD_ID" />
+          </Key>
+          <Property Name="ADD_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADD_TYPE_ID" Type="Int32" Nullable="false" />
+          <Property Name="ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_1" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_2" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_3" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CITY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="STATE" Type="String" Nullable="false" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="GRP_ID" Type="Int32" />
+          <Property Name="REP_LOC_ID" Type="Int32" />
+          <Property Name="PTY_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="BNK_ACC_ID" Type="Int32" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <NavigationProperty Name="ADDRESS_TYPES" Relationship="ucAddressModel.ADD_1_ADD_TYPE_FK" FromRole="ADDRESSES" ToRole="ADDRESS_TYPES" />
+        </EntityType>
+        <Association Name="ADD_1_ADD_TYPE_FK">
+          <End Role="ADDRESS_TYPES" Type="ucAddressModel.ADDRESS_TYPES" Multiplicity="1" />
+          <End Role="ADDRESSES" Type="ucAddressModel.ADDRESSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADDRESS_TYPES">
+              <PropertyRef Name="ADD_TYPE_ID" />
+            </Principal>
+            <Dependent Role="ADDRESSES">
+              <PropertyRef Name="ADD_TYPE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ucAddressModelStoreContainer" CdmEntityContainer="ucAddress">
+          <EntitySetMapping Name="ADDRESS_TYPES">
+            <EntityTypeMapping TypeName="ucAddressModel.ADDRESS_TYPES">
+              <MappingFragment StoreEntitySet="ADDRESS_TYPES">
+                <ScalarProperty Name="ADD_TYPE_ID" ColumnName="ADD_TYPE_ID" />
+                <ScalarProperty Name="ADD_TYPE_CODE" ColumnName="ADD_TYPE_CODE" />
+                <ScalarProperty Name="REQUIRED" ColumnName="REQUIRED" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ADDRESSES">
+            <EntityTypeMapping TypeName="ucAddressModel.ADDRESSES">
+              <MappingFragment StoreEntitySet="ADDRESSES">
+                <ScalarProperty Name="ADD_ID" ColumnName="ADD_ID" />
+                <ScalarProperty Name="ADD_TYPE_ID" ColumnName="ADD_TYPE_ID" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="ADDRESS_1" ColumnName="ADDRESS_1" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="ADDRESS_3" ColumnName="ADDRESS_3" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ucAddress">
+        <EntityTypeShape EntityType="ucAddressModel.ADDRESS_TYPES" Width="1.5" PointX="0.75" PointY="2.375" Height="2.7494921874999991" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucAddressModel.ADDRESSES" Width="1.5" PointX="3" PointY="1.125" Height="5.2494108072916674" IsExpanded="true" />
+        <AssociationConnector Association="ucAddressModel.ADD_1_ADD_TYPE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="3.74974609375" />
+          <ConnectorPoint PointX="3" PointY="3.74974609375" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

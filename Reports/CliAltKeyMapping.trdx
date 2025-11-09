@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="15.1000016530354in" Name="CliAltKeyMapping" xmlns="http://schemas.telerik.com/reporting/2012/3.9">
+  <DataSources>
+    <SqlDataSource ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;crak.report_number&#xD;&#xA;&#x9;, g.grp_num&#xD;&#xA;&#x9;, p.pln_num&#xD;&#xA;&#x9;, oci.pln_id&#xD;&#xA;&#x9;, oc.obj_cls_id&#xD;&#xA;&#x9;, oc.name&#xD;&#xA;&#x9;--, '=(&quot;' || NVL(oci.notes, ocv.obj_cls_value ) || '&quot;)'&#x9;key_value&#xD;&#xA;&#x9;, DECODE(oc.name, &#xD;&#xA;&#x9;&#x9;'AGGR CONTRACT BASIS',  ' ' || NVL(oci.notes, ocv.obj_cls_value ), &#xD;&#xA;&#x9;&#x9;'SPEC CONTRACT BASIS',   ' ' || NVL(oci.notes, ocv.obj_cls_value ), &#xD;&#xA;&#x9;&#x9;NVL(oci.notes, ocv.obj_cls_value ) &#x9;&#xD;&#xA;&#x9;&#x9;)&#x9;&#x9;&#x9;&#x9;&#x9;key_value&#xD;&#xA;&#x9;, &#x9;(&#xD;&#xA;&#x9;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;&#x9;LISTAGG(t.description, ', ') WITHIN GROUP (ORDER BY t.description)&#xD;&#xA;&#x9;&#x9;FROM&#xD;&#xA;&#x9;&#x9;&#x9;plan_fund_allocations &#x9;pfa&#xD;&#xA;&#x9;&#x9;&#x9;JOIN treaties &#x9;&#x9;t &#x9;ON ( pfa.try_id = t.try_id )&#xD;&#xA;&#x9;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;&#x9;pfa.pln_id = p.pln_id&#xD;&#xA;&#x9;&#x9;&#x9;AND pfa.fnd_all_type = 'TRY ALL'&#xD;&#xA;&#x9;&#x9;)&#x9;treaty&#xD;&#xA;FROM&#xD;&#xA;&#x9;cli_reporting_alt_keys&#x9;&#x9;crak&#xD;&#xA;&#x9;JOIN object_classifications&#x9;oc&#x9;ON&#x9;( crak.obj_cls_id = oc.obj_cls_id )&#xD;&#xA;&#x9;JOIN object_class_values&#x9;ocv&#x9;ON&#x9;( oc.obj_cls_id = ocv.obj_cls_id )&#xD;&#xA;&#x9;JOIN object_class_instances&#x9;oci&#x9;ON&#x9;( ocv.obj_val_id = oci.obj_val_id )&#xD;&#xA;&#x9;JOIN plans&#x9;&#x9;&#x9;p&#x9;ON&#x9;( oci.pln_id = p.pln_id )&#xD;&#xA;&#x9;JOIN groups&#x9;&#x9;g&#x9;ON&#x9;( p.grp_id = g.grp_id )&#xD;&#xA;WHERE&#xD;&#xA;&#x9;--oc.obj_cls_id BETWEEN 125 AND 239 --&#x9;ONLY FOR CLI Reporting Alt Keys&#xD;&#xA;&#x9;TRUNC(SYSDATE) BETWEEN oci.effective_date AND NVL(oci.termination_date, TRUNC(SYSDATE))&#x9;&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;1, 2, 3, 4, 5&#xD;&#xA;" Name="sdsCliAltKeyMapping" />
+  </DataSources>
+  <Items>
+    <DetailSection Height="2in" Name="DtlCliAltKeyMapping">
+      <Items>
+        <Table DataSourceName="sdsCliAltKeyMapping" Width="14.7562034044072in" Height="0.4in" Left="0in" Top="0in" Name="tblCliAltKeyMapping" StyleName="Normal.TableNormal">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.REPORT_NUMBER" TextWrap="False" Name="txtReportNumber" StyleName="Normal.TableBody" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.GRP_NUM" TextWrap="False" Name="txtGrpNum" StyleName="Normal.TableBody" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.PLN_NUM" TextWrap="False" Name="txtPlnNum" StyleName="Normal.TableBody" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.2in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.PLN_ID" TextWrap="False" Name="txtPlnID" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" />
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.39523352750852in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.OBJ_CLS_ID" TextWrap="False" Name="txtObjClsID" StyleName="Normal.TableBody">
+                    <Style TextAlign="Right" />
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.NAME" TextWrap="False" Name="txtName" StyleName="Normal.TableBody" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.5in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.KEY_VALUE" TextWrap="False" Name="txtKeyValue" StyleName="Normal.TableBody" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="3in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.TREATY" TextWrap="False" Name="textBox2" StyleName="Normal.TableBody" />
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="1.52023307175809in" />
+              <Column Width="1.60356624371317in" />
+              <Column Width="1.41606451791085in" />
+              <Column Width="1.21814960879605in" />
+              <Column Width="1.39523276411404in" />
+              <Column Width="1.9264790417418in" />
+              <Column Width="2.47856191062682in" />
+              <Column Width="3.19791646563094in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.2in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="Detail">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="0in" Value="REPORT_NUMBER" TextWrap="True" Name="txtReportNumberHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="0in" Value="GRP_NUM" Name="txtGrpNumHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="0in" Value="PLN_NUM" Name="txtPlnNumHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="1.2in" Height="0.2in" Left="0in" Top="0in" Value="PLN_ID" Name="txtPlnIDHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="1.39523352750852in" Height="0.2in" Left="0in" Top="0in" Value="OBJ_CLS_ID" Name="txtObjClsIDHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="2in" Height="0.2in" Left="0in" Top="0in" Value="NAME" Name="txtNameHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup>
+              <ReportItem>
+                <TextBox Width="2.5in" Height="0.2in" Left="0in" Top="0in" Value="KEY_VALUE" Name="txtKeyValueHdr" StyleName="Normal.TableHeader">
+                  <Style TextAlign="Left">
+                    <Font Bold="False" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group">
+              <ReportItem>
+                <TextBox Width="3in" Height="0.2in" Left="0in" Top="0in" Value="TREATY" Name="textBox1" StyleName="Normal.TableHeader" />
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+  </Items>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style Color="Black">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <StyleSelector Type="Table" StyleName="Normal.TableNormal" />
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style VerticalAlign="Middle">
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="10pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableHeader" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+    <StyleRule>
+      <Style>
+        <BorderStyle Default="Solid" />
+        <BorderColor Default="Black" />
+        <BorderWidth Default="1px" />
+        <Font Name="Tahoma" Size="9pt" />
+      </Style>
+      <Selectors>
+        <DescendantSelector>
+          <Selectors>
+            <TypeSelector Type="Table" />
+            <StyleSelector Type="ReportItem" StyleName="Normal.TableBody" />
+          </Selectors>
+        </DescendantSelector>
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <PageSettings>
+    <PageSettings PaperKind="Letter" Landscape="False" ColumnCount="1" ColumnSpacing="0in">
+      <Margins>
+        <MarginsU Left="1in" Right="1in" Top="1in" Bottom="1in" />
+      </Margins>
+    </PageSettings>
+  </PageSettings>
+</Report>

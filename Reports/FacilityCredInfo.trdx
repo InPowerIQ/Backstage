@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report DataSourceName="sdsHeader" Width="6.3000005086263in" Name="FacilityCredInfo" xmlns="http://schemas.telerik.com/reporting/2017/3.0">
+  <Style TextAlign="Center" VerticalAlign="Middle" />
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT &#xD;&#xA;&#x9;'School : ' || &#xD;&#xA;&#x9;&#x9;NVL2(:P_GRP_ID, &#xD;&#xA;&#x9;&#x9;&#x9;(SELECT grp_num || ' - ' || name FROM groups WHERE grp_id = :P_GRP_ID)&#xD;&#xA;&#x9;&#x9; , 'All Schools' ) grp_name&#xD;&#xA;&#x9;, 'Carrier : '|| &#xD;&#xA;&#x9;&#x9;NVL2(:P_WF_CARR_ID, (SELECT wf_carr_name FROM wf_carriers WHERE wf_Carr_id = :P_WF_CARR_ID)&#xD;&#xA;&#x9;&#x9;, 'All Carriers')  || '    ' ||&#xD;&#xA;&#x9;&#x9;'Date : ' || DECODE(:P_VALUE, 'REM_APP', 'Remittance Applied Date', 'REM_AUTH', 'Remittance Authorized Date'&#xD;&#xA;&#x9;&#x9;&#x9;, 'CLM_APP', 'Claims Applied Date', 'CLM_AUTH', 'Claims Authorized Date', &#xD;&#xA;&#x9;&#x9;&#x9;'EFT_APP', 'EFT Applied Date', 'EFT_AUTH', 'EFT Authorized Date', 'DENY', 'Denied Date') column_value&#xD;&#xA;FROM &#xD;&#xA;&#x9;DUAL&#x9;" Name="sdsHeader">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_GRP_ID">
+          <Value>
+            <String>= Parameters.P_GRP_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Int64" Name="P_WF_CARR_ID">
+          <Value>
+            <String>= Parameters.P_WF_CARR_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="String" Name="P_VALUE">
+          <Value>
+            <String>= Parameters.P_VALUE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;g.name&#xD;&#xA;&#x9;, hc.hc_name&#xD;&#xA;&#x9;, wc.wf_carr_name&#xD;&#xA;&#x9;, DECODE(:P_VALUE, 'REM_APP', hpci.remittance_applied_date, 'REM_AUTH', hpci.remittance_authorized_date&#xD;&#xA;&#x9;&#x9;, 'CLM_APP', hpci.claims_applied_date, 'CLM_AUTH', hpci.claims_authorized_date, &#xD;&#xA;&#x9;&#x9;'EFT_APP', hpci.eft_applied_date, 'EFT_AUTH', hpci.eft_authorized_date, 'DENY', hpci.denied_date) column_value &#xD;&#xA;&#x9;, g.grp_id&#xD;&#xA;&#x9;, hc.hc_id&#xD;&#xA;&#x9;, wc.wf_carr_id&#xD;&#xA;FROM&#xD;&#xA;&#x9;groups&#x9;&#x9;&#x9;&#x9;g&#xD;&#xA;&#x9;JOIN health_centers             hc     ON  ( g.grp_id = hc.grp_id )&#xD;&#xA;&#x9;JOIN hc_cred_info&#x9;&#x9;hci     ON  ( hc.hc_id = hci.hc_id )&#xD;&#xA;&#x9;JOIN hc_payer_cred_info         hpci    ON  ( hci.hc_cred_info_id = hpci.hc_cred_info_id )&#xD;&#xA;&#x9;JOIN wf_carriers&#x9;&#x9;wc      ON  ( hpci.wf_carr_id = wc.wf_carr_id )&#xD;&#xA;WHERE&#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;&#x9;(:P_GRP_ID IS NOT NULL AND g.grp_id = :P_GRP_ID)&#xD;&#xA;&#x9;&#x9;OR&#xD;&#xA;&#x9;&#x9;:P_GRP_ID IS NULL&#xD;&#xA;&#x9;)&#xD;&#xA;&#x9;AND(&#xD;&#xA;&#x9;&#x9;(:P_WF_CARR_ID IS NOT NULL AND wc.wf_carr_id = :P_WF_CARR_ID)&#xD;&#xA;&#x9;&#x9;OR&#xD;&#xA;&#x9;&#x9;:P_WF_CARR_ID IS NULL&#xD;&#xA;&#x9;)&#x9;&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;1, 2, 3" Name="sdsFacilityCredInfo">
+      <Parameters>
+        <SqlDataSourceParameter DbType="String" Name="P_VALUE">
+          <Value>
+            <String>= Parameters.P_VALUE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Int64" Name="P_GRP_ID">
+          <Value>
+            <String>= Parameters.P_GRP_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Int64" Name="P_WF_CARR_ID">
+          <Value>
+            <String>= Parameters.P_WF_CARR_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <DetailSection Height="0.489583214124043in" Name="detailSection1">
+      <Items>
+        <Table DataSourceName="sdsFacilityCredInfo" Width="6.29166704832334in" Height="0.489583201390324in" Left="0in" Top="0in" Name="table1">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.16666594242329in" Height="0.27083322272246in" Left="0in" Top="0in" Value="= Fields.HC_NAME" Name="textBox4">
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                      <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                      <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                      <Padding Left="5pt" Right="5pt" Top="5pt" Bottom="5pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.51041772880118in" Height="0.270833156067337in" Left="0in" Top="0in" Value="= Fields.COLUMN_VALUE&#xD;&#xA;" Format="{0:MM-dd-yyyy}" Name="textBox5" StyleName="">
+                    <Style TextAlign="Center" VerticalAlign="Middle" LineColor="Black">
+                      <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                      <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                      <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                      <Padding Left="5pt" Right="5pt" Top="5pt" Bottom="5pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.104166671874615in" Height="0.270833193492049in" Left="0in" Top="0in" Name="textBox2" StyleName="">
+                    <Style Visible="False" TextAlign="Center" VerticalAlign="Middle">
+                      <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                      <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                      <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                      <Padding Left="5pt" Right="5pt" Top="5pt" Bottom="5pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="0.10416671683526in" />
+              <Column Width="2.16666480382591in" />
+              <Column Width="1.510418478132in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.270833140513445in" />
+            </Rows>
+          </Body>
+          <Corner>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.51041689718131in" Height="0.218750060876879in" Left="0in" Top="0in" Value="School" Name="textBox6" StyleName="">
+                    <Style TextAlign="Center" VerticalAlign="Middle">
+                      <Font Size="11pt" Bold="True" />
+                      <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                      <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                      <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                      <Padding Left="5pt" Right="5pt" Top="5pt" Bottom="5pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+          </Corner>
+          <Style>
+            <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+            <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+            <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+          </Style>
+          <RowGroups>
+            <TableGroup Name="gRP_ID">
+              <ReportItem>
+                <TextBox Width="2.51041689718131in" Height="0.270833140513444in" Left="0in" Top="0in" Value="= Fields.NAME" Name="textBox10" StyleName="">
+                  <Style TextAlign="Center" VerticalAlign="Middle">
+                    <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                    <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                    <Padding Left="5pt" Right="5pt" Top="5pt" Bottom="5pt" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="detailTableGroup">
+                  <ChildGroups>
+                    <TableGroup Name="group" />
+                  </ChildGroups>
+                  <Groupings>
+                    <Grouping Expression="= Fields.HC_ID" />
+                  </Groupings>
+                </TableGroup>
+              </ChildGroups>
+              <Groupings>
+                <Grouping Expression="= Fields.GRP_ID" />
+              </Groupings>
+              <Sortings>
+                <Sorting Expression="= Fields.NAME" Direction="Asc" />
+              </Sortings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="group5">
+              <ChildGroups>
+                <TableGroup Name="group6">
+                  <ReportItem>
+                    <TextBox Width="0.104166671874615in" Height="0.218750118898122in" Left="0in" Top="0in" Name="textBox1" StyleName="">
+                      <Style Visible="False" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="11pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Left="5pt" Right="5pt" Top="5pt" Bottom="5pt" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+            <TableGroup Name="tableGroup">
+              <ChildGroups>
+                <TableGroup Name="group1">
+                  <ReportItem>
+                    <TextBox Width="2.16666647333592in" Height="0.218750128790277in" Left="0in" Top="0in" Value="Facility" TextWrap="False" Name="textBox7">
+                      <Style TextAlign="Center" VerticalAlign="Middle">
+                        <Font Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Left="5pt" Right="5pt" Top="5pt" Bottom="5pt" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+            <TableGroup Name="wF_CARR_ID">
+              <ChildGroups>
+                <TableGroup Name="group2">
+                  <ReportItem>
+                    <TextBox Width="1.51041772880118in" Height="0.218750052513669in" Left="0in" Top="0in" Value="= Fields.WF_CARR_NAME" Name="textBox3" StyleName="">
+                      <Style TextAlign="Center" VerticalAlign="Middle">
+                        <Font Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Left="5pt" Right="5pt" Top="5pt" Bottom="5pt" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+              </ChildGroups>
+              <Groupings>
+                <Grouping Expression="= Fields.WF_CARR_ID" />
+              </Groupings>
+              <Sortings>
+                <Sorting Expression="= Fields.WF_CARR_ID" Direction="Asc" />
+              </Sortings>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+    <ReportHeaderSection Height="0.730157613754273in" Name="reportHeaderSection1">
+      <Items>
+        <TextBox Width="6.29996109008789in" Height="0.300000031789145in" Left="0.00003941853841146in" Top="0in" Value="Payer Status Report  &#xD;&#xA;" Anchoring="Top, Bottom, Left, Right" Name="textBox9">
+          <Style VerticalAlign="Middle">
+            <Font Size="14pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="6.29996083577474in" Height="0.23in" Left="0.00003937880319427in" Top="0.300078709920247in" Value="= Fields.GRP_NAME" Anchoring="Top, Bottom, Left, Right" Name="textBox13">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="12pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="6.29162785847982in" Height="0.2in" Left="0.00003941853841146in" Top="0.530157486597697in" Value="= Fields.COLUMN_VALUE" Anchoring="Top, Bottom, Left, Right" Name="textBox14">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="12pt" Bold="True" />
+          </Style>
+        </TextBox>
+      </Items>
+    </ReportHeaderSection>
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="False" ColumnCount="1" ColumnSpacing="0in">
+    <Margins>
+      <MarginsU Left="1in" Right="1in" Top="1in" Bottom="1in" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <ReportParameters>
+    <ReportParameter Name="P_GRP_ID" Type="Integer" AllowNull="True">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_WF_CARR_ID" Type="Integer" AllowNull="True">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_VALUE">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

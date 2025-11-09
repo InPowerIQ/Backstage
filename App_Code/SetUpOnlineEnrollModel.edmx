@@ -1,0 +1,1018 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="SetUpOnlineEnrollModel.Store" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityType Name="BENEFIT_CLASSES">
+          <Key>
+            <PropertyRef Name="BEN_CLS_ID" />
+          </Key>
+          <Property Name="BEN_CLS_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_CLASS_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="COVERAGE_TYPES">
+          <Key>
+            <PropertyRef Name="CVG_TYP_ID" />
+          </Key>
+          <Property Name="CVG_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CVG_TYP_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EDI_COVERAGE_TYPE" Type="varchar2" MaxLength="3" />
+          <Property Name="DISPLAY_SEQUENCE" Type="number" Precision="4" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PAYROLL_CYCLES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Name="PRC_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_PERIODS_PER_YEAR" Type="number" Precision="3" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_BENEFIT_CLASSES">
+          <Key>
+            <PropertyRef Name="PLN_BEN_CLS_ID" />
+          </Key>
+          <Property Name="PLN_BEN_CLS_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_ONLINE_INFO_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="BEN_CLS_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_BENEFIT_CVG_RATES">
+          <Key>
+            <PropertyRef Name="PLN_BEN_CVG_RATE_ID" />
+          </Key>
+          <Property Name="PLN_BEN_CVG_RATE_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="EE_CONTRIBUTION_RATE" Type="number" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="ER_CONTRIBUTION_RATE" Type="number" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="LIFE_VOLUME" Type="number" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_CVG_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="PLN_BEN_CLS_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DEPENDENT_REQUIRED_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="DISP_FOR_ENROLL" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_COVERAGE_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_CVG_ID" />
+          </Key>
+          <Property Name="PLN_CVG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CVG_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_FUNDING_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_FND_ID" />
+          </Key>
+          <Property Name="PLN_FND_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_FND_TYP_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_ONLINE_ENROLL_INFO">
+          <Key>
+            <PropertyRef Name="PLN_ONLINE_INFO_ID" />
+          </Key>
+          <Property Name="PLN_ONLINE_INFO_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="WAITING_PERIOD_UNIT" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="WAITING_PERIOD" Type="number" Precision="38" Scale="0" Nullable="false" />
+          <Property Name="WAIT_PERIOD_CALC_METHOD" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="ENROLL_PERIOD_DAYS" Type="number" Precision="38" Scale="0" Nullable="false" />
+          <Property Name="SHOW_EE_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="SHOW_ER_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="AUTO_ENROLL_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="RENEWAL_PERIOD_FROM" Type="date" />
+          <Property Name="RENEWAL_PERIOD_TO" Type="date" />
+          <Property Name="PLN_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="OPEN_PERIOD_FROM" Type="date" />
+          <Property Name="OPEN_PERIOD_TO" Type="date" />
+          <Property Name="OPEN_NEW_PERIOD_FROM" Type="date" />
+          <Property Name="OPEN_NEW_PERIOD_TO" Type="date" />
+          <Property Name="REQ_BENEFICIARY_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ALLOW_CVG_ELECT_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="WAIVE_REASON_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ADMIN_ACCESS_FROM_DATE" Type="date" />
+          <Property Name="ADMIN_ACCESS_TO_DATE" Type="date" />
+        </EntityType>
+        <EntityType Name="PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_TYP_ID" />
+          </Key>
+          <Property Name="PLN_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EDI_PLAN_TYPE" Type="varchar2" MaxLength="240" />
+          <Property Name="ALLOW_DIGITAL_ID_CARD_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="10" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLANS">
+          <Key>
+            <PropertyRef Name="PLN_ID" />
+          </Key>
+          <Property Name="PLN_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_NUM" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="STATUS" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="AGE_DETERMINATION_TYPE" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="PLN_FND_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="NON_BILLABLE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ID_CARD_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="RATE_SCHEDULE_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="POLICY_NUMBER" Type="varchar2" MaxLength="30" />
+          <Property Name="SALARY_REQUIRED_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PORTAL_DESCRIPTION" Type="varchar2" MaxLength="512" />
+          <Property Name="PORTAL_ENROLL_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EXTERNAL_PLN_NUM" Type="varchar2" MaxLength="10" />
+          <Property Name="GRAND_FATHERED_PLAN_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="HDHP_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ACA_REPORTING_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="SECONDARY_INSURANCE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="CERPASS_GRP_NUM" Type="varchar2" MaxLength="30" />
+        </EntityType>
+        <Association Name="BC_PRC_FK">
+          <End Role="PAYROLL_CYCLES" Type="Self.PAYROLL_CYCLES" Multiplicity="1" />
+          <End Role="BENEFIT_CLASSES" Type="Self.BENEFIT_CLASSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_CYCLES">
+              <PropertyRef Name="PRC_ID" />
+            </Principal>
+            <Dependent Role="BENEFIT_CLASSES">
+              <PropertyRef Name="PRC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PBC_BC_FK">
+          <End Role="BENEFIT_CLASSES" Type="Self.BENEFIT_CLASSES" Multiplicity="1" />
+          <End Role="PLAN_BENEFIT_CLASSES" Type="Self.PLAN_BENEFIT_CLASSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BENEFIT_CLASSES">
+              <PropertyRef Name="BEN_CLS_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CLASSES">
+              <PropertyRef Name="BEN_CLS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PBC_POEI_FK">
+          <End Role="PLAN_ONLINE_ENROLL_INFO" Type="Self.PLAN_ONLINE_ENROLL_INFO" Multiplicity="0..1" />
+          <End Role="PLAN_BENEFIT_CLASSES" Type="Self.PLAN_BENEFIT_CLASSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_ONLINE_ENROLL_INFO">
+              <PropertyRef Name="PLN_ONLINE_INFO_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CLASSES">
+              <PropertyRef Name="PLN_ONLINE_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PBCR_PBC_FK">
+          <End Role="PLAN_BENEFIT_CLASSES" Type="Self.PLAN_BENEFIT_CLASSES" Multiplicity="1" />
+          <End Role="PLAN_BENEFIT_CVG_RATES" Type="Self.PLAN_BENEFIT_CVG_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_BENEFIT_CLASSES">
+              <PropertyRef Name="PLN_BEN_CLS_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CVG_RATES">
+              <PropertyRef Name="PLN_BEN_CLS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PBCR_PLN_CVG_FK">
+          <End Role="PLAN_COVERAGE_TYPES" Type="Self.PLAN_COVERAGE_TYPES" Multiplicity="1" />
+          <End Role="PLAN_BENEFIT_CVG_RATES" Type="Self.PLAN_BENEFIT_CVG_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_COVERAGE_TYPES">
+              <PropertyRef Name="PLN_CVG_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CVG_RATES">
+              <PropertyRef Name="PLN_CVG_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_CVG_CVG_TYP_FK">
+          <End Role="COVERAGE_TYPES" Type="Self.COVERAGE_TYPES" Multiplicity="1" />
+          <End Role="PLAN_COVERAGE_TYPES" Type="Self.PLAN_COVERAGE_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COVERAGE_TYPES">
+              <PropertyRef Name="CVG_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLAN_COVERAGE_TYPES">
+              <PropertyRef Name="CVG_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_CVG_PLN_FK">
+          <End Role="PLANS" Type="Self.PLANS" Multiplicity="1" />
+          <End Role="PLAN_COVERAGE_TYPES" Type="Self.PLAN_COVERAGE_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_COVERAGE_TYPES">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PLN_FND_FK">
+          <End Role="PLAN_FUNDING_TYPES" Type="Self.PLAN_FUNDING_TYPES" Multiplicity="1" />
+          <End Role="PLANS" Type="Self.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FUNDING_TYPES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PLN_TYP_FK">
+          <End Role="PLAN_TYPES" Type="Self.PLAN_TYPES" Multiplicity="1" />
+          <End Role="PLANS" Type="Self.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="POEI_PLN_FK">
+          <End Role="PLANS" Type="Self.PLANS" Multiplicity="1" />
+          <End Role="PLAN_ONLINE_ENROLL_INFO" Type="Self.PLAN_ONLINE_ENROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ONLINE_ENROLL_INFO">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SetUpOnlineEnrollModelStoreContainer">
+          <EntitySet Name="BENEFIT_CLASSES" EntityType="Self.BENEFIT_CLASSES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="COVERAGE_TYPES" EntityType="Self.COVERAGE_TYPES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PAYROLL_CYCLES" EntityType="Self.PAYROLL_CYCLES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PLAN_BENEFIT_CLASSES" EntityType="Self.PLAN_BENEFIT_CLASSES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PLAN_BENEFIT_CVG_RATES" EntityType="Self.PLAN_BENEFIT_CVG_RATES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PLAN_COVERAGE_TYPES" EntityType="Self.PLAN_COVERAGE_TYPES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PLAN_FUNDING_TYPES" EntityType="Self.PLAN_FUNDING_TYPES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PLAN_ONLINE_ENROLL_INFO" EntityType="Self.PLAN_ONLINE_ENROLL_INFO" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PLAN_TYPES" EntityType="Self.PLAN_TYPES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PLANS" EntityType="Self.PLANS" Schema="ECS" store:Type="Tables" />
+          <AssociationSet Name="BC_PRC_FK" Association="Self.BC_PRC_FK">
+            <End Role="PAYROLL_CYCLES" EntitySet="PAYROLL_CYCLES" />
+            <End Role="BENEFIT_CLASSES" EntitySet="BENEFIT_CLASSES" />
+          </AssociationSet>
+          <AssociationSet Name="PBC_BC_FK" Association="Self.PBC_BC_FK">
+            <End Role="BENEFIT_CLASSES" EntitySet="BENEFIT_CLASSES" />
+            <End Role="PLAN_BENEFIT_CLASSES" EntitySet="PLAN_BENEFIT_CLASSES" />
+          </AssociationSet>
+          <AssociationSet Name="PBC_POEI_FK" Association="Self.PBC_POEI_FK">
+            <End Role="PLAN_ONLINE_ENROLL_INFO" EntitySet="PLAN_ONLINE_ENROLL_INFO" />
+            <End Role="PLAN_BENEFIT_CLASSES" EntitySet="PLAN_BENEFIT_CLASSES" />
+          </AssociationSet>
+          <AssociationSet Name="PBCR_PBC_FK" Association="Self.PBCR_PBC_FK">
+            <End Role="PLAN_BENEFIT_CLASSES" EntitySet="PLAN_BENEFIT_CLASSES" />
+            <End Role="PLAN_BENEFIT_CVG_RATES" EntitySet="PLAN_BENEFIT_CVG_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="PBCR_PLN_CVG_FK" Association="Self.PBCR_PLN_CVG_FK">
+            <End Role="PLAN_COVERAGE_TYPES" EntitySet="PLAN_COVERAGE_TYPES" />
+            <End Role="PLAN_BENEFIT_CVG_RATES" EntitySet="PLAN_BENEFIT_CVG_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_CVG_CVG_TYP_FK" Association="Self.PLN_CVG_CVG_TYP_FK">
+            <End Role="COVERAGE_TYPES" EntitySet="COVERAGE_TYPES" />
+            <End Role="PLAN_COVERAGE_TYPES" EntitySet="PLAN_COVERAGE_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_CVG_PLN_FK" Association="Self.PLN_CVG_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_COVERAGE_TYPES" EntitySet="PLAN_COVERAGE_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PLN_FND_FK" Association="Self.PLN_PLN_FND_FK">
+            <End Role="PLAN_FUNDING_TYPES" EntitySet="PLAN_FUNDING_TYPES" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PLN_TYP_FK" Association="Self.PLN_PLN_TYP_FK">
+            <End Role="PLAN_TYPES" EntitySet="PLAN_TYPES" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="POEI_PLN_FK" Association="Self.POEI_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_ONLINE_ENROLL_INFO" EntitySet="PLAN_ONLINE_ENROLL_INFO" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SetUpOnlineEnrollModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="SetUpOnlineEnrollEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BENEFIT_CLASSES" EntityType="SetUpOnlineEnrollModel.BENEFIT_CLASSES" />
+          <EntitySet Name="PAYROLL_CYCLES" EntityType="SetUpOnlineEnrollModel.PAYROLL_CYCLES" />
+          <EntitySet Name="PLAN_BENEFIT_CLASSES" EntityType="SetUpOnlineEnrollModel.PLAN_BENEFIT_CLASSES" />
+          <EntitySet Name="PLAN_BENEFIT_CVG_RATES" EntityType="SetUpOnlineEnrollModel.PLAN_BENEFIT_CVG_RATES" />
+          <EntitySet Name="PLAN_FUNDING_TYPES" EntityType="SetUpOnlineEnrollModel.PLAN_FUNDING_TYPES" />
+          <EntitySet Name="PLAN_TYPES" EntityType="SetUpOnlineEnrollModel.PLAN_TYPES" />
+          <EntitySet Name="PLANS" EntityType="SetUpOnlineEnrollModel.PLANS" />
+          <AssociationSet Name="BC_PRC_FK" Association="SetUpOnlineEnrollModel.BC_PRC_FK">
+            <End Role="PAYROLL_CYCLES" EntitySet="PAYROLL_CYCLES" />
+            <End Role="BENEFIT_CLASSES" EntitySet="BENEFIT_CLASSES" />
+          </AssociationSet>
+          <AssociationSet Name="PBC_BC_FK" Association="SetUpOnlineEnrollModel.PBC_BC_FK">
+            <End Role="BENEFIT_CLASSES" EntitySet="BENEFIT_CLASSES" />
+            <End Role="PLAN_BENEFIT_CLASSES" EntitySet="PLAN_BENEFIT_CLASSES" />
+          </AssociationSet>
+          <AssociationSet Name="PBCR_PBC_FK" Association="SetUpOnlineEnrollModel.PBCR_PBC_FK">
+            <End Role="PLAN_BENEFIT_CLASSES" EntitySet="PLAN_BENEFIT_CLASSES" />
+            <End Role="PLAN_BENEFIT_CVG_RATES" EntitySet="PLAN_BENEFIT_CVG_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PLN_FND_FK" Association="SetUpOnlineEnrollModel.PLN_PLN_FND_FK">
+            <End Role="PLAN_FUNDING_TYPES" EntitySet="PLAN_FUNDING_TYPES" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PLN_TYP_FK" Association="SetUpOnlineEnrollModel.PLN_PLN_TYP_FK">
+            <End Role="PLAN_TYPES" EntitySet="PLAN_TYPES" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <EntitySet Name="COVERAGE_TYPES" EntityType="SetUpOnlineEnrollModel.COVERAGE_TYPES" />
+          <EntitySet Name="PLAN_COVERAGE_TYPES" EntityType="SetUpOnlineEnrollModel.PLAN_COVERAGE_TYPES" />
+          <AssociationSet Name="PLN_CVG_CVG_TYP_FK" Association="SetUpOnlineEnrollModel.PLN_CVG_CVG_TYP_FK">
+            <End Role="COVERAGE_TYPES" EntitySet="COVERAGE_TYPES" />
+            <End Role="PLAN_COVERAGE_TYPES" EntitySet="PLAN_COVERAGE_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PBCR_PLN_CVG_FK" Association="SetUpOnlineEnrollModel.PBCR_PLN_CVG_FK">
+            <End Role="PLAN_COVERAGE_TYPES" EntitySet="PLAN_COVERAGE_TYPES" />
+            <End Role="PLAN_BENEFIT_CVG_RATES" EntitySet="PLAN_BENEFIT_CVG_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_CVG_PLN_FK" Association="SetUpOnlineEnrollModel.PLN_CVG_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_COVERAGE_TYPES" EntitySet="PLAN_COVERAGE_TYPES" />
+          </AssociationSet>
+          <EntitySet Name="PLAN_ONLINE_ENROLL_INFO" EntityType="SetUpOnlineEnrollModel.PLAN_ONLINE_ENROLL_INFO" />
+          <AssociationSet Name="PBC_POEI_FK" Association="SetUpOnlineEnrollModel.PBC_POEI_FK">
+            <End Role="PLAN_ONLINE_ENROLL_INFO" EntitySet="PLAN_ONLINE_ENROLL_INFO" />
+            <End Role="PLAN_BENEFIT_CLASSES" EntitySet="PLAN_BENEFIT_CLASSES" />
+          </AssociationSet>
+          <AssociationSet Name="POEI_PLN_FK" Association="SetUpOnlineEnrollModel.POEI_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_ONLINE_ENROLL_INFO" EntitySet="PLAN_ONLINE_ENROLL_INFO" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BENEFIT_CLASSES">
+          <Key>
+            <PropertyRef Name="BEN_CLS_ID" />
+          </Key>
+          <Property Name="BEN_CLS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_CLASS_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PAYROLL_CYCLES" Relationship="SetUpOnlineEnrollModel.BC_PRC_FK" FromRole="BENEFIT_CLASSES" ToRole="PAYROLL_CYCLES" />
+          <NavigationProperty Name="PLAN_BENEFIT_CLASSES" Relationship="SetUpOnlineEnrollModel.PBC_BC_FK" FromRole="BENEFIT_CLASSES" ToRole="PLAN_BENEFIT_CLASSES" />
+        </EntityType>
+        <EntityType Name="PAYROLL_CYCLES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Name="PRC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PAY_PERIODS_PER_YEAR" Type="Int16" Nullable="false" />
+          <NavigationProperty Name="BENEFIT_CLASSES" Relationship="SetUpOnlineEnrollModel.BC_PRC_FK" FromRole="PAYROLL_CYCLES" ToRole="BENEFIT_CLASSES" />
+        </EntityType>
+        <EntityType Name="PLAN_BENEFIT_CLASSES">
+          <Key>
+            <PropertyRef Name="PLN_BEN_CLS_ID" />
+          </Key>
+          <Property Name="PLN_BEN_CLS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_ONLINE_INFO_ID" Type="Int32" />
+          <Property Name="BEN_CLS_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="BENEFIT_CLASSES" Relationship="SetUpOnlineEnrollModel.PBC_BC_FK" FromRole="PLAN_BENEFIT_CLASSES" ToRole="BENEFIT_CLASSES" />
+          <NavigationProperty Name="PLAN_BENEFIT_CVG_RATES" Relationship="SetUpOnlineEnrollModel.PBCR_PBC_FK" FromRole="PLAN_BENEFIT_CLASSES" ToRole="PLAN_BENEFIT_CVG_RATES" />
+          <NavigationProperty Name="PLAN_ONLINE_ENROLL_INFO" Relationship="SetUpOnlineEnrollModel.PBC_POEI_FK" FromRole="PLAN_BENEFIT_CLASSES" ToRole="PLAN_ONLINE_ENROLL_INFO" />
+        </EntityType>
+        <EntityType Name="PLAN_BENEFIT_CVG_RATES">
+          <Key>
+            <PropertyRef Name="PLN_BEN_CVG_RATE_ID" />
+          </Key>
+          <Property Name="PLN_BEN_CVG_RATE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EE_CONTRIBUTION_RATE" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="ER_CONTRIBUTION_RATE" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="LIFE_VOLUME" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_CVG_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_BEN_CLS_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DEPENDENT_REQUIRED_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PLAN_BENEFIT_CLASSES" Relationship="SetUpOnlineEnrollModel.PBCR_PBC_FK" FromRole="PLAN_BENEFIT_CVG_RATES" ToRole="PLAN_BENEFIT_CLASSES" />
+          <NavigationProperty Name="PLAN_COVERAGE_TYPES" Relationship="SetUpOnlineEnrollModel.PBCR_PLN_CVG_FK" FromRole="PLAN_BENEFIT_CVG_RATES" ToRole="PLAN_COVERAGE_TYPES" />
+          <Property Name="DISP_FOR_ENROLL" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="PLAN_FUNDING_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_FND_ID" />
+          </Key>
+          <Property Name="PLN_FND_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_FND_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PLANS" Relationship="SetUpOnlineEnrollModel.PLN_PLN_FND_FK" FromRole="PLAN_FUNDING_TYPES" ToRole="PLANS" />
+        </EntityType>
+        <EntityType Name="PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_TYP_ID" />
+          </Key>
+          <Property Name="PLN_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="EDI_PLAN_TYPE" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PLANS" Relationship="SetUpOnlineEnrollModel.PLN_PLN_TYP_FK" FromRole="PLAN_TYPES" ToRole="PLANS" />
+          <Property Type="String" Name="ALLOW_DIGITAL_ID_CARD_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="DISPLAY_SEQ" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLANS">
+          <Key>
+            <PropertyRef Name="PLN_ID" />
+          </Key>
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="AGE_DETERMINATION_TYPE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_FND_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="NON_BILLABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ID_CARD_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="RATE_SCHEDULE_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="POLICY_NUMBER" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="SALARY_REQUIRED_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORTAL_DESCRIPTION" Type="String" MaxLength="512" Unicode="false" FixedLength="false" />
+          <Property Name="PORTAL_ENROLL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXTERNAL_PLN_NUM" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="GRAND_FATHERED_PLAN_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="HDHP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PLAN_FUNDING_TYPES" Relationship="SetUpOnlineEnrollModel.PLN_PLN_FND_FK" FromRole="PLANS" ToRole="PLAN_FUNDING_TYPES" />
+          <NavigationProperty Name="PLAN_TYPES" Relationship="SetUpOnlineEnrollModel.PLN_PLN_TYP_FK" FromRole="PLANS" ToRole="PLAN_TYPES" />
+          <NavigationProperty Name="PLAN_COVERAGE_TYPES" Relationship="SetUpOnlineEnrollModel.PLN_CVG_PLN_FK" FromRole="PLANS" ToRole="PLAN_COVERAGE_TYPES" />
+          <Property Type="String" Name="ACA_REPORTING_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SECONDARY_INSURANCE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PLAN_ONLINE_ENROLL_INFO" Relationship="SetUpOnlineEnrollModel.POEI_PLN_FK" FromRole="PLANS" ToRole="PLAN_ONLINE_ENROLL_INFO" />
+          <Property Name="CERPASS_GRP_NUM" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="BC_PRC_FK">
+          <End Role="PAYROLL_CYCLES" Type="SetUpOnlineEnrollModel.PAYROLL_CYCLES" Multiplicity="1" />
+          <End Role="BENEFIT_CLASSES" Type="SetUpOnlineEnrollModel.BENEFIT_CLASSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_CYCLES">
+              <PropertyRef Name="PRC_ID" />
+            </Principal>
+            <Dependent Role="BENEFIT_CLASSES">
+              <PropertyRef Name="PRC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PBC_BC_FK">
+          <End Role="BENEFIT_CLASSES" Type="SetUpOnlineEnrollModel.BENEFIT_CLASSES" Multiplicity="1" />
+          <End Role="PLAN_BENEFIT_CLASSES" Type="SetUpOnlineEnrollModel.PLAN_BENEFIT_CLASSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BENEFIT_CLASSES">
+              <PropertyRef Name="BEN_CLS_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CLASSES">
+              <PropertyRef Name="BEN_CLS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PBCR_PBC_FK">
+          <End Role="PLAN_BENEFIT_CLASSES" Type="SetUpOnlineEnrollModel.PLAN_BENEFIT_CLASSES" Multiplicity="1" />
+          <End Role="PLAN_BENEFIT_CVG_RATES" Type="SetUpOnlineEnrollModel.PLAN_BENEFIT_CVG_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_BENEFIT_CLASSES">
+              <PropertyRef Name="PLN_BEN_CLS_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CVG_RATES">
+              <PropertyRef Name="PLN_BEN_CLS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PLN_FND_FK">
+          <End Role="PLAN_FUNDING_TYPES" Type="SetUpOnlineEnrollModel.PLAN_FUNDING_TYPES" Multiplicity="1" />
+          <End Role="PLANS" Type="SetUpOnlineEnrollModel.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FUNDING_TYPES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PLN_TYP_FK">
+          <End Role="PLAN_TYPES" Type="SetUpOnlineEnrollModel.PLAN_TYPES" Multiplicity="1" />
+          <End Role="PLANS" Type="SetUpOnlineEnrollModel.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="COVERAGE_TYPES">
+          <Key>
+            <PropertyRef Name="CVG_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="CVG_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CVG_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="EDI_COVERAGE_TYPE" MaxLength="3" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PLAN_COVERAGE_TYPES" Relationship="SetUpOnlineEnrollModel.PLN_CVG_CVG_TYP_FK" FromRole="COVERAGE_TYPES" ToRole="PLAN_COVERAGE_TYPES" />
+          <Property Name="DISPLAY_SEQUENCE" Type="Int16" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_COVERAGE_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_CVG_ID" />
+          </Key>
+          <Property Type="Int32" Name="PLN_CVG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="CVG_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PLN_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="COVERAGE_TYPES" Relationship="SetUpOnlineEnrollModel.PLN_CVG_CVG_TYP_FK" FromRole="PLAN_COVERAGE_TYPES" ToRole="COVERAGE_TYPES" />
+          <NavigationProperty Name="PLAN_BENEFIT_CVG_RATES" Relationship="SetUpOnlineEnrollModel.PBCR_PLN_CVG_FK" FromRole="PLAN_COVERAGE_TYPES" ToRole="PLAN_BENEFIT_CVG_RATES" />
+          <NavigationProperty Name="PLANS" Relationship="SetUpOnlineEnrollModel.PLN_CVG_PLN_FK" FromRole="PLAN_COVERAGE_TYPES" ToRole="PLANS" />
+        </EntityType>
+        <Association Name="PLN_CVG_CVG_TYP_FK">
+          <End Type="SetUpOnlineEnrollModel.COVERAGE_TYPES" Role="COVERAGE_TYPES" Multiplicity="1" />
+          <End Type="SetUpOnlineEnrollModel.PLAN_COVERAGE_TYPES" Role="PLAN_COVERAGE_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COVERAGE_TYPES">
+              <PropertyRef Name="CVG_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLAN_COVERAGE_TYPES">
+              <PropertyRef Name="CVG_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PBCR_PLN_CVG_FK">
+          <End Type="SetUpOnlineEnrollModel.PLAN_COVERAGE_TYPES" Role="PLAN_COVERAGE_TYPES" Multiplicity="1" />
+          <End Type="SetUpOnlineEnrollModel.PLAN_BENEFIT_CVG_RATES" Role="PLAN_BENEFIT_CVG_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_COVERAGE_TYPES">
+              <PropertyRef Name="PLN_CVG_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CVG_RATES">
+              <PropertyRef Name="PLN_CVG_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_CVG_PLN_FK">
+          <End Type="SetUpOnlineEnrollModel.PLANS" Role="PLANS" Multiplicity="1" />
+          <End Type="SetUpOnlineEnrollModel.PLAN_COVERAGE_TYPES" Role="PLAN_COVERAGE_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_COVERAGE_TYPES">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PLAN_ONLINE_ENROLL_INFO">
+          <Key>
+            <PropertyRef Name="PLN_ONLINE_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="PLN_ONLINE_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="WAITING_PERIOD_UNIT" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="WAITING_PERIOD" Nullable="false" Precision="38" Scale="0" />
+          <Property Type="String" Name="WAIT_PERIOD_CALC_METHOD" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="ENROLL_PERIOD_DAYS" Nullable="false" Precision="38" Scale="0" />
+          <Property Type="String" Name="SHOW_EE_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHOW_ER_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AUTO_ENROLL_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="RENEWAL_PERIOD_FROM" />
+          <Property Type="DateTime" Name="RENEWAL_PERIOD_TO" />
+          <Property Type="Int32" Name="PLN_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="OPEN_PERIOD_FROM" />
+          <Property Type="DateTime" Name="OPEN_PERIOD_TO" />
+          <Property Type="DateTime" Name="OPEN_NEW_PERIOD_FROM" />
+          <Property Type="DateTime" Name="OPEN_NEW_PERIOD_TO" />
+          <Property Type="String" Name="REQ_BENEFICIARY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ALLOW_CVG_ELECT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PLAN_BENEFIT_CLASSES" Relationship="SetUpOnlineEnrollModel.PBC_POEI_FK" FromRole="PLAN_ONLINE_ENROLL_INFO" ToRole="PLAN_BENEFIT_CLASSES" />
+          <NavigationProperty Name="PLAN" Relationship="SetUpOnlineEnrollModel.POEI_PLN_FK" FromRole="PLAN_ONLINE_ENROLL_INFO" ToRole="PLANS" />
+          <Property Name="WAIVE_REASON_FLAG" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="ADMIN_ACCESS_FROM_DATE" Type="DateTime" />
+          <Property Name="ADMIN_ACCESS_TO_DATE" Type="DateTime" />
+        </EntityType>
+        <Association Name="PBC_POEI_FK">
+          <End Type="SetUpOnlineEnrollModel.PLAN_ONLINE_ENROLL_INFO" Role="PLAN_ONLINE_ENROLL_INFO" Multiplicity="0..1" />
+          <End Type="SetUpOnlineEnrollModel.PLAN_BENEFIT_CLASSES" Role="PLAN_BENEFIT_CLASSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_ONLINE_ENROLL_INFO">
+              <PropertyRef Name="PLN_ONLINE_INFO_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BENEFIT_CLASSES">
+              <PropertyRef Name="PLN_ONLINE_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="POEI_PLN_FK">
+          <End Type="SetUpOnlineEnrollModel.PLANS" Role="PLANS" Multiplicity="1" />
+          <End Type="SetUpOnlineEnrollModel.PLAN_ONLINE_ENROLL_INFO" Role="PLAN_ONLINE_ENROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ONLINE_ENROLL_INFO">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SetUpOnlineEnrollModelStoreContainer" CdmEntityContainer="SetUpOnlineEnrollEntities">
+          <EntitySetMapping Name="BENEFIT_CLASSES">
+            <EntityTypeMapping TypeName="SetUpOnlineEnrollModel.BENEFIT_CLASSES">
+              <MappingFragment StoreEntitySet="BENEFIT_CLASSES">
+                <ScalarProperty Name="BEN_CLS_ID" ColumnName="BEN_CLS_ID" />
+                <ScalarProperty Name="BEN_CLASS_CODE" ColumnName="BEN_CLASS_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PRC_ID" ColumnName="PRC_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYROLL_CYCLES">
+            <EntityTypeMapping TypeName="SetUpOnlineEnrollModel.PAYROLL_CYCLES">
+              <MappingFragment StoreEntitySet="PAYROLL_CYCLES">
+                <ScalarProperty Name="PRC_ID" ColumnName="PRC_ID" />
+                <ScalarProperty Name="PRC_CODE" ColumnName="PRC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PAY_PERIODS_PER_YEAR" ColumnName="PAY_PERIODS_PER_YEAR" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_BENEFIT_CLASSES">
+            <EntityTypeMapping TypeName="SetUpOnlineEnrollModel.PLAN_BENEFIT_CLASSES">
+              <MappingFragment StoreEntitySet="PLAN_BENEFIT_CLASSES">
+                <ScalarProperty Name="PLN_BEN_CLS_ID" ColumnName="PLN_BEN_CLS_ID" />
+                <ScalarProperty Name="PLN_ONLINE_INFO_ID" ColumnName="PLN_ONLINE_INFO_ID" />
+                <ScalarProperty Name="BEN_CLS_ID" ColumnName="BEN_CLS_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_BENEFIT_CVG_RATES">
+            <EntityTypeMapping TypeName="SetUpOnlineEnrollModel.PLAN_BENEFIT_CVG_RATES">
+              <MappingFragment StoreEntitySet="PLAN_BENEFIT_CVG_RATES">
+                <ScalarProperty Name="DISP_FOR_ENROLL" ColumnName="DISP_FOR_ENROLL" />
+                <ScalarProperty Name="PLN_BEN_CVG_RATE_ID" ColumnName="PLN_BEN_CVG_RATE_ID" />
+                <ScalarProperty Name="EE_CONTRIBUTION_RATE" ColumnName="EE_CONTRIBUTION_RATE" />
+                <ScalarProperty Name="ER_CONTRIBUTION_RATE" ColumnName="ER_CONTRIBUTION_RATE" />
+                <ScalarProperty Name="LIFE_VOLUME" ColumnName="LIFE_VOLUME" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_CVG_ID" ColumnName="PLN_CVG_ID" />
+                <ScalarProperty Name="PLN_BEN_CLS_ID" ColumnName="PLN_BEN_CLS_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DEPENDENT_REQUIRED_FLAG" ColumnName="DEPENDENT_REQUIRED_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_FUNDING_TYPES">
+            <EntityTypeMapping TypeName="SetUpOnlineEnrollModel.PLAN_FUNDING_TYPES">
+              <MappingFragment StoreEntitySet="PLAN_FUNDING_TYPES">
+                <ScalarProperty Name="PLN_FND_ID" ColumnName="PLN_FND_ID" />
+                <ScalarProperty Name="PLN_FND_TYP_CODE" ColumnName="PLN_FND_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_TYPES">
+            <EntityTypeMapping TypeName="SetUpOnlineEnrollModel.PLAN_TYPES">
+              <MappingFragment StoreEntitySet="PLAN_TYPES">
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="ALLOW_DIGITAL_ID_CARD_FLAG" ColumnName="ALLOW_DIGITAL_ID_CARD_FLAG" />
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="PLN_TYP_CODE" ColumnName="PLN_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="EDI_PLAN_TYPE" ColumnName="EDI_PLAN_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLANS">
+            <EntityTypeMapping TypeName="SetUpOnlineEnrollModel.PLANS">
+              <MappingFragment StoreEntitySet="PLANS">
+                <ScalarProperty Name="CERPASS_GRP_NUM" ColumnName="CERPASS_GRP_NUM" />
+                <ScalarProperty Name="SECONDARY_INSURANCE_FLAG" ColumnName="SECONDARY_INSURANCE_FLAG" />
+                <ScalarProperty Name="ACA_REPORTING_FLAG" ColumnName="ACA_REPORTING_FLAG" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="PLN_NUM" ColumnName="PLN_NUM" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="AGE_DETERMINATION_TYPE" ColumnName="AGE_DETERMINATION_TYPE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PLN_FND_ID" ColumnName="PLN_FND_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="NON_BILLABLE_FLAG" ColumnName="NON_BILLABLE_FLAG" />
+                <ScalarProperty Name="ID_CARD_FLAG" ColumnName="ID_CARD_FLAG" />
+                <ScalarProperty Name="RATE_SCHEDULE_TYPE" ColumnName="RATE_SCHEDULE_TYPE" />
+                <ScalarProperty Name="POLICY_NUMBER" ColumnName="POLICY_NUMBER" />
+                <ScalarProperty Name="SALARY_REQUIRED_FLAG" ColumnName="SALARY_REQUIRED_FLAG" />
+                <ScalarProperty Name="PORTAL_DESCRIPTION" ColumnName="PORTAL_DESCRIPTION" />
+                <ScalarProperty Name="PORTAL_ENROLL_FLAG" ColumnName="PORTAL_ENROLL_FLAG" />
+                <ScalarProperty Name="EXTERNAL_PLN_NUM" ColumnName="EXTERNAL_PLN_NUM" />
+                <ScalarProperty Name="GRAND_FATHERED_PLAN_FLAG" ColumnName="GRAND_FATHERED_PLAN_FLAG" />
+                <ScalarProperty Name="HDHP_FLAG" ColumnName="HDHP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COVERAGE_TYPES">
+            <EntityTypeMapping TypeName="SetUpOnlineEnrollModel.COVERAGE_TYPES">
+              <MappingFragment StoreEntitySet="COVERAGE_TYPES">
+                <ScalarProperty Name="DISPLAY_SEQUENCE" ColumnName="DISPLAY_SEQUENCE" />
+                <ScalarProperty Name="EDI_COVERAGE_TYPE" ColumnName="EDI_COVERAGE_TYPE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CVG_TYP_CODE" ColumnName="CVG_TYP_CODE" />
+                <ScalarProperty Name="CVG_TYP_ID" ColumnName="CVG_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_COVERAGE_TYPES">
+            <EntityTypeMapping TypeName="SetUpOnlineEnrollModel.PLAN_COVERAGE_TYPES">
+              <MappingFragment StoreEntitySet="PLAN_COVERAGE_TYPES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CVG_TYP_ID" ColumnName="CVG_TYP_ID" />
+                <ScalarProperty Name="PLN_CVG_ID" ColumnName="PLN_CVG_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_ONLINE_ENROLL_INFO">
+            <EntityTypeMapping TypeName="SetUpOnlineEnrollModel.PLAN_ONLINE_ENROLL_INFO">
+              <MappingFragment StoreEntitySet="PLAN_ONLINE_ENROLL_INFO">
+                <ScalarProperty Name="ADMIN_ACCESS_TO_DATE" ColumnName="ADMIN_ACCESS_TO_DATE" />
+                <ScalarProperty Name="ADMIN_ACCESS_FROM_DATE" ColumnName="ADMIN_ACCESS_FROM_DATE" />
+                <ScalarProperty Name="WAIVE_REASON_FLAG" ColumnName="WAIVE_REASON_FLAG" />
+                <ScalarProperty Name="ALLOW_CVG_ELECT_FLAG" ColumnName="ALLOW_CVG_ELECT_FLAG" />
+                <ScalarProperty Name="REQ_BENEFICIARY_FLAG" ColumnName="REQ_BENEFICIARY_FLAG" />
+                <ScalarProperty Name="OPEN_NEW_PERIOD_TO" ColumnName="OPEN_NEW_PERIOD_TO" />
+                <ScalarProperty Name="OPEN_NEW_PERIOD_FROM" ColumnName="OPEN_NEW_PERIOD_FROM" />
+                <ScalarProperty Name="OPEN_PERIOD_TO" ColumnName="OPEN_PERIOD_TO" />
+                <ScalarProperty Name="OPEN_PERIOD_FROM" ColumnName="OPEN_PERIOD_FROM" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="RENEWAL_PERIOD_TO" ColumnName="RENEWAL_PERIOD_TO" />
+                <ScalarProperty Name="RENEWAL_PERIOD_FROM" ColumnName="RENEWAL_PERIOD_FROM" />
+                <ScalarProperty Name="AUTO_ENROLL_FLAG" ColumnName="AUTO_ENROLL_FLAG" />
+                <ScalarProperty Name="SHOW_ER_CONTRIB_FLAG" ColumnName="SHOW_ER_CONTRIB_FLAG" />
+                <ScalarProperty Name="SHOW_EE_CONTRIB_FLAG" ColumnName="SHOW_EE_CONTRIB_FLAG" />
+                <ScalarProperty Name="ENROLL_PERIOD_DAYS" ColumnName="ENROLL_PERIOD_DAYS" />
+                <ScalarProperty Name="WAIT_PERIOD_CALC_METHOD" ColumnName="WAIT_PERIOD_CALC_METHOD" />
+                <ScalarProperty Name="WAITING_PERIOD" ColumnName="WAITING_PERIOD" />
+                <ScalarProperty Name="WAITING_PERIOD_UNIT" ColumnName="WAITING_PERIOD_UNIT" />
+                <ScalarProperty Name="PLN_ONLINE_INFO_ID" ColumnName="PLN_ONLINE_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="UseLegacyProvider" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="SetUpOnlineEnrollModel">
+        <EntityTypeShape EntityType="SetUpOnlineEnrollModel.BENEFIT_CLASSES" Width="1.5" PointX="5.25" PointY="10.5" Height="3.3263964843749996" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetUpOnlineEnrollModel.PAYROLL_CYCLES" Width="1.5" PointX="3" PointY="10.75" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetUpOnlineEnrollModel.PLAN_BENEFIT_CLASSES" Width="1.5" PointX="7.5" PointY="4.625" Height="3.1340950520833335" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetUpOnlineEnrollModel.PLAN_BENEFIT_CVG_RATES" Width="1.5" PointX="9.75" PointY="4.5" Height="3.5186979166666656" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetUpOnlineEnrollModel.PLAN_FUNDING_TYPES" Width="1.5" PointX="0.75" PointY="4.875" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetUpOnlineEnrollModel.PLAN_TYPES" Width="1.5" PointX="0.75" PointY="0.75" Height="2.9417936197916674" IsExpanded="false" />
+        <EntityTypeShape EntityType="SetUpOnlineEnrollModel.PLANS" Width="1.5" PointX="3" PointY="3" Height="6.4032194010416674" IsExpanded="true" />
+        <AssociationConnector Association="SetUpOnlineEnrollModel.BC_PRC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="12.220896809895834" />
+          <ConnectorPoint PointX="4.791666666666667" PointY="12.220896809895834" />
+          <ConnectorPoint PointX="4.958333333333333" PointY="12.220896809895834" />
+          <ConnectorPoint PointX="5.25" PointY="12.220896809895834" />
+        </AssociationConnector>
+        <AssociationConnector Association="SetUpOnlineEnrollModel.PBC_BC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6" PointY="10.5" />
+          <ConnectorPoint PointX="6" PointY="6.1920475260416659" />
+          <ConnectorPoint PointX="7.260416666666667" PointY="6.192047526041665" />
+          <ConnectorPoint PointX="7.427083333333333" PointY="6.1920475260416659" />
+          <ConnectorPoint PointX="7.5" PointY="6.1920475260416659" />
+        </AssociationConnector>
+        <AssociationConnector Association="SetUpOnlineEnrollModel.PBCR_PBC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="9" PointY="6.1920475260416659" />
+          <ConnectorPoint PointX="9.75" PointY="6.1920475260416659" />
+        </AssociationConnector>
+        <AssociationConnector Association="SetUpOnlineEnrollModel.PLN_PLN_FND_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="6.24974609375" />
+          <ConnectorPoint PointX="3" PointY="6.24974609375" />
+        </AssociationConnector>
+        <AssociationConnector Association="SetUpOnlineEnrollModel.PLN_PLN_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="3.4420475260416667" />
+          <ConnectorPoint PointX="3" PointY="3.4420475260416667" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="SetUpOnlineEnrollModel.COVERAGE_TYPES" Width="1.5" PointX="4.625" PointY="0.5" Height="2.9417936197916674" />
+        <EntityTypeShape EntityType="SetUpOnlineEnrollModel.PLAN_COVERAGE_TYPES" Width="1.5" PointX="7.25" PointY="0.5" Height="3.1340950520833353" />
+        <AssociationConnector Association="SetUpOnlineEnrollModel.PLN_CVG_CVG_TYP_FK" >
+          <ConnectorPoint PointX="6.125" PointY="1.9708968098958337" />
+          <ConnectorPoint PointX="7.25" PointY="1.9708968098958337" />
+        </AssociationConnector>
+        <AssociationConnector Association="SetUpOnlineEnrollModel.PBCR_PLN_CVG_FK" >
+          <ConnectorPoint PointX="7.34375" PointY="3.6340950520833353" />
+          <ConnectorPoint PointX="7.34375" PointY="7.920146484375" />
+          <ConnectorPoint PointX="8.1666666666666661" PointY="7.9201464843749987" />
+          <ConnectorPoint PointX="8.3333333333333339" PointY="7.920146484375" />
+          <ConnectorPoint PointX="9.75" PointY="7.920146484375" />
+        </AssociationConnector>
+        <AssociationConnector Association="SetUpOnlineEnrollModel.PLN_CVG_PLN_FK" >
+          <ConnectorPoint PointX="4.5" PointY="3.5691943359375014" />
+          <ConnectorPoint PointX="7.25" PointY="3.5691943359375014" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="SetUpOnlineEnrollModel.PLAN_ONLINE_ENROLL_INFO" Width="1.5" PointX="5.25" PointY="14.625" Height="5.6340136718750085" />
+        <AssociationConnector Association="SetUpOnlineEnrollModel.PBC_POEI_FK" >
+          <ConnectorPoint PointX="6.75" PointY="17.442006835937505" />
+          <ConnectorPoint PointX="8.25" PointY="17.442006835937505" />
+          <ConnectorPoint PointX="8.25" PointY="7.7590950520833326" />
+        </AssociationConnector>
+        <AssociationConnector Association="SetUpOnlineEnrollModel.POEI_PLN_FK" >
+          <ConnectorPoint PointX="4.5" PointY="9.9801236979166656" />
+          <ConnectorPoint PointX="4.875" PointY="10.355123697916666" />
+          <ConnectorPoint PointX="4.875" PointY="17.442006835937505" />
+          <ConnectorPoint PointX="5.25" PointY="17.442006835937505" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

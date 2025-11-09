@@ -1,0 +1,867 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="AccCobraModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="AccCobraModelStoreContainer">
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="AccCobraModel.Store.BANK_ACCOUNTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="COBRA_RECEIPT_BATCHES" EntityType="AccCobraModel.Store.COBRA_RECEIPT_BATCHES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="COBRA_RECEIPTS" EntityType="AccCobraModel.Store.COBRA_RECEIPTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUPS" EntityType="AccCobraModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="AccCobraModel.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="REPORTING_LOCATIONS" EntityType="AccCobraModel.Store.REPORTING_LOCATIONS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="CR1_CRB1_FK" Association="AccCobraModel.Store.CR1_CRB1_FK">
+            <End Role="COBRA_RECEIPT_BATCHES" EntitySet="COBRA_RECEIPT_BATCHES" />
+            <End Role="COBRA_RECEIPTS" EntitySet="COBRA_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="CR1_GRP_FK" Association="AccCobraModel.Store.CR1_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="COBRA_RECEIPTS" EntitySet="COBRA_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="CR1_PTY_FK" Association="AccCobraModel.Store.CR1_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COBRA_RECEIPTS" EntitySet="COBRA_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="CR1_REP_LOC_FK" Association="AccCobraModel.Store.CR1_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="COBRA_RECEIPTS" EntitySet="COBRA_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="CRB1_BNK_ACC_FK" Association="AccCobraModel.Store.CRB1_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="COBRA_RECEIPT_BATCHES" EntitySet="COBRA_RECEIPT_BATCHES" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_GRP_FK" Association="AccCobraModel.Store.REP_LOC_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_COBRA_FK" Association="AccCobraModel.Store.REP_LOC_REP_LOC_COBRA_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_FK" Association="AccCobraModel.Store.REP_LOC_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="BNK_ACC_NUM" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="INTERFACE_BNK_ACC_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_CHK_NUM" Type="number" Nullable="false" Precision="20" />
+          <Property Name="CHK_HANDLER_ID" Type="number" Precision="10" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="40" />
+          <Property Name="BNK_ACC_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="BNK_ACC_DESC" Type="varchar2" MaxLength="40" />
+          <Property Name="THRESHOLD_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="SIG_ID_1" Type="number" Precision="10" />
+          <Property Name="SIG_ID_2" Type="number" Precision="10" />
+          <Property Name="PAYMENT_GROUPING_OPTION" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="CHECK_NUM_FORMAT_WIDTH" Type="number" Nullable="false" Precision="2" />
+          <Property Name="RECONCILIATION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACCOUNT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="CC_TYPE" Type="varchar2" MaxLength="240" />
+          <Property Name="CC_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="CC_NAME_ON_CARD" Type="varchar2" MaxLength="80" />
+          <Property Name="CC_EXPIRY_DATE" Type="date" />
+          <Property Name="CC_ZIP" Type="varchar2" MaxLength="5" />
+          <Property Name="CC_SECURITY_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="CC_BILLING_ADDRESS" Type="varchar2" MaxLength="80" />
+          <Property Name="POSITIVE_PAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DEFAULT_MAIL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="COBRA_RECEIPT_BATCHES">
+          <Key>
+            <PropertyRef Name="CBR_REC_BCH_ID" />
+          </Key>
+          <Property Name="CBR_REC_BCH_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CBR_REC_BCH_DATE" Type="date" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="GL_DATE" Type="date" Nullable="false" />
+          <Property Name="BNK_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="EXP_BCH_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="COBRA_RECEIPTS">
+          <Key>
+            <PropertyRef Name="CBR_REC_ID" />
+          </Key>
+          <Property Name="CBR_REC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="DOCUMENT_NUM" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="PAYMENT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CBR_REC_BCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="BILL_PERIOD" Type="date" Nullable="false" />
+          <Property Name="REP_LOC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ADJUSTMENT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="REP_LOC_ID" />
+          </Key>
+          <Property Name="REP_LOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REP_LOC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PARENT_REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="BIL_RATE_BREAK" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BIL_CENSUS_BREAK" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COBRA_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BILL_REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="BALANCE_FORWARD_DATE" Type="date" />
+          <Property Name="BALANCE_FORWARD_ADJ_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="BAL_FWD_CURR_MONTH_DAY" Type="number" />
+          <Property Name="REP_LOC_SUMMARY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_ADJ_DETAILS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="CR1_CRB1_FK">
+          <End Role="COBRA_RECEIPT_BATCHES" Type="AccCobraModel.Store.COBRA_RECEIPT_BATCHES" Multiplicity="1" />
+          <End Role="COBRA_RECEIPTS" Type="AccCobraModel.Store.COBRA_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COBRA_RECEIPT_BATCHES">
+              <PropertyRef Name="CBR_REC_BCH_ID" />
+            </Principal>
+            <Dependent Role="COBRA_RECEIPTS">
+              <PropertyRef Name="CBR_REC_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CR1_GRP_FK">
+          <End Role="GROUPS" Type="AccCobraModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="COBRA_RECEIPTS" Type="AccCobraModel.Store.COBRA_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="COBRA_RECEIPTS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CR1_PTY_FK">
+          <End Role="PARTIES" Type="AccCobraModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="COBRA_RECEIPTS" Type="AccCobraModel.Store.COBRA_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COBRA_RECEIPTS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CR1_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="AccCobraModel.Store.REPORTING_LOCATIONS" Multiplicity="1" />
+          <End Role="COBRA_RECEIPTS" Type="AccCobraModel.Store.COBRA_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="COBRA_RECEIPTS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRB1_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="AccCobraModel.Store.BANK_ACCOUNTS" Multiplicity="1" />
+          <End Role="COBRA_RECEIPT_BATCHES" Type="AccCobraModel.Store.COBRA_RECEIPT_BATCHES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="COBRA_RECEIPT_BATCHES">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_GRP_FK">
+          <End Role="GROUPS" Type="AccCobraModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="REPORTING_LOCATIONS" Type="AccCobraModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_COBRA_FK">
+          <End Role="REPORTING_LOCATIONS" Type="AccCobraModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="AccCobraModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="BILL_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="AccCobraModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="AccCobraModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="PARENT_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AccCobraModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="AccCobra" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="AccCobraModel.BANK_ACCOUNTS" />
+          <EntitySet Name="COBRA_RECEIPT_BATCHES" EntityType="AccCobraModel.COBRA_RECEIPT_BATCHES" />
+          <AssociationSet Name="CRB1_BNK_ACC_FK" Association="AccCobraModel.CRB1_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="COBRA_RECEIPT_BATCHES" EntitySet="COBRA_RECEIPT_BATCHES" />
+          </AssociationSet>
+          <EntitySet Name="COBRA_RECEIPTS" EntityType="AccCobraModel.COBRA_RECEIPTS" />
+          <AssociationSet Name="CR1_CRB1_FK" Association="AccCobraModel.CR1_CRB1_FK">
+            <End Role="COBRA_RECEIPT_BATCHES" EntitySet="COBRA_RECEIPT_BATCHES" />
+            <End Role="COBRA_RECEIPTS" EntitySet="COBRA_RECEIPTS" />
+          </AssociationSet>
+          <EntitySet Name="GROUPS" EntityType="AccCobraModel.GROUPS" />
+          <EntitySet Name="REPORTING_LOCATIONS" EntityType="AccCobraModel.REPORTING_LOCATIONS" />
+          <AssociationSet Name="CR1_GRP_FK" Association="AccCobraModel.CR1_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="COBRA_RECEIPTS" EntitySet="COBRA_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="CR1_REP_LOC_FK" Association="AccCobraModel.CR1_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="COBRA_RECEIPTS" EntitySet="COBRA_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_GRP_FK" Association="AccCobraModel.REP_LOC_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_COBRA_FK" Association="AccCobraModel.REP_LOC_REP_LOC_COBRA_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_FK" Association="AccCobraModel.REP_LOC_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <EntitySet Name="PARTIES" EntityType="AccCobraModel.PARTIES" />
+          <AssociationSet Name="CR1_PTY_FK" Association="AccCobraModel.CR1_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COBRA_RECEIPTS" EntitySet="COBRA_RECEIPTS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_NUM" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="INTERFACE_BNK_ACC_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_CHK_NUM" Type="Decimal" Nullable="false" Precision="20" Scale="0" />
+          <Property Name="CHK_HANDLER_ID" Type="Int32" />
+          <Property Name="ROUTING_NUMBER" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ABA_NUMBER" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_DESC" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="THRESHOLD_AMT" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="SIG_ID_1" Type="Int32" />
+          <Property Name="SIG_ID_2" Type="Int32" />
+          <Property Name="PAYMENT_GROUPING_OPTION" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CHECK_NUM_FORMAT_WIDTH" Type="Int16" Nullable="false" />
+          <Property Name="RECONCILIATION_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CC_TYPE" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <Property Name="CC_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="CC_NAME_ON_CARD" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="CC_EXPIRY_DATE" Type="DateTime" />
+          <Property Name="CC_ZIP" Type="String" MaxLength="5" Unicode="false" FixedLength="false" />
+          <Property Name="CC_SECURITY_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CC_BILLING_ADDRESS" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="POSITIVE_PAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DEFAULT_MAIL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="COBRA_RECEIPT_BATCHES" Relationship="AccCobraModel.CRB1_BNK_ACC_FK" FromRole="BANK_ACCOUNTS" ToRole="COBRA_RECEIPT_BATCHES" />
+        </EntityType>
+        <EntityType Name="COBRA_RECEIPT_BATCHES">
+          <Key>
+            <PropertyRef Name="CBR_REC_BCH_ID" />
+          </Key>
+          <Property Name="CBR_REC_BCH_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CBR_REC_BCH_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="GL_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="BNK_ACC_ID" Type="Int32" Nullable="false" />
+          <Property Name="EXP_BCH_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="BANK_ACCOUNTS" Relationship="AccCobraModel.CRB1_BNK_ACC_FK" FromRole="COBRA_RECEIPT_BATCHES" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="COBRA_RECEIPTS" Relationship="AccCobraModel.CR1_CRB1_FK" FromRole="COBRA_RECEIPT_BATCHES" ToRole="COBRA_RECEIPTS" />
+        </EntityType>
+        <Association Name="CRB1_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="AccCobraModel.BANK_ACCOUNTS" Multiplicity="1" />
+          <End Role="COBRA_RECEIPT_BATCHES" Type="AccCobraModel.COBRA_RECEIPT_BATCHES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="COBRA_RECEIPT_BATCHES">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="COBRA_RECEIPTS">
+          <Key>
+            <PropertyRef Name="CBR_REC_ID" />
+          </Key>
+          <Property Type="Int32" Name="CBR_REC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Decimal" Name="AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="String" Name="DOCUMENT_NUM" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYMENT_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MEMO" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="CBR_REC_BCH_ID" Nullable="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="BILL_PERIOD" Nullable="false" />
+          <Property Type="Int32" Name="REP_LOC_ID" Nullable="false" />
+          <Property Type="String" Name="ADJUSTMENT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="COBRA_RECEIPT_BATCHES" Relationship="AccCobraModel.CR1_CRB1_FK" FromRole="COBRA_RECEIPTS" ToRole="COBRA_RECEIPT_BATCHES" />
+          <NavigationProperty Name="GROUPS" Relationship="AccCobraModel.CR1_GRP_FK" FromRole="COBRA_RECEIPTS" ToRole="GROUPS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS" Relationship="AccCobraModel.CR1_REP_LOC_FK" FromRole="COBRA_RECEIPTS" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="PARTIES" Relationship="AccCobraModel.CR1_PTY_FK" FromRole="COBRA_RECEIPTS" ToRole="PARTIES" />
+        </EntityType>
+        <Association Name="CR1_CRB1_FK">
+          <End Type="AccCobraModel.COBRA_RECEIPT_BATCHES" Role="COBRA_RECEIPT_BATCHES" Multiplicity="1" />
+          <End Type="AccCobraModel.COBRA_RECEIPTS" Role="COBRA_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COBRA_RECEIPT_BATCHES">
+              <PropertyRef Name="CBR_REC_BCH_ID" />
+            </Principal>
+            <Dependent Role="COBRA_RECEIPTS">
+              <PropertyRef Name="CBR_REC_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="GRP_NUM" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TAX_ID" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="COBRA_ADMIN" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MBI_GRP_NUM" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MPI_C_CODE" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AMD_OFFICE_KEY" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SCHOOL_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="K_12_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CORPORATE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACA_REPORT_BASIS" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AUTO_GEN_ACA_REP_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="COBRA_RECEIPTS" Relationship="AccCobraModel.CR1_GRP_FK" FromRole="GROUPS" ToRole="COBRA_RECEIPTS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS" Relationship="AccCobraModel.REP_LOC_GRP_FK" FromRole="GROUPS" ToRole="REPORTING_LOCATIONS" />
+        </EntityType>
+        <EntityType Name="REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="REP_LOC_ID" />
+          </Key>
+          <Property Type="Int32" Name="REP_LOC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="REP_LOC_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BILLABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="INTERFACE_PTY_NUM" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PARENT_REP_LOC_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="BIL_RATE_BREAK" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BIL_CENSUS_BREAK" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="COBRA_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="BILL_REP_LOC_ID" />
+          <Property Type="DateTime" Name="BALANCE_FORWARD_DATE" />
+          <Property Type="Decimal" Name="BALANCE_FORWARD_ADJ_AMT" Precision="12" Scale="2" />
+          <Property Type="Decimal" Name="BAL_FWD_CURR_MONTH_DAY" Precision="38" Scale="0" />
+          <Property Type="String" Name="REP_LOC_SUMMARY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PORTAL_VIEW_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHOW_ADJ_DETAILS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="COBRA_RECEIPTS" Relationship="AccCobraModel.CR1_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="COBRA_RECEIPTS" />
+          <NavigationProperty Name="GROUPS" Relationship="AccCobraModel.REP_LOC_GRP_FK" FromRole="REPORTING_LOCATIONS" ToRole="GROUPS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS1" Relationship="AccCobraModel.REP_LOC_REP_LOC_COBRA_FK" FromRole="REPORTING_LOCATIONS" ToRole="REPORTING_LOCATIONS1" />
+          <NavigationProperty Name="REPORTING_LOCATIONS2" Relationship="AccCobraModel.REP_LOC_REP_LOC_COBRA_FK" FromRole="REPORTING_LOCATIONS1" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS11" Relationship="AccCobraModel.REP_LOC_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="REPORTING_LOCATIONS1" />
+          <NavigationProperty Name="REPORTING_LOCATIONS3" Relationship="AccCobraModel.REP_LOC_REP_LOC_FK" FromRole="REPORTING_LOCATIONS1" ToRole="REPORTING_LOCATIONS" />
+        </EntityType>
+        <Association Name="CR1_GRP_FK">
+          <End Type="AccCobraModel.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="AccCobraModel.COBRA_RECEIPTS" Role="COBRA_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="COBRA_RECEIPTS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CR1_REP_LOC_FK">
+          <End Type="AccCobraModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS" Multiplicity="1" />
+          <End Type="AccCobraModel.COBRA_RECEIPTS" Role="COBRA_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="COBRA_RECEIPTS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_GRP_FK">
+          <End Type="AccCobraModel.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="AccCobraModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_COBRA_FK">
+          <End Type="AccCobraModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Type="AccCobraModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="BILL_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_FK">
+          <End Type="AccCobraModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Type="AccCobraModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="PARENT_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PTY_NUM" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FID_SSN" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYMENT_METHOD" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ABA_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACCOUNT_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ROUTING_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FIRST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MIDDLE_INITIAL" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="BIRTH_DATE" />
+          <Property Type="String" Name="GENDER" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MARITAL_STATUS" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RISK_POOL_CANDIDATE" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="DATE_OF_DEATH" />
+          <Property Type="DateTime" Name="SCHOOL_ENROLLMENT_DATE" />
+          <Property Type="String" Name="INTERFACE_PTY_NUM" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PTY_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="HOLDBACK_PERCENT" Precision="6" Scale="3" />
+          <Property Type="String" Name="DEP_ID" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROVIDER_CATEGORY" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEB_NETWORK_SEARCH" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="SUFFIX" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEPENDENT_SSN" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NPI" MaxLength="80" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="COBRA_RECEIPTS" Relationship="AccCobraModel.CR1_PTY_FK" FromRole="PARTIES" ToRole="COBRA_RECEIPTS" />
+        </EntityType>
+        <Association Name="CR1_PTY_FK">
+          <End Type="AccCobraModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="AccCobraModel.COBRA_RECEIPTS" Role="COBRA_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COBRA_RECEIPTS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AccCobraModelStoreContainer" CdmEntityContainer="AccCobra">
+          <EntitySetMapping Name="BANK_ACCOUNTS">
+            <EntityTypeMapping TypeName="AccCobraModel.BANK_ACCOUNTS">
+              <MappingFragment StoreEntitySet="BANK_ACCOUNTS">
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="BNK_ACC_CODE" ColumnName="BNK_ACC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BNK_ACC_NUM" ColumnName="BNK_ACC_NUM" />
+                <ScalarProperty Name="INTERFACE_BNK_ACC_CODE" ColumnName="INTERFACE_BNK_ACC_CODE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_CHK_NUM" ColumnName="LAST_CHK_NUM" />
+                <ScalarProperty Name="CHK_HANDLER_ID" ColumnName="CHK_HANDLER_ID" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="BNK_ACC_NAME" ColumnName="BNK_ACC_NAME" />
+                <ScalarProperty Name="BNK_ACC_DESC" ColumnName="BNK_ACC_DESC" />
+                <ScalarProperty Name="THRESHOLD_AMT" ColumnName="THRESHOLD_AMT" />
+                <ScalarProperty Name="SIG_ID_1" ColumnName="SIG_ID_1" />
+                <ScalarProperty Name="SIG_ID_2" ColumnName="SIG_ID_2" />
+                <ScalarProperty Name="PAYMENT_GROUPING_OPTION" ColumnName="PAYMENT_GROUPING_OPTION" />
+                <ScalarProperty Name="CHECK_NUM_FORMAT_WIDTH" ColumnName="CHECK_NUM_FORMAT_WIDTH" />
+                <ScalarProperty Name="RECONCILIATION_FLAG" ColumnName="RECONCILIATION_FLAG" />
+                <ScalarProperty Name="ACCOUNT_TYPE" ColumnName="ACCOUNT_TYPE" />
+                <ScalarProperty Name="CC_TYPE" ColumnName="CC_TYPE" />
+                <ScalarProperty Name="CC_NUMBER" ColumnName="CC_NUMBER" />
+                <ScalarProperty Name="CC_NAME_ON_CARD" ColumnName="CC_NAME_ON_CARD" />
+                <ScalarProperty Name="CC_EXPIRY_DATE" ColumnName="CC_EXPIRY_DATE" />
+                <ScalarProperty Name="CC_ZIP" ColumnName="CC_ZIP" />
+                <ScalarProperty Name="CC_SECURITY_CODE" ColumnName="CC_SECURITY_CODE" />
+                <ScalarProperty Name="CC_BILLING_ADDRESS" ColumnName="CC_BILLING_ADDRESS" />
+                <ScalarProperty Name="POSITIVE_PAY_FLAG" ColumnName="POSITIVE_PAY_FLAG" />
+                <ScalarProperty Name="DEFAULT_MAIL_FLAG" ColumnName="DEFAULT_MAIL_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COBRA_RECEIPT_BATCHES">
+            <EntityTypeMapping TypeName="AccCobraModel.COBRA_RECEIPT_BATCHES">
+              <MappingFragment StoreEntitySet="COBRA_RECEIPT_BATCHES">
+                <ScalarProperty Name="CBR_REC_BCH_ID" ColumnName="CBR_REC_BCH_ID" />
+                <ScalarProperty Name="CBR_REC_BCH_DATE" ColumnName="CBR_REC_BCH_DATE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="GL_DATE" ColumnName="GL_DATE" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="EXP_BCH_ID" ColumnName="EXP_BCH_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COBRA_RECEIPTS">
+            <EntityTypeMapping TypeName="AccCobraModel.COBRA_RECEIPTS">
+              <MappingFragment StoreEntitySet="COBRA_RECEIPTS">
+                <ScalarProperty Name="ADJUSTMENT_FLAG" ColumnName="ADJUSTMENT_FLAG" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="BILL_PERIOD" ColumnName="BILL_PERIOD" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CBR_REC_BCH_ID" ColumnName="CBR_REC_BCH_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="PAYMENT_TYPE" ColumnName="PAYMENT_TYPE" />
+                <ScalarProperty Name="DOCUMENT_NUM" ColumnName="DOCUMENT_NUM" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="CBR_REC_ID" ColumnName="CBR_REC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="AccCobraModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REPORTING_LOCATIONS">
+            <EntityTypeMapping TypeName="AccCobraModel.REPORTING_LOCATIONS">
+              <MappingFragment StoreEntitySet="REPORTING_LOCATIONS">
+                <ScalarProperty Name="SHOW_ADJ_DETAILS_FLAG" ColumnName="SHOW_ADJ_DETAILS_FLAG" />
+                <ScalarProperty Name="PORTAL_VIEW_FLAG" ColumnName="PORTAL_VIEW_FLAG" />
+                <ScalarProperty Name="REP_LOC_SUMMARY_FLAG" ColumnName="REP_LOC_SUMMARY_FLAG" />
+                <ScalarProperty Name="BAL_FWD_CURR_MONTH_DAY" ColumnName="BAL_FWD_CURR_MONTH_DAY" />
+                <ScalarProperty Name="BALANCE_FORWARD_ADJ_AMT" ColumnName="BALANCE_FORWARD_ADJ_AMT" />
+                <ScalarProperty Name="BALANCE_FORWARD_DATE" ColumnName="BALANCE_FORWARD_DATE" />
+                <ScalarProperty Name="BILL_REP_LOC_ID" ColumnName="BILL_REP_LOC_ID" />
+                <ScalarProperty Name="COBRA_FLAG" ColumnName="COBRA_FLAG" />
+                <ScalarProperty Name="BIL_CENSUS_BREAK" ColumnName="BIL_CENSUS_BREAK" />
+                <ScalarProperty Name="BIL_RATE_BREAK" ColumnName="BIL_RATE_BREAK" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PARENT_REP_LOC_ID" ColumnName="PARENT_REP_LOC_ID" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="REP_LOC_CODE" ColumnName="REP_LOC_CODE" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="AccCobraModel.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="AccCobraModel" ZoomLevel="81">
+        <EntityTypeShape EntityType="AccCobraModel.BANK_ACCOUNTS" Width="1.5" PointX="0.75" PointY="1.25" Height="7.3647265624999987" IsExpanded="true" />
+        <EntityTypeShape EntityType="AccCobraModel.COBRA_RECEIPT_BATCHES" Width="1.5" PointX="3" PointY="3.25" Height="3.3263964843749996" IsExpanded="true" />
+        <AssociationConnector Association="AccCobraModel.CRB1_BNK_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="5.0093489583333328" />
+          <ConnectorPoint PointX="3" PointY="5.0093489583333328" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AccCobraModel.COBRA_RECEIPTS" Width="1.5" PointX="5.25" PointY="2.875" Height="4.2879036458333317" />
+        <AssociationConnector Association="AccCobraModel.CR1_CRB1_FK" >
+          <ConnectorPoint PointX="4.5" PointY="5.0093489583333328" />
+          <ConnectorPoint PointX="5.25" PointY="5.0093489583333328" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AccCobraModel.GROUPS" Width="1.5" PointX="0.625" PointY="9" Height="5.2494108072916665" />
+        <EntityTypeShape EntityType="AccCobraModel.REPORTING_LOCATIONS" Width="1.5" PointX="6" PointY="8" Height="6.4032194010416674" />
+        <AssociationConnector Association="AccCobraModel.CR1_GRP_FK" >
+          <ConnectorPoint PointX="1.375" PointY="9" />
+          <ConnectorPoint PointX="1.375" PointY="8.8647265625" />
+          <ConnectorPoint PointX="4.875" PointY="8.8647265625" />
+          <ConnectorPoint PointX="4.875" PointY="6.405830450520833" />
+          <ConnectorPoint PointX="5.25" PointY="6.405830450520833" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccCobraModel.CR1_REP_LOC_FK" >
+          <ConnectorPoint PointX="6.375" PointY="8" />
+          <ConnectorPoint PointX="6.375" PointY="7.7398079427083317" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccCobraModel.REP_LOC_GRP_FK" >
+          <ConnectorPoint PointX="2.125" PointY="10.249852701822917" />
+          <ConnectorPoint PointX="6" PointY="10.249852701822917" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccCobraModel.REP_LOC_REP_LOC_COBRA_FK" >
+          <ConnectorPoint PointX="6.5319230769230767" PointY="14.403219401041667" />
+          <ConnectorPoint PointX="6.5319230769230767" PointY="14.653219401041667" />
+          <ConnectorPoint PointX="6.9784615384615378" PointY="14.653219401041667" />
+          <ConnectorPoint PointX="6.9784615384615378" PointY="14.403219401041667" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccCobraModel.REP_LOC_REP_LOC_FK" >
+          <ConnectorPoint PointX="7.5" PointY="10.191474258814102" />
+          <ConnectorPoint PointX="7.75" PointY="10.191474258814102" />
+          <ConnectorPoint PointX="7.75" PointY="12.259846829927884" />
+          <ConnectorPoint PointX="7.5" PointY="12.259846829927884" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AccCobraModel.PARTIES" Width="1.5" PointX="8.375" PointY="1.125" Height="7.1724251302083317" />
+        <AssociationConnector Association="AccCobraModel.CR1_PTY_FK" >
+          <ConnectorPoint PointX="8.375" PointY="5.3074039713541659" />
+          <ConnectorPoint PointX="6.75" PointY="5.3074039713541659" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,393 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="AdmPartiesModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="AdmPartiesModelStoreContainer">
+          <EntitySet Name="CARRIER_TYPES" EntityType="AdmPartiesModel.Store.CARRIER_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CREDENTIAL_TYPES" EntityType="AdmPartiesModel.Store.CREDENTIAL_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CREDENTIALS" EntityType="AdmPartiesModel.Store.CREDENTIALS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTY_ALIAS_TYPES" EntityType="AdmPartiesModel.Store.PARTY_ALIAS_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PROVIDER_CLASSES" EntityType="AdmPartiesModel.Store.PROVIDER_CLASSES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="RELATIONSHIP_TYPES" EntityType="AdmPartiesModel.Store.RELATIONSHIP_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="VW_EDI_AUTO_INE_CODES" EntityType="AdmPartiesModel.Store.VW_EDI_AUTO_INE_CODES" store:Type="Views" store:Schema="ECS" store:Name="VW_EDI_AUTO_INE_CODES">
+            <DefiningQuery>SELECT 
+      "VW_EDI_AUTO_INE_CODES"."REJ_INEL_ID" AS "REJ_INEL_ID", 
+      "VW_EDI_AUTO_INE_CODES"."PATIENT_NETWORK" AS "PATIENT_NETWORK", 
+      "VW_EDI_AUTO_INE_CODES"."INE_CODE_GROUP" AS "INE_CODE_GROUP", 
+      "VW_EDI_AUTO_INE_CODES"."FUNDING_TYPE" AS "FUNDING_TYPE", 
+      "VW_EDI_AUTO_INE_CODES"."NETWORK_FILING_ADDRESS" AS "NETWORK_FILING_ADDRESS"
+      FROM "ECS"."VW_EDI_AUTO_INE_CODES" "VW_EDI_AUTO_INE_CODES"</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="CRE_CT_FK" Association="AdmPartiesModel.Store.CRE_CT_FK">
+            <End Role="CREDENTIAL_TYPES" EntitySet="CREDENTIAL_TYPES" />
+            <End Role="CREDENTIALS" EntitySet="CREDENTIALS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CARRIER_TYPES">
+          <Key>
+            <PropertyRef Name="CAR_TYP_ID" />
+          </Key>
+          <Property Name="CAR_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CAR_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CREDENTIAL_TYPES">
+          <Key>
+            <PropertyRef Name="CT_ID" />
+          </Key>
+          <Property Name="CT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CT_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CREDENTIALS">
+          <Key>
+            <PropertyRef Name="CRE_ID" />
+          </Key>
+          <Property Name="CRE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" />
+          <Property Name="CT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTY_ALIAS_TYPES">
+          <Key>
+            <PropertyRef Name="PTY_ALS_TYP_ID" />
+          </Key>
+          <Property Name="PTY_ALS_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ALS_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="PROVIDER_CLASSES">
+          <Key>
+            <PropertyRef Name="PRV_CLS_ID" />
+          </Key>
+          <Property Name="PRV_CLS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRV_CLS_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="RELATIONSHIP_TYPES">
+          <Key>
+            <PropertyRef Name="REL_TYP_ID" />
+          </Key>
+          <Property Name="REL_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REL_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EDI_RELATIONSHIP_CODE" Type="varchar2" Nullable="false" MaxLength="2" />
+        </EntityType>
+        <!--Errors Found During Generation:
+      warning 6002: The table/view 'ECS.VW_EDI_AUTO_INE_CODES' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.
+      -->
+        <EntityType Name="VW_EDI_AUTO_INE_CODES">
+          <Key>
+            <PropertyRef Name="REJ_INEL_ID" />
+          </Key>
+          <Property Name="REJ_INEL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PATIENT_NETWORK" Type="varchar2" Nullable="false" MaxLength="15" />
+          <Property Name="INE_CODE_GROUP" Type="varchar2" MaxLength="15" />
+          <Property Name="FUNDING_TYPE" Type="varchar2" MaxLength="15" />
+          <Property Name="NETWORK_FILING_ADDRESS" Type="varchar2" MaxLength="1024" />
+        </EntityType>
+        <Association Name="CRE_CT_FK">
+          <End Role="CREDENTIAL_TYPES" Type="AdmPartiesModel.Store.CREDENTIAL_TYPES" Multiplicity="1" />
+          <End Role="CREDENTIALS" Type="AdmPartiesModel.Store.CREDENTIALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CREDENTIAL_TYPES">
+              <PropertyRef Name="CT_ID" />
+            </Principal>
+            <Dependent Role="CREDENTIALS">
+              <PropertyRef Name="CT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AdmPartiesModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="AdmPartiesEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CARRIER_TYPES" EntityType="AdmPartiesModel.CARRIER_TYPES" />
+          <EntitySet Name="CREDENTIAL_TYPES" EntityType="AdmPartiesModel.CREDENTIAL_TYPES" />
+          <EntitySet Name="CREDENTIALS" EntityType="AdmPartiesModel.CREDENTIALS" />
+          <EntitySet Name="PARTY_ALIAS_TYPES" EntityType="AdmPartiesModel.PARTY_ALIAS_TYPES" />
+          <EntitySet Name="PROVIDER_CLASSES" EntityType="AdmPartiesModel.PROVIDER_CLASSES" />
+          <EntitySet Name="RELATIONSHIP_TYPES" EntityType="AdmPartiesModel.RELATIONSHIP_TYPES" />
+          <AssociationSet Name="CRE_CT_FK" Association="AdmPartiesModel.CRE_CT_FK">
+            <End Role="CREDENTIAL_TYPES" EntitySet="CREDENTIAL_TYPES" />
+            <End Role="CREDENTIALS" EntitySet="CREDENTIALS" />
+          </AssociationSet>
+          <EntitySet Name="VW_EDI_AUTO_INE_CODES" EntityType="AdmPartiesModel.VW_EDI_AUTO_INE_CODES" />
+        </EntityContainer>
+        <EntityType Name="CARRIER_TYPES">
+          <Key>
+            <PropertyRef Name="CAR_TYP_ID" />
+          </Key>
+          <Property Name="CAR_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CAR_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CREDENTIAL_TYPES">
+          <Key>
+            <PropertyRef Name="CT_ID" />
+          </Key>
+          <Property Name="CT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CT_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CREDENTIALS" Relationship="AdmPartiesModel.CRE_CT_FK" FromRole="CREDENTIAL_TYPES" ToRole="CREDENTIALS" />
+        </EntityType>
+        <EntityType Name="CREDENTIALS">
+          <Key>
+            <PropertyRef Name="CRE_ID" />
+          </Key>
+          <Property Name="CRE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CT_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CREDENTIAL_TYPES" Relationship="AdmPartiesModel.CRE_CT_FK" FromRole="CREDENTIALS" ToRole="CREDENTIAL_TYPES" />
+        </EntityType>
+        <EntityType Name="PARTY_ALIAS_TYPES">
+          <Key>
+            <PropertyRef Name="PTY_ALS_TYP_ID" />
+          </Key>
+          <Property Name="PTY_ALS_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ALS_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="PROVIDER_CLASSES">
+          <Key>
+            <PropertyRef Name="PRV_CLS_ID" />
+          </Key>
+          <Property Name="PRV_CLS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRV_CLS_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="RELATIONSHIP_TYPES">
+          <Key>
+            <PropertyRef Name="REL_TYP_ID" />
+          </Key>
+          <Property Name="REL_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="REL_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="EDI_RELATIONSHIP_CODE" Type="String" Nullable="false" MaxLength="2" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <Association Name="CRE_CT_FK">
+          <End Role="CREDENTIAL_TYPES" Type="AdmPartiesModel.CREDENTIAL_TYPES" Multiplicity="1" />
+          <End Role="CREDENTIALS" Type="AdmPartiesModel.CREDENTIALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CREDENTIAL_TYPES">
+              <PropertyRef Name="CT_ID" />
+            </Principal>
+            <Dependent Role="CREDENTIALS">
+              <PropertyRef Name="CT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="VW_EDI_AUTO_INE_CODES">
+          <Key>
+            <PropertyRef Name="REJ_INEL_ID" />
+          </Key>
+          <Property Type="Int32" Name="REJ_INEL_ID" Nullable="false" />
+          <Property Type="String" Name="PATIENT_NETWORK" Nullable="false" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="INE_CODE_GROUP" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FUNDING_TYPE" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NETWORK_FILING_ADDRESS" MaxLength="1024" FixedLength="false" Unicode="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AdmPartiesModelStoreContainer" CdmEntityContainer="AdmPartiesEntities">
+          <EntitySetMapping Name="CARRIER_TYPES">
+            <EntityTypeMapping TypeName="AdmPartiesModel.CARRIER_TYPES">
+              <MappingFragment StoreEntitySet="CARRIER_TYPES">
+                <ScalarProperty Name="CAR_TYP_ID" ColumnName="CAR_TYP_ID" />
+                <ScalarProperty Name="CAR_TYP_CODE" ColumnName="CAR_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CREDENTIAL_TYPES">
+            <EntityTypeMapping TypeName="AdmPartiesModel.CREDENTIAL_TYPES">
+              <MappingFragment StoreEntitySet="CREDENTIAL_TYPES">
+                <ScalarProperty Name="CT_ID" ColumnName="CT_ID" />
+                <ScalarProperty Name="CT_CODE" ColumnName="CT_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CREDENTIALS">
+            <EntityTypeMapping TypeName="AdmPartiesModel.CREDENTIALS">
+              <MappingFragment StoreEntitySet="CREDENTIALS">
+                <ScalarProperty Name="CRE_ID" ColumnName="CRE_ID" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CT_ID" ColumnName="CT_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTY_ALIAS_TYPES">
+            <EntityTypeMapping TypeName="AdmPartiesModel.PARTY_ALIAS_TYPES">
+              <MappingFragment StoreEntitySet="PARTY_ALIAS_TYPES">
+                <ScalarProperty Name="PTY_ALS_TYP_ID" ColumnName="PTY_ALS_TYP_ID" />
+                <ScalarProperty Name="PTY_ALS_TYP_CODE" ColumnName="PTY_ALS_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PROVIDER_CLASSES">
+            <EntityTypeMapping TypeName="AdmPartiesModel.PROVIDER_CLASSES">
+              <MappingFragment StoreEntitySet="PROVIDER_CLASSES">
+                <ScalarProperty Name="PRV_CLS_ID" ColumnName="PRV_CLS_ID" />
+                <ScalarProperty Name="PRV_CLS_CODE" ColumnName="PRV_CLS_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RELATIONSHIP_TYPES">
+            <EntityTypeMapping TypeName="AdmPartiesModel.RELATIONSHIP_TYPES">
+              <MappingFragment StoreEntitySet="RELATIONSHIP_TYPES">
+                <ScalarProperty Name="REL_TYP_ID" ColumnName="REL_TYP_ID" />
+                <ScalarProperty Name="REL_CODE" ColumnName="REL_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="EDI_RELATIONSHIP_CODE" ColumnName="EDI_RELATIONSHIP_CODE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VW_EDI_AUTO_INE_CODES">
+            <EntityTypeMapping TypeName="AdmPartiesModel.VW_EDI_AUTO_INE_CODES">
+              <MappingFragment StoreEntitySet="VW_EDI_AUTO_INE_CODES">
+                <ScalarProperty Name="NETWORK_FILING_ADDRESS" ColumnName="NETWORK_FILING_ADDRESS" />
+                <ScalarProperty Name="FUNDING_TYPE" ColumnName="FUNDING_TYPE" />
+                <ScalarProperty Name="INE_CODE_GROUP" ColumnName="INE_CODE_GROUP" />
+                <ScalarProperty Name="PATIENT_NETWORK" ColumnName="PATIENT_NETWORK" />
+                <ScalarProperty Name="REJ_INEL_ID" ColumnName="REJ_INEL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="AdmPartiesModel">
+        <EntityTypeShape EntityType="AdmPartiesModel.CARRIER_TYPES" Width="1.5" PointX="0.75" PointY="4.75" Height="2.5571907552083335" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdmPartiesModel.CREDENTIAL_TYPES" Width="1.5" PointX="0.75" PointY="1.125" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdmPartiesModel.CREDENTIALS" Width="1.5" PointX="3" PointY="1" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdmPartiesModel.PARTY_ALIAS_TYPES" Width="1.5" PointX="2.75" PointY="4.75" Height="2.5571907552083335" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdmPartiesModel.PROVIDER_CLASSES" Width="1.5" PointX="4.75" PointY="4.75" Height="2.5571907552083335" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdmPartiesModel.RELATIONSHIP_TYPES" Width="1.5" PointX="5.75" PointY="0.75" Height="2.7494921874999996" IsExpanded="true" />
+        <AssociationConnector Association="AdmPartiesModel.CRE_CT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="2.49974609375" />
+          <ConnectorPoint PointX="3" PointY="2.49974609375" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdmPartiesModel.VW_EDI_AUTO_INE_CODES" Width="1.5" PointX="7.375" PointY="4.75" Height="1.9802864583333317" />
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,922 @@
+﻿<%@ Master Language="VB" AutoEventWireup="false" CodeFile="BackStageMaster.master.vb"
+    Inherits="Site" %>
+
+<%@ Register TagPrefix="telerik" Namespace="Telerik.Web.UI" Assembly="Telerik.Web.UI" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head runat="server">
+    <title>OrchestrateHR BackStage</title>
+    <link href="~/Styles/BackStage_StyleSheet.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+    <style type="text/css">
+        input::-ms-clear, input::-ms-reveal {
+            display: none;
+        }
+
+        .InfoStyle {
+            vertical-align: top !important;
+            font-weight: normal !important;
+            color: blue !important;
+        }
+        #ctl00_rwChangePassword_C_lblExpVal{
+            font-weight:unset !important;
+        }
+    </style>
+</head>
+<body>
+    <form runat="server">
+        <telerik:RadScriptManager ID="rsmMasterPage" runat="server" EnablePageMethods="true">
+            <Scripts>
+                <asp:ScriptReference Assembly="Telerik.Web.UI" Name="Telerik.Web.UI.Common.Core.js" />
+                <asp:ScriptReference Assembly="Telerik.Web.UI" Name="Telerik.Web.UI.Common.jQuery.js" />
+                <asp:ScriptReference Assembly="Telerik.Web.UI" Name="Telerik.Web.UI.Common.jQueryInclude.js" />
+            </Scripts>
+        </telerik:RadScriptManager>
+         <telerik:RadAjaxManagerProxy ID="rampBackstageMaster" runat="server">
+        </telerik:RadAjaxManagerProxy>       
+        <div class="page">
+            <div class="header">
+                <table width="100%" cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td style="width: 30%">
+                            <div style="height: 21px; background-color: #4b6c9e; padding-left: 10px">
+                                <asp:Label ID="lblHeader" runat="server" Text="ECS Backstage" Style="font-size: 16px; white-space: nowrap"
+                                    ForeColor="White" Font-Bold="true" SkinID="none"></asp:Label>
+                            </div>
+                        </td>
+                        <td align="right" style="padding-right: 5px; width: 60%">
+                            <asp:LinkButton ID="lnkBlueOcean" runat="server" Text="BlueOcean" ForeColor="White"
+                                Font-Bold="true" Style="padding-right: 6px;" OnClientClick="return lnkBlueOcean_OnClientClick(this);"></asp:LinkButton>
+                        </td>
+                        <td style="padding-right: 5px;">
+                            <asp:ImageButton ID="imgbtnHelp" runat="server" ImageUrl="~/Picture/Help_master.png"
+                                AutoPostBack="false" OnClientClick="return imgbtnHelp_OnClientClick(this);" ToolTip="Help"
+                                Height="21px" Width="21px" />
+                        </td>
+                        <td align="right" style="padding-right: 5px;">
+                            <telerik:RadComboBox ID="rcbUserName" runat="server" AutoPostBack="true" MarkFirstMatch="True"
+                                OnClientDropDownOpening="rcbUserName_OnClientDropDownOpening" OnClientSelectedIndexChanging="rcbUserName_OnClientSelectedIndexChanging"
+                                OnClientSelectedIndexChanged="rcbUserName_OnClientSelectedIndexChanged" NoWrap="true"
+                                Style="z-index: 214748364000">
+                                <Items>
+                                    <telerik:RadComboBoxItem runat="server" Text="Change Password" Value="ChangePassword" />
+                                    <telerik:RadComboBoxItem runat="server" Text="Logout" Value="Logout" />
+                                </Items>
+                            </telerik:RadComboBox>
+                        </td>
+                    </tr>
+                </table>
+                <telerik:RadWindow EnableShadow="true" Behaviors="Close, Move" ID="rwHelpFind" Title="HELP"
+                    Opacity="100" VisibleStatusbar="false" DestroyOnClose="true" Height="590px" runat="server"
+                    Width="900px">
+                    <Shortcuts>
+                        <telerik:WindowShortcut CommandName="Close" Shortcut="Esc" />
+                    </Shortcuts>
+                    <ContentTemplate>
+                        <table width="100%" cellpadding="1px" cellspacing="1px" style="font-family: Segoe UI; font-size: 12px;">
+                            <tr>
+                                <td align="center" class="clsHeadTxt" colspan="8" style="height: 30px">
+                                    <b>
+                                        <asp:Label ID="lblQuickReference" runat="server" Text="Quick Reference"></asp:Label></b>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <img id="ImgRefresh" src="Picture/Refresh.png" alt="Refresh" runat="server" />
+                                </td>
+                                <td style="width: 150px">Refresh Screen
+                                </td>
+                                <td align="center">
+                                    <div style="color: Red; font-size: 13px">
+                                        *
+                                    </div>
+                                </td>
+                                <td style="width: 150px">Required Field
+                                </td>
+                                <td align="center">
+                                    <img id="ImgSearch" src="Picture/FindImage.jpg" alt="Find" runat="server" />
+                                </td>
+                                <td style="width: 150px">Find Image
+                                </td>
+                                <td align="center">
+                                    <img id="ImgAddRecord" src="Picture/AddRecord.gif" alt="Add record" runat="server" />
+                                </td>
+                                <td>Add Record
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <img id="ImgEditRecord" src="Picture/Edit.gif" alt="Edit record" runat="server" />
+                                </td>
+                                <td>Edit Record
+                                </td>
+                                <td align="center">
+                                    <img id="ImgDelete" src="Picture/Delete.gif" alt="Delete record" runat="server" />
+                                </td>
+                                <td>Delete Record
+                                </td>
+                                <td align="center">
+                                    <img id="ImgFirstPage" src="Picture/PagingFirst.gif" alt="First Page" runat="server" />
+                                </td>
+                                <td>First Page
+                                </td>
+                                <td align="center">
+                                    <img id="ImgPreviousPage" src="Picture/PagingPrev.gif" alt="Previous Page" runat="server" />
+                                </td>
+                                <td>Previous Page
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <img id="ImgNextPage" src="Picture/PagingNext.gif" alt="Next Page" runat="server" />
+                                </td>
+                                <td>Next Page
+                                </td>
+                                <td align="center">
+                                    <img id="ImgLastPage" src="Picture/PagingLast.gif" alt="Last Page" runat="server" />
+                                </td>
+                                <td>Last Page
+                                </td>
+                                <td align="center">
+                                    <img id="ImgSearchCriteria" src="Picture/Filter.gif" alt="Search/Select criteria"
+                                        runat="server" />
+                                </td>
+                                <td>Search/Select Criteria
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="ImgDocHelp" runat="server" ImageUrl="~/Picture/helpIcon.jpg"
+                                        OnClientClick="return ImageButton_OnClientClick(this);" Height="25px" Width="25px"
+                                        Style="cursor: default" ToolTip="Help Document" />
+                                </td>
+                                <td>Help Document
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <img id="ImgSave" src="Picture/Update.gif" alt="Save" runat="server" />
+                                </td>
+                                <td>Save
+                                </td>
+                                <td align="center">
+                                    <img id="ImgCancel" src="Picture/Cancel.gif" alt="Cancel changes" runat="server" />
+                                </td>
+                                <td>Cancel Changes
+                                </td>
+                                <td align="center">
+                                    <img id="ImgNotes" src="Picture/Notes.png" alt="Notes" runat="server" />
+                                </td>
+                                <td>Notes
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="ImgAttachment" runat="server" ImageUrl="~/Picture/paper_clip.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" />
+                                </td>
+                                <td>Attachment
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <img id="ImgView" src="Picture/ViewIcon.Png" alt="ViewAttach" runat="server" />
+                                </td>
+                                <td>View Attachment
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="ImgCobra" runat="server" ImageUrl="~/Picture/COBRA.png" Height="25px"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Width="25px" />
+                                </td>
+                                <td>Cobra
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="ImgHistory" runat="server" ImageUrl="~/Picture/History.jpg"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="History" />
+                                </td>
+                                <td>History
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgEDIHistory" runat="server" ImageUrl="~/Picture/History_Icon.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="EDI History" />
+                                </td>
+                                <td>EDI History
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgInsurance" runat="server" ImageUrl="~/Picture/InsuranceIcon.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Insurance Info" />
+                                </td>
+                                <td>Insurance Info
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgGetClaim" runat="server" ImageUrl="~/Picture/Get_Claims.jpg"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Get Claims" />
+                                </td>
+                                <td>Get Claims
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgCancelClaim" runat="server" ImageUrl="~/Picture/Cancel_Button.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Cancel Claim" />
+                                </td>
+                                <td>Cancel Claim
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgVoidClaim" runat="server" ImageUrl="~/Picture/VoidClaim.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="30px" ToolTip="Void" />
+                                </td>
+                                <td>Void
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgReversClaim" runat="server" ImageUrl="~/Picture/ReverseClaim.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Reverse" />
+                                </td>
+                                <td>Reverse
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgERAImage" runat="server" ImageUrl="~/Picture/ERA_IMAGE.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="30px" ToolTip="ERA" />
+                                </td>
+                                <td>ERA
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgExpExcRem" runat="server" ImageUrl="~/Picture/ExpExcelrem.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="30px" ToolTip="Export to Excel with Reminder" />
+                                </td>
+                                <td style="white-space: nowrap">Export to Excel with Reminder
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgDistribute" runat="server" ImageUrl="~/Picture/distribute.jpg"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Distribute" />
+                                </td>
+                                <td>Distribute
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgWebsite" runat="server" ImageUrl="~/Picture/website.jpg"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Carrier Website" />
+                                </td>
+                                <td>Carrier Website
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgForwardTo" runat="server" ImageUrl="~/Picture/forwardto.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Forward to Account Manager" />
+                                </td>
+                                <td style="white-space: nowrap">Forward to Account Manager
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgReceipt" runat="server" ImageUrl="~/Picture/receipt.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Receipt History" />
+                                </td>
+                                <td>Receipt
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgAllocation" runat="server" ImageUrl="~/Picture/Allocation.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="View Allocation" />
+                                </td>
+                                <td>Allocation
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgPreAuth" runat="server" ImageUrl="~/Picture/PreAuthImg.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="View PreAuth Info" />
+                                </td>
+                                <td>PreAuth Info
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="ImgClaimEntry" runat="server" ImageUrl="~/Picture/ClaimEntry.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Edit Claim" />
+                                </td>
+                                <td>Edit Claim
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgAccumulator" runat="server" ImageUrl="~/Picture/Accumulator.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Accumulator" />
+                                </td>
+                                <td>Accumulator
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="ImgEOB" runat="server" ImageUrl="~/Picture/EOB.jpg" Style="cursor: default"
+                                        OnClientClick="return ImageButton_OnClientClick(this);" Height="25px" Width="25px"
+                                        ToolTip="EOB" />
+                                </td>
+                                <td>EOB
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <asp:ImageButton ID="ImgAssign" runat="server" ImageUrl="~/Picture/Assign.png" Style="cursor: default"
+                                        OnClientClick="return ImageButton_OnClientClick(this);" Height="25px" Width="25px"
+                                        ToolTip="Assign to me" />
+                                </td>
+                                <td>Assign
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="ImgCorrected" runat="server" ImageUrl="~/Picture/Corrected_Icon.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Corrected" />
+                                </td>
+                                <td>Corrected
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="ImgReceiptHistory" runat="server" ImageUrl="~/Picture/receipt.PNG"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Receipt History" />
+                                </td>
+                                <td>Receipt History
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="ImgNotesHistory" runat="server" ImageUrl="~/Picture/utab_history.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Notes History" />
+                                </td>
+                                <td>Notes History
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <asp:ImageButton ID="ImgDeny" runat="server" ImageUrl="~/Picture/Deny.png" Style="cursor: default"
+                                        OnClientClick="return ImageButton_OnClientClick(this);" Height="25px" Width="25px"
+                                        ToolTip="Deny" />
+                                </td>
+                                <td>Deny
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="ImgViewBillDetails" runat="server" ImageUrl="~/Picture/ViewBill.jpg"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="View Bill Detail" />
+                                </td>
+                                <td>View Bill Detail
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgHotKey" runat="server" ImageUrl="~/Picture/HotKeys.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Hot Keys" />
+                                </td>
+                                <td>Hot Keys
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgNextRec" runat="server" ImageUrl="~/Picture/NextRecord.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Next Record" />
+                                </td>
+                                <td>Next Record
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgPrevRec" runat="server" ImageUrl="~/Picture/PreviousRecord.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Previous Record" />
+                                </td>
+                                <td>Previous Record
+                                </td>
+                                <td align="center">
+                                    <asp:ImageButton ID="imgSport" runat="server" ImageUrl="~/Picture/SportIcon.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Sport" />
+                                </td>
+                                <td>Sport
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center" class="clsHeadTxt" colspan="8" style="height: 30px">
+                                    <b>
+                                        <asp:Label ID="lblShortCutKey" runat="server" Text="ShortCut Keys"></asp:Label></b>
+                                </td>
+                            </tr>
+                            <tr>
+                            </tr>
+                            <tr>
+                                <td align="center" style="width: 50px">
+                                    <asp:ImageButton ID="ImgF2" runat="server" ImageUrl="~/Picture/F2Key.jpg" Style="cursor: default"
+                                        OnClientClick="return ImageButton_OnClientClick(this);" Height="25px" Width="25px"
+                                        ToolTip="F2 Key" />
+                                </td>
+                                <td style="width: 150px">Next Tab
+                                </td>
+                                <td align="center" style="width: 50px">
+                                    <asp:ImageButton ID="ImgF3" runat="server" ImageUrl="~/Picture/F3key.jpg" Style="cursor: default"
+                                        OnClientClick="return ImageButton_OnClientClick(this);" Height="25px" Width="25px"
+                                        ToolTip="F3 Key" />
+                                </td>
+                                <td style="width: 150px">Copy Field
+                                </td>
+                                <td align="center" style="width: 50px">
+                                    <asp:ImageButton ID="ImgF4" runat="server" ImageUrl="~/Picture/F4Key.jpg" Style="cursor: default"
+                                        OnClientClick="return ImageButton_OnClientClick(this);" Height="25px" Width="25px"
+                                        ToolTip="F4 Key" />
+                                </td>
+                                <td style="width: 150px">Copy Row
+                                </td>
+                                <td align="right" style="width: 50px">
+                                    <asp:ImageButton ID="ImgShiftF2" runat="server" ImageUrl="~/Picture/Shift_F2_Key.png"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        ToolTip="Shift + F2 Key" />
+                                </td>
+                                <td style="width: 150px">Previous Tab
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td align="center" style="width: 50px">
+                                    <asp:ImageButton ID="ImgDownArrow" runat="server" ImageUrl="~/Picture/DownArrowKey.jpg"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        Height="25px" Width="25px" ToolTip="Down Arrow Key" />
+                                </td>
+                                <td style="width: 150px">Next Record
+                                </td>
+                                <td align="center" style="width: 50px">
+                                    <asp:ImageButton ID="ImgUp" runat="server" ImageUrl="~/Picture/UpArrowKey.png" Style="cursor: default"
+                                        OnClientClick="return ImageButton_OnClientClick(this);" Height="25px" Width="25px"
+                                        ToolTip="Up Arrow Key" />
+                                </td>
+                                <td style="width: 150px">Previous Record
+                                </td>
+                                <td align="center" style="width: 50px">
+                                    <asp:ImageButton ID="ImgF6" runat="server" ImageUrl="~/Picture/F6Key.jpg" Style="cursor: default"
+                                        OnClientClick="return ImageButton_OnClientClick(this);" Height="25px" Width="25px"
+                                        ToolTip="F6 Key" />
+                                </td>
+                                <td style="width: 150px">Add New Record
+                                </td>
+
+                                <td align="center" style="width: 50px">
+                                    <asp:ImageButton ID="ImgContrl_S" runat="server" ImageUrl="~/Picture/Contrl_S_Key.jpg"
+                                        Style="cursor: default" OnClientClick="return ImageButton_OnClientClick(this);"
+                                        ToolTip="Control + S Key" />
+                                </td>
+                                <td style="width: 150px">Save
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center" style="width: 50px">
+                                    <asp:ImageButton ID="ImgTab" runat="server" ImageUrl="~/Picture/TabKey.jpg" Style="cursor: default"
+                                        OnClientClick="return ImageButton_OnClientClick(this);" ToolTip="Tab Key" />
+                                </td>
+                                <td style="width: 150px">Next Field
+                                </td>
+                                <td align="center" style="width: 50px">
+                                    <asp:ImageButton ID="ImgPageDown" runat="server" ImageUrl="~/Picture/PageDown.jpg" Style="cursor: default"
+                                        OnClientClick="return ImageButton_OnClientClick(this);" ToolTip="Page Down" />
+                                </td>
+                                <td style="width: 150px">Page Down
+                                </td>
+                                <td align="center" style="width: 50px">
+                                    <asp:ImageButton ID="ImgPageUp" runat="server" ImageUrl="~/Picture/PageUp.jpg" Style="cursor: default"
+                                        OnClientClick="return ImageButton_OnClientClick(this);" ToolTip="Page Up" />
+                                </td>
+                                <td style="width: 150px">Page Up
+                                </td>
+                            </tr>
+                        </table>
+                        <table width="100%" cellpadding="1px" cellspacing="1px" style="font-family: Segoe UI; font-size: 12px;">
+                        </table>
+                    </ContentTemplate>
+                </telerik:RadWindow>
+                <div>
+                </div>
+            </div>
+            <div id="contentDiv" runat="server" class="main" style="margin-left: 2px; padding-left: 0px; background-color: #BFBFBF !important;">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </div>
+        </div>
+        <telerik:RadScriptBlock ID="rsbBackStageMaster" runat="server">
+            <script type="text/javascript">
+                $(document).ready(function () {
+                    $("input").attr("autocomplete", "off");
+                    $("#ctl00_rcbUserName_Input").prop('disabled', true);
+                });
+
+                // To hide the caps lock ON warning in textbox
+                if (document.msCapsLockWarningOff == false) {
+                    document.msCapsLockWarningOff = true;
+                }
+
+                window.onload = function () {
+
+                    var screenHeight, screenWidth;
+                    if (typeof (window.innerWidth) == 'number') {
+                        //Non-IE                  
+                        screenHeight = window.innerHeight;
+                    } else if (document.documentElement && (document.documentElement.clientWidth || document.documentElement.clientHeight)) {
+                        //IE 6+ in 'standards compliant mode'                   
+                        screenHeight = document.documentElement.clientHeight;
+                    } else if (document.body && (document.body.clientWidth || document.body.clientHeight)) {
+                        //IE 4 compatible                  
+                        screenHeight = document.body.clientHeight;
+                    }
+
+                    document.getElementById("<% =contentDiv.ClientID %>").style.height = screenHeight - 40 + "px";
+                }
+
+                function rcbUserName_OnClientDropDownOpening(sender, args) {
+                    sender.get_items().getItem(0).set_visible(false);
+                }
+
+                function rcbUserName_OnClientSelectedIndexChanging(sender, args) {
+
+                }
+
+                function imgbtnHelp_OnClientClick(sender) {
+                    $find("<%= rwHelpFind.ClientID %>").show();
+                    return false;
+                }
+
+                function ImageButton_OnClientClick(sender) {
+                    return false;
+                }
+
+                function rcbUserName_OnClientSelectedIndexChanged(sender, args) {
+                    if (args.get_item().get_text() == "Logout") {
+                        __doPostBack("rcbUserName");
+                    }
+                }
+
+                function rcbUserName_OnClientDropDownOpening(sender, args) {
+                    sender.get_items().getItem(0).set_visible(false);
+                }
+
+                function rcbUserName_OnClientSelectedIndexChanging(sender, args) {
+
+                    if (args.get_item().get_text() == "Change Password") {
+
+                    }
+                    else if (args.get_item().get_text() == "Change User ID") {
+
+                    }
+                }
+
+                function rcbUserName_OnClientSelectedIndexChanged(sender, args) {
+                    if (args.get_item().get_text() == "Logout") {
+                        __doPostBack("rcbUserName");
+                    }
+                }
+
+                function lnkBlueOcean_OnClientClick(sender) {
+                    wsBackStage.checkSSOaccess(ssoSucess);
+                    return false;
+                }
+
+                function ssoSucess(result) {
+                    if (result == "NotCreated") {
+                        alert("Your SSO access not activated yet. Please contact Administrator");
+                    }
+                    else if (result == "Failure") {
+                        alert("Problem in login SSO. Please contact Administrator");
+                    }
+                    else {
+                        var loginDB = '<%= Session("login_db") %>';
+                        var loginWebsite = "Blueoceandev";
+                        if (loginDB == 'ECSDEV') {
+                            loginWebsite = "Blueoceandev";
+                        }
+                        else if (loginDB == 'ECSDEMO') {
+                            loginWebsite = "Blueoceandemo";
+                        }
+                        else if (loginDB == 'ECSP') {
+                            loginWebsite = "Blueocean";
+                        }
+                        //Changed the sso login url from http to https ON 16-Dec-2020 by Saranya Arun
+                        window.open('https://' + loginWebsite + '.inpoweriq.com/WelcomeScreen.aspx?SSOkey=' + result + '');
+                    }
+                }
+
+                // To restrict using enter key            
+                function rtb_OnKeyPress(sender, args) {
+                    if (args.get_domEvent() != null) {
+                        // when the keybord event is Enter key event             
+                        if (args._keyCode == 13) {
+                            sender.set_value(sender.get_textBoxValue());
+                            document.getElementById("<%= rtbNewPassword.ClientID%>").type = 'password';
+                            document.getElementById('<%=imgShowEyeNp.ClientID %>').src = "Picture/ShowPwd.png";
+                            document.getElementById("<%= rtbConfirmPassword.ClientID%>").type = 'password';
+                            document.getElementById('<%=imgShowEyeCnp.ClientID %>').src = "Picture/ShowPwd.png";
+                            $find("<%= rbChangePassword.ClientID %>").click();
+                            args.set_cancel(true);
+                        }
+                    }
+
+                    var label = "Caps lock is on";
+                    var shifton = false;
+                    var evtobj = window.event ? event : args;
+                    if (evtobj.shiftKey) {
+                        shifton = evtobj.shiftKey;
+                    }
+                    if ((args.get_keyCode() >= 97 && args.get_keyCode() <= 122 && shifton) || (args.get_keyCode() >= 65 && args.get_keyCode() <= 90 && !shifton)) {
+                        document.getElementById("<%= trCapsLock.ClientID%>").style.display = "";
+                        document.getElementById("<%= lblCapsLock.ClientID%>").innerHTML = label;
+                        document.getElementById("<%= lblErrMsg.ClientID%>").innerHTML = "";
+                        document.getElementById("<%= vsValidate.ClientID%>").innerHTML = "";
+                    }
+                    else {
+                        document.getElementById("<%= trCapsLock.ClientID%>").style.display = "none";
+                        document.getElementById("<%=lblCapsLock.ClientID%>").innerHTML = "";
+                    }
+                }
+
+                //clear new password text box and confirm password text box
+                function clear(sender, args) {
+                    $find('<%= rtbNewPassword.ClientID %>').clear();
+                    $find('<%= rtbConfirmPassword.ClientID %>').clear();
+                    //clear error message from label
+                    document.getElementById("<%= trHideCapsLock.ClientID%>").style.display = "";
+                    document.getElementById("<%= lblErrMsg.ClientID%>").innerHTML = "";
+                    document.getElementById("<%= trCapsLock.ClientID%>").style.display = "none";
+                    document.getElementById("<%= vsValidate.ClientID%>").innerHTML = "";
+                    sender.set_autoPostBack(false);
+                }
+
+                //Function to confirm on Change Password
+                function ChangePassword(username) {
+                    var url = location.href;
+                    var urlparts = url.split("/");
+                    var refloc = '';
+                    if (urlparts[2].substr(9, 1) == ":") {
+                        refloc = "/" + urlparts[3];
+                    }
+                    window.top.location.href = urlparts[0] + "//" + urlparts[2] + refloc + "/WelcomeScreen.aspx";
+                }
+
+                // Poorna K added on 03-26-2020 ---------------start-------------------
+
+                function imgShowEyeNp_Click(sender, args) {
+                    var ReplaceImg;
+                    if (sender.src.match("ShowPwd")) {
+                        document.getElementById("<%= rtbNewPassword.ClientID%>").type = 'text';
+                        ReplaceImg = "Picture/HidePwd.png";
+                        sender.src = ReplaceImg;
+                        sender.title = "To Hide Password";
+                    }
+                    else {
+                        document.getElementById("<%= rtbNewPassword.ClientID%>").type = 'password';
+                        ReplaceImg = "Picture/ShowPwd.png";
+                        sender.src = ReplaceImg;
+                        sender.title = "To Show Password";
+                    }
+                    return false;
+                }
+
+                function imgShowEyeCnp_Click(sender, args) {
+                    var ReplaceImg;
+                    if (sender.src.match("ShowPwd")) {
+                        document.getElementById("<%= rtbConfirmPassword.ClientID%>").type = 'text';
+                        ReplaceImg = "Picture/HidePwd.png";
+                        sender.src = ReplaceImg;
+                        sender.title = "To Hide Password";
+                    }
+                    else {
+                        document.getElementById("<%= rtbConfirmPassword.ClientID%>").type = 'password';
+                        ReplaceImg = "Picture/ShowPwd.png";
+                        sender.src = ReplaceImg;
+                        sender.title = "To Show Password";
+                    }
+                    return false;
+                }
+
+                function rtbNewPassword_OnKeyUp(sender, args) {
+                    var rtbNewPassword = $find("<%= rtbNewPassword.ClientID%>").get_textBoxValue();
+                    if (rtbNewPassword == "") {
+                        document.getElementById("<%= rtbNewPassword.ClientID%>").type = 'password';
+                        document.getElementById('<%= imgShowEyeNp.ClientID %>').src = "Picture/ShowPwd.png";
+                        document.getElementById("<%= tdShowEyeNp.ClientID%>").style.display = "none";
+                        document.getElementById("<%= tdHide.ClientID%>").style.display = "";
+                    }
+                    else {
+                        document.getElementById("<%= tdShowEyeNp.ClientID%>").style.display = "";
+                        document.getElementById("<%= tdHide.ClientID%>").style.display = "none";
+                    }
+                }
+
+                function rtbConfirmPassword_OnKeyUp(sender, args) {
+                    var rtbConfirmPassword = $find('<%= rtbConfirmPassword.ClientID %>').get_textBoxValue();
+                    if (rtbConfirmPassword == "") {
+                        document.getElementById("<%= rtbConfirmPassword.ClientID%>").type = 'password';
+                        document.getElementById('<%= imgShowEyeCnp.ClientID %>').src = "Picture/ShowPwd.png";
+                        document.getElementById("<%= tdShowEyeCnp.ClientID%>").style.display = "none";
+                        document.getElementById("<%= tdConfirmHideEye.ClientID%>").style.display = "";
+                    }
+                    else {
+                        document.getElementById("<%= tdShowEyeCnp.ClientID%>").style.display = "";
+                        document.getElementById("<%= tdConfirmHideEye.ClientID%>").style.display = "none";
+                    }
+                }
+
+                function rbChangePassword_OnClientClicking(sender, args) {
+                    if (!Page_ClientValidate("vgChangePassword")) {
+                        args.set_cancel(true);
+                        document.getElementById("<%= trHideCapsLock.ClientID%>").style.display = "";
+                        document.getElementById("<%= trCapsLock.ClientID%>").style.display = "none";
+                        document.getElementById("<%= lblErrMsg.ClientID%>").innerHTML = "";
+                        document.getElementById("<%=lblExpVal.ClientID %>").innerHTML = "";
+                        return false;
+                    }
+                    var rtbNewPassword = $find("<%=rtbNewPassword.ClientID %>").get_textBoxValue();
+                    var rtbConfirmPassword = $find("<%=rtbConfirmPassword.ClientID %>").get_textBoxValue();
+                    var expressionVal = "[a-zA-Z0-9!@#$%*()+_.\S-]$";
+                    if (rtbNewPassword != "" && rtbConfirmPassword != "") {
+                        if (rtbNewPassword == rtbConfirmPassword) {
+                            if (rtbConfirmPassword.match(expressionVal)) {
+                                document.getElementById("<%=lblExpVal.ClientID %>").innerHTML = "";
+                            }
+                            else {
+                                document.getElementById("<%=lblExpVal.ClientID %>").innerHTML = "Password does not meet requirements.";
+                                args.set_cancel(true);
+                            }
+                        }
+                    }
+                    document.getElementById("<%= rtbNewPassword.ClientID%>").type = 'password';
+                    document.getElementById('<%=imgShowEyeNp.ClientID %>').src = "Picture/ShowPwd.png";
+                    document.getElementById("<%= rtbConfirmPassword.ClientID%>").type = 'password';
+                    document.getElementById('<%=imgShowEyeCnp.ClientID %>').src = "Picture/ShowPwd.png";                   
+                }
+
+            </script>
+        </telerik:RadScriptBlock>
+         <telerik:RadWindow ID="rwChangePassword" runat="server" DestroyOnClose="True"
+            Modal="true" KeepInScreenBounds="true" Width="580px" ShowContentDuringLoad="false"
+            ReloadOnShow="false" EnableShadow="true" Behaviors="Move" Title="Change Password"
+            VisibleOnPageLoad="false" IconUrl="~/Picture/ORCHRfaviconOld.ico" VisibleStatusbar="False">
+            <ContentTemplate>
+                <div>
+                        <table id="tableResetPassword" runat="server" width="100%" cellpadding="3" cellspacing="3">
+                            <tr>
+                                <td colspan="3" align="center">
+                                    <table>
+                                        <tr>
+                                            <td width="150px" align="left">
+                                                <asp:Label ID="lblUserName" runat="server" Text="User Name"></asp:Label>
+                                            </td>
+                                            <td width="200px" align="left">
+                                                <asp:Label ID="lblUsrName" runat="server" SkinID="NoBold"></asp:Label>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td align="left">
+                                                <asp:Label ID="lblNewPassword" runat="server" Text="New Password"></asp:Label>
+                                            </td>
+                                            <td align="left">
+                                                <telerik:RadTextBox ID="rtbNewPassword" runat="server" Width="190px" TextMode="Password" AutoCompleteType="Disabled" autocomplete="off"
+                                                    MaxLength="30" ClientEvents-OnKeyPress="rtb_OnKeyPress" onkeyup="rtbNewPassword_OnKeyUp(this,event)" oncopy="return false"
+                                                    onpaste="return false" oncut="return false">
+                                                </telerik:RadTextBox>
+                                                <asp:Label ID="lblNewPwMandate" runat="server" Text="*" ForeColor="red"></asp:Label>
+                                                <asp:RequiredFieldValidator ID="rfvNewPassword" runat="server" ControlToValidate="rtbNewPassword"
+                                                    Display="None" ValidationGroup="vgChangePassword" ErrorMessage="Please enter New Password"
+                                                    ForeColor="red"></asp:RequiredFieldValidator>
+                                            </td>
+                                            <td id="tdHide" runat="server">
+                                                <asp:Label ID="lblHide" runat="server" Text="" Width="25px" Height="28px"></asp:Label>
+                                            </td>
+                                            <td id="tdShowEyeNp" valign="top" align="left" runat="server">
+                                                <asp:ImageButton ID="imgShowEyeNp" runat="server" Height="25px" ImageUrl="~/Picture/ShowPwd.png" Style="cursor: pointer;"
+                                                    OnClientClick="return imgShowEyeNp_Click(this);" />
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td align="left">
+                                                <asp:Label ID="lblConfirmPassword" runat="server" Text="Confirm Password"></asp:Label>
+                                            </td>
+                                            <td align="left">
+                                                <telerik:RadTextBox ID="rtbConfirmPassword" runat="server" Width="190px" TextMode="Password" AutoCompleteType="Disabled" autocomplete="off"
+                                                    MaxLength="30" ClientEvents-OnKeyPress="rtb_OnKeyPress" onkeyup="rtbConfirmPassword_OnKeyUp(this,event)" oncopy="return false"
+                                                    onpaste="return false" oncut="return false">
+                                                </telerik:RadTextBox>
+                                                <asp:Label ID="lblConPwMandate" runat="server" Text="*" ForeColor="red"></asp:Label>
+                                                <asp:RequiredFieldValidator ID="rfvConfirmPassword" runat="server" ControlToValidate="rtbConfirmPassword"
+                                                    ValidationGroup="vgChangePassword" ErrorMessage="Please enter Confirm Password"
+                                                    ForeColor="red" Display="None"></asp:RequiredFieldValidator>
+                                                <br />
+                                                <asp:CompareValidator ID="cvPassword" runat="server" ControlToValidate="rtbConfirmPassword"
+                                                    ControlToCompare="rtbNewPassword" ErrorMessage="New Password and Confirm Password must be same"
+                                                    Display="None" ValidationGroup="vgChangePassword" ForeColor="red"></asp:CompareValidator>
+                                            </td>
+                                            <td id="tdConfirmHideEye" runat="server">
+                                                <asp:Label ID="lblConfirmHide" runat="server" Text="" Width="25px" Height="28px"></asp:Label>
+                                            </td>
+                                            <td id="tdShowEyeCnp" valign="top" align="left" runat="server">
+                                                <asp:ImageButton ID="imgShowEyeCnp" runat="server" Height="25px" ImageUrl="~/Picture/ShowPwd.png" Style="cursor: pointer;"
+                                                    OnClientClick="return imgShowEyeCnp_Click(this);" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" align="center">
+                                    <telerik:RadButton ID="rbChangePassword" SingleClick="true" runat="server" Text="Change Password" Width="125px"
+                                        ValidationGroup="vgChangePassword" OnClientClicking="rbChangePassword_OnClientClicking">
+                                    </telerik:RadButton>
+                                    &nbsp;&nbsp;
+                            <telerik:RadButton ID="rbClose" runat="server" Text="Close" Width="125px">
+                            </telerik:RadButton>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="3" align="center">
+                                    <asp:Label ID="lblExpVal" runat="server" ForeColor="Red"></asp:Label>
+                                </td>
+                            </tr>
+                            <tr align="center">
+                                <td colspan="5">
+                                    <table>
+                                        <tr id="trCapsLock" runat="server" style="display: none;">
+                                            <td id="tdImgCapsLock" runat="server" align="center">
+                                                <asp:ImageButton ID="imgCapsLock" runat="server" Width="18px" Height="18px" ImageUrl="~/Picture/warning_red.png" OnClientClick="return false;" />
+                                            </td>
+                                            <td colspan="2" style="vertical-align: middle;">
+                                                <asp:Label ID="lblCapsLock" runat="server" ForeColor="Red"></asp:Label>
+                                            </td>
+                                        </tr>
+                                        <tr id="trHideCapsLock" runat="server">
+                                            <td>
+                                                <asp:Label ID="lblErrMsg" runat="server" ForeColor="Red" SkinID="None" BackColor="White"
+                                                    Font-Names="Verdana" Font-Size="8pt"></asp:Label>
+                                                <asp:ValidationSummary ID="vsValidate" runat="server" ValidationGroup="vgChangePassword"
+                                                    DisplayMode="List" ForeColor="Red" BackColor="White" Font-Names="Verdana" Font-Size="8pt" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr align="center" id="trPwdInfo" runat="server">
+                                <td colspan="3">
+                                    <fieldset>
+                                        <table>
+                                            <tr>
+                                                <td valign="top">
+                                                    <asp:ImageButton ID="imgPwdLenInfo" runat="server" ImageUrl="~/Picture/Information.png" Style="cursor: pointer;" OnClientClick="return false;" />
+                                                </td>
+                                                <td>
+                                                    <asp:Label ID="lblPwdLenInfo" runat="server" Text="The Password should be minimum 9 characters and maximum 30 characters."
+                                                        CssClass="InfoStyle"></asp:Label>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td valign="top">
+                                                    <asp:ImageButton ID="imgPwdInfo" runat="server" ImageUrl="~/Picture/Information.png" Style="cursor: pointer;" OnClientClick="return false;" />
+                                                </td>
+                                                <td>
+                                                    <asp:Label ID="lblPwdInfo" runat="server" Text="The Password must contain two uppercase, two lowercase, two numeric and two special characters."
+                                                        CssClass="InfoStyle"></asp:Label>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <asp:ImageButton ID="imgSpclCharInfo" runat="server" ImageUrl="~/Picture/Information.png" Style="cursor: pointer;" OnClientClick="return false;" />
+                                                </td>
+                                                <td>
+                                                    <asp:Label ID="lblSpclCharInfo" runat="server" Text="Allowed special characters ._!@#$%*()-+"
+                                                        CssClass="InfoStyle"></asp:Label>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </fieldset>
+                                </td>
+                            </tr>
+                        </table>
+                        <table id="tblRedirect" runat="server" width="100%" visible="false" style="height: 160px;">
+                            <tr>
+                                <td valign="middle" align="center">
+                                    <table>
+                                        <tr>
+                                            <td valign="top" align="center">
+                                                <asp:Label ID="lblSussMsg" runat="server" ForeColor="Blue" SkinID="None"></asp:Label>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td align="center">
+                                                <asp:LinkButton ID="lnkLogin" runat="server" ForeColor="Blue" Text="Login Page" Visible="false"></asp:LinkButton>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+            </ContentTemplate>
+        </telerik:RadWindow>
+    </form>
+</body>
+</html>

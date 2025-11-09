@@ -1,0 +1,691 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="AdminFlexModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="AdminFlexModelStoreContainer">
+          <EntitySet Name="BENEFIT_CODES" EntityType="AdminFlexModel.Store.BENEFIT_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLASS_DESIGNATIONS" EntityType="AdminFlexModel.Store.CLASS_DESIGNATIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CYCLE_TYPES" EntityType="AdminFlexModel.Store.CYCLE_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FLEX_BENEFIT_TYPES" EntityType="AdminFlexModel.Store.FLEX_BENEFIT_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FLEX_IRS_OBJ_TBL_DETAILS" EntityType="AdminFlexModel.Store.FLEX_IRS_OBJ_TBL_DETAILS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FLEX_IRS_OBJ_TBL_HDRS" EntityType="AdminFlexModel.Store.FLEX_IRS_OBJ_TBL_HDRS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FLEX_TYPE_BEN_CODES" EntityType="AdminFlexModel.Store.FLEX_TYPE_BEN_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="HOLIDAYS" EntityType="AdminFlexModel.Store.HOLIDAYS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="INELIGIBLE_CODES" EntityType="AdminFlexModel.Store.INELIGIBLE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="MBI_RESPONSE_CODES" EntityType="AdminFlexModel.Store.MBI_RESPONSE_CODES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="BEN_INE_FK" Association="AdminFlexModel.Store.BEN_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="FLX_BEN_INE_FK" Association="AdminFlexModel.Store.FLX_BEN_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="FLEX_BENEFIT_TYPES" EntitySet="FLEX_BENEFIT_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="FLX_IRS_RU_FLX_OBJ_FK" Association="AdminFlexModel.Store.FLX_IRS_RU_FLX_OBJ_FK">
+            <End Role="FLEX_IRS_OBJ_TBL_HDRS" EntitySet="FLEX_IRS_OBJ_TBL_HDRS" />
+            <End Role="FLEX_IRS_OBJ_TBL_DETAILS" EntitySet="FLEX_IRS_OBJ_TBL_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="FLXBENCD_BEN_FK" Association="AdminFlexModel.Store.FLXBENCD_BEN_FK">
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+            <End Role="FLEX_TYPE_BEN_CODES" EntitySet="FLEX_TYPE_BEN_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="FLXBENCD_FLX_BEN_FK" Association="AdminFlexModel.Store.FLXBENCD_FLX_BEN_FK">
+            <End Role="FLEX_BENEFIT_TYPES" EntitySet="FLEX_BENEFIT_TYPES" />
+            <End Role="FLEX_TYPE_BEN_CODES" EntitySet="FLEX_TYPE_BEN_CODES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BENEFIT_CODES">
+          <Key>
+            <PropertyRef Name="BEN_ID" />
+          </Key>
+          <Property Name="BEN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLASS_DESIGNATIONS">
+          <Key>
+            <PropertyRef Name="CLS_DES_ID" />
+          </Key>
+          <Property Name="CLS_DES_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLS_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CYCLE_TYPES">
+          <Key>
+            <PropertyRef Name="CYC_TYP_ID" />
+          </Key>
+          <Property Name="CYC_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CYC_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FLEX_BENEFIT_TYPES">
+          <Key>
+            <PropertyRef Name="FLX_BEN_ID" />
+          </Key>
+          <Property Name="FLX_BEN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="FLX_BEN_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="MBI_PLAN_TYPE" Type="varchar2" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="FLEX_IRS_OBJ_TBL_DETAILS">
+          <Key>
+            <PropertyRef Name="FLX_OBJ_DET_ID" />
+          </Key>
+          <Property Name="FLX_OBJ_DET_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="RANGE" Type="number" Nullable="false" Precision="3" />
+          <Property Name="SAFE_HARBOR" Type="number" Nullable="false" Precision="5" Scale="2" />
+          <Property Name="UNSAFE_HARBOR" Type="number" Nullable="false" Precision="5" Scale="2" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="FLX_OBJ_HDR_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FLEX_IRS_OBJ_TBL_HDRS">
+          <Key>
+            <PropertyRef Name="FLX_OBJ_HDR_ID" />
+          </Key>
+          <Property Name="FLX_OBJ_HDR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="FLX_OBJ_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FLEX_TYPE_BEN_CODES">
+          <Key>
+            <PropertyRef Name="FLX_TYP_BEN_ID" />
+          </Key>
+          <Property Name="FLX_TYP_BEN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="FLX_BEN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+        </EntityType>
+        <EntityType Name="HOLIDAYS">
+          <Key>
+            <PropertyRef Name="HOL_ID" />
+          </Key>
+          <Property Name="HOL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="HOL_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+        </EntityType>
+        <EntityType Name="INELIGIBLE_CODES">
+          <Key>
+            <PropertyRef Name="INE_ID" />
+          </Key>
+          <Property Name="INE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INE_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="INE_COMMENT" Type="varchar2" Nullable="false" MaxLength="2000" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PRIMARY_PATIENT_RESP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="OTHER_CARR_PATIENT_RESP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SEND_EOB_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CONSIDER_DUP_CHECK_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EDI_REASON_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="MBI_RESPONSE_CODES">
+          <Key>
+            <PropertyRef Name="MBI_RESP_ID" />
+          </Key>
+          <Property Name="MBI_RESP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="MBI_RESP_CODE" Type="number" Nullable="false" Precision="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="256" />
+          <Property Name="COMMENTS" Type="varchar2" MaxLength="512" />
+          <Property Name="NOTES" Type="varchar2" MaxLength="2048" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <Association Name="BEN_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="AdminFlexModel.Store.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="BENEFIT_CODES" Type="AdminFlexModel.Store.BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="BENEFIT_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLX_BEN_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="AdminFlexModel.Store.INELIGIBLE_CODES" Multiplicity="1" />
+          <End Role="FLEX_BENEFIT_TYPES" Type="AdminFlexModel.Store.FLEX_BENEFIT_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="FLEX_BENEFIT_TYPES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLX_IRS_RU_FLX_OBJ_FK">
+          <End Role="FLEX_IRS_OBJ_TBL_HDRS" Type="AdminFlexModel.Store.FLEX_IRS_OBJ_TBL_HDRS" Multiplicity="1" />
+          <End Role="FLEX_IRS_OBJ_TBL_DETAILS" Type="AdminFlexModel.Store.FLEX_IRS_OBJ_TBL_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_IRS_OBJ_TBL_HDRS">
+              <PropertyRef Name="FLX_OBJ_HDR_ID" />
+            </Principal>
+            <Dependent Role="FLEX_IRS_OBJ_TBL_DETAILS">
+              <PropertyRef Name="FLX_OBJ_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLXBENCD_BEN_FK">
+          <End Role="BENEFIT_CODES" Type="AdminFlexModel.Store.BENEFIT_CODES" Multiplicity="1" />
+          <End Role="FLEX_TYPE_BEN_CODES" Type="AdminFlexModel.Store.FLEX_TYPE_BEN_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BENEFIT_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Principal>
+            <Dependent Role="FLEX_TYPE_BEN_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLXBENCD_FLX_BEN_FK">
+          <End Role="FLEX_BENEFIT_TYPES" Type="AdminFlexModel.Store.FLEX_BENEFIT_TYPES" Multiplicity="1" />
+          <End Role="FLEX_TYPE_BEN_CODES" Type="AdminFlexModel.Store.FLEX_TYPE_BEN_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_BENEFIT_TYPES">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Principal>
+            <Dependent Role="FLEX_TYPE_BEN_CODES">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AdminFlexModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="AdminFlexEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BENEFIT_CODES" EntityType="AdminFlexModel.BENEFIT_CODES" />
+          <EntitySet Name="CLASS_DESIGNATIONS" EntityType="AdminFlexModel.CLASS_DESIGNATIONS" />
+          <EntitySet Name="CYCLE_TYPES" EntityType="AdminFlexModel.CYCLE_TYPES" />
+          <EntitySet Name="FLEX_BENEFIT_TYPES" EntityType="AdminFlexModel.FLEX_BENEFIT_TYPES" />
+          <EntitySet Name="FLEX_IRS_OBJ_TBL_DETAILS" EntityType="AdminFlexModel.FLEX_IRS_OBJ_TBL_DETAILS" />
+          <EntitySet Name="FLEX_IRS_OBJ_TBL_HDRS" EntityType="AdminFlexModel.FLEX_IRS_OBJ_TBL_HDRS" />
+          <EntitySet Name="FLEX_TYPE_BEN_CODES" EntityType="AdminFlexModel.FLEX_TYPE_BEN_CODES" />
+          <EntitySet Name="HOLIDAYS" EntityType="AdminFlexModel.HOLIDAYS" />
+          <EntitySet Name="INELIGIBLE_CODES" EntityType="AdminFlexModel.INELIGIBLE_CODES" />
+          <EntitySet Name="MBI_RESPONSE_CODES" EntityType="AdminFlexModel.MBI_RESPONSE_CODES" />
+          <AssociationSet Name="BEN_INE_FK" Association="AdminFlexModel.BEN_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="FLXBENCD_BEN_FK" Association="AdminFlexModel.FLXBENCD_BEN_FK">
+            <End Role="BENEFIT_CODES" EntitySet="BENEFIT_CODES" />
+            <End Role="FLEX_TYPE_BEN_CODES" EntitySet="FLEX_TYPE_BEN_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="FLX_BEN_INE_FK" Association="AdminFlexModel.FLX_BEN_INE_FK">
+            <End Role="INELIGIBLE_CODES" EntitySet="INELIGIBLE_CODES" />
+            <End Role="FLEX_BENEFIT_TYPES" EntitySet="FLEX_BENEFIT_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="FLXBENCD_FLX_BEN_FK" Association="AdminFlexModel.FLXBENCD_FLX_BEN_FK">
+            <End Role="FLEX_BENEFIT_TYPES" EntitySet="FLEX_BENEFIT_TYPES" />
+            <End Role="FLEX_TYPE_BEN_CODES" EntitySet="FLEX_TYPE_BEN_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="FLX_IRS_RU_FLX_OBJ_FK" Association="AdminFlexModel.FLX_IRS_RU_FLX_OBJ_FK">
+            <End Role="FLEX_IRS_OBJ_TBL_HDRS" EntitySet="FLEX_IRS_OBJ_TBL_HDRS" />
+            <End Role="FLEX_IRS_OBJ_TBL_DETAILS" EntitySet="FLEX_IRS_OBJ_TBL_DETAILS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BENEFIT_CODES">
+          <Key>
+            <PropertyRef Name="BEN_ID" />
+          </Key>
+          <Property Name="BEN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="INELIGIBLE_CODES" Relationship="AdminFlexModel.BEN_INE_FK" FromRole="BENEFIT_CODES" ToRole="INELIGIBLE_CODES" />
+          <NavigationProperty Name="FLEX_TYPE_BEN_CODES" Relationship="AdminFlexModel.FLXBENCD_BEN_FK" FromRole="BENEFIT_CODES" ToRole="FLEX_TYPE_BEN_CODES" />
+        </EntityType>
+        <EntityType Name="CLASS_DESIGNATIONS">
+          <Key>
+            <PropertyRef Name="CLS_DES_ID" />
+          </Key>
+          <Property Name="CLS_DES_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLS_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CYCLE_TYPES">
+          <Key>
+            <PropertyRef Name="CYC_TYP_ID" />
+          </Key>
+          <Property Name="CYC_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CYC_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FLEX_BENEFIT_TYPES">
+          <Key>
+            <PropertyRef Name="FLX_BEN_ID" />
+          </Key>
+          <Property Name="FLX_BEN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FLX_BEN_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="MBI_PLAN_TYPE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="INELIGIBLE_CODES" Relationship="AdminFlexModel.FLX_BEN_INE_FK" FromRole="FLEX_BENEFIT_TYPES" ToRole="INELIGIBLE_CODES" />
+          <NavigationProperty Name="FLEX_TYPE_BEN_CODES" Relationship="AdminFlexModel.FLXBENCD_FLX_BEN_FK" FromRole="FLEX_BENEFIT_TYPES" ToRole="FLEX_TYPE_BEN_CODES" />
+        </EntityType>
+        <EntityType Name="FLEX_IRS_OBJ_TBL_DETAILS">
+          <Key>
+            <PropertyRef Name="FLX_OBJ_DET_ID" />
+          </Key>
+          <Property Name="FLX_OBJ_DET_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RANGE" Type="Int16" Nullable="false" />
+          <Property Name="SAFE_HARBOR" Type="Decimal" Nullable="false" Precision="5" Scale="2" />
+          <Property Name="UNSAFE_HARBOR" Type="Decimal" Nullable="false" Precision="5" Scale="2" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FLX_OBJ_HDR_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="FLEX_IRS_OBJ_TBL_HDRS" Relationship="AdminFlexModel.FLX_IRS_RU_FLX_OBJ_FK" FromRole="FLEX_IRS_OBJ_TBL_DETAILS" ToRole="FLEX_IRS_OBJ_TBL_HDRS" />
+        </EntityType>
+        <EntityType Name="FLEX_IRS_OBJ_TBL_HDRS">
+          <Key>
+            <PropertyRef Name="FLX_OBJ_HDR_ID" />
+          </Key>
+          <Property Name="FLX_OBJ_HDR_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FLX_OBJ_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="FLEX_IRS_OBJ_TBL_DETAILS" Relationship="AdminFlexModel.FLX_IRS_RU_FLX_OBJ_FK" FromRole="FLEX_IRS_OBJ_TBL_HDRS" ToRole="FLEX_IRS_OBJ_TBL_DETAILS" />
+        </EntityType>
+        <EntityType Name="FLEX_TYPE_BEN_CODES">
+          <Key>
+            <PropertyRef Name="FLX_TYP_BEN_ID" />
+          </Key>
+          <Property Name="FLX_TYP_BEN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BEN_ID" Type="Int32" Nullable="false" />
+          <Property Name="FLX_BEN_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <NavigationProperty Name="BENEFIT_CODES" Relationship="AdminFlexModel.FLXBENCD_BEN_FK" FromRole="FLEX_TYPE_BEN_CODES" ToRole="BENEFIT_CODES" />
+          <NavigationProperty Name="FLEX_BENEFIT_TYPES" Relationship="AdminFlexModel.FLXBENCD_FLX_BEN_FK" FromRole="FLEX_TYPE_BEN_CODES" ToRole="FLEX_BENEFIT_TYPES" />
+        </EntityType>
+        <EntityType Name="HOLIDAYS">
+          <Key>
+            <PropertyRef Name="HOL_ID" />
+          </Key>
+          <Property Name="HOL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HOL_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="INELIGIBLE_CODES">
+          <Key>
+            <PropertyRef Name="INE_ID" />
+          </Key>
+          <Property Name="INE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INE_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="INE_COMMENT" Type="String" Nullable="false" MaxLength="2000" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PRIMARY_PATIENT_RESP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="OTHER_CARR_PATIENT_RESP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SEND_EOB_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CONSIDER_DUP_CHECK_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EDI_REASON_ID" Type="Int32" />
+          <NavigationProperty Name="BENEFIT_CODES" Relationship="AdminFlexModel.BEN_INE_FK" FromRole="INELIGIBLE_CODES" ToRole="BENEFIT_CODES" />
+          <NavigationProperty Name="FLEX_BENEFIT_TYPES" Relationship="AdminFlexModel.FLX_BEN_INE_FK" FromRole="INELIGIBLE_CODES" ToRole="FLEX_BENEFIT_TYPES" />
+        </EntityType>
+        <EntityType Name="MBI_RESPONSE_CODES">
+          <Key>
+            <PropertyRef Name="MBI_RESP_ID" />
+          </Key>
+          <Property Name="MBI_RESP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MBI_RESP_CODE" Type="Int32" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="256" Unicode="false" FixedLength="false" />
+          <Property Name="COMMENTS" Type="String" MaxLength="512" Unicode="false" FixedLength="false" />
+          <Property Name="NOTES" Type="String" MaxLength="2048" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <Association Name="BEN_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="AdminFlexModel.INELIGIBLE_CODES" Multiplicity="0..1" />
+          <End Role="BENEFIT_CODES" Type="AdminFlexModel.BENEFIT_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="BENEFIT_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLXBENCD_BEN_FK">
+          <End Role="BENEFIT_CODES" Type="AdminFlexModel.BENEFIT_CODES" Multiplicity="1" />
+          <End Role="FLEX_TYPE_BEN_CODES" Type="AdminFlexModel.FLEX_TYPE_BEN_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BENEFIT_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Principal>
+            <Dependent Role="FLEX_TYPE_BEN_CODES">
+              <PropertyRef Name="BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLX_BEN_INE_FK">
+          <End Role="INELIGIBLE_CODES" Type="AdminFlexModel.INELIGIBLE_CODES" Multiplicity="1" />
+          <End Role="FLEX_BENEFIT_TYPES" Type="AdminFlexModel.FLEX_BENEFIT_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INELIGIBLE_CODES">
+              <PropertyRef Name="INE_ID" />
+            </Principal>
+            <Dependent Role="FLEX_BENEFIT_TYPES">
+              <PropertyRef Name="INE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLXBENCD_FLX_BEN_FK">
+          <End Role="FLEX_BENEFIT_TYPES" Type="AdminFlexModel.FLEX_BENEFIT_TYPES" Multiplicity="1" />
+          <End Role="FLEX_TYPE_BEN_CODES" Type="AdminFlexModel.FLEX_TYPE_BEN_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_BENEFIT_TYPES">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Principal>
+            <Dependent Role="FLEX_TYPE_BEN_CODES">
+              <PropertyRef Name="FLX_BEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLX_IRS_RU_FLX_OBJ_FK">
+          <End Role="FLEX_IRS_OBJ_TBL_HDRS" Type="AdminFlexModel.FLEX_IRS_OBJ_TBL_HDRS" Multiplicity="1" />
+          <End Role="FLEX_IRS_OBJ_TBL_DETAILS" Type="AdminFlexModel.FLEX_IRS_OBJ_TBL_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FLEX_IRS_OBJ_TBL_HDRS">
+              <PropertyRef Name="FLX_OBJ_HDR_ID" />
+            </Principal>
+            <Dependent Role="FLEX_IRS_OBJ_TBL_DETAILS">
+              <PropertyRef Name="FLX_OBJ_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AdminFlexModelStoreContainer" CdmEntityContainer="AdminFlexEntities">
+          <EntitySetMapping Name="BENEFIT_CODES">
+            <EntityTypeMapping TypeName="AdminFlexModel.BENEFIT_CODES">
+              <MappingFragment StoreEntitySet="BENEFIT_CODES">
+                <ScalarProperty Name="BEN_ID" ColumnName="BEN_ID" />
+                <ScalarProperty Name="BEN_CODE" ColumnName="BEN_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLASS_DESIGNATIONS">
+            <EntityTypeMapping TypeName="AdminFlexModel.CLASS_DESIGNATIONS">
+              <MappingFragment StoreEntitySet="CLASS_DESIGNATIONS">
+                <ScalarProperty Name="CLS_DES_ID" ColumnName="CLS_DES_ID" />
+                <ScalarProperty Name="CLS_CODE" ColumnName="CLS_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CYCLE_TYPES">
+            <EntityTypeMapping TypeName="AdminFlexModel.CYCLE_TYPES">
+              <MappingFragment StoreEntitySet="CYCLE_TYPES">
+                <ScalarProperty Name="CYC_TYP_ID" ColumnName="CYC_TYP_ID" />
+                <ScalarProperty Name="CYC_TYP_CODE" ColumnName="CYC_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FLEX_BENEFIT_TYPES">
+            <EntityTypeMapping TypeName="AdminFlexModel.FLEX_BENEFIT_TYPES">
+              <MappingFragment StoreEntitySet="FLEX_BENEFIT_TYPES">
+                <ScalarProperty Name="FLX_BEN_ID" ColumnName="FLX_BEN_ID" />
+                <ScalarProperty Name="FLX_BEN_TYPE" ColumnName="FLX_BEN_TYPE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="MBI_PLAN_TYPE" ColumnName="MBI_PLAN_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FLEX_IRS_OBJ_TBL_DETAILS">
+            <EntityTypeMapping TypeName="AdminFlexModel.FLEX_IRS_OBJ_TBL_DETAILS">
+              <MappingFragment StoreEntitySet="FLEX_IRS_OBJ_TBL_DETAILS">
+                <ScalarProperty Name="FLX_OBJ_DET_ID" ColumnName="FLX_OBJ_DET_ID" />
+                <ScalarProperty Name="RANGE" ColumnName="RANGE" />
+                <ScalarProperty Name="SAFE_HARBOR" ColumnName="SAFE_HARBOR" />
+                <ScalarProperty Name="UNSAFE_HARBOR" ColumnName="UNSAFE_HARBOR" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="FLX_OBJ_HDR_ID" ColumnName="FLX_OBJ_HDR_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FLEX_IRS_OBJ_TBL_HDRS">
+            <EntityTypeMapping TypeName="AdminFlexModel.FLEX_IRS_OBJ_TBL_HDRS">
+              <MappingFragment StoreEntitySet="FLEX_IRS_OBJ_TBL_HDRS">
+                <ScalarProperty Name="FLX_OBJ_HDR_ID" ColumnName="FLX_OBJ_HDR_ID" />
+                <ScalarProperty Name="FLX_OBJ_CODE" ColumnName="FLX_OBJ_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FLEX_TYPE_BEN_CODES">
+            <EntityTypeMapping TypeName="AdminFlexModel.FLEX_TYPE_BEN_CODES">
+              <MappingFragment StoreEntitySet="FLEX_TYPE_BEN_CODES">
+                <ScalarProperty Name="FLX_TYP_BEN_ID" ColumnName="FLX_TYP_BEN_ID" />
+                <ScalarProperty Name="BEN_ID" ColumnName="BEN_ID" />
+                <ScalarProperty Name="FLX_BEN_ID" ColumnName="FLX_BEN_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HOLIDAYS">
+            <EntityTypeMapping TypeName="AdminFlexModel.HOLIDAYS">
+              <MappingFragment StoreEntitySet="HOLIDAYS">
+                <ScalarProperty Name="HOL_ID" ColumnName="HOL_ID" />
+                <ScalarProperty Name="HOL_DATE" ColumnName="HOL_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="INELIGIBLE_CODES">
+            <EntityTypeMapping TypeName="AdminFlexModel.INELIGIBLE_CODES">
+              <MappingFragment StoreEntitySet="INELIGIBLE_CODES">
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="INE_CODE" ColumnName="INE_CODE" />
+                <ScalarProperty Name="INE_COMMENT" ColumnName="INE_COMMENT" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PRIMARY_PATIENT_RESP_FLAG" ColumnName="PRIMARY_PATIENT_RESP_FLAG" />
+                <ScalarProperty Name="OTHER_CARR_PATIENT_RESP_FLAG" ColumnName="OTHER_CARR_PATIENT_RESP_FLAG" />
+                <ScalarProperty Name="SEND_EOB_FLAG" ColumnName="SEND_EOB_FLAG" />
+                <ScalarProperty Name="CONSIDER_DUP_CHECK_FLAG" ColumnName="CONSIDER_DUP_CHECK_FLAG" />
+                <ScalarProperty Name="EDI_REASON_ID" ColumnName="EDI_REASON_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MBI_RESPONSE_CODES">
+            <EntityTypeMapping TypeName="AdminFlexModel.MBI_RESPONSE_CODES">
+              <MappingFragment StoreEntitySet="MBI_RESPONSE_CODES">
+                <ScalarProperty Name="MBI_RESP_ID" ColumnName="MBI_RESP_ID" />
+                <ScalarProperty Name="MBI_RESP_CODE" ColumnName="MBI_RESP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="COMMENTS" ColumnName="COMMENTS" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="AdminFlexModel">
+        <EntityTypeShape EntityType="AdminFlexModel.BENEFIT_CODES" Width="1.5" PointX="3" PointY="1.125" Height="3.1340950520833335" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminFlexModel.CLASS_DESIGNATIONS" Width="1.5" PointX="7.75" PointY="0.75" Height="2.5571907552083326" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminFlexModel.CYCLE_TYPES" Width="1.5" PointX="9.75" PointY="0.75" Height="2.5571907552083335" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminFlexModel.FLEX_BENEFIT_TYPES" Width="1.5" PointX="3" PointY="5.125" Height="3.3263964843749996" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminFlexModel.FLEX_IRS_OBJ_TBL_DETAILS" Width="1.5" PointX="8" PointY="7" Height="3.1340950520833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminFlexModel.FLEX_IRS_OBJ_TBL_HDRS" Width="1.5" PointX="5.75" PointY="7.125" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminFlexModel.FLEX_TYPE_BEN_CODES" Width="1.5" PointX="5.25" PointY="3.75" Height="2.1725878906249996" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminFlexModel.HOLIDAYS" Width="1.5" PointX="0.75" PointY="9.75" Height="2.5571907552083317" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminFlexModel.INELIGIBLE_CODES" Width="1.5" PointX="0.75" PointY="2.875" Height="3.9033007812499996" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminFlexModel.MBI_RESPONSE_CODES" Width="1.5" PointX="2.75" PointY="9.75" Height="2.9417936197916674" IsExpanded="true" />
+        <AssociationConnector Association="AdminFlexModel.BEN_INE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="3.5670475260416667" />
+          <ConnectorPoint PointX="3" PointY="3.5670475260416667" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminFlexModel.FLXBENCD_BEN_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="4.0045475260416667" />
+          <ConnectorPoint PointX="5.25" PointY="4.0045475260416667" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminFlexModel.FLX_BEN_INE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="5.951650390625" />
+          <ConnectorPoint PointX="3" PointY="5.951650390625" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminFlexModel.FLXBENCD_FLX_BEN_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="5.5237939453125" />
+          <ConnectorPoint PointX="5.25" PointY="5.5237939453125" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminFlexModel.FLX_IRS_RU_FLX_OBJ_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.25" PointY="8.49974609375" />
+          <ConnectorPoint PointX="8" PointY="8.49974609375" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

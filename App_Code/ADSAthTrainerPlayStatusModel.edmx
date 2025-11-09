@@ -1,0 +1,521 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ADSAthTrainerPlayStatusModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ADSAthTrainerPlayStatusModelStoreContainer">
+          <EntitySet Name="ATHLETIC_TRAINERS" EntityType="ADSAthTrainerPlayStatusModel.Store.ATHLETIC_TRAINERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="BODY_AREAS" EntityType="ADSAthTrainerPlayStatusModel.Store.BODY_AREAS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUP_BODY_AREAS" EntityType="ADSAthTrainerPlayStatusModel.Store.GROUP_BODY_AREAS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUP_SPORTS" EntityType="ADSAthTrainerPlayStatusModel.Store.GROUP_SPORTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAY_STATUS" EntityType="ADSAthTrainerPlayStatusModel.Store.PLAY_STATUS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="STUDENT_SPORTS" EntityType="ADSAthTrainerPlayStatusModel.Store.STUDENT_SPORTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="TRAINER_TYPES" EntityType="ADSAthTrainerPlayStatusModel.Store.TRAINER_TYPES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="AT_1_TT_FK" Association="ADSAthTrainerPlayStatusModel.Store.AT_1_TT_FK">
+            <End Role="TRAINER_TYPES" EntitySet="TRAINER_TYPES" />
+            <End Role="ATHLETIC_TRAINERS" EntitySet="ATHLETIC_TRAINERS" />
+          </AssociationSet>
+          <AssociationSet Name="GBA_BA_FK" Association="ADSAthTrainerPlayStatusModel.Store.GBA_BA_FK">
+            <End Role="BODY_AREAS" EntitySet="BODY_AREAS" />
+            <End Role="GROUP_BODY_AREAS" EntitySet="GROUP_BODY_AREAS" />
+          </AssociationSet>
+          <AssociationSet Name="GS1_SS1_FK" Association="ADSAthTrainerPlayStatusModel.Store.GS1_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="GROUP_SPORTS" EntitySet="GROUP_SPORTS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ATHLETIC_TRAINERS">
+          <Key>
+            <PropertyRef Name="ATH_TRAINER_ID" />
+          </Key>
+          <Property Name="ATH_TRAINER_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LAST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="FIRST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ATH_TRAIN_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="NPI_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="LICENSE_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="AMD_PROV_ID" Type="number" Precision="10" />
+          <Property Name="PORT_USER_ID" Type="number" Precision="10" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CERTIFIED_TRAINER_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SOFTCARE_TIN_EXTENSION" Type="varchar2" MaxLength="3" />
+        </EntityType>
+        <EntityType Name="BODY_AREAS">
+          <Key>
+            <PropertyRef Name="BODY_AREA_ID" />
+          </Key>
+          <Property Name="BODY_AREA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DATALYS_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="REPORT_TO_DATALYS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="GROUP_BODY_AREAS">
+          <Key>
+            <PropertyRef Name="GRP_BODY_AREA_ID" />
+          </Key>
+          <Property Name="GRP_BODY_AREA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="BODY_AREA_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GROUP_SPORTS">
+          <Key>
+            <PropertyRef Name="GRP_SPORT_ID" />
+          </Key>
+          <Property Name="GRP_SPORT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="SPORT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAY_STATUS">
+          <Key>
+            <PropertyRef Name="PLAY_STAT_ID" />
+          </Key>
+          <Property Name="PLAY_STAT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLAY_STAT_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="MISSED_DAYS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="LIMITED_DAYS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="DISPLAY_SEQ" Type="number" Nullable="false" Precision="5" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="STUDENT_SPORTS">
+          <Key>
+            <PropertyRef Name="SPORT_ID" />
+          </Key>
+          <Property Name="SPORT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DATALYS_SPORT_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="DATALYS_REPORTING_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="TRAINER_TYPES">
+          <Key>
+            <PropertyRef Name="ATH_TRAIN_TYP_ID" />
+          </Key>
+          <Property Name="ATH_TRAIN_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="AT_1_TT_FK">
+          <End Role="TRAINER_TYPES" Type="ADSAthTrainerPlayStatusModel.Store.TRAINER_TYPES" Multiplicity="1" />
+          <End Role="ATHLETIC_TRAINERS" Type="ADSAthTrainerPlayStatusModel.Store.ATHLETIC_TRAINERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRAINER_TYPES">
+              <PropertyRef Name="ATH_TRAIN_TYP_ID" />
+            </Principal>
+            <Dependent Role="ATHLETIC_TRAINERS">
+              <PropertyRef Name="ATH_TRAIN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GBA_BA_FK">
+          <End Role="BODY_AREAS" Type="ADSAthTrainerPlayStatusModel.Store.BODY_AREAS" Multiplicity="1" />
+          <End Role="GROUP_BODY_AREAS" Type="ADSAthTrainerPlayStatusModel.Store.GROUP_BODY_AREAS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BODY_AREAS">
+              <PropertyRef Name="BODY_AREA_ID" />
+            </Principal>
+            <Dependent Role="GROUP_BODY_AREAS">
+              <PropertyRef Name="BODY_AREA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GS1_SS1_FK">
+          <End Role="STUDENT_SPORTS" Type="ADSAthTrainerPlayStatusModel.Store.STUDENT_SPORTS" Multiplicity="1" />
+          <End Role="GROUP_SPORTS" Type="ADSAthTrainerPlayStatusModel.Store.GROUP_SPORTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="GROUP_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ADSAthTrainerPlayStatusModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ADSAthTrainerPlayStatusEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BODY_AREAS" EntityType="ADSAthTrainerPlayStatusModel.BODY_AREAS" />
+          <EntitySet Name="GROUP_BODY_AREAS" EntityType="ADSAthTrainerPlayStatusModel.GROUP_BODY_AREAS" />
+          <EntitySet Name="GROUP_SPORTS" EntityType="ADSAthTrainerPlayStatusModel.GROUP_SPORTS" />
+          <EntitySet Name="PLAY_STATUS" EntityType="ADSAthTrainerPlayStatusModel.PLAY_STATUS" />
+          <EntitySet Name="STUDENT_SPORTS" EntityType="ADSAthTrainerPlayStatusModel.STUDENT_SPORTS" />
+          <EntitySet Name="TRAINER_TYPES" EntityType="ADSAthTrainerPlayStatusModel.TRAINER_TYPES" />
+          <AssociationSet Name="GBA_BA_FK" Association="ADSAthTrainerPlayStatusModel.GBA_BA_FK">
+            <End Role="BODY_AREAS" EntitySet="BODY_AREAS" />
+            <End Role="GROUP_BODY_AREAS" EntitySet="GROUP_BODY_AREAS" />
+          </AssociationSet>
+          <AssociationSet Name="GS1_SS1_FK" Association="ADSAthTrainerPlayStatusModel.GS1_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="GROUP_SPORTS" EntitySet="GROUP_SPORTS" />
+          </AssociationSet>
+          <EntitySet Name="ATHLETIC_TRAINERS" EntityType="ADSAthTrainerPlayStatusModel.ATHLETIC_TRAINERS" />
+          <AssociationSet Name="AT_1_TT_FK" Association="ADSAthTrainerPlayStatusModel.AT_1_TT_FK">
+            <End Role="TRAINER_TYPES" EntitySet="TRAINER_TYPES" />
+            <End Role="ATHLETIC_TRAINERS" EntitySet="ATHLETIC_TRAINERS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BODY_AREAS">
+          <Key>
+            <PropertyRef Name="BODY_AREA_ID" />
+          </Key>
+          <Property Name="BODY_AREA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DATALYS_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="REPORT_TO_DATALYS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="GROUP_BODY_AREAS" Relationship="ADSAthTrainerPlayStatusModel.GBA_BA_FK" FromRole="BODY_AREAS" ToRole="GROUP_BODY_AREAS" />
+        </EntityType>
+        <EntityType Name="GROUP_BODY_AREAS">
+          <Key>
+            <PropertyRef Name="GRP_BODY_AREA_ID" />
+          </Key>
+          <Property Name="GRP_BODY_AREA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="BODY_AREA_ID" Type="Int32" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="BODY_AREAS" Relationship="ADSAthTrainerPlayStatusModel.GBA_BA_FK" FromRole="GROUP_BODY_AREAS" ToRole="BODY_AREAS" />
+        </EntityType>
+        <EntityType Name="GROUP_SPORTS">
+          <Key>
+            <PropertyRef Name="GRP_SPORT_ID" />
+          </Key>
+          <Property Name="GRP_SPORT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="SPORT_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="STUDENT_SPORTS" Relationship="ADSAthTrainerPlayStatusModel.GS1_SS1_FK" FromRole="GROUP_SPORTS" ToRole="STUDENT_SPORTS" />
+        </EntityType>
+        <EntityType Name="PLAY_STATUS">
+          <Key>
+            <PropertyRef Name="PLAY_STAT_ID" />
+          </Key>
+          <Property Name="PLAY_STAT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLAY_STAT_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="MISSED_DAYS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="LIMITED_DAYS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_SEQ" Type="Int16" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+        </EntityType>
+        <EntityType Name="STUDENT_SPORTS">
+          <Key>
+            <PropertyRef Name="SPORT_ID" />
+          </Key>
+          <Property Name="SPORT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DATALYS_SPORT_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DATALYS_REPORTING_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="GROUP_SPORTS" Relationship="ADSAthTrainerPlayStatusModel.GS1_SS1_FK" FromRole="STUDENT_SPORTS" ToRole="GROUP_SPORTS" />
+        </EntityType>
+        <EntityType Name="TRAINER_TYPES">
+          <Key>
+            <PropertyRef Name="ATH_TRAIN_TYP_ID" />
+          </Key>
+          <Property Name="ATH_TRAIN_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ATHLETIC_TRAINERS" Relationship="ADSAthTrainerPlayStatusModel.AT_1_TT_FK" FromRole="TRAINER_TYPES" ToRole="ATHLETIC_TRAINERS" />
+        </EntityType>
+        <Association Name="GBA_BA_FK">
+          <End Role="BODY_AREAS" Type="ADSAthTrainerPlayStatusModel.BODY_AREAS" Multiplicity="1" />
+          <End Role="GROUP_BODY_AREAS" Type="ADSAthTrainerPlayStatusModel.GROUP_BODY_AREAS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BODY_AREAS">
+              <PropertyRef Name="BODY_AREA_ID" />
+            </Principal>
+            <Dependent Role="GROUP_BODY_AREAS">
+              <PropertyRef Name="BODY_AREA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GS1_SS1_FK">
+          <End Role="STUDENT_SPORTS" Type="ADSAthTrainerPlayStatusModel.STUDENT_SPORTS" Multiplicity="1" />
+          <End Role="GROUP_SPORTS" Type="ADSAthTrainerPlayStatusModel.GROUP_SPORTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="GROUP_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ATHLETIC_TRAINERS">
+          <Key>
+            <PropertyRef Name="ATH_TRAINER_ID" />
+          </Key>
+          <Property Type="Int32" Name="ATH_TRAINER_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="LAST_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FIRST_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ATH_TRAIN_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="NPI_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LICENSE_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="AMD_PROV_ID" />
+          <Property Type="Int32" Name="PORT_USER_ID" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CERTIFIED_TRAINER_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SOFTCARE_TIN_EXTENSION" MaxLength="3" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="TRAINER_TYPES" Relationship="ADSAthTrainerPlayStatusModel.AT_1_TT_FK" FromRole="ATHLETIC_TRAINERS" ToRole="TRAINER_TYPES" />
+        </EntityType>
+        <Association Name="AT_1_TT_FK">
+          <End Type="ADSAthTrainerPlayStatusModel.TRAINER_TYPES" Role="TRAINER_TYPES" Multiplicity="1" />
+          <End Type="ADSAthTrainerPlayStatusModel.ATHLETIC_TRAINERS" Role="ATHLETIC_TRAINERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TRAINER_TYPES">
+              <PropertyRef Name="ATH_TRAIN_TYP_ID" />
+            </Principal>
+            <Dependent Role="ATHLETIC_TRAINERS">
+              <PropertyRef Name="ATH_TRAIN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ADSAthTrainerPlayStatusModelStoreContainer" CdmEntityContainer="ADSAthTrainerPlayStatusEntities">
+          <EntitySetMapping Name="BODY_AREAS">
+            <EntityTypeMapping TypeName="ADSAthTrainerPlayStatusModel.BODY_AREAS">
+              <MappingFragment StoreEntitySet="BODY_AREAS">
+                <ScalarProperty Name="BODY_AREA_ID" ColumnName="BODY_AREA_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DATALYS_CODE" ColumnName="DATALYS_CODE" />
+                <ScalarProperty Name="REPORT_TO_DATALYS_FLAG" ColumnName="REPORT_TO_DATALYS_FLAG" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUP_BODY_AREAS">
+            <EntityTypeMapping TypeName="ADSAthTrainerPlayStatusModel.GROUP_BODY_AREAS">
+              <MappingFragment StoreEntitySet="GROUP_BODY_AREAS">
+                <ScalarProperty Name="GRP_BODY_AREA_ID" ColumnName="GRP_BODY_AREA_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="BODY_AREA_ID" ColumnName="BODY_AREA_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUP_SPORTS">
+            <EntityTypeMapping TypeName="ADSAthTrainerPlayStatusModel.GROUP_SPORTS">
+              <MappingFragment StoreEntitySet="GROUP_SPORTS">
+                <ScalarProperty Name="GRP_SPORT_ID" ColumnName="GRP_SPORT_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="SPORT_ID" ColumnName="SPORT_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAY_STATUS">
+            <EntityTypeMapping TypeName="ADSAthTrainerPlayStatusModel.PLAY_STATUS">
+              <MappingFragment StoreEntitySet="PLAY_STATUS">
+                <ScalarProperty Name="PLAY_STAT_ID" ColumnName="PLAY_STAT_ID" />
+                <ScalarProperty Name="PLAY_STAT_CODE" ColumnName="PLAY_STAT_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="MISSED_DAYS_FLAG" ColumnName="MISSED_DAYS_FLAG" />
+                <ScalarProperty Name="LIMITED_DAYS_FLAG" ColumnName="LIMITED_DAYS_FLAG" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STUDENT_SPORTS">
+            <EntityTypeMapping TypeName="ADSAthTrainerPlayStatusModel.STUDENT_SPORTS">
+              <MappingFragment StoreEntitySet="STUDENT_SPORTS">
+                <ScalarProperty Name="SPORT_ID" ColumnName="SPORT_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DATALYS_SPORT_CODE" ColumnName="DATALYS_SPORT_CODE" />
+                <ScalarProperty Name="DATALYS_REPORTING_FLAG" ColumnName="DATALYS_REPORTING_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TRAINER_TYPES">
+            <EntityTypeMapping TypeName="ADSAthTrainerPlayStatusModel.TRAINER_TYPES">
+              <MappingFragment StoreEntitySet="TRAINER_TYPES">
+                <ScalarProperty Name="ATH_TRAIN_TYP_ID" ColumnName="ATH_TRAIN_TYP_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ATHLETIC_TRAINERS">
+            <EntityTypeMapping TypeName="ADSAthTrainerPlayStatusModel.ATHLETIC_TRAINERS">
+              <MappingFragment StoreEntitySet="ATHLETIC_TRAINERS">
+                <ScalarProperty Name="SOFTCARE_TIN_EXTENSION" ColumnName="SOFTCARE_TIN_EXTENSION" />
+                <ScalarProperty Name="CERTIFIED_TRAINER_FLAG" ColumnName="CERTIFIED_TRAINER_FLAG" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="PORT_USER_ID" ColumnName="PORT_USER_ID" />
+                <ScalarProperty Name="AMD_PROV_ID" ColumnName="AMD_PROV_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="LICENSE_NUMBER" ColumnName="LICENSE_NUMBER" />
+                <ScalarProperty Name="NPI_NUMBER" ColumnName="NPI_NUMBER" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ATH_TRAIN_TYP_ID" ColumnName="ATH_TRAIN_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="LAST_NAME" ColumnName="LAST_NAME" />
+                <ScalarProperty Name="ATH_TRAINER_ID" ColumnName="ATH_TRAINER_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ADSAthTrainerPlayStatusModel">
+        <EntityTypeShape EntityType="ADSAthTrainerPlayStatusModel.BODY_AREAS" Width="1.5" PointX="5.75" PointY="5" Height="3.1340950520833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSAthTrainerPlayStatusModel.GROUP_BODY_AREAS" Width="1.5" PointX="8" PointY="5.125" Height="2.9417936197916665" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSAthTrainerPlayStatusModel.GROUP_SPORTS" Width="1.5" PointX="8" PointY="1" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSAthTrainerPlayStatusModel.PLAY_STATUS" Width="1.5" PointX="0.75" PointY="6.75" Height="3.7109993489583326" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSAthTrainerPlayStatusModel.STUDENT_SPORTS" Width="1.5" PointX="5.75" PointY="1" Height="2.9417936197916665" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSAthTrainerPlayStatusModel.TRAINER_TYPES" Width="1.5" PointX="0.75" PointY="1.875" Height="2.5571907552083317" IsExpanded="true" />
+        <AssociationConnector Association="ADSAthTrainerPlayStatusModel.GBA_BA_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.25" PointY="6.5958968098958337" />
+          <ConnectorPoint PointX="8" PointY="6.5958968098958337" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSAthTrainerPlayStatusModel.GS1_SS1_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.25" PointY="2.4708968098958328" />
+          <ConnectorPoint PointX="8" PointY="2.4708968098958328" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="ADSAthTrainerPlayStatusModel.ATHLETIC_TRAINERS" Width="1.5" PointX="3" PointY="0.875" Height="4.6725065104166674" />
+        <AssociationConnector Association="ADSAthTrainerPlayStatusModel.AT_1_TT_FK" >
+          <ConnectorPoint PointX="2.25" PointY="3.1535953776041659" />
+          <ConnectorPoint PointX="3" PointY="3.1535953776041659" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

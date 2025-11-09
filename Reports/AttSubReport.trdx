@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="8in" Name="AttSubReport" xmlns="http://schemas.telerik.com/reporting/2017/3.0">
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;&#x9;TO_CHAR(a.received_date, 'MM-dd-yyyy')&#x9;&#x9;det_received_date&#xD;&#xA;&#x9;, a.stage_bat_id&#x9;&#x9;&#x9;&#x9;det_batch_id&#xD;&#xA;&#x9;, TO_CHAR(a.creation_date, 'MM-dd-yyyy')&#x9;det_batch_date&#xD;&#xA;&#x9;, a.att_id&#x9;&#x9;&#x9;&#x9;&#x9;det_image_id&#xD;&#xA;&#x9;, a.doc_type&#x9;&#x9;&#x9;&#x9;&#x9;det_doc_type&#xD;&#xA;&#x9;, a.stage_status&#x9;&#x9;&#x9;&#x9;det_stage_status&#xD;&#xA;&#x9;, ch.claim_ref&#x9;&#x9;&#x9;&#x9;&#x9;det_claim_ref&#xD;&#xA;&#x9;, g.grp_num&#x9;&#x9;&#x9;&#x9;&#x9;det_group_num&#xD;&#xA;&#x9;, arc.att_rej_code&#x9;&#x9;&#x9;&#x9;det_rej_code&#xD;&#xA;&#x9;, a.att_comment&#x9;&#x9;&#x9;&#x9;&#x9;det_comment&#xD;&#xA;FROM&#xD;&#xA;&#x9;attachments&#x9;&#x9;&#x9;&#x9;a&#xD;&#xA;&#x9;LEFT JOIN claim_hdrs&#x9;&#x9;&#x9;ch&#x9;ON&#x9;( a.clm_hdr_id = ch.clm_hdr_id )&#xD;&#xA;&#x9;LEFT JOIN attachment_rejection_codes&#x9;arc&#x9;ON&#x9;( a.att_rej_id = arc.att_rej_id )&#xD;&#xA;&#x9;LEFT JOIN groups&#x9;&#x9;&#x9;g&#x9;ON&#x9;( a.rejected_grp_id = g.grp_id )&#xD;&#xA;WHERE&#xD;&#xA;&#x9;:P_REP_DETAIL_FLAG = 'Y'&#xD;&#xA;&#x9;AND a.stage_type = 'CLAIM'&#xD;&#xA;&#x9;AND a.received_date &gt;= :P_FROM_RECEIVED_DATE&#xD;&#xA;&#x9;AND a.received_date &lt;= :P_UPTO_RECEIVED_DATE&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;a.received_date&#xD;&#xA;&#x9;, a.stage_bat_id&#xD;&#xA;&#x9;, a.att_id" Name="sdsQ1">
+      <Parameters>
+        <SqlDataSourceParameter DbType="String" Name="P_REP_DETAIL_FLAG">
+          <Value>
+            <String>= Parameters.P_REP_DETAIL_FLAG.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Date" Name="P_FROM_RECEIVED_DATE">
+          <Value>
+            <String>= Parameters.P_FROM_RECEIVED_DATE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Date" Name="P_UPTO_RECEIVED_DATE">
+          <Value>
+            <String>= Parameters.P_UPTO_RECEIVED_DATE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <PageHeaderSection Height="0.45in" Name="phsAttSubReport">
+      <Items>
+        <TextBox Width="1.20000004768372in" Height="0.170000001788139in" Left="0.0999999841054281in" Top="0in" Value="= Now()" Format="{0:MM-dd-yyyy}" Name="tbTlrDate">
+          <Style>
+            <Font Size="8pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="2.22000002861023in" Height="0.170000001788139in" Left="2.67716534932454in" Top="-0.00000001986821493in" Value="Image Details Report" Name="tbImageDetailsReport">
+          <Style TextAlign="Center">
+            <Font Bold="True" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageHeaderSection>
+    <DetailSection Height="0.849212646484375in" Name="dsattSubReport">
+      <Items>
+        <Table DataSourceName="sdsQ1" Width="19.4606169154402cm" Height="1.92323362528146cm" Left="0cm" Top="0.0570001125375399cm" ColumnHeadersPrintOnEveryPage="True" Name="tblImageDetailsReport">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.721796663903327in" Height="0.343958287993492cm" Left="0cm" Top="0cm" Value="= Fields.DET_IMAGE_ID" Name="tbImageID">
+                    <Style>
+                      <Font Size="8pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.630113089913032in" Height="0.343958287993492cm" Left="0cm" Top="0cm" Value="= Fields.DET_DOC_TYPE" Name="tbType">
+                    <Style>
+                      <Font Size="8pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.64047336780565in" Height="0.343958287993492cm" Left="0cm" Top="0cm" Value="= Fields.DET_COMMENT" Name="tbComment">
+                    <Style>
+                      <Font Size="8pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.800142889519737in" Height="0.343958287993492cm" Left="0cm" Top="0cm" Value="= Fields.DET_GROUP_NUM" Name="tbGroupNum" StyleName="">
+                    <Style>
+                      <Font Size="8pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.980175372174911in" Height="0.343958287993492cm" Left="0cm" Top="0cm" Value="= Fields.DET_REJ_CODE" Name="tbRejCode" StyleName="">
+                    <Style>
+                      <Font Size="8pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.1402040299962in" Height="0.343958287993492cm" Left="0cm" Top="0cm" Value="= Fields.DET_CLAIM_REF" Name="tbClaimRef" StyleName="">
+                    <Style>
+                      <Font Size="8pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.748754553466195in" Height="0.343958287993492cm" Left="0cm" Top="0cm" Value="= Fields.DET_STAGE_STATUS" Name="tbStatus" StyleName="">
+                    <Style>
+                      <Font Size="8pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="0.721796778070961in" />
+              <Column Width="0.630113089913031in" />
+              <Column Width="0.748754610550011in" />
+              <Column Width="1.1402040299962in" />
+              <Column Width="0.980175258007277in" />
+              <Column Width="0.800142946603554in" />
+              <Column Width="2.64047336780565in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.34395834531032cm" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="detailTableGroup">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="tableGroup">
+              <ReportItem>
+                <Panel Width="7.66166247608784in" Height="1.5792752286412cm" Left="4.49999974767368cm" Top="0.600000100930529cm" Name="pnlImageDetailsReport" StyleName="">
+                  <Style>
+                    <Font Size="8pt" />
+                  </Style>
+                  <Items>
+                    <TextBox Width="1.72709979657452cm" Height="0.799800157552556cm" Left="0.00010002215276472cm" Top="0cm" Value="Image ID" Name="tbImageIDHdr">
+                      <Style BackgroundColor="166, 166, 166" TextAlign="Left" VerticalAlign="Middle">
+                        <Font Size="8pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="None" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                      </Style>
+                    </TextBox>
+                    <TextBox Width="1.59999959627789cm" Height="0.799800157552556cm" Left="1.72740016582886cm" Top="0cm" Value="Type" Name="tbTypeHdr">
+                      <Style BackgroundColor="166, 166, 166" VerticalAlign="Middle">
+                        <Font Size="8pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="None" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                      </Style>
+                    </TextBox>
+                    <TextBox Width="1.95093585309763cm" Height="0.799800157552555cm" Left="3.3276000082763cm" Top="0cm" Value="Status" Name="tbStatusHdr">
+                      <Style BackgroundColor="166, 166, 166" VerticalAlign="Middle">
+                        <Font Size="8pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="None" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                      </Style>
+                    </TextBox>
+                    <TextBox Width="2.84926327693555cm" Height="0.79980014920513cm" Left="5.2787361075435cm" Top="0cm" Value="Claim #" Name="tbClaimHdr">
+                      <Style BackgroundColor="166, 166, 166" VerticalAlign="Middle">
+                        <Font Size="8pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="None" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                      </Style>
+                    </TextBox>
+                    <TextBox Width="2.48920047796039cm" Height="0.79980014920513cm" Left="8.12799767456061cm" Top="0cm" Value="Rej Code" Name="tbRejCodeHdr">
+                      <Style BackgroundColor="166, 166, 166" VerticalAlign="Middle">
+                        <Font Size="8pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="None" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                      </Style>
+                    </TextBox>
+                    <TextBox Width="6.81112324491029cm" Height="0.79980014920513cm" Left="12.649398731606cm" Top="0cm" Value="Comment" Name="tbCommentHdr">
+                      <Style BackgroundColor="166, 166, 166" VerticalAlign="Middle">
+                        <Font Size="8pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="None" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                      </Style>
+                    </TextBox>
+                    <TextBox Width="19.4605222710115cm" Height="0.479174743275159cm" Left="0cm" Top="1.10000005046526cm" Value="= ' Received  Date :  ' +        Fields.DET_RECEIVED_DATE + '     Batch #  ' + Fields.DET_BATCH_ID + '        Batch Date :      '  + Fields.DET_BATCH_DATE" Name="tbReceivedDateHdr">
+                      <Style>
+                        <Font Size="8pt" Bold="True" Italic="True" />
+                      </Style>
+                    </TextBox>
+                    <TextBox Width="2.03180098922011cm" Height="0.799800157552556cm" Left="10.6173983036606cm" Top="0cm" Value="Group " Name="tbGroupHdr">
+                      <Style BackgroundColor="166, 166, 166" VerticalAlign="Middle">
+                        <Font Size="8pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="None" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                      </Style>
+                    </TextBox>
+                  </Items>
+                  <Bindings>
+                    <Binding Path="Visible" Expression="= IIf(Count(1)&gt;0,true,false)" />
+                  </Bindings>
+                </Panel>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="group" />
+                <TableGroup Name="tableGroup1" />
+                <TableGroup Name="group4" />
+                <TableGroup Name="group3" />
+                <TableGroup Name="group2" />
+                <TableGroup Name="group1" />
+                <TableGroup Name="tableGroup2" />
+              </ChildGroups>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+    <PageFooterSection Height="1.05708646774292in" Name="pfsImageDetailsReport">
+      <Items>
+        <TextBox Width="2.00787419637044in" Height="0.2in" Left="9.70000035325685cm" Top="0.857086420059204in" Value="= 'Page ' + PageNumber + ' of ' + PageCount" Anchoring="Left" Name="tbPageCount">
+          <Style>
+            <Font Size="8pt" Bold="True" />
+            <Padding Top="4pt" Bottom="0pt" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageFooterSection>
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="False" ColumnCount="1" ColumnSpacing="0in" ContinuousPaper="False">
+    <Margins>
+      <MarginsU Left="0.109999999403954in" Right="0.349999994039536in" Top="0.349999994039536in" Bottom="0.330000013113022in" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <ReportParameters>
+    <ReportParameter Name="P_FROM_RECEIVED_DATE" Type="DateTime">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_UPTO_RECEIVED_DATE" Type="DateTime">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_REP_DETAIL_FLAG">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

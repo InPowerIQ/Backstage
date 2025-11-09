@@ -1,0 +1,1391 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PMBillingSetupExtModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="PMBillingSetupExtModelStoreContainer">
+          <EntitySet Name="ADDITIONAL_PR_ALLOC_CODES" EntityType="PMBillingSetupExtModel.Store.ADDITIONAL_PR_ALLOC_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="AMD_EXT_CARR_LOOKUP" EntityType="PMBillingSetupExtModel.Store.AMD_EXT_CARR_LOOKUP" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="AMD_ROUTING_RULES" EntityType="PMBillingSetupExtModel.Store.AMD_ROUTING_RULES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLAIM_ALLOCATION_CODES" EntityType="PMBillingSetupExtModel.Store.CLAIM_ALLOCATION_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CPT_BILL_EXCLUSION_RULES" EntityType="PMBillingSetupExtModel.Store.CPT_BILL_EXCLUSION_RULES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="INSURANCE_CARRIERS" EntityType="PMBillingSetupExtModel.Store.INSURANCE_CARRIERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ORGANIZATION_USERS" EntityType="PMBillingSetupExtModel.Store.ORGANIZATION_USERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_AR_CAT_ROUTE_USERS" EntityType="PMBillingSetupExtModel.Store.PM_AR_CAT_ROUTE_USERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_AR_CATEGORIES" EntityType="PMBillingSetupExtModel.Store.PM_AR_CATEGORIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_INSURANCE_CARRIERS" EntityType="PMBillingSetupExtModel.Store.PM_INSURANCE_CARRIERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PROC_CODE_LOOKUP" EntityType="PMBillingSetupExtModel.Store.PROC_CODE_LOOKUP" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="SPLIT_PROC_CODES" EntityType="PMBillingSetupExtModel.Store.SPLIT_PROC_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="STUDENT_INSURANCE_INFO" EntityType="PMBillingSetupExtModel.Store.STUDENT_INSURANCE_INFO" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="AECL_IC1_FK" Association="PMBillingSetupExtModel.Store.AECL_IC1_FK">
+            <End Role="INSURANCE_CARRIERS" EntitySet="INSURANCE_CARRIERS" />
+            <End Role="AMD_EXT_CARR_LOOKUP" EntitySet="AMD_EXT_CARR_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="AECL_PIC_FK" Association="PMBillingSetupExtModel.Store.AECL_PIC_FK">
+            <End Role="PM_INSURANCE_CARRIERS" EntitySet="PM_INSURANCE_CARRIERS" />
+            <End Role="AMD_EXT_CARR_LOOKUP" EntitySet="AMD_EXT_CARR_LOOKUP" />
+          </AssociationSet>
+          <AssociationSet Name="APAC_CAC_FK" Association="PMBillingSetupExtModel.Store.APAC_CAC_FK">
+            <End Role="CLAIM_ALLOCATION_CODES" EntitySet="CLAIM_ALLOCATION_CODES" />
+            <End Role="ADDITIONAL_PR_ALLOC_CODES" EntitySet="ADDITIONAL_PR_ALLOC_CODES" />
+          </AssociationSet>
+          <AssociationSet Name="ARR1_ORG_USR_FK" Association="PMBillingSetupExtModel.Store.ARR1_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="AMD_ROUTING_RULES" EntitySet="AMD_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="PACRU_ARR1_FK" Association="PMBillingSetupExtModel.Store.PACRU_ARR1_FK">
+            <End Role="AMD_ROUTING_RULES" EntitySet="AMD_ROUTING_RULES" />
+            <End Role="PM_AR_CAT_ROUTE_USERS" EntitySet="PM_AR_CAT_ROUTE_USERS" />
+          </AssociationSet>
+          <AssociationSet Name="PACRU_PAC2_FK" Association="PMBillingSetupExtModel.Store.PACRU_PAC2_FK">
+            <End Role="PM_AR_CATEGORIES" EntitySet="PM_AR_CATEGORIES" />
+            <End Role="PM_AR_CAT_ROUTE_USERS" EntitySet="PM_AR_CAT_ROUTE_USERS" />
+          </AssociationSet>
+          <AssociationSet Name="SII_AECL_FK" Association="PMBillingSetupExtModel.Store.SII_AECL_FK">
+            <End Role="AMD_EXT_CARR_LOOKUP" EntitySet="AMD_EXT_CARR_LOOKUP" />
+            <End Role="STUDENT_INSURANCE_INFO" EntitySet="STUDENT_INSURANCE_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="SII_IC1_FK" Association="PMBillingSetupExtModel.Store.SII_IC1_FK">
+            <End Role="INSURANCE_CARRIERS" EntitySet="INSURANCE_CARRIERS" />
+            <End Role="STUDENT_INSURANCE_INFO" EntitySet="STUDENT_INSURANCE_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="SII_PIC_FK" Association="PMBillingSetupExtModel.Store.SII_PIC_FK">
+            <End Role="PM_INSURANCE_CARRIERS" EntitySet="PM_INSURANCE_CARRIERS" />
+            <End Role="STUDENT_INSURANCE_INFO" EntitySet="STUDENT_INSURANCE_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="SPC_PCL_FK" Association="PMBillingSetupExtModel.Store.SPC_PCL_FK">
+            <End Role="PROC_CODE_LOOKUP" EntitySet="PROC_CODE_LOOKUP" />
+            <End Role="SPLIT_PROC_CODES" EntitySet="SPLIT_PROC_CODES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ADDITIONAL_PR_ALLOC_CODES">
+          <Key>
+            <PropertyRef Name="ADD_PR_ALLOC_CODE_ID" />
+          </Key>
+          <Property Name="ADD_PR_ALLOC_CODE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="HC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLM_ALLOC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AMD_EXT_CARR_LOOKUP">
+          <Key>
+            <PropertyRef Name="AMD_EXT_CAR_LOOK_ID" />
+          </Key>
+          <Property Name="AMD_EXT_CAR_LOOK_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CARRIER_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ADDRESS_1" Type="varchar2" MaxLength="60" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INS_CAR_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PM_INS_CAR_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="AMD_ROUTING_RULES">
+          <Key>
+            <PropertyRef Name="AMD_ROU_RUL_ID" />
+          </Key>
+          <Property Name="AMD_ROU_RUL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PM_CLAIMS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ADS_CLAIMS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXTERNAL_CLAIMS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COUNSEL_CLAIMS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_USR_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CLAIMS_ENTRY_USER_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="AR_USER_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ADS_PRE_AUTH_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="VOI_USER_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="CLAIM_ALLOCATION_CODES">
+          <Key>
+            <PropertyRef Name="CLM_ALLOC_ID" />
+          </Key>
+          <Property Name="CLM_ALLOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ALLOCATION_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ALLOCATION_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="1000" />
+          <Property Name="PR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ON_SCREEN_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="AR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="CPT_BILL_EXCLUSION_RULES">
+          <Key>
+            <PropertyRef Name="CPT_BIL_EXCL_RUL_ID" />
+          </Key>
+          <Property Name="CPT_BIL_EXCL_RUL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CPT_CODE" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="WRITEOFF_ENTIRE_CLAIM_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="AMD_WRITEOFF_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="AMD_WRITEOFF_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="INSURANCE_CARRIERS">
+          <Key>
+            <PropertyRef Name="INS_CAR_ID" />
+          </Key>
+          <Property Name="INS_CAR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="AMD_CAR_ID" Type="varchar2" MaxLength="30" />
+          <Property Name="CARRIER_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ADDRESS_1" Type="varchar2" MaxLength="60" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="AMD_CAR_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CPID" Type="varchar2" MaxLength="10" />
+          <Property Name="BENEFIT_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="STATUS_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="PRE_AUTH_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="MED_REC_FAX" Type="varchar2" MaxLength="80" />
+          <Property Name="PRE_AUTH_FAX" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="ORGANIZATION_USERS">
+          <Key>
+            <PropertyRef Name="ORG_USR_ID" />
+          </Key>
+          <Property Name="ORG_USR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="USERNAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="FIRST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="LAST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="40" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="AUDIT_PERCENT" Type="number" Precision="3" />
+          <Property Name="AUDIT_DOLLAR_THRESHOLD" Type="number" Precision="8" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="COMMENTS" Type="varchar2" MaxLength="4000" />
+          <Property Name="SSO_ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SSO_PORT_USER_ID" Type="number" Precision="10" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PM_AR_CAT_ROUTE_USERS">
+          <Key>
+            <PropertyRef Name="PM_AR_CAT_ROU_USR_ID" />
+          </Key>
+          <Property Name="PM_AR_CAT_ROU_USR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="AMD_ROU_RUL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PM_AR_CAT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="PM_AR_CATEGORIES">
+          <Key>
+            <PropertyRef Name="PM_AR_CAT_ID" />
+          </Key>
+          <Property Name="PM_AR_CAT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CATEGORY_CODE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="PRIORITY" Type="number" Nullable="false" Precision="3" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="DEF_TO_ACC_MGR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SYS_DEFINED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="AR_COMBINE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PM_INSURANCE_CARRIERS">
+          <Key>
+            <PropertyRef Name="PM_INS_CAR_ID" />
+          </Key>
+          <Property Name="PM_INS_CAR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ID_PAYER" Type="number" Precision="10" />
+          <Property Name="PAYER_SHORT_NAME" Type="varchar2" Nullable="false" MaxLength="45" />
+          <Property Name="PRIMARY_IDENTIFIER" Type="varchar2" MaxLength="20" />
+          <Property Name="EMCID" Type="varchar2" MaxLength="20" />
+          <Property Name="PAYER_TYPE" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="COMMERCIAL_ID" Type="varchar2" MaxLength="30" />
+          <Property Name="PAR_STATUS" Type="varchar2" MaxLength="1" />
+          <Property Name="ENROLLMENT_TYPE" Type="varchar2" MaxLength="1" />
+          <Property Name="ERA_PROF_AVAIL" Type="varchar2" MaxLength="1" />
+          <Property Name="ERA_INST_AVAIL" Type="varchar2" MaxLength="1" />
+          <Property Name="ACTIVE_PROF" Type="varchar2" MaxLength="1" />
+          <Property Name="ACTIVE_INST" Type="varchar2" MaxLength="1" />
+          <Property Name="STATUS_5010" Type="varchar2" MaxLength="10" />
+          <Property Name="STATUS_5010_INST" Type="varchar2" MaxLength="10" />
+          <Property Name="VIVATURE_PAYER_DESC" Type="varchar2" Nullable="false" MaxLength="125" />
+          <Property Name="CPID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="PAYER_NAME" Type="varchar2" Nullable="false" MaxLength="125" />
+          <Property Name="BENEFIT_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="STATUS_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="PRE_AUTH_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="MED_REC_FAX" Type="varchar2" MaxLength="80" />
+          <Property Name="PRE_AUTH_FAX" Type="varchar2" MaxLength="80" />
+          <Property Name="CLAIM_SUBMIT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ADDRESS_1" Type="varchar2" MaxLength="60" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" MaxLength="30" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="BCBS_MAPPING_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ADDR_STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ELIG_PAYER_ID" Type="varchar2" MaxLength="10" />
+          <Property Name="PROCESS_INACTIVE_EDI_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PROC_CODE_LOOKUP">
+          <Key>
+            <PropertyRef Name="PRC_CODE_LOOK_ID" />
+          </Key>
+          <Property Name="PRC_CODE_LOOK_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HC_ID" Type="number" Nullable="false" Precision="10" />
+        </EntityType>
+        <EntityType Name="SPLIT_PROC_CODES">
+          <Key>
+            <PropertyRef Name="SPL_PRC_CODE_ID" />
+          </Key>
+          <Property Name="SPL_PRC_CODE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="PRC_CODE_LOOK_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="STUDENT_INSURANCE_INFO">
+          <Key>
+            <PropertyRef Name="STU_INS_INFO_ID" />
+          </Key>
+          <Property Name="STU_INS_INFO_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INSURANCE_CARRIER" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="POLICY_NUMBER" Type="varchar2" MaxLength="30" />
+          <Property Name="GROUP_NUMBER" Type="varchar2" MaxLength="30" />
+          <Property Name="PRIMARY_INSURED_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="PRIMARY_SSN_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="PRIMARY_BIRTH_DATE" Type="date" />
+          <Property Name="PRIMARY_EMPLOYER" Type="varchar2" MaxLength="60" />
+          <Property Name="EXPIRATION_DATE" Type="date" />
+          <Property Name="INSURANCE_CARD_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="HIPAA_FERPA_RELEASE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MEDICAL_RELEASE_SIGNED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MEDICAL_RELEASE_REJECTED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="STU_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="INSURANCE_CATEGORY" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="ADDRESS_1" Type="varchar2" MaxLength="60" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="INS_CAR_ID" Type="number" Precision="10" />
+          <Property Name="AMD_EXT_CAR_LOOK_ID" Type="number" Precision="10" />
+          <Property Name="PRIMARY_ADDRESS_1" Type="varchar2" MaxLength="60" />
+          <Property Name="PRIMARY_ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="PRIMARY_CITY" Type="varchar2" MaxLength="40" />
+          <Property Name="PRIMARY_STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="PRIMARY_ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="AMD_INS_COV_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="STU_RELATIONSHIP_TO_INSURED" Type="varchar2" MaxLength="10" />
+          <Property Name="AMD_INS_SEQ" Type="varchar2" MaxLength="4" />
+          <Property Name="AMD_RP_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="PRIMARY_INSURED_FIRST_NAME" Type="varchar2" MaxLength="60" />
+          <Property Name="EFFECTIVE_DATE" Type="date" />
+          <Property Name="COUNSELING_CARRIER_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRIMARY_GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="PAYER_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="CARRIER_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="CO_PAY" Type="varchar2" MaxLength="30" />
+          <Property Name="CO_INSURANCE" Type="varchar2" MaxLength="30" />
+          <Property Name="DEDUCTIBLE" Type="varchar2" MaxLength="30" />
+          <Property Name="PM_INS_CAR_ID" Type="number" Precision="10" />
+          <Property Name="PRE_AUTH_REQ_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="REFERRAL_REQ_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="STATUS_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="PRE_AUTH_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="DELETE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="RECOGNIZED_BY_CARRIER" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BCBS_ELIG_PAYER_ID" Type="varchar2" MaxLength="10" />
+          <Property Name="BCBS_ELIG_PAYER_NAME" Type="varchar2" MaxLength="125" />
+        </EntityType>
+        <Association Name="AECL_IC1_FK">
+          <End Role="INSURANCE_CARRIERS" Type="PMBillingSetupExtModel.Store.INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Role="AMD_EXT_CARR_LOOKUP" Type="PMBillingSetupExtModel.Store.AMD_EXT_CARR_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INSURANCE_CARRIERS">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="AMD_EXT_CARR_LOOKUP">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AECL_PIC_FK">
+          <End Role="PM_INSURANCE_CARRIERS" Type="PMBillingSetupExtModel.Store.PM_INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Role="AMD_EXT_CARR_LOOKUP" Type="PMBillingSetupExtModel.Store.AMD_EXT_CARR_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_INSURANCE_CARRIERS">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="AMD_EXT_CARR_LOOKUP">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="APAC_CAC_FK">
+          <End Role="CLAIM_ALLOCATION_CODES" Type="PMBillingSetupExtModel.Store.CLAIM_ALLOCATION_CODES" Multiplicity="1" />
+          <End Role="ADDITIONAL_PR_ALLOC_CODES" Type="PMBillingSetupExtModel.Store.ADDITIONAL_PR_ALLOC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_ALLOCATION_CODES">
+              <PropertyRef Name="CLM_ALLOC_ID" />
+            </Principal>
+            <Dependent Role="ADDITIONAL_PR_ALLOC_CODES">
+              <PropertyRef Name="CLM_ALLOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ARR1_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="PMBillingSetupExtModel.Store.ORGANIZATION_USERS" Multiplicity="1" />
+          <End Role="AMD_ROUTING_RULES" Type="PMBillingSetupExtModel.Store.AMD_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="AMD_ROUTING_RULES">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PACRU_ARR1_FK">
+          <End Role="AMD_ROUTING_RULES" Type="PMBillingSetupExtModel.Store.AMD_ROUTING_RULES" Multiplicity="1" />
+          <End Role="PM_AR_CAT_ROUTE_USERS" Type="PMBillingSetupExtModel.Store.PM_AR_CAT_ROUTE_USERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AMD_ROUTING_RULES">
+              <PropertyRef Name="AMD_ROU_RUL_ID" />
+            </Principal>
+            <Dependent Role="PM_AR_CAT_ROUTE_USERS">
+              <PropertyRef Name="AMD_ROU_RUL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PACRU_PAC2_FK">
+          <End Role="PM_AR_CATEGORIES" Type="PMBillingSetupExtModel.Store.PM_AR_CATEGORIES" Multiplicity="1" />
+          <End Role="PM_AR_CAT_ROUTE_USERS" Type="PMBillingSetupExtModel.Store.PM_AR_CAT_ROUTE_USERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_AR_CATEGORIES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Principal>
+            <Dependent Role="PM_AR_CAT_ROUTE_USERS">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SII_AECL_FK">
+          <End Role="AMD_EXT_CARR_LOOKUP" Type="PMBillingSetupExtModel.Store.AMD_EXT_CARR_LOOKUP" Multiplicity="0..1" />
+          <End Role="STUDENT_INSURANCE_INFO" Type="PMBillingSetupExtModel.Store.STUDENT_INSURANCE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AMD_EXT_CARR_LOOKUP">
+              <PropertyRef Name="AMD_EXT_CAR_LOOK_ID" />
+            </Principal>
+            <Dependent Role="STUDENT_INSURANCE_INFO">
+              <PropertyRef Name="AMD_EXT_CAR_LOOK_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SII_IC1_FK">
+          <End Role="INSURANCE_CARRIERS" Type="PMBillingSetupExtModel.Store.INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Role="STUDENT_INSURANCE_INFO" Type="PMBillingSetupExtModel.Store.STUDENT_INSURANCE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INSURANCE_CARRIERS">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="STUDENT_INSURANCE_INFO">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SII_PIC_FK">
+          <End Role="PM_INSURANCE_CARRIERS" Type="PMBillingSetupExtModel.Store.PM_INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Role="STUDENT_INSURANCE_INFO" Type="PMBillingSetupExtModel.Store.STUDENT_INSURANCE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_INSURANCE_CARRIERS">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="STUDENT_INSURANCE_INFO">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SPC_PCL_FK">
+          <End Role="PROC_CODE_LOOKUP" Type="PMBillingSetupExtModel.Store.PROC_CODE_LOOKUP" Multiplicity="1" />
+          <End Role="SPLIT_PROC_CODES" Type="PMBillingSetupExtModel.Store.SPLIT_PROC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROC_CODE_LOOKUP">
+              <PropertyRef Name="PRC_CODE_LOOK_ID" />
+            </Principal>
+            <Dependent Role="SPLIT_PROC_CODES">
+              <PropertyRef Name="PRC_CODE_LOOK_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PMBillingSetupExtModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="PMBillingSetupExtEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AMD_EXT_CARR_LOOKUP" EntityType="PMBillingSetupExtModel.AMD_EXT_CARR_LOOKUP" />
+          <EntitySet Name="CPT_BILL_EXCLUSION_RULES" EntityType="PMBillingSetupExtModel.CPT_BILL_EXCLUSION_RULES" />
+          <EntitySet Name="INSURANCE_CARRIERS" EntityType="PMBillingSetupExtModel.INSURANCE_CARRIERS" />
+          <EntitySet Name="ORGANIZATION_USERS" EntityType="PMBillingSetupExtModel.ORGANIZATION_USERS" />
+          <EntitySet Name="SPLIT_PROC_CODES" EntityType="PMBillingSetupExtModel.SPLIT_PROC_CODES" />
+          <AssociationSet Name="AECL_IC1_FK" Association="PMBillingSetupExtModel.AECL_IC1_FK">
+            <End Role="INSURANCE_CARRIERS" EntitySet="INSURANCE_CARRIERS" />
+            <End Role="AMD_EXT_CARR_LOOKUP" EntitySet="AMD_EXT_CARR_LOOKUP" />
+          </AssociationSet>
+          <EntitySet Name="PM_AR_CAT_ROUTE_USERS" EntityType="PMBillingSetupExtModel.PM_AR_CAT_ROUTE_USERS" />
+          <EntitySet Name="PM_AR_CATEGORIES" EntityType="PMBillingSetupExtModel.PM_AR_CATEGORIES" />
+          <AssociationSet Name="PACRU_PAC2_FK" Association="PMBillingSetupExtModel.PACRU_PAC2_FK">
+            <End Role="PM_AR_CATEGORIES" EntitySet="PM_AR_CATEGORIES" />
+            <End Role="PM_AR_CAT_ROUTE_USERS" EntitySet="PM_AR_CAT_ROUTE_USERS" />
+          </AssociationSet>
+          <EntitySet Name="ADDITIONAL_PR_ALLOC_CODES" EntityType="PMBillingSetupExtModel.ADDITIONAL_PR_ALLOC_CODES" />
+          <EntitySet Name="CLAIM_ALLOCATION_CODES" EntityType="PMBillingSetupExtModel.CLAIM_ALLOCATION_CODES" />
+          <AssociationSet Name="APAC_CAC_FK" Association="PMBillingSetupExtModel.APAC_CAC_FK">
+            <End Role="CLAIM_ALLOCATION_CODES" EntitySet="CLAIM_ALLOCATION_CODES" />
+            <End Role="ADDITIONAL_PR_ALLOC_CODES" EntitySet="ADDITIONAL_PR_ALLOC_CODES" />
+          </AssociationSet>
+          <EntitySet Name="AMD_ROUTING_RULES" EntityType="PMBillingSetupExtModel.AMD_ROUTING_RULES" />
+          <AssociationSet Name="ARR1_ORG_USR_FK" Association="PMBillingSetupExtModel.ARR1_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="AMD_ROUTING_RULES" EntitySet="AMD_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="PACRU_ARR1_FK" Association="PMBillingSetupExtModel.PACRU_ARR1_FK">
+            <End Role="AMD_ROUTING_RULES" EntitySet="AMD_ROUTING_RULES" />
+            <End Role="PM_AR_CAT_ROUTE_USERS" EntitySet="PM_AR_CAT_ROUTE_USERS" />
+          </AssociationSet>
+          <EntitySet Name="PM_INSURANCE_CARRIERS" EntityType="PMBillingSetupExtModel.PM_INSURANCE_CARRIERS" />
+          <AssociationSet Name="AECL_PIC_FK" Association="PMBillingSetupExtModel.AECL_PIC_FK">
+            <End Role="PM_INSURANCE_CARRIERS" EntitySet="PM_INSURANCE_CARRIERS" />
+            <End Role="AMD_EXT_CARR_LOOKUP" EntitySet="AMD_EXT_CARR_LOOKUP" />
+          </AssociationSet>
+          <EntitySet Name="STUDENT_INSURANCE_INFO" EntityType="PMBillingSetupExtModel.STUDENT_INSURANCE_INFO" />
+          <AssociationSet Name="SII_AECL_FK" Association="PMBillingSetupExtModel.SII_AECL_FK">
+            <End Role="AMD_EXT_CARR_LOOKUP" EntitySet="AMD_EXT_CARR_LOOKUP" />
+            <End Role="STUDENT_INSURANCE_INFO" EntitySet="STUDENT_INSURANCE_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="SII_IC1_FK" Association="PMBillingSetupExtModel.SII_IC1_FK">
+            <End Role="INSURANCE_CARRIERS" EntitySet="INSURANCE_CARRIERS" />
+            <End Role="STUDENT_INSURANCE_INFO" EntitySet="STUDENT_INSURANCE_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="SII_PIC_FK" Association="PMBillingSetupExtModel.SII_PIC_FK">
+            <End Role="PM_INSURANCE_CARRIERS" EntitySet="PM_INSURANCE_CARRIERS" />
+            <End Role="STUDENT_INSURANCE_INFO" EntitySet="STUDENT_INSURANCE_INFO" />
+          </AssociationSet>
+          <EntitySet Name="PROC_CODE_LOOKUP" EntityType="PMBillingSetupExtModel.PROC_CODE_LOOKUP" />
+          <AssociationSet Name="SPC_PCL_FK" Association="PMBillingSetupExtModel.SPC_PCL_FK">
+            <End Role="PROC_CODE_LOOKUP" EntitySet="PROC_CODE_LOOKUP" />
+            <End Role="SPLIT_PROC_CODES" EntitySet="SPLIT_PROC_CODES" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="AMD_EXT_CARR_LOOKUP">
+          <Key>
+            <PropertyRef Name="AMD_EXT_CAR_LOOK_ID" />
+          </Key>
+          <Property Name="AMD_EXT_CAR_LOOK_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CARRIER_NAME" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_1" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_2" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CITY" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="STATE" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="INS_CAR_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PM_INS_CAR_ID" Type="Int32" />
+          <NavigationProperty Name="INSURANCE_CARRIERS" Relationship="PMBillingSetupExtModel.AECL_IC1_FK" FromRole="AMD_EXT_CARR_LOOKUP" ToRole="INSURANCE_CARRIERS" />
+          <NavigationProperty Name="PM_INSURANCE_CARRIERS" Relationship="PMBillingSetupExtModel.AECL_PIC_FK" FromRole="AMD_EXT_CARR_LOOKUP" ToRole="PM_INSURANCE_CARRIERS" />
+          <NavigationProperty Name="STUDENT_INSURANCE_INFO" Relationship="PMBillingSetupExtModel.SII_AECL_FK" FromRole="AMD_EXT_CARR_LOOKUP" ToRole="STUDENT_INSURANCE_INFO" />
+        </EntityType>
+        <EntityType Name="CPT_BILL_EXCLUSION_RULES">
+          <Key>
+            <PropertyRef Name="CPT_BIL_EXCL_RUL_ID" />
+          </Key>
+          <Property Name="CPT_BIL_EXCL_RUL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CPT_CODE" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="WRITEOFF_ENTIRE_CLAIM_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_WRITEOFF_CODE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_WRITEOFF_ID" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="INSURANCE_CARRIERS">
+          <Key>
+            <PropertyRef Name="INS_CAR_ID" />
+          </Key>
+          <Property Name="INS_CAR_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AMD_CAR_ID" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CARRIER_NAME" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_1" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_2" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CITY" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="STATE" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="AMD_CAR_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CPID" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BENEFIT_PHONE" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS_PHONE" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_AUTH_PHONE" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="MED_REC_FAX" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_AUTH_FAX" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="AMD_EXT_CARR_LOOKUP" Relationship="PMBillingSetupExtModel.AECL_IC1_FK" FromRole="INSURANCE_CARRIERS" ToRole="AMD_EXT_CARR_LOOKUP" />
+          <NavigationProperty Name="STUDENT_INSURANCE_INFO" Relationship="PMBillingSetupExtModel.SII_IC1_FK" FromRole="INSURANCE_CARRIERS" ToRole="STUDENT_INSURANCE_INFO" />
+        </EntityType>
+        <EntityType Name="ORGANIZATION_USERS">
+          <Key>
+            <PropertyRef Name="ORG_USR_ID" />
+          </Key>
+          <Property Name="ORG_USR_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USERNAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_INITIAL" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="AUDIT_PERCENT" Type="Int16" />
+          <Property Name="AUDIT_DOLLAR_THRESHOLD" Type="Int32" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="MEMO" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="COMMENTS" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="SSO_ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SSO_PORT_USER_ID" Type="Int32" />
+          <Property Name="ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="AMD_ROUTING_RULES" Relationship="PMBillingSetupExtModel.ARR1_ORG_USR_FK" FromRole="ORGANIZATION_USERS" ToRole="AMD_ROUTING_RULES" />
+        </EntityType>
+        <EntityType Name="SPLIT_PROC_CODES">
+          <Key>
+            <PropertyRef Name="SPL_PRC_CODE_ID" />
+          </Key>
+          <Property Name="SPL_PRC_CODE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="PRC_CODE_LOOK_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PROC_CODE_LOOKUP" Relationship="PMBillingSetupExtModel.SPC_PCL_FK" FromRole="SPLIT_PROC_CODES" ToRole="PROC_CODE_LOOKUP" />
+        </EntityType>
+        <Association Name="AECL_IC1_FK">
+          <End Role="INSURANCE_CARRIERS" Type="PMBillingSetupExtModel.INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Role="AMD_EXT_CARR_LOOKUP" Type="PMBillingSetupExtModel.AMD_EXT_CARR_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INSURANCE_CARRIERS">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="AMD_EXT_CARR_LOOKUP">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PM_AR_CAT_ROUTE_USERS">
+          <Key>
+            <PropertyRef Name="PM_AR_CAT_ROU_USR_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_AR_CAT_ROU_USR_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="AMD_ROU_RUL_ID" Nullable="false" />
+          <Property Type="Int32" Name="PM_AR_CAT_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PM_AR_CATEGORIES" Relationship="PMBillingSetupExtModel.PACRU_PAC2_FK" FromRole="PM_AR_CAT_ROUTE_USERS" ToRole="PM_AR_CATEGORIES" />
+          <NavigationProperty Name="AMD_ROUTING_RULES" Relationship="PMBillingSetupExtModel.PACRU_ARR1_FK" FromRole="PM_AR_CAT_ROUTE_USERS" ToRole="AMD_ROUTING_RULES" />
+        </EntityType>
+        <EntityType Name="PM_AR_CATEGORIES">
+          <Key>
+            <PropertyRef Name="PM_AR_CAT_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_AR_CAT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CATEGORY_CODE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="PRIORITY" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEF_TO_ACC_MGR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SYS_DEFINED_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AR_COMBINE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PM_AR_CAT_ROUTE_USERS" Relationship="PMBillingSetupExtModel.PACRU_PAC2_FK" FromRole="PM_AR_CATEGORIES" ToRole="PM_AR_CAT_ROUTE_USERS" />
+        </EntityType>
+        <Association Name="PACRU_PAC2_FK">
+          <End Type="PMBillingSetupExtModel.PM_AR_CATEGORIES" Role="PM_AR_CATEGORIES" Multiplicity="1" />
+          <End Type="PMBillingSetupExtModel.PM_AR_CAT_ROUTE_USERS" Role="PM_AR_CAT_ROUTE_USERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_AR_CATEGORIES">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Principal>
+            <Dependent Role="PM_AR_CAT_ROUTE_USERS">
+              <PropertyRef Name="PM_AR_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ADDITIONAL_PR_ALLOC_CODES">
+          <Key>
+            <PropertyRef Name="ADD_PR_ALLOC_CODE_ID" />
+          </Key>
+          <Property Type="Int32" Name="ADD_PR_ALLOC_CODE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="HC_ID" Nullable="false" />
+          <Property Type="Int32" Name="CLM_ALLOC_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="CLAIM_ALLOCATION_CODES" Relationship="PMBillingSetupExtModel.APAC_CAC_FK" FromRole="ADDITIONAL_PR_ALLOC_CODES" ToRole="CLAIM_ALLOCATION_CODES" />
+        </EntityType>
+        <EntityType Name="CLAIM_ALLOCATION_CODES">
+          <Key>
+            <PropertyRef Name="CLM_ALLOC_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLM_ALLOC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="ALLOCATION_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ALLOCATION_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="ON_SCREEN_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ADDITIONAL_PR_ALLOC_CODES" Relationship="PMBillingSetupExtModel.APAC_CAC_FK" FromRole="CLAIM_ALLOCATION_CODES" ToRole="ADDITIONAL_PR_ALLOC_CODES" />
+        </EntityType>
+        <Association Name="APAC_CAC_FK">
+          <End Type="PMBillingSetupExtModel.CLAIM_ALLOCATION_CODES" Role="CLAIM_ALLOCATION_CODES" Multiplicity="1" />
+          <End Type="PMBillingSetupExtModel.ADDITIONAL_PR_ALLOC_CODES" Role="ADDITIONAL_PR_ALLOC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_ALLOCATION_CODES">
+              <PropertyRef Name="CLM_ALLOC_ID" />
+            </Principal>
+            <Dependent Role="ADDITIONAL_PR_ALLOC_CODES">
+              <PropertyRef Name="CLM_ALLOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AMD_ROUTING_RULES">
+          <Key>
+            <PropertyRef Name="AMD_ROU_RUL_ID" />
+          </Key>
+          <Property Type="Int32" Name="AMD_ROU_RUL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PM_CLAIMS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADS_CLAIMS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EXTERNAL_CLAIMS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="COUNSEL_CLAIMS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_USR_ID" Nullable="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="CLAIMS_ENTRY_USER_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AR_USER_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADS_PRE_AUTH_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="VOI_USER_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ORGANIZATION_USERS" Relationship="PMBillingSetupExtModel.ARR1_ORG_USR_FK" FromRole="AMD_ROUTING_RULES" ToRole="ORGANIZATION_USERS" />
+          <NavigationProperty Name="PM_AR_CAT_ROUTE_USERS" Relationship="PMBillingSetupExtModel.PACRU_ARR1_FK" FromRole="AMD_ROUTING_RULES" ToRole="PM_AR_CAT_ROUTE_USERS" />
+        </EntityType>
+        <Association Name="ARR1_ORG_USR_FK">
+          <End Type="PMBillingSetupExtModel.ORGANIZATION_USERS" Role="ORGANIZATION_USERS" Multiplicity="1" />
+          <End Type="PMBillingSetupExtModel.AMD_ROUTING_RULES" Role="AMD_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="AMD_ROUTING_RULES">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PACRU_ARR1_FK">
+          <End Type="PMBillingSetupExtModel.AMD_ROUTING_RULES" Role="AMD_ROUTING_RULES" Multiplicity="1" />
+          <End Type="PMBillingSetupExtModel.PM_AR_CAT_ROUTE_USERS" Role="PM_AR_CAT_ROUTE_USERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AMD_ROUTING_RULES">
+              <PropertyRef Name="AMD_ROU_RUL_ID" />
+            </Principal>
+            <Dependent Role="PM_AR_CAT_ROUTE_USERS">
+              <PropertyRef Name="AMD_ROU_RUL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PM_INSURANCE_CARRIERS">
+          <Key>
+            <PropertyRef Name="PM_INS_CAR_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_INS_CAR_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ID_PAYER" />
+          <Property Type="String" Name="PAYER_SHORT_NAME" Nullable="false" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRIMARY_IDENTIFIER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMCID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYER_TYPE" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="COMMERCIAL_ID" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAR_STATUS" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ENROLLMENT_TYPE" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ERA_PROF_AVAIL" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ERA_INST_AVAIL" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACTIVE_PROF" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACTIVE_INST" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS_5010" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS_5010_INST" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="VIVATURE_PAYER_DESC" Nullable="false" MaxLength="125" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CPID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYER_NAME" Nullable="false" MaxLength="125" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BENEFIT_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_AUTH_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MED_REC_FAX" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_AUTH_FAX" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CLAIM_SUBMIT_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_1" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CITY" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ZIP" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BCBS_MAPPING_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDR_STATE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BILLABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ELIG_PAYER_ID" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROCESS_INACTIVE_EDI_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AMD_EXT_CARR_LOOKUP" Relationship="PMBillingSetupExtModel.AECL_PIC_FK" FromRole="PM_INSURANCE_CARRIERS" ToRole="AMD_EXT_CARR_LOOKUP" />
+          <NavigationProperty Name="STUDENT_INSURANCE_INFO" Relationship="PMBillingSetupExtModel.SII_PIC_FK" FromRole="PM_INSURANCE_CARRIERS" ToRole="STUDENT_INSURANCE_INFO" />
+        </EntityType>
+        <Association Name="AECL_PIC_FK">
+          <End Type="PMBillingSetupExtModel.PM_INSURANCE_CARRIERS" Role="PM_INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Type="PMBillingSetupExtModel.AMD_EXT_CARR_LOOKUP" Role="AMD_EXT_CARR_LOOKUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_INSURANCE_CARRIERS">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="AMD_EXT_CARR_LOOKUP">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="STUDENT_INSURANCE_INFO">
+          <Key>
+            <PropertyRef Name="STU_INS_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="STU_INS_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="INSURANCE_CARRIER" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="POLICY_NUMBER" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="GROUP_NUMBER" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRIMARY_INSURED_NAME" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRIMARY_SSN_ID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="PRIMARY_BIRTH_DATE" />
+          <Property Type="String" Name="PRIMARY_EMPLOYER" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="EXPIRATION_DATE" />
+          <Property Type="String" Name="INSURANCE_CARD_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HIPAA_FERPA_RELEASE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MEDICAL_RELEASE_SIGNED_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MEDICAL_RELEASE_REJECTED_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="STU_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="INSURANCE_CATEGORY" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="ADDRESS_1" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CITY" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ZIP" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="INS_CAR_ID" />
+          <Property Type="Int32" Name="AMD_EXT_CAR_LOOK_ID" />
+          <Property Type="String" Name="PRIMARY_ADDRESS_1" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRIMARY_ADDRESS_2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRIMARY_CITY" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRIMARY_STATE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRIMARY_ZIP" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AMD_INS_COV_ID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STU_RELATIONSHIP_TO_INSURED" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AMD_INS_SEQ" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AMD_RP_ID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRIMARY_INSURED_FIRST_NAME" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" />
+          <Property Type="String" Name="COUNSELING_CARRIER_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRIMARY_GENDER" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYER_ID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CARRIER_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CO_PAY" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CO_INSURANCE" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEDUCTIBLE" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PM_INS_CAR_ID" />
+          <Property Type="String" Name="PRE_AUTH_REQ_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="REFERRAL_REQ_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_AUTH_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DELETE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RECOGNIZED_BY_CARRIER" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AMD_EXT_CARR_LOOKUP" Relationship="PMBillingSetupExtModel.SII_AECL_FK" FromRole="STUDENT_INSURANCE_INFO" ToRole="AMD_EXT_CARR_LOOKUP" />
+          <NavigationProperty Name="INSURANCE_CARRIERS" Relationship="PMBillingSetupExtModel.SII_IC1_FK" FromRole="STUDENT_INSURANCE_INFO" ToRole="INSURANCE_CARRIERS" />
+          <NavigationProperty Name="PM_INSURANCE_CARRIERS" Relationship="PMBillingSetupExtModel.SII_PIC_FK" FromRole="STUDENT_INSURANCE_INFO" ToRole="PM_INSURANCE_CARRIERS" />
+          <Property Type="String" Name="BCBS_ELIG_PAYER_ID" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BCBS_ELIG_PAYER_NAME" MaxLength="125" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="SII_AECL_FK">
+          <End Type="PMBillingSetupExtModel.AMD_EXT_CARR_LOOKUP" Role="AMD_EXT_CARR_LOOKUP" Multiplicity="0..1" />
+          <End Type="PMBillingSetupExtModel.STUDENT_INSURANCE_INFO" Role="STUDENT_INSURANCE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AMD_EXT_CARR_LOOKUP">
+              <PropertyRef Name="AMD_EXT_CAR_LOOK_ID" />
+            </Principal>
+            <Dependent Role="STUDENT_INSURANCE_INFO">
+              <PropertyRef Name="AMD_EXT_CAR_LOOK_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SII_IC1_FK">
+          <End Type="PMBillingSetupExtModel.INSURANCE_CARRIERS" Role="INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Type="PMBillingSetupExtModel.STUDENT_INSURANCE_INFO" Role="STUDENT_INSURANCE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INSURANCE_CARRIERS">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="STUDENT_INSURANCE_INFO">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SII_PIC_FK">
+          <End Type="PMBillingSetupExtModel.PM_INSURANCE_CARRIERS" Role="PM_INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Type="PMBillingSetupExtModel.STUDENT_INSURANCE_INFO" Role="STUDENT_INSURANCE_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_INSURANCE_CARRIERS">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="STUDENT_INSURANCE_INFO">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PROC_CODE_LOOKUP">
+          <Key>
+            <PropertyRef Name="PRC_CODE_LOOK_ID" />
+          </Key>
+          <Property Type="Int32" Name="PRC_CODE_LOOK_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PRC_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="HC_ID" Nullable="false" />
+          <NavigationProperty Name="SPLIT_PROC_CODES" Relationship="PMBillingSetupExtModel.SPC_PCL_FK" FromRole="PROC_CODE_LOOKUP" ToRole="SPLIT_PROC_CODES" />
+        </EntityType>
+        <Association Name="SPC_PCL_FK">
+          <End Type="PMBillingSetupExtModel.PROC_CODE_LOOKUP" Role="PROC_CODE_LOOKUP" Multiplicity="1" />
+          <End Type="PMBillingSetupExtModel.SPLIT_PROC_CODES" Role="SPLIT_PROC_CODES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROC_CODE_LOOKUP">
+              <PropertyRef Name="PRC_CODE_LOOK_ID" />
+            </Principal>
+            <Dependent Role="SPLIT_PROC_CODES">
+              <PropertyRef Name="PRC_CODE_LOOK_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PMBillingSetupExtModelStoreContainer" CdmEntityContainer="PMBillingSetupExtEntities">
+          <EntitySetMapping Name="AMD_EXT_CARR_LOOKUP">
+            <EntityTypeMapping TypeName="PMBillingSetupExtModel.AMD_EXT_CARR_LOOKUP">
+              <MappingFragment StoreEntitySet="AMD_EXT_CARR_LOOKUP">
+                <ScalarProperty Name="AMD_EXT_CAR_LOOK_ID" ColumnName="AMD_EXT_CAR_LOOK_ID" />
+                <ScalarProperty Name="CARRIER_NAME" ColumnName="CARRIER_NAME" />
+                <ScalarProperty Name="ADDRESS_1" ColumnName="ADDRESS_1" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="INS_CAR_ID" ColumnName="INS_CAR_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PM_INS_CAR_ID" ColumnName="PM_INS_CAR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CPT_BILL_EXCLUSION_RULES">
+            <EntityTypeMapping TypeName="PMBillingSetupExtModel.CPT_BILL_EXCLUSION_RULES">
+              <MappingFragment StoreEntitySet="CPT_BILL_EXCLUSION_RULES">
+                <ScalarProperty Name="CPT_BIL_EXCL_RUL_ID" ColumnName="CPT_BIL_EXCL_RUL_ID" />
+                <ScalarProperty Name="CPT_CODE" ColumnName="CPT_CODE" />
+                <ScalarProperty Name="WRITEOFF_ENTIRE_CLAIM_FLAG" ColumnName="WRITEOFF_ENTIRE_CLAIM_FLAG" />
+                <ScalarProperty Name="AMD_WRITEOFF_CODE" ColumnName="AMD_WRITEOFF_CODE" />
+                <ScalarProperty Name="AMD_WRITEOFF_ID" ColumnName="AMD_WRITEOFF_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="INSURANCE_CARRIERS">
+            <EntityTypeMapping TypeName="PMBillingSetupExtModel.INSURANCE_CARRIERS">
+              <MappingFragment StoreEntitySet="INSURANCE_CARRIERS">
+                <ScalarProperty Name="INS_CAR_ID" ColumnName="INS_CAR_ID" />
+                <ScalarProperty Name="AMD_CAR_ID" ColumnName="AMD_CAR_ID" />
+                <ScalarProperty Name="CARRIER_NAME" ColumnName="CARRIER_NAME" />
+                <ScalarProperty Name="ADDRESS_1" ColumnName="ADDRESS_1" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="AMD_CAR_CODE" ColumnName="AMD_CAR_CODE" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CPID" ColumnName="CPID" />
+                <ScalarProperty Name="BENEFIT_PHONE" ColumnName="BENEFIT_PHONE" />
+                <ScalarProperty Name="STATUS_PHONE" ColumnName="STATUS_PHONE" />
+                <ScalarProperty Name="PRE_AUTH_PHONE" ColumnName="PRE_AUTH_PHONE" />
+                <ScalarProperty Name="MED_REC_FAX" ColumnName="MED_REC_FAX" />
+                <ScalarProperty Name="PRE_AUTH_FAX" ColumnName="PRE_AUTH_FAX" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ORGANIZATION_USERS">
+            <EntityTypeMapping TypeName="PMBillingSetupExtModel.ORGANIZATION_USERS">
+              <MappingFragment StoreEntitySet="ORGANIZATION_USERS">
+                <ScalarProperty Name="ORG_USR_ID" ColumnName="ORG_USR_ID" />
+                <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="LAST_NAME" ColumnName="LAST_NAME" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="AUDIT_PERCENT" ColumnName="AUDIT_PERCENT" />
+                <ScalarProperty Name="AUDIT_DOLLAR_THRESHOLD" ColumnName="AUDIT_DOLLAR_THRESHOLD" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="COMMENTS" ColumnName="COMMENTS" />
+                <ScalarProperty Name="SSO_ACTIVE_FLAG" ColumnName="SSO_ACTIVE_FLAG" />
+                <ScalarProperty Name="SSO_PORT_USER_ID" ColumnName="SSO_PORT_USER_ID" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SPLIT_PROC_CODES">
+            <EntityTypeMapping TypeName="PMBillingSetupExtModel.SPLIT_PROC_CODES">
+              <MappingFragment StoreEntitySet="SPLIT_PROC_CODES">
+                <ScalarProperty Name="SPL_PRC_CODE_ID" ColumnName="SPL_PRC_CODE_ID" />
+                <ScalarProperty Name="PRC_CODE" ColumnName="PRC_CODE" />
+                <ScalarProperty Name="PRC_CODE_LOOK_ID" ColumnName="PRC_CODE_LOOK_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_AR_CAT_ROUTE_USERS">
+            <EntityTypeMapping TypeName="PMBillingSetupExtModel.PM_AR_CAT_ROUTE_USERS">
+              <MappingFragment StoreEntitySet="PM_AR_CAT_ROUTE_USERS">
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PM_AR_CAT_ID" ColumnName="PM_AR_CAT_ID" />
+                <ScalarProperty Name="AMD_ROU_RUL_ID" ColumnName="AMD_ROU_RUL_ID" />
+                <ScalarProperty Name="PM_AR_CAT_ROU_USR_ID" ColumnName="PM_AR_CAT_ROU_USR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_AR_CATEGORIES">
+            <EntityTypeMapping TypeName="PMBillingSetupExtModel.PM_AR_CATEGORIES">
+              <MappingFragment StoreEntitySet="PM_AR_CATEGORIES">
+                <ScalarProperty Name="AR_COMBINE_FLAG" ColumnName="AR_COMBINE_FLAG" />
+                <ScalarProperty Name="SYS_DEFINED_FLAG" ColumnName="SYS_DEFINED_FLAG" />
+                <ScalarProperty Name="DEF_TO_ACC_MGR_FLAG" ColumnName="DEF_TO_ACC_MGR_FLAG" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PRIORITY" ColumnName="PRIORITY" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CATEGORY_CODE" ColumnName="CATEGORY_CODE" />
+                <ScalarProperty Name="PM_AR_CAT_ID" ColumnName="PM_AR_CAT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ADDITIONAL_PR_ALLOC_CODES">
+            <EntityTypeMapping TypeName="PMBillingSetupExtModel.ADDITIONAL_PR_ALLOC_CODES">
+              <MappingFragment StoreEntitySet="ADDITIONAL_PR_ALLOC_CODES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CLM_ALLOC_ID" ColumnName="CLM_ALLOC_ID" />
+                <ScalarProperty Name="HC_ID" ColumnName="HC_ID" />
+                <ScalarProperty Name="ADD_PR_ALLOC_CODE_ID" ColumnName="ADD_PR_ALLOC_CODE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLAIM_ALLOCATION_CODES">
+            <EntityTypeMapping TypeName="PMBillingSetupExtModel.CLAIM_ALLOCATION_CODES">
+              <MappingFragment StoreEntitySet="CLAIM_ALLOCATION_CODES">
+                <ScalarProperty Name="AR_FLAG" ColumnName="AR_FLAG" />
+                <ScalarProperty Name="ON_SCREEN_FLAG" ColumnName="ON_SCREEN_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PR_FLAG" ColumnName="PR_FLAG" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ALLOCATION_CODE" ColumnName="ALLOCATION_CODE" />
+                <ScalarProperty Name="ALLOCATION_TYPE" ColumnName="ALLOCATION_TYPE" />
+                <ScalarProperty Name="CLM_ALLOC_ID" ColumnName="CLM_ALLOC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AMD_ROUTING_RULES">
+            <EntityTypeMapping TypeName="PMBillingSetupExtModel.AMD_ROUTING_RULES">
+              <MappingFragment StoreEntitySet="AMD_ROUTING_RULES">
+                <ScalarProperty Name="VOI_USER_FLAG" ColumnName="VOI_USER_FLAG" />
+                <ScalarProperty Name="ADS_PRE_AUTH_FLAG" ColumnName="ADS_PRE_AUTH_FLAG" />
+                <ScalarProperty Name="AR_USER_FLAG" ColumnName="AR_USER_FLAG" />
+                <ScalarProperty Name="CLAIMS_ENTRY_USER_FLAG" ColumnName="CLAIMS_ENTRY_USER_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_USR_ID" ColumnName="ORG_USR_ID" />
+                <ScalarProperty Name="COUNSEL_CLAIMS_FLAG" ColumnName="COUNSEL_CLAIMS_FLAG" />
+                <ScalarProperty Name="EXTERNAL_CLAIMS_FLAG" ColumnName="EXTERNAL_CLAIMS_FLAG" />
+                <ScalarProperty Name="ADS_CLAIMS_FLAG" ColumnName="ADS_CLAIMS_FLAG" />
+                <ScalarProperty Name="PM_CLAIMS_FLAG" ColumnName="PM_CLAIMS_FLAG" />
+                <ScalarProperty Name="AMD_ROU_RUL_ID" ColumnName="AMD_ROU_RUL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_INSURANCE_CARRIERS">
+            <EntityTypeMapping TypeName="PMBillingSetupExtModel.PM_INSURANCE_CARRIERS">
+              <MappingFragment StoreEntitySet="PM_INSURANCE_CARRIERS">
+                <ScalarProperty Name="PROCESS_INACTIVE_EDI_FLAG" ColumnName="PROCESS_INACTIVE_EDI_FLAG" />
+                <ScalarProperty Name="ELIG_PAYER_ID" ColumnName="ELIG_PAYER_ID" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="ADDR_STATE" ColumnName="ADDR_STATE" />
+                <ScalarProperty Name="BCBS_MAPPING_FLAG" ColumnName="BCBS_MAPPING_FLAG" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="ADDRESS_1" ColumnName="ADDRESS_1" />
+                <ScalarProperty Name="CLAIM_SUBMIT_TYPE" ColumnName="CLAIM_SUBMIT_TYPE" />
+                <ScalarProperty Name="PRE_AUTH_FAX" ColumnName="PRE_AUTH_FAX" />
+                <ScalarProperty Name="MED_REC_FAX" ColumnName="MED_REC_FAX" />
+                <ScalarProperty Name="PRE_AUTH_PHONE" ColumnName="PRE_AUTH_PHONE" />
+                <ScalarProperty Name="STATUS_PHONE" ColumnName="STATUS_PHONE" />
+                <ScalarProperty Name="BENEFIT_PHONE" ColumnName="BENEFIT_PHONE" />
+                <ScalarProperty Name="PAYER_NAME" ColumnName="PAYER_NAME" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CPID" ColumnName="CPID" />
+                <ScalarProperty Name="VIVATURE_PAYER_DESC" ColumnName="VIVATURE_PAYER_DESC" />
+                <ScalarProperty Name="STATUS_5010_INST" ColumnName="STATUS_5010_INST" />
+                <ScalarProperty Name="STATUS_5010" ColumnName="STATUS_5010" />
+                <ScalarProperty Name="ACTIVE_INST" ColumnName="ACTIVE_INST" />
+                <ScalarProperty Name="ACTIVE_PROF" ColumnName="ACTIVE_PROF" />
+                <ScalarProperty Name="ERA_INST_AVAIL" ColumnName="ERA_INST_AVAIL" />
+                <ScalarProperty Name="ERA_PROF_AVAIL" ColumnName="ERA_PROF_AVAIL" />
+                <ScalarProperty Name="ENROLLMENT_TYPE" ColumnName="ENROLLMENT_TYPE" />
+                <ScalarProperty Name="PAR_STATUS" ColumnName="PAR_STATUS" />
+                <ScalarProperty Name="COMMERCIAL_ID" ColumnName="COMMERCIAL_ID" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="PAYER_TYPE" ColumnName="PAYER_TYPE" />
+                <ScalarProperty Name="EMCID" ColumnName="EMCID" />
+                <ScalarProperty Name="PRIMARY_IDENTIFIER" ColumnName="PRIMARY_IDENTIFIER" />
+                <ScalarProperty Name="PAYER_SHORT_NAME" ColumnName="PAYER_SHORT_NAME" />
+                <ScalarProperty Name="ID_PAYER" ColumnName="ID_PAYER" />
+                <ScalarProperty Name="PM_INS_CAR_ID" ColumnName="PM_INS_CAR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STUDENT_INSURANCE_INFO">
+            <EntityTypeMapping TypeName="PMBillingSetupExtModel.STUDENT_INSURANCE_INFO">
+              <MappingFragment StoreEntitySet="STUDENT_INSURANCE_INFO">
+                <ScalarProperty Name="BCBS_ELIG_PAYER_NAME" ColumnName="BCBS_ELIG_PAYER_NAME" />
+                <ScalarProperty Name="BCBS_ELIG_PAYER_ID" ColumnName="BCBS_ELIG_PAYER_ID" />
+                <ScalarProperty Name="RECOGNIZED_BY_CARRIER" ColumnName="RECOGNIZED_BY_CARRIER" />
+                <ScalarProperty Name="DELETE_FLAG" ColumnName="DELETE_FLAG" />
+                <ScalarProperty Name="PRE_AUTH_PHONE" ColumnName="PRE_AUTH_PHONE" />
+                <ScalarProperty Name="STATUS_PHONE" ColumnName="STATUS_PHONE" />
+                <ScalarProperty Name="REFERRAL_REQ_FLAG" ColumnName="REFERRAL_REQ_FLAG" />
+                <ScalarProperty Name="PRE_AUTH_REQ_FLAG" ColumnName="PRE_AUTH_REQ_FLAG" />
+                <ScalarProperty Name="PM_INS_CAR_ID" ColumnName="PM_INS_CAR_ID" />
+                <ScalarProperty Name="DEDUCTIBLE" ColumnName="DEDUCTIBLE" />
+                <ScalarProperty Name="CO_INSURANCE" ColumnName="CO_INSURANCE" />
+                <ScalarProperty Name="CO_PAY" ColumnName="CO_PAY" />
+                <ScalarProperty Name="CARRIER_PHONE" ColumnName="CARRIER_PHONE" />
+                <ScalarProperty Name="PAYER_ID" ColumnName="PAYER_ID" />
+                <ScalarProperty Name="PRIMARY_GENDER" ColumnName="PRIMARY_GENDER" />
+                <ScalarProperty Name="COUNSELING_CARRIER_FLAG" ColumnName="COUNSELING_CARRIER_FLAG" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="PRIMARY_INSURED_FIRST_NAME" ColumnName="PRIMARY_INSURED_FIRST_NAME" />
+                <ScalarProperty Name="AMD_RP_ID" ColumnName="AMD_RP_ID" />
+                <ScalarProperty Name="AMD_INS_SEQ" ColumnName="AMD_INS_SEQ" />
+                <ScalarProperty Name="STU_RELATIONSHIP_TO_INSURED" ColumnName="STU_RELATIONSHIP_TO_INSURED" />
+                <ScalarProperty Name="AMD_INS_COV_ID" ColumnName="AMD_INS_COV_ID" />
+                <ScalarProperty Name="PRIMARY_ZIP" ColumnName="PRIMARY_ZIP" />
+                <ScalarProperty Name="PRIMARY_STATE" ColumnName="PRIMARY_STATE" />
+                <ScalarProperty Name="PRIMARY_CITY" ColumnName="PRIMARY_CITY" />
+                <ScalarProperty Name="PRIMARY_ADDRESS_2" ColumnName="PRIMARY_ADDRESS_2" />
+                <ScalarProperty Name="PRIMARY_ADDRESS_1" ColumnName="PRIMARY_ADDRESS_1" />
+                <ScalarProperty Name="AMD_EXT_CAR_LOOK_ID" ColumnName="AMD_EXT_CAR_LOOK_ID" />
+                <ScalarProperty Name="INS_CAR_ID" ColumnName="INS_CAR_ID" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="ADDRESS_1" ColumnName="ADDRESS_1" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="INSURANCE_CATEGORY" ColumnName="INSURANCE_CATEGORY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="STU_ID" ColumnName="STU_ID" />
+                <ScalarProperty Name="MEDICAL_RELEASE_REJECTED_FLAG" ColumnName="MEDICAL_RELEASE_REJECTED_FLAG" />
+                <ScalarProperty Name="MEDICAL_RELEASE_SIGNED_FLAG" ColumnName="MEDICAL_RELEASE_SIGNED_FLAG" />
+                <ScalarProperty Name="HIPAA_FERPA_RELEASE_FLAG" ColumnName="HIPAA_FERPA_RELEASE_FLAG" />
+                <ScalarProperty Name="INSURANCE_CARD_FLAG" ColumnName="INSURANCE_CARD_FLAG" />
+                <ScalarProperty Name="EXPIRATION_DATE" ColumnName="EXPIRATION_DATE" />
+                <ScalarProperty Name="PRIMARY_EMPLOYER" ColumnName="PRIMARY_EMPLOYER" />
+                <ScalarProperty Name="PRIMARY_BIRTH_DATE" ColumnName="PRIMARY_BIRTH_DATE" />
+                <ScalarProperty Name="PRIMARY_SSN_ID" ColumnName="PRIMARY_SSN_ID" />
+                <ScalarProperty Name="PRIMARY_INSURED_NAME" ColumnName="PRIMARY_INSURED_NAME" />
+                <ScalarProperty Name="GROUP_NUMBER" ColumnName="GROUP_NUMBER" />
+                <ScalarProperty Name="POLICY_NUMBER" ColumnName="POLICY_NUMBER" />
+                <ScalarProperty Name="INSURANCE_CARRIER" ColumnName="INSURANCE_CARRIER" />
+                <ScalarProperty Name="STU_INS_INFO_ID" ColumnName="STU_INS_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PROC_CODE_LOOKUP">
+            <EntityTypeMapping TypeName="PMBillingSetupExtModel.PROC_CODE_LOOKUP">
+              <MappingFragment StoreEntitySet="PROC_CODE_LOOKUP">
+                <ScalarProperty Name="HC_ID" ColumnName="HC_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PRC_CODE" ColumnName="PRC_CODE" />
+                <ScalarProperty Name="PRC_CODE_LOOK_ID" ColumnName="PRC_CODE_LOOK_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="PMBillingSetupExtModel" ZoomLevel="83">
+        <EntityTypeShape EntityType="PMBillingSetupExtModel.AMD_EXT_CARR_LOOKUP" Width="1.5" PointX="3" PointY="1.625" Height="4.2879036458333335" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMBillingSetupExtModel.CPT_BILL_EXCLUSION_RULES" Width="1.5" PointX="2.75" PointY="6.75" Height="3.1340950520833326" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMBillingSetupExtModel.INSURANCE_CARRIERS" Width="1.5" PointX="0.75" PointY="1.125" Height="5.2494108072916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMBillingSetupExtModel.ORGANIZATION_USERS" Width="1.5" PointX="5.75" PointY="5.125" Height="4.8648079427083317" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMBillingSetupExtModel.SPLIT_PROC_CODES" Width="1.5" PointX="8" PointY="1" Height="2.7494921874999996" IsExpanded="true" />
+        <AssociationConnector Association="PMBillingSetupExtModel.AECL_IC1_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="4.2922014027601234" />
+          <ConnectorPoint PointX="2.6666666666666665" PointY="4.2922014027601225" />
+          <ConnectorPoint PointX="2.8333333333333335" PointY="4.2922014027601234" />
+          <ConnectorPoint PointX="3" PointY="4.2922014027601234" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMBillingSetupExtModel.PM_AR_CAT_ROUTE_USERS" Width="1.5" PointX="10.25" PointY="10.25" Height="2.7494921874999996" />
+        <EntityTypeShape EntityType="PMBillingSetupExtModel.PM_AR_CATEGORIES" Width="1.5" PointX="0.75" PointY="11" Height="3.5186979166666745" />
+        <AssociationConnector Association="PMBillingSetupExtModel.PACRU_PAC2_FK" >
+          <ConnectorPoint PointX="2.25" PointY="13.809845377604166" />
+          <ConnectorPoint PointX="3.7291666666666665" PointY="13.809845377604166" />
+          <ConnectorPoint PointX="3.8958333333333335" PointY="13.809845377604166" />
+          <ConnectorPoint PointX="4.416666666666667" PointY="13.809845377604166" />
+          <ConnectorPoint PointX="4.583333333333333" PointY="13.809845377604166" />
+          <ConnectorPoint PointX="11" PointY="13.809845377604166" />
+          <ConnectorPoint PointX="11" PointY="13.191793619791666" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMBillingSetupExtModel.ADDITIONAL_PR_ALLOC_CODES" Width="1.5" PointX="5.375" PointY="10.75" Height="2.3648893229166674" />
+        <EntityTypeShape EntityType="PMBillingSetupExtModel.CLAIM_ALLOCATION_CODES" Width="1.5" PointX="3.125" PointY="21.25" Height="3.5186979166666674" />
+        <AssociationConnector Association="PMBillingSetupExtModel.APAC_CAC_FK" >
+          <ConnectorPoint PointX="3.8125" PointY="21.25" />
+          <ConnectorPoint PointX="3.8125" PointY="12.028595377604166" />
+          <ConnectorPoint PointX="4.416666666666667" PointY="12.028595377604166" />
+          <ConnectorPoint PointX="4.583333333333333" PointY="12.028595377604166" />
+          <ConnectorPoint PointX="5.375" PointY="12.028595377604166" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMBillingSetupExtModel.AMD_ROUTING_RULES" Width="1.5" PointX="8" PointY="5.375" Height="4.4802050781249951" />
+        <AssociationConnector Association="PMBillingSetupExtModel.ARR1_ORG_USR_FK" >
+          <ConnectorPoint PointX="7.25" PointY="7.615102539062498" />
+          <ConnectorPoint PointX="8" PointY="7.615102539062498" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMBillingSetupExtModel.PACRU_ARR1_FK" >
+          <ConnectorPoint PointX="9.5" PointY="7.615102539062498" />
+          <ConnectorPoint PointX="11" PointY="7.615102539062498" />
+          <ConnectorPoint PointX="11" PointY="10.25" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMBillingSetupExtModel.PM_INSURANCE_CARRIERS" Width="1.5" PointX="12.375" PointY="14.25" Height="8.9031380208333388" />
+        <AssociationConnector Association="PMBillingSetupExtModel.AECL_PIC_FK" >
+          <ConnectorPoint PointX="13.125" PointY="14.25" />
+          <ConnectorPoint PointX="13.125" PointY="4.2637852766927082" />
+          <ConnectorPoint PointX="4.5" PointY="4.2637852766927082" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMBillingSetupExtModel.STUDENT_INSURANCE_INFO" Width="1.5" PointX="14.625" PointY="6.25" Height="11.787659505208332" />
+        <AssociationConnector Association="PMBillingSetupExtModel.SII_AECL_FK" >
+          <ConnectorPoint PointX="4.5" PointY="4.6006451383463549" />
+          <ConnectorPoint PointX="13.041666666666666" PointY="4.600645138346354" />
+          <ConnectorPoint PointX="13.208333333333334" PointY="4.6006451383463549" />
+          <ConnectorPoint PointX="15.5781265" PointY="4.6006451383463549" />
+          <ConnectorPoint PointX="15.5781265" PointY="6.25" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMBillingSetupExtModel.SII_IC1_FK" >
+          <ConnectorPoint PointX="2.25" PointY="2.677348701380061" />
+          <ConnectorPoint PointX="2.75" PointY="2.677348701380061" />
+          <ConnectorPoint PointX="2.75" PointY="6.355205078125" />
+          <ConnectorPoint PointX="5.5" PointY="6.355205078125" />
+          <ConnectorPoint PointX="5.5" PointY="4.875" />
+          <ConnectorPoint PointX="13.041666666666666" PointY="4.8749999999999991" />
+          <ConnectorPoint PointX="13.208333333333334" PointY="4.875" />
+          <ConnectorPoint PointX="15.07031125" PointY="4.875" />
+          <ConnectorPoint PointX="15.07031125" PointY="6.25" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMBillingSetupExtModel.SII_PIC_FK" >
+          <ConnectorPoint PointX="13.875" PointY="16.336131184895834" />
+          <ConnectorPoint PointX="14.625" PointY="16.336131184895834" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMBillingSetupExtModel.PROC_CODE_LOOKUP" Width="1.5" PointX="5.75" PointY="0.875" Height="2.9417936197916674" />
+        <AssociationConnector Association="PMBillingSetupExtModel.SPC_PCL_FK" >
+          <ConnectorPoint PointX="7.25" PointY="2.37474609375" />
+          <ConnectorPoint PointX="8" PointY="2.37474609375" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

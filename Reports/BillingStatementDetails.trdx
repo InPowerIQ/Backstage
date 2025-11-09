@@ -1,0 +1,1156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report DataSourceName="sdsQBillSummary" Width="10.9000005594889in" UnitOfMeasure="Inch" Name="BillingStatementDetails" xmlns="http://schemas.telerik.com/reporting/2017/3.0">
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT &#xD;&#xA;&#x9;bh.bill_date&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bs_bill_date&#x9;&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, bh.bil_hdr_id&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bs_bil_hdr_id&#x9;&#x9;&#xD;&#xA;&#x9;, bh.inv_date&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bs_inv_date&#x9;&#x9;&#xD;&#xA;&#x9;, g.grp_num &#x9; &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bs_grp_num&#x9;&#x9; &#xD;&#xA;&#x9;, g.name &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bs_grp_name&#x9;&#x9;&#xD;&#xA;&#x9;, g.grp_num || ' - ' || g.name &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bs_grp_num_name&#x9;&#x9;&#xD;&#xA;&#x9;, this_rl.description &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;emp_rep_loc_code &#x9;&#x9;&#xD;&#xA;&#x9;, NVL(:P_CENSUS_BREAKUP, rl.bil_census_break)&#x9;&#x9;&#x9;&#x9;bs_bil_census_break&#x9;&#xD;&#xA;--&#x9;, telerik_rep_pkg.get_cvg_code_desc('BILL',bh.bil_hdr_id)&#x9;&#x9;cvg_code_desc&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, get_cvg_code_desc('BILL',bh.bil_hdr_id)&#x9;&#x9;cvg_code_desc&#x9;&#x9;&#x9;&#xD;&#xA;FROM&#xD;&#xA;&#x9;bill_hdrs&#x9;&#x9;&#x9;&#x9;bh&#x9;&#xD;&#xA;&#x9;JOIN reporting_locations&#x9;&#x9;rl&#x9;ON&#x9;( bh.rep_loc_id = rl.rep_loc_id )&#xD;&#xA;&#x9;JOIN groups&#x9;&#x9;&#x9;&#x9;g&#x9;ON&#x9;( rl.grp_id = g.grp_id )&#x9;&#xD;&#xA;&#x9;JOIN reporting_locations&#x9;&#x9;this_rl&#x9;ON&#x9;( this_rl.rep_loc_id = :P_REP_LOC_ID )&#xD;&#xA;WHERE&#xD;&#xA;       &#x9;bh.bil_hdr_id = :P_BIL_HDR_ID&#xD;&#xA;" Name="sdsQBillSummary">
+      <Parameters>
+        <SqlDataSourceParameter DbType="String" Name="P_CENSUS_BREAKUP">
+          <Value>
+            <String>= Parameters.P_CENSUS_BREAKUP.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Int64" Name="P_REP_LOC_ID">
+          <Value>
+            <String>= Parameters.P_REP_LOC_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Int64" Name="P_BIL_HDR_ID">
+          <Value>
+            <String>= Parameters.P_BIL_HDR_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT &#xD;&#xA;&#x9;bil_hdr_id    &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bil_hdr_id &#x9;&#x9;&#xD;&#xA;&#x9;, DECODE( include_in_total,'N', 0 , NVL( SUM( bil_amt ), 0) )&#x9;&#x9;&#x9;&#x9;bil_amt  &#x9;&#xD;&#xA;&#x9;, TRUNC(NVL( SUM(bil_benefit_amt ), 0 ), 3 )&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bil_avg_amt&#x9;&#x9;&#xD;&#xA;&#x9;, DECODE( bil_adjust_flag , 'Y' , 'Billed for : ' || to_char(bil_period_start_date , &#xD;&#xA;&#x9;&#x9;'MM-DD-RR' )|| ' To ' || to_char(bil_period_end_date , 'MM-DD-RR' ) , NULL )  &#x9;bil_adjust_flag&#x9;&#x9;&#xD;&#xA;&#x9;, bil_period_start_date  &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bil_period_start_date&#xD;&#xA;&#x9;, bil_period_end_date  &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bil_period_end_date &#xD;&#xA;&#x9;, cvg_typ_code   &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;cvg_typ_code&#x9;&#x9;&#xD;&#xA;&#x9;, hire_date   &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;hire_date&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, pty_name   &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;pty_name &#x9;&#x9;&#xD;&#xA;&#x9;, member_id&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;member_id &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, emp_rep_loc   &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;emp_rep_loc &#x9;&#x9;&#xD;&#xA;&#x9;, fee_desc   &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;fee_desc &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, fee_order&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;fee_order&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, include_in_total&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;include_in_total&#xD;&#xA;&#x9;, bil_network&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bil_network&#x9;&#x9;&#xD;&#xA;&#x9;, rep_loc_id&#xD;&#xA;&#x9;, show_network&#xD;&#xA;FROM &#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;SELECT &#xD;&#xA;&#x9;&#x9;bh.bil_hdr_id    &#x9;&#x9;&#x9;&#x9;&#x9;bil_hdr_id&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_amt     &#x9;&#x9;&#x9;&#x9;&#x9;bil_amt&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, NVL(bd.bil_benefit_amt,0)    &#x9;&#x9;&#x9;&#x9;bil_benefit_amt&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_adjust_flag    &#x9;&#x9;&#x9;&#x9;bil_adjust_flag&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_period_start_date   &#x9;&#x9;&#x9;&#x9;bil_period_start_date&#xD;&#xA;&#x9;&#x9;, bd.bil_period_end_date   &#x9;&#x9;&#x9;&#x9;bil_period_end_date&#x9;&#xD;&#xA;&#x9;&#x9;, ct.cvg_typ_code  &#x9;&#x9;&#x9;&#x9;&#x9;cvg_typ_code &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, ppc.effective_date &#x9;&#x9;&#x9;&#x9;&#x9;hire_date &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, pty_pkg.get_pty_name(p.pty_id) &#x9;&#x9;&#x9;pty_name    &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, p.member_id    &#x9;&#x9;&#x9;&#x9;&#x9;member_id&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, rl.description  &#x9;&#x9;&#x9;&#x9;&#x9;emp_rep_loc &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bfc.breakup_caption&#x9;&#x9;&#x9;&#x9;&#x9;fee_desc  &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bfc.breakup_order&#x9;&#x9;&#x9;&#x9;&#x9;fee_order  &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, 'Y' &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;include_in_total&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bil_pkg.get_net_of_bill_line ( bd.bil_dtl_id ) &#x9;bil_network&#xD;&#xA;&#x9;&#x9;, rl.rep_loc_id&#x9;&#xD;&#xA;&#x9;&#x9;, ( SELECT UNIQUE&#xD;&#xA;&#x9;&#x9;  &#x9;'Y'&#xD;&#xA;&#x9;&#x9;   FROM&#xD;&#xA;&#x9;&#x9;&#x9;bill_hdrs&#x9;&#x9;&#x9;bh&#xD;&#xA;&#x9;&#x9;&#x9;JOIN object_class_instances&#x9;oci &#x9;ON ( oci.rep_loc_id = bh.rep_loc_id )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN object_class_values&#x9;ocv &#x9;ON ( ocv.obj_val_id = oci.obj_val_id )&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;JOIN object_classifications&#x9;oc &#x9;ON ( oc.obj_cls_id = ocv.obj_cls_id )&#x9;&#xD;&#xA;&#x9;&#x9;   WHERE&#xD;&#xA;&#x9;&#x9;&#x9;bh.bil_hdr_id = :P_BIL_HDR_ID&#xD;&#xA;&#x9;&#x9;&#x9;AND oc.name = 'SHOW_NETWORK_IN_BILL' &#xD;&#xA;&#x9;&#x9;&#x9;AND bh.bill_date BETWEEN oci.effective_date AND NVL( oci.termination_date, bh.bill_date )&#xD;&#xA;&#x9;&#x9;)&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;show_network&#x9;&#x9;&#xD;&#xA;&#x9;FROM&#xD;&#xA;&#x9;&#x9;bill_hdrs&#x9;&#x9;&#x9;&#x9;bh&#xD;&#xA;&#x9;&#x9;JOIN bill_details&#x9;&#x9;&#x9;bd&#x9;ON&#x9;( bh.bil_hdr_id = bd.bil_hdr_id )&#xD;&#xA;&#x9;&#x9;JOIN plan_participant_coverages&#x9;&#x9;ppc&#x9;ON&#x9;( bd.prt_cvg_id = ppc.prt_cvg_id )&#xD;&#xA;&#x9;&#x9;JOIN plan_coverage_types&#x9;&#x9;pct&#x9;ON&#x9;( ppc.pln_cvg_id = pct.pln_cvg_id )&#xD;&#xA;&#x9;&#x9;JOIN coverage_types&#x9;&#x9;&#x9;ct&#x9;ON&#x9;( pct.cvg_typ_id = ct.cvg_typ_id )&#xD;&#xA;&#x9;&#x9;JOIN plan_participants&#x9;&#x9;&#x9;pp&#x9;ON&#x9;( ppc.pln_prt_id = pp.pln_prt_id )&#xD;&#xA;&#x9;&#x9;JOIN group_insured&#x9;&#x9;&#x9;gi&#x9;ON&#x9;( pp.grp_ins_id = gi.grp_ins_id )&#xD;&#xA;&#x9;&#x9;JOIN parties&#x9;&#x9;&#x9;&#x9;p&#x9;ON&#x9;( gi.pty_id = p.pty_id )&#xD;&#xA;&#x9;&#x9;JOIN part_reporting_locations&#x9;&#x9;prl&#x9;ON&#x9;( bd.prt_loc_id = prl.prt_loc_id )&#xD;&#xA;&#x9;&#x9;JOIN reporting_locations&#x9;&#x9;rl&#x9;ON&#x9;( prl.rep_loc_id = rl.rep_loc_id )&#xD;&#xA;&#x9;&#x9;JOIN bill_fee_captions&#x9;&#x9;&#x9;bfc&#x9;ON&#x9;( bh.bil_hdr_id = bfc.bil_hdr_id AND bd.fee_typ_id = bfc.fee_typ_id )&#xD;&#xA;&#x9;UNION ALL&#x9;&#xD;&#xA;&#x9;SELECT &#xD;&#xA;&#x9;&#x9;bh.bil_hdr_id    &#x9;&#x9;&#x9;&#x9;&#x9;bil_hdr_id&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, 0&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bil_amt&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, AVG(bd.bil_benefit_amt)    &#x9;&#x9;&#x9;&#x9;bil_benefit_amt&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_adjust_flag    &#x9;&#x9;&#x9;&#x9;bil_adjust_flag&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_period_start_date   &#x9;&#x9;&#x9;&#x9;bil_period_start_date&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_period_end_date   &#x9;&#x9;&#x9;&#x9;bil_period_end_date&#x9;&#xD;&#xA;&#x9;&#x9;, ct.cvg_typ_code  &#x9;&#x9;&#x9;&#x9;&#x9;cvg_typ_code &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, ppc.effective_date &#x9;&#x9;&#x9;&#x9;&#x9;hire_date &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, pty_pkg.get_pty_name(p.pty_id) &#x9;&#x9;&#x9;pty_name    &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, p.member_id    &#x9;&#x9;&#x9;&#x9;&#x9;member_id&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, rl.description  &#x9;&#x9;&#x9;&#x9;&#x9;emp_rep_loc &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bfc.volume_caption &#x9;&#x9;&#x9;&#x9;&#x9;fee_desc  &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bfc.volume_order &#x9;&#x9;&#x9;&#x9;&#x9;fee_order  &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, 'N' &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;include_in_total&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bil_pkg.get_net_of_bill_line ( bd.bil_dtl_id ) &#x9;bil_network&#xD;&#xA;&#x9;&#x9;, rl.rep_loc_id&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, ( SELECT UNIQUE&#xD;&#xA;&#x9;&#x9;  &#x9;'Y'&#xD;&#xA;&#x9;&#x9;   FROM&#xD;&#xA;&#x9;&#x9;&#x9;bill_hdrs&#x9;&#x9;&#x9;bh&#xD;&#xA;&#x9;&#x9;&#x9;JOIN object_class_instances&#x9;oci ON (oci.rep_loc_id = bh.rep_loc_id)&#xD;&#xA;&#x9;&#x9;&#x9;JOIN object_class_values&#x9;&#x9;ocv ON (ocv.obj_val_id = oci.obj_val_id)&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;JOIN object_classifications&#x9;oc ON (oc.obj_cls_id = ocv.obj_cls_id)&#x9;&#xD;&#xA;&#x9;&#x9;   WHERE&#xD;&#xA;&#x9;&#x9;&#x9;bh.bil_hdr_id = :P_BIL_HDR_ID&#xD;&#xA;&#x9;&#x9;&#x9;AND oc.name = 'SHOW_NETWORK_IN_BILL' &#xD;&#xA;&#x9;&#x9;&#x9;AND bh.bill_date BETWEEN oci.effective_date AND NVL( oci.termination_date, bh.bill_date )&#xD;&#xA;&#x9;&#x9;)&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;show_network&#x9;&#xD;&#xA;&#x9;FROM&#xD;&#xA;&#x9;&#x9;bill_hdrs&#x9;&#x9;&#x9;&#x9;bh&#xD;&#xA;&#x9;&#x9;JOIN bill_details&#x9;&#x9;&#x9;bd&#x9;ON&#x9;( bh.bil_hdr_id = bd.bil_hdr_id )&#xD;&#xA;&#x9;&#x9;JOIN plan_participant_coverages&#x9;&#x9;ppc&#x9;ON&#x9;( bd.prt_cvg_id = ppc.prt_cvg_id )&#xD;&#xA;&#x9;&#x9;JOIN plan_coverage_types&#x9;&#x9;pct&#x9;ON&#x9;( ppc.pln_cvg_id = pct.pln_cvg_id )&#xD;&#xA;&#x9;&#x9;JOIN coverage_types&#x9;&#x9;&#x9;ct&#x9;ON&#x9;( pct.cvg_typ_id = ct.cvg_typ_id )&#xD;&#xA;&#x9;&#x9;JOIN plan_participants&#x9;&#x9;&#x9;pp&#x9;ON&#x9;( ppc.pln_prt_id = pp.pln_prt_id )&#xD;&#xA;&#x9;&#x9;JOIN group_insured&#x9;&#x9;&#x9;gi&#x9;ON&#x9;( pp.grp_ins_id = gi.grp_ins_id )&#xD;&#xA;&#x9;&#x9;JOIN parties&#x9;&#x9;&#x9;&#x9;p&#x9;ON&#x9;( gi.pty_id = p.pty_id )&#xD;&#xA;&#x9;&#x9;JOIN part_reporting_locations&#x9;&#x9;prl&#x9;ON&#x9;( bd.prt_loc_id = prl.prt_loc_id )&#xD;&#xA;&#x9;&#x9;JOIN reporting_locations&#x9;&#x9;rl&#x9;ON&#x9;( prl.rep_loc_id = rl.rep_loc_id )&#xD;&#xA;&#x9;&#x9;JOIN bill_fee_captions&#x9;&#x9;&#x9;bfc&#x9;ON&#x9;( bh.bil_hdr_id = bfc.bil_hdr_id AND bd.fee_typ_id = bfc.fee_typ_id )&#xD;&#xA;&#x9;&#x9;JOIN plans&#x9;&#x9;&#x9;&#x9;pln&#x9;ON&#x9;( bd.pln_id = pln.pln_id )&#xD;&#xA;&#x9;WHERE&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;NVL(bd.bil_benefit_amt,0) &lt;&gt; 0&#xD;&#xA;&#x9;GROUP BY&#xD;&#xA;&#x9;&#x9;bh.bil_hdr_id    &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_adjust_flag    &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_period_start_date   &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_period_end_date   &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, ct.cvg_typ_code  &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, ppc.effective_date &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, pty_pkg.get_pty_name(p.pty_id) &#x9;&#xD;&#xA;&#x9;&#x9;, p.member_id    &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, rl.description  &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bfc.volume_caption &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bfc.volume_order &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bil_pkg.get_net_of_bill_line ( bd.bil_dtl_id ) &#xD;&#xA;&#x9;&#x9;, DECODE(pln.rate_schedule_type, 'VOLUNTARY', 0, bd.pln_id)&#xD;&#xA;&#x9;&#x9;, rl.rep_loc_id&#xD;&#xA;&#x9;)&#xD;&#xA;WHERE&#xD;&#xA;&#x9;bil_hdr_id = :P_BIL_HDR_ID&#xD;&#xA;&#x9;AND rep_loc_id = :P_REP_LOC_ID&#x9;&#x9;&#xD;&#xA;GROUP BY&#xD;&#xA;&#x9;bil_hdr_id    &#x9;&#x9;&#xD;&#xA;&#x9;, bil_adjust_flag   &#x9;&#x9;&#xD;&#xA;&#x9;, bil_period_start_date  &#x9;&#xD;&#xA;&#x9;, bil_period_end_date  &#x9;&#xD;&#xA;&#x9;, cvg_typ_code   &#x9;&#x9;&#xD;&#xA;&#x9;, hire_date   &#x9;&#x9;&#xD;&#xA;&#x9;, pty_name   &#x9;&#x9;&#xD;&#xA;&#x9;, member_id&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, emp_rep_loc   &#x9;&#x9;&#xD;&#xA;&#x9;, fee_desc   &#x9;&#x9;&#xD;&#xA;&#x9;, fee_order &#x9;&#x9;&#xD;&#xA;&#x9;, include_in_total&#x9;&#x9;&#xD;&#xA;&#x9;, bil_network&#x9;&#xD;&#xA;&#x9;, rep_loc_id&#xD;&#xA;&#x9;, show_network&#x9;&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;emp_rep_loc &#x9;&#xD;&#xA;&#x9;, pty_name   &#x9;&#xD;&#xA;&#x9;, cvg_typ_code&#x9;&#xD;&#xA;&#x9;, fee_order&#x9;&#xD;&#xA;" Name="sdsQEmpCensus">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_BIL_HDR_ID">
+          <Value>
+            <String>= Parameters.P_BIL_HDR_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Int64" Name="P_REP_LOC_ID">
+          <Value>
+            <String>= Parameters.P_REP_LOC_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT &#xD;&#xA;&#x9;bil_hdr_id    &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;ecs_bil_hdr_id&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, SUM(bil_amt)&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;ecs_bil_amt  &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, SUM(DECODE(include_in_total, 'Y', 0, bil_benefit_amt)) &#x9;&#x9;ecs_bil_avg_amt  &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, hire_date   &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;ecs_hire_date&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, pty_name   &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;ecs_pty_name &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, member_id&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;ecs_member_id &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, emp_rep_loc   &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;ecs_emp_rep_loc&#xD;&#xA;&#x9;, emp_rep_loc_id&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;ecs_emp_rep_loc_id &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, fee_desc   &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;ecs_fee_desc &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, fee_order&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;ecs_fee_order&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;, bil_network&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;ecs_bil_network&#x9;&#xD;&#xA;&#x9;, show_network&#x9;&#xD;&#xA;FROM (&#xD;&#xA;&#x9;SELECT &#xD;&#xA;&#x9;&#x9;bh.bil_hdr_id    &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bil_hdr_id&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_amt    &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bil_amt&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, NVL(bd.bil_benefit_amt,0)    &#x9;&#x9;&#x9;&#x9;&#x9;bil_benefit_amt&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_adjust_flag    &#x9;&#x9;&#x9;&#x9;&#x9;bil_adjust_flag&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_period_start_date   &#x9;&#x9;&#x9;&#x9;&#x9;bil_period_start_date&#xD;&#xA;&#x9;&#x9;, bd.bil_period_end_date   &#x9;&#x9;&#x9;&#x9;&#x9;bil_period_end_date&#x9;&#xD;&#xA;&#x9;&#x9;, ct.cvg_typ_code  &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;cvg_typ_code &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, ppc.effective_date &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;hire_date &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, pty_pkg.get_pty_name(p.pty_id) &#x9;&#x9;&#x9;&#x9;pty_name    &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, p.member_id&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;member_id&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, rl.description  &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;emp_rep_loc &#xD;&#xA;&#x9;&#x9;, rl.rep_loc_id&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;emp_rep_loc_id&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bfc.breakup_caption&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;fee_desc  &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bfc.breakup_order&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;fee_order  &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, 'Y' &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;include_in_total&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bil_pkg.get_net_of_bill_line ( bd.bil_dtl_id ) &#x9;&#x9;bil_network&#x9;&#xD;&#xA;&#x9;&#x9;, ( SELECT UNIQUE&#xD;&#xA;&#x9;&#x9;   &#x9;'Y'&#xD;&#xA;&#x9;&#x9;   FROM&#xD;&#xA;&#x9;&#x9;&#x9;bill_hdrs&#x9;&#x9;&#x9;bh&#xD;&#xA;&#x9;&#x9;&#x9;JOIN object_class_instances&#x9;oci ON ( oci.rep_loc_id = bh.rep_loc_id )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN object_class_values&#x9;ocv ON ( ocv.obj_val_id = oci.obj_val_id )&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;JOIN object_classifications&#x9;oc  ON ( oc.obj_cls_id = ocv.obj_cls_id )&#x9;&#xD;&#xA;&#x9;&#x9;   WHERE&#xD;&#xA;&#x9;&#x9;&#x9;bh.bil_hdr_id = :P_BIL_HDR_ID&#xD;&#xA;&#x9;&#x9;&#x9;AND oc.name = 'SHOW_NETWORK_IN_BILL' &#xD;&#xA;&#x9;&#x9;&#x9;AND bh.bill_date BETWEEN oci.effective_date AND NVL( oci.termination_date, bh.bill_date )&#xD;&#xA;&#x9;&#x9;)&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;show_network&#x9;&#x9;&#xD;&#xA;&#x9;FROM&#xD;&#xA;&#x9;&#x9;bill_hdrs&#x9;&#x9;&#x9;&#x9;bh&#xD;&#xA;&#x9;&#x9;JOIN bill_details&#x9;&#x9;&#x9;bd&#x9;ON&#x9;( bh.bil_hdr_id = bd.bil_hdr_id )&#xD;&#xA;&#x9;&#x9;JOIN plan_participant_coverages&#x9;ppc&#x9;ON&#x9;( bd.prt_cvg_id = ppc.prt_cvg_id )&#xD;&#xA;&#x9;&#x9;JOIN plan_coverage_types&#x9;&#x9;pct&#x9;ON&#x9;( ppc.pln_cvg_id = pct.pln_cvg_id )&#xD;&#xA;&#x9;&#x9;JOIN coverage_types&#x9;&#x9;ct&#x9;ON&#x9;( pct.cvg_typ_id = ct.cvg_typ_id )&#xD;&#xA;&#x9;&#x9;JOIN plan_participants&#x9;&#x9;pp&#x9;ON&#x9;( ppc.pln_prt_id = pp.pln_prt_id )&#xD;&#xA;&#x9;&#x9;JOIN group_insured&#x9;&#x9;&#x9;gi&#x9;ON&#x9;( pp.grp_ins_id = gi.grp_ins_id )&#xD;&#xA;&#x9;&#x9;JOIN parties&#x9;&#x9;&#x9;p&#x9;ON&#x9;( gi.pty_id = p.pty_id )&#xD;&#xA;&#x9;&#x9;JOIN part_reporting_locations&#x9;&#x9;prl&#x9;ON&#x9;( bd.prt_loc_id = prl.prt_loc_id )&#xD;&#xA;&#x9;&#x9;JOIN reporting_locations&#x9;&#x9;rl&#x9;ON&#x9;( prl.rep_loc_id = rl.rep_loc_id )&#xD;&#xA;&#x9;&#x9;JOIN bill_fee_captions&#x9;&#x9;bfc&#x9;ON&#x9;( bh.bil_hdr_id = bfc.bil_hdr_id AND bd.fee_typ_id = bfc.fee_typ_id )&#xD;&#xA;&#x9;UNION ALL&#x9;&#xD;&#xA;&#x9;SELECT &#xD;&#xA;&#x9;&#x9;bh.bil_hdr_id    &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bil_hdr_id&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, 0&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;bil_amt&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, AVG(bd.bil_benefit_amt)    &#x9;&#x9;&#x9;&#x9;&#x9;bil_benefit_amt&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_adjust_flag    &#x9;&#x9;&#x9;&#x9;&#x9;bil_adjust_flag&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_period_start_date   &#x9;&#x9;&#x9;&#x9;&#x9;bil_period_start_date&#xD;&#xA;&#x9;&#x9;, bd.bil_period_end_date   &#x9;&#x9;&#x9;&#x9;&#x9;bil_period_end_date&#x9;&#xD;&#xA;&#x9;&#x9;, ct.cvg_typ_code  &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;cvg_typ_code &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, ppc.effective_date &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;hire_date &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, pty_pkg.get_pty_name(p.pty_id) &#x9;&#x9;&#x9;&#x9;pty_name    &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, p.member_id    &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;member_id&#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, rl.description  &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;emp_rep_loc &#x9;&#xD;&#xA;&#x9;&#x9;, rl.rep_loc_id&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;emp_rep_loc_id&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bfc.volume_caption &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;fee_desc  &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bfc.volume_order &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;fee_order  &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, 'N' &#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;include_in_total&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bil_pkg.get_net_of_bill_line ( bd.bil_dtl_id ) &#x9;&#x9;bil_network&#x9;&#xD;&#xA;&#x9;&#x9;, ( SELECT UNIQUE&#xD;&#xA;&#x9;&#x9;&#x9;'Y'&#xD;&#xA;&#x9;&#x9;  FROM&#xD;&#xA;&#x9;&#x9;&#x9;bill_hdrs&#x9;&#x9;&#x9;bh&#xD;&#xA;&#x9;&#x9;&#x9;JOIN object_class_instances&#x9;oci ON ( oci.rep_loc_id = bh.rep_loc_id )&#xD;&#xA;&#x9;&#x9;&#x9;JOIN object_class_values&#x9;ocv ON ( ocv.obj_val_id = oci.obj_val_id )&#x9;&#xD;&#xA;&#x9;&#x9;&#x9;JOIN object_classifications&#x9;oc  ON ( oc.obj_cls_id = ocv.obj_cls_id )&#x9;&#xD;&#xA;&#x9;&#x9;  WHERE&#xD;&#xA;&#x9;&#x9;&#x9;bh.bil_hdr_id = :P_BIL_HDR_ID&#xD;&#xA;&#x9;&#x9;&#x9;AND oc.name = 'SHOW_NETWORK_IN_BILL' &#xD;&#xA;&#x9;&#x9;&#x9;AND bh.bill_date BETWEEN oci.effective_date AND NVL(oci.termination_date, bh.bill_date )&#xD;&#xA;&#x9;       )&#x9;&#x9;&#x9;&#x9; &#x9;&#x9;&#x9; &#x9;show_network&#x9;&#x9;&#xD;&#xA;&#x9;FROM&#xD;&#xA;&#x9;&#x9;bill_hdrs&#x9;&#x9;&#x9;&#x9;bh&#xD;&#xA;&#x9;&#x9;JOIN bill_details&#x9;&#x9;&#x9;bd&#x9;ON&#x9;( bh.bil_hdr_id = bd.bil_hdr_id )&#xD;&#xA;&#x9;&#x9;JOIN plan_participant_coverages&#x9;&#x9;ppc&#x9;ON&#x9;( bd.prt_cvg_id = ppc.prt_cvg_id )&#xD;&#xA;&#x9;&#x9;JOIN plan_coverage_types&#x9;&#x9;pct&#x9;ON&#x9;( ppc.pln_cvg_id = pct.pln_cvg_id )&#xD;&#xA;&#x9;&#x9;JOIN coverage_types&#x9;&#x9;&#x9;ct&#x9;ON&#x9;( pct.cvg_typ_id = ct.cvg_typ_id )&#xD;&#xA;&#x9;&#x9;JOIN plan_participants&#x9;&#x9;&#x9;pp&#x9;ON&#x9;( ppc.pln_prt_id = pp.pln_prt_id )&#xD;&#xA;&#x9;&#x9;JOIN group_insured&#x9;&#x9;&#x9;gi&#x9;ON&#x9;( pp.grp_ins_id = gi.grp_ins_id )&#xD;&#xA;&#x9;&#x9;JOIN parties&#x9;&#x9;&#x9;&#x9;p&#x9;ON&#x9;( gi.pty_id = p.pty_id )&#xD;&#xA;&#x9;&#x9;JOIN part_reporting_locations&#x9;&#x9;prl&#x9;ON&#x9;( bd.prt_loc_id = prl.prt_loc_id )&#xD;&#xA;&#x9;&#x9;JOIN reporting_locations&#x9;&#x9;rl&#x9;ON&#x9;( prl.rep_loc_id = rl.rep_loc_id )&#xD;&#xA;&#x9;&#x9;JOIN bill_fee_captions&#x9;&#x9;&#x9;bfc&#x9;ON&#x9;( bh.bil_hdr_id = bfc.bil_hdr_id AND bd.fee_typ_id = bfc.fee_typ_id )&#xD;&#xA;&#x9;&#x9;JOIN plans&#x9;&#x9;&#x9;&#x9;pln&#x9;ON&#x9;( bd.pln_id = pln.pln_id )&#xD;&#xA;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;NVL(bd.bil_benefit_amt,0) &lt;&gt; 0&#xD;&#xA;&#x9;GROUP BY&#xD;&#xA;&#x9;&#x9;bh.bil_hdr_id    &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_adjust_flag    &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_period_start_date   &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bd.bil_period_end_date   &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, ct.cvg_typ_code  &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, ppc.effective_date &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, pty_pkg.get_pty_name(p.pty_id) &#x9;&#xD;&#xA;&#x9;&#x9;, p.member_id  &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, rl.description &#xD;&#xA;&#x9;&#x9;, rl.rep_loc_id &#x9;&#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bfc.volume_caption &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bfc.volume_order &#x9;&#x9;&#xD;&#xA;&#x9;&#x9;, bil_pkg.get_net_of_bill_line ( bd.bil_dtl_id ) &#xD;&#xA;&#x9;&#x9;, DECODE( pln.rate_schedule_type, 'VOLUNTARY', 0, bd.pln_id )&#xD;&#xA;&#x9;)&#xD;&#xA;WHERE&#xD;&#xA;&#x9;bil_hdr_id = :P_BIL_HDR_ID&#xD;&#xA;&#x9;AND emp_rep_loc_id = :P_REP_LOC_ID &#xD;&#xA;GROUP BY&#xD;&#xA;&#x9;bil_hdr_id    &#x9;&#xD;&#xA;&#x9;, hire_date   &#x9;&#xD;&#xA;&#x9;, pty_name   &#x9;&#xD;&#xA;&#x9;, member_id&#x9;&#x9;&#xD;&#xA;&#x9;, emp_rep_loc&#xD;&#xA;&#x9;, emp_rep_loc_id   &#xD;&#xA;&#x9;, fee_desc   &#x9;&#xD;&#xA;&#x9;, fee_order &#x9;&#xD;&#xA;&#x9;, bil_network&#x9;&#xD;&#xA;&#x9;, show_network&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;emp_rep_loc &#x9;&#xD;&#xA;&#x9;, pty_name   &#x9;&#xD;&#xA;&#x9;, fee_order&#x9;&#xD;&#xA;&#xD;&#xA;" Name="sdsQEmpCensusSummary">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_BIL_HDR_ID">
+          <Value>
+            <String>= Parameters.P_BIL_HDR_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Int64" Name="P_REP_LOC_ID">
+          <Value>
+            <String>= Parameters.P_REP_LOC_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <DetailSection CanShrink="True" KeepTogether="False" Height="6.21770816038466cm" Name="dtEmpCensus1">
+      <Items>
+        <Table DataSourceName="sdsQEmpCensus" Width="4.94791706039267in" Height="1.27708321272885in" Left="0.0999999841054281in" Top="0in" RowHeadersPrintOnEveryPage="True" ColumnHeadersPrintOnEveryPage="True" Name="tblQEmpCensus">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <Panel Width="69px" Height="0.22083322464751in" Left="2.5in" Top="0.384212652842204in" Name="pnlBilAmt" StyleName="">
+                    <Style BackgroundColor="White" TextAlign="Right" VerticalAlign="Middle">
+                      <Font Size="8pt" />
+                    </Style>
+                    <Items>
+                      <Table DataSourceName="sdsQEmpCensus" Width="0.642499983310699in" Height="0.158333336313566in" Left="0.04in" Top="0.04in" Name="tblBilAmt">
+                        <Body>
+                          <Cells>
+                            <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.642499983310699in" Height="0.158333336313566in" Left="0cm" Top="0cm" Value="= IIf(Fields.INCLUDE_IN_TOTAL = 'Y' , Fields.BIL_AMT , Fields.BIL_AVG_AMT)" Format="{0:#,##0.00}" Name="tbBilAmt">
+                                  <Style VerticalAlign="Middle">
+                                    <Font Bold="False" />
+                                  </Style>
+                                  <ConditionalFormatting>
+                                    <FormattingRule>
+                                      <Style BackgroundColor="255, 255, 191" />
+                                      <Filters>
+                                        <Filter Expression="= Fields.BIL_ADJUST_FLAG" Operator="NotEqual" Value="NULL" />
+                                      </Filters>
+                                    </FormattingRule>
+                                  </ConditionalFormatting>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                          </Cells>
+                          <Columns>
+                            <Column Width="0.642499983310699in" />
+                          </Columns>
+                          <Rows>
+                            <Row Height="0.158333336313566in" />
+                          </Rows>
+                        </Body>
+                        <Corner />
+                        <RowGroups>
+                          <TableGroup Name="detailTableGroup2">
+                            <Groupings>
+                              <Grouping />
+                            </Groupings>
+                          </TableGroup>
+                        </RowGroups>
+                        <ColumnGroups>
+                          <TableGroup Name="tableGroup3" />
+                        </ColumnGroups>
+                        <Bindings>
+                          <Binding Path="DataSource" Expression="= ReportItem.DataObject" />
+                        </Bindings>
+                      </Table>
+                    </Items>
+                  </Panel>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="69px" Height="0.200000092387199in" Left="0in" Top="0in" CanShrink="True" Name="tbEmpty8" StyleName="">
+                    <Style BackgroundColor="217, 149, 148" TextAlign="Right" VerticalAlign="Middle">
+                      <Font Size="8pt" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="3" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <Panel Width="69px" Height="20px" Left="2.5in" Top="0.684212605158488in" Name="pnlSumBilAmtAvgAmt" StyleName="">
+                    <Style BackgroundColor="White" TextAlign="Right" VerticalAlign="Middle">
+                      <Font Size="8pt" />
+                    </Style>
+                    <Items>
+                      <Table Width="1.63194811344147cm" Height="0.560916662216187cm" Left="0.063500997445953cm" Top="-0.0264583325973816cm" Name="tblSumBilAmtBilAvgAmt">
+                        <Body>
+                          <Cells>
+                            <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.642499268054962in" Height="0.220833331346512in" Left="0cm" Top="0cm" Value="= IIf(Sum(Fields.BIL_AVG_AMT) = 0 Or Sum(Fields.BIL_AMT) &lt;&gt; 0 , Sum(Fields.BIL_AMT) , Sum(Fields.BIL_AVG_AMT))" Format="{0:#,##0.00}" CanShrink="False" Name="tbSumBilAmtBilAvgAmt">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                          </Cells>
+                          <Columns>
+                            <Column Width="0.642499218309132in" />
+                          </Columns>
+                          <Rows>
+                            <Row Height="0.220833331355926in" />
+                          </Rows>
+                        </Body>
+                        <Corner />
+                        <Style VerticalAlign="Middle" />
+                        <RowGroups>
+                          <TableGroup Name="detailTableGroup1" />
+                        </RowGroups>
+                        <ColumnGroups>
+                          <TableGroup Name="fEE_DESC">
+                            <ChildGroups>
+                              <TableGroup Name="eMP_REP_LOCPTY_NAME">
+                                <ChildGroups>
+                                  <TableGroup Name="tableGroup3" />
+                                </ChildGroups>
+                              </TableGroup>
+                            </ChildGroups>
+                            <Groupings>
+                              <Grouping Expression="= Fields.FEE_DESC" />
+                            </Groupings>
+                            <Sortings>
+                              <Sorting Expression="= Fields.FEE_DESC" Direction="Asc" />
+                            </Sortings>
+                          </TableGroup>
+                        </ColumnGroups>
+                        <Bindings>
+                          <Binding Path="DataSource" Expression="= ReportItem.DataObject" />
+                        </Bindings>
+                      </Table>
+                    </Items>
+                  </Panel>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="69px" Height="0.2in" Left="0cm" Top="0cm" CanShrink="True" Name="tbEmpty9" StyleName="">
+                    <Style BackgroundColor="155, 187, 89" TextAlign="Right" VerticalAlign="Middle">
+                      <Font Size="8pt" />
+                    </Style>
+                    <ConditionalFormatting>
+                      <FormattingRule>
+                        <Style BackgroundColor="255, 255, 149" />
+                        <Filters>
+                          <Filter Expression="= Fields.BIL_ADJUST_FLAG" Operator="NotEqual" Value="NULL" />
+                        </Filters>
+                      </FormattingRule>
+                    </ConditionalFormatting>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="69px" />
+            </Columns>
+            <Rows>
+              <Row Height="0.220833195597426in" />
+              <Row Height="0.200000078125271in" />
+              <Row Height="0.199999982975157in" />
+              <Row Height="20px" />
+            </Rows>
+          </Body>
+          <Corner>
+            <Cells>
+              <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.39583327234114in" Height="0.239583294130851in" Left="0cm" Top="0cm" Value="EMPLOYEE NAME" Name="tbEmployeeNameHdr" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.843750136216989in" Height="0.239583294614527in" Left="0cm" Top="0cm" Value="" Name="tbMemIdHdr" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                    <Bindings>
+                      <Binding Path="Value" Expression="= IIf(Fields.SHOW_NETWORK = 'Y' , 'NETWORK', 'MEMBER ID')" />
+                    </Bindings>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.718750051855422in" Height="0.239583294614527in" Left="0cm" Top="0cm" Value="EFF/CHG DATE" Name="tbEffDateHdr" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.68750037176077in" Height="0.239583259635685in" Left="0cm" Top="0cm" Value="EMPLOYEE STATUS" Name="tbEmpStatusHdr" StyleName="">
+                    <Style Visible="True" VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.583333460268921in" Height="0.239583325065486in" Left="0cm" Top="0cm" Value="TOTAL" Name="tbTotalHdr" StyleName="">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="5">
+                <ReportItem>
+                  <Shape Width="4.22916687087617in" Height="0.104166675106603in" Left="2.5in" Top="0.384212652842204in" Name="Hline1" StyleName="">
+                    <ShapeType>
+                      <LineShape Direction="EW" />
+                    </ShapeType>
+                  </Shape>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <Shape Width="1.39583327234114in" Height="0.104166675106603in" Left="2.5in" Top="0.484212636947632in" Name="HLine3" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                    <ShapeType>
+                      <LineShape Direction="EW" />
+                    </ShapeType>
+                  </Shape>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <Shape Width="0.843750113430899in" Height="0.104166665152681in" Left="0cm" Top="0cm" Name="HLine4" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                    <ShapeType>
+                      <LineShape Direction="EW" />
+                    </ShapeType>
+                  </Shape>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <Shape Width="0.718750072101492in" Height="0.104166665152681in" Left="0cm" Top="0cm" Name="HLine5" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                    <ShapeType>
+                      <LineShape Direction="EW" />
+                    </ShapeType>
+                  </Shape>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <Shape Width="0.68750037176077in" Height="0.104166678022494in" Left="0cm" Top="0cm" Name="HLien6" StyleName="">
+                    <Style Visible="True" VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                    <ShapeType>
+                      <LineShape Direction="EW" />
+                    </ShapeType>
+                  </Shape>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <Shape Width="0.583333460268921in" Height="0.104166653872765in" Left="0cm" Top="0cm" Name="HLine7" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                    <ShapeType>
+                      <LineShape Direction="EW" />
+                    </ShapeType>
+                  </Shape>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+          </Corner>
+          <Style BackgroundColor="217, 217, 217" />
+          <RowGroups>
+            <TableGroup Name="pTY_NAMEEMP_REP_LOCHIRE_DATE">
+              <ChildGroups>
+                <TableGroup Name="group14">
+                  <ReportItem>
+                    <TextBox Width="1.39583327234114in" Height="0.220833161582653in" Left="0cm" Top="0cm" Value="= Fields.PTY_NAME" Name="tbPtyName" StyleName="">
+                      <Style VerticalAlign="Middle">
+                        <Font Size="8pt" />
+                      </Style>
+                      <ConditionalFormatting>
+                        <FormattingRule>
+                          <Style BackgroundColor="255, 255, 191" />
+                          <Filters>
+                            <Filter Expression="= Fields.BIL_ADJUST_FLAG" Operator="NotEqual" Value="NULL" />
+                          </Filters>
+                        </FormattingRule>
+                      </ConditionalFormatting>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group6">
+                      <ReportItem>
+                        <TextBox Width="0.843750064777682in" Height="0.220833331143095in" Left="0cm" Top="0cm" Value="= Fields.MEMBER_ID" Name="tbMemId" StyleName="">
+                          <Style VerticalAlign="Middle">
+                            <Font Size="8pt" />
+                          </Style>
+                          <ConditionalFormatting>
+                            <FormattingRule>
+                              <Style BackgroundColor="255, 255, 191" />
+                              <Filters>
+                                <Filter Expression="= Fields.BIL_ADJUST_FLAG" Operator="NotEqual" Value="NULL" />
+                              </Filters>
+                            </FormattingRule>
+                          </ConditionalFormatting>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group7">
+                          <ReportItem>
+                            <TextBox Width="0.718749992707402in" Height="0.220833331143095in" Left="0cm" Top="0cm" Value="= Fields.HIRE_DATE" Format="{0:MM-dd-yy}" Name="tbHireDate" StyleName="">
+                              <Style VerticalAlign="Middle">
+                                <Font Size="8pt" />
+                              </Style>
+                              <ConditionalFormatting>
+                                <FormattingRule>
+                                  <Style BackgroundColor="255, 255, 191" />
+                                  <Filters>
+                                    <Filter Expression="= Fields.BIL_ADJUST_FLAG" Operator="NotEqual" Value="NULL" />
+                                  </Filters>
+                                </FormattingRule>
+                              </ConditionalFormatting>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group8">
+                              <ReportItem>
+                                <TextBox Width="0.687500359717262in" Height="0.220833331143095in" Left="0cm" Top="0cm" Value="= Fields.CVG_TYP_CODE" Name="tbCvgCode" StyleName="">
+                                  <Style Visible="True" VerticalAlign="Middle">
+                                    <Font Size="8pt" />
+                                  </Style>
+                                  <ConditionalFormatting>
+                                    <FormattingRule>
+                                      <Style BackgroundColor="255, 255, 191" />
+                                      <Filters>
+                                        <Filter Expression="= Fields.BIL_ADJUST_FLAG" Operator="NotEqual" Value="NULL" />
+                                      </Filters>
+                                    </FormattingRule>
+                                  </ConditionalFormatting>
+                                </TextBox>
+                              </ReportItem>
+                              <ChildGroups>
+                                <TableGroup Name="group9">
+                                  <ReportItem>
+                                    <TextBox Width="0.583333460268921in" Height="0.220833216677983in" Left="0cm" Top="0cm" Value="= Sum(Fields.BIL_AMT)" Format="{0:#,##0.00}" Name="tbSumBilAmt" StyleName="">
+                                      <Style TextAlign="Right" VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                      </Style>
+                                      <ConditionalFormatting>
+                                        <FormattingRule>
+                                          <Style BackgroundColor="255, 255, 191" />
+                                          <Filters>
+                                            <Filter Expression="= Fields.BIL_ADJUST_FLAG" Operator="NotEqual" Value="NULL" />
+                                          </Filters>
+                                        </FormattingRule>
+                                      </ConditionalFormatting>
+                                    </TextBox>
+                                  </ReportItem>
+                                  <ChildGroups>
+                                    <TableGroup Name="group10" />
+                                  </ChildGroups>
+                                </TableGroup>
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+                <TableGroup Name="group5">
+                  <ReportItem>
+                    <TextBox Width="1.39583325386047in" Height="0.200000077486038in" Left="0in" Top="0in" CanShrink="True" Name="tbEmpty4" StyleName="">
+                      <Style BackgroundColor="217, 149, 148" VerticalAlign="Middle">
+                        <Font Size="8pt" />
+                      </Style>
+                      <Bindings>
+                        <Binding Path="Visible" Expression="= IIf(Sum(Fields.BIL_AMT) = 0 , false , true)" />
+                      </Bindings>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group4">
+                      <ReportItem>
+                        <TextBox Width="0.84375011920929in" Height="0.200000002980232in" Left="0in" Top="0in" Value="= Fields.BIL_NETWORK" CanShrink="False" Name="tbBilNetwork" StyleName="">
+                          <Style BackgroundColor="217, 149, 148" VerticalAlign="Middle">
+                            <Font Size="8pt" />
+                          </Style>
+                          <Bindings>
+                            <Binding Path="Visible" Expression="= IIf(IsNull(Fields.SHOW_NETWORK, 'N') = 'N' Or Sum(Fields.BIL_AMT) = 0 , false, true)" />
+                          </Bindings>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group15">
+                          <ReportItem>
+                            <TextBox Width="0.718750059604645in" Height="0.200000092387199in" Left="0in" Top="0in" CanShrink="True" Name="tbEmpty5" StyleName="">
+                              <Style BackgroundColor="217, 149, 148" VerticalAlign="Middle">
+                                <Font Size="8pt" />
+                              </Style>
+                              <Bindings>
+                                <Binding Path="Visible" Expression="= IIf(Sum(Fields.BIL_AMT) = 0 , false , true)" />
+                              </Bindings>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group12">
+                              <ReportItem>
+                                <TextBox Width="0.687500238418579in" Height="0.200000092387199in" Left="0in" Top="0in" CanShrink="True" Name="tbEmpty6" StyleName="">
+                                  <Style Visible="True" BackgroundColor="217, 149, 148" VerticalAlign="Middle">
+                                    <Font Size="8pt" />
+                                  </Style>
+                                  <Bindings>
+                                    <Binding Path="Visible" Expression="= IIf(Sum(Fields.BIL_AMT) = 0 , false , true)" />
+                                  </Bindings>
+                                </TextBox>
+                              </ReportItem>
+                              <ChildGroups>
+                                <TableGroup Name="group11">
+                                  <ReportItem>
+                                    <TextBox Width="0.583333551883698in" Height="0.200000092387199in" Left="0in" Top="0in" CanShrink="True" Name="tbEmpty7" StyleName="">
+                                      <Style BackgroundColor="217, 149, 148" VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                      </Style>
+                                      <Bindings>
+                                        <Binding Path="Visible" Expression="= IIf(Sum(Fields.BIL_AMT) = 0 , false , true)" />
+                                      </Bindings>
+                                    </TextBox>
+                                  </ReportItem>
+                                  <ChildGroups>
+                                    <TableGroup Name="group13" />
+                                  </ChildGroups>
+                                </TableGroup>
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+                <TableGroup Name="group16">
+                  <ReportItem>
+                    <TextBox Width="4.22916687087617in" Height="0.199999964564706in" Left="0cm" Top="0cm" Value="= Fields.BIL_ADJUST_FLAG" CanShrink="True" Name="tbBilAdjFlag" StyleName="">
+                      <Style BackgroundColor="155, 187, 89" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="8pt" Bold="True" />
+                      </Style>
+                      <ConditionalFormatting>
+                        <FormattingRule>
+                          <Style BackgroundColor="255, 255, 191" />
+                          <Filters>
+                            <Filter Expression="= Fields.BIL_ADJUST_FLAG" Operator="NotEqual" Value="NULL" />
+                          </Filters>
+                        </FormattingRule>
+                      </ConditionalFormatting>
+                      <Bindings>
+                        <Binding Path="Visible" Expression="= IIf(Sum(Fields.BIL_AMT) = 0 Or Fields.BIL_ADJUST_FLAG = 'N' , False , True)" />
+                      </Bindings>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group56" />
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+              <Groupings>
+                <Grouping Expression="= Fields.PTY_NAME" />
+                <Grouping Expression="= Fields.EMP_REP_LOC" />
+                <Grouping Expression="= Fields.HIRE_DATE" />
+              </Groupings>
+              <Sortings>
+                <Sorting Expression="= Fields.PTY_NAME" Direction="Asc" />
+                <Sorting Expression="= Fields.EMP_REP_LOC" Direction="Asc" />
+                <Sorting Expression="= Fields.HIRE_DATE" Direction="Asc" />
+              </Sortings>
+              <Filters>
+                <Filter Expression="= Sum(Fields.BIL_AMT)" Operator="NotEqual" Value="0" />
+              </Filters>
+            </TableGroup>
+            <TableGroup Name="group17">
+              <ChildGroups>
+                <TableGroup Name="group18">
+                  <ReportItem>
+                    <TextBox Width="1.39583330354045in" Height="20px" Left="0cm" Top="0cm" Name="tbEmpty10" StyleName="">
+                      <Style VerticalAlign="Middle">
+                        <Font Size="8pt" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group19">
+                      <ReportItem>
+                        <TextBox Width="0.84375010854186in" Height="20px" Left="0cm" Top="0cm" Name="tbEmpty11" StyleName="">
+                          <Style VerticalAlign="Middle">
+                            <Font Size="8pt" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group22">
+                          <ReportItem>
+                            <TextBox Width="0.718749718351579in" Height="20px" Left="0cm" Top="0cm" Name="tbEmpty12" StyleName="">
+                              <Style VerticalAlign="Middle">
+                                <Font Size="8pt" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group23">
+                              <ReportItem>
+                                <TextBox Width="0.687500634587508in" Height="20px" Left="0cm" Top="0cm" Value="Totals" Name="tbTotal" StyleName="">
+                                  <Style Visible="True" TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                              <ChildGroups>
+                                <TableGroup Name="group24">
+                                  <ReportItem>
+                                    <TextBox Width="0.583333347843438in" Height="20px" Left="0cm" Top="0cm" Value="= Sum(Fields.BIL_AMT)" Format="{0:#,##0.00}" Name="tbSumBilAmt1" StyleName="">
+                                      <Style TextAlign="Right" VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                      </Style>
+                                    </TextBox>
+                                  </ReportItem>
+                                  <ChildGroups>
+                                    <TableGroup Name="group36" />
+                                  </ChildGroups>
+                                </TableGroup>
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="fEE_DESCFEE_ORDER">
+              <ChildGroups>
+                <TableGroup Name="group39">
+                  <ChildGroups>
+                    <TableGroup Name="group46">
+                      <ReportItem>
+                        <Shape Width="69px" Height="0.10416668027605in" Left="2.5in" Top="0.284212668736776in" Name="HLine2" StyleName="">
+                          <Style BackgroundColor="White" />
+                          <ShapeType>
+                            <LineShape Direction="EW" />
+                          </ShapeType>
+                        </Shape>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group">
+                          <ReportItem>
+                            <TextBox Width="69px" Height="0.239583274265583in" Left="0cm" Top="0cm" Value="= Fields.FEE_DESC" Name="tbFeeDescHdr" StyleName="">
+                              <Style BackgroundColor="White" TextAlign="Right" VerticalAlign="Middle">
+                                <Font Size="8pt" Bold="True" />
+                              </Style>
+                              <Bindings>
+                                <Binding Path="Visible" Expression="= IIf(Sum(Fields.BIL_AMT) = 0 And Sum(Fields.BIL_AVG_AMT) = 0 , False , True)" />
+                              </Bindings>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group2">
+                              <ReportItem>
+                                <Shape Width="69px" Height="0.10416668027605in" Left="0cm" Top="0cm" Name="HLine8" StyleName="">
+                                  <Style BackgroundColor="White" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                  </Style>
+                                  <ShapeType>
+                                    <LineShape Direction="EW" />
+                                  </ShapeType>
+                                </Shape>
+                              </ReportItem>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+              <Groupings>
+                <Grouping Expression="= Fields.FEE_DESC" />
+                <Grouping Expression="= Fields.FEE_ORDER" />
+              </Groupings>
+              <Sortings>
+                <Sorting Expression="= Fields.FEE_ORDER" Direction="Asc" />
+                <Sorting Expression="= Fields.FEE_DESC" Direction="Asc" />
+              </Sortings>
+              <Filters>
+                <Filter Expression="= Sum(Fields.BIL_AMT + Fields.BIL_AVG_AMT )" Operator="NotEqual" Value="0" />
+              </Filters>
+            </TableGroup>
+          </ColumnGroups>
+          <Bindings>
+            <Binding Path="Visible" Expression="= IIf(Fields.BS_BIL_CENSUS_BREAK = 'Y' , true , false)" />
+          </Bindings>
+        </Table>
+        <Table DataSourceName="sdsQEmpCensusSummary" Width="4.37500051095303in" Height="0.845833160534742in" Left="0.199999968210856in" Top="1.44791666666667in" RowHeadersPrintOnEveryPage="True" ColumnHeadersPrintOnEveryPage="True" Name="tblQEmpCensusSumm">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <Panel Width="67px" Height="0.199999830529877in" Left="2.10000006357829in" Top="0.699999809265137in" Name="pnlEcsBilaMtAvgAmt" StyleName="">
+                    <Style BackgroundColor="" VerticalAlign="Middle">
+                      <Font Size="8pt" />
+                    </Style>
+                    <Items>
+                      <Table Width="1.70497488180289cm" Height="0.508000015694303cm" Left="0.0289583001285791in" Top="0in" Name="tbEcsBilAmtAvgAmt">
+                        <Body>
+                          <Cells>
+                            <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                              <ReportItem>
+                                <TextBox Width="0.671249952781029in" Height="0.200000005974859in" Left="0cm" Top="0cm" Value="=IIf(Sum(Fields.ECS_BIL_AVG_AMT) = 0 Or Sum(Fields.ECS_BIL_AMT) &lt;&gt; 0  , Sum(Fields.ECS_BIL_AMT), Sum(Fields.ECS_BIL_AVG_AMT))" Format="{0:#,##0.00}" Name="tbSumEcsBilAmtAvgAmt">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                            </TableCell>
+                          </Cells>
+                          <Columns>
+                            <Column Width="0.67124995278103in" />
+                          </Columns>
+                          <Rows>
+                            <Row Height="0.200000005974859in" />
+                          </Rows>
+                        </Body>
+                        <Corner />
+                        <RowGroups>
+                          <TableGroup Name="detailTableGroup3" />
+                        </RowGroups>
+                        <ColumnGroups>
+                          <TableGroup Name="eCS_FEE_DESC">
+                            <ChildGroups>
+                              <TableGroup Name="tableGroup5" />
+                            </ChildGroups>
+                            <Groupings>
+                              <Grouping Expression="= Fields.ECS_FEE_DESC" />
+                            </Groupings>
+                          </TableGroup>
+                        </ColumnGroups>
+                        <Bindings>
+                          <Binding Path="DataSource" Expression="= ReportItem.DataObject" />
+                        </Bindings>
+                      </Table>
+                    </Items>
+                  </Panel>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="67px" Height="19px" Left="2.20000028610229in" Top="0.956961949666341in" Value="= Iif(Fields.ECS_BIL_AVG_AMT &lt;&gt; 0, Format(&quot;{0:#,##0.00}&quot;, Fields.ECS_BIL_AVG_AMT) + '&#xD;&#xA;', '') +  Format(&quot;{0:#,##0.00}&quot;, Fields.ECS_BIL_AMT)" CanShrink="False" Name="textBox5" StyleName="">
+                    <Style TextAlign="Right" VerticalAlign="Top">
+                      <Font Size="8pt" />
+                      <Padding Bottom="0.1in" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="67px" />
+            </Columns>
+            <Rows>
+              <Row Height="19px" />
+              <Row Height="0.199999873770001in" />
+            </Rows>
+          </Body>
+          <Corner>
+            <Cells>
+              <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.375in" Height="0.239583253860474in" Left="0cm" Top="0cm" Value="EMPLOYEE NAME" Name="tbEmployeeName1Hdr" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.875000261525279in" Height="0.239583351539568in" Left="0cm" Top="0cm" Value="" Name="tbMemId1Hdr" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                    <Bindings>
+                      <Binding Path="Value" Expression="= 'MEMBER ID' + IIf(Fields.SHOW_NETWORK = 'Y' , '&#xD;&#xA;NETWORK', '')" />
+                    </Bindings>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.750000033272736in" Height="0.239583239765345in" Left="0cm" Top="0cm" Value="EFF/CHG DATE" Name="tbEffDate1Hdr" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="1" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.677083562051864in" Height="0.239583256793026in" Left="0cm" Top="0cm" Value="TOTAL" Name="tbTotal1Hdr" StyleName="">
+                    <Style TextAlign="Right" VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="4">
+                <ReportItem>
+                  <Shape Width="3.67708381119325in" Height="0.10416664918566in" Left="0cm" Top="0cm" Name="HLine9" StyleName="">
+                    <ShapeType>
+                      <LineShape Direction="EW" />
+                    </ShapeType>
+                  </Shape>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <Shape Width="1.375in" Height="0.104166679084301in" Left="0cm" Top="0cm" Name="HLine11" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                    <ShapeType>
+                      <LineShape Direction="EW" />
+                    </ShapeType>
+                  </Shape>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <Shape Width="0.875000261525279in" Height="0.10416666781211in" Left="0cm" Top="0cm" Name="Hline12" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                    <ShapeType>
+                      <LineShape Direction="EW" />
+                    </ShapeType>
+                  </Shape>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <Shape Width="0.750000033272736in" Height="0.10416665306617in" Left="0cm" Top="0cm" Name="HLine13" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                    <ShapeType>
+                      <LineShape Direction="EW" />
+                    </ShapeType>
+                  </Shape>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="2" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <Shape Width="0.677083562051864in" Height="0.10416664918566in" Left="0cm" Top="0cm" Name="HLine14" StyleName="">
+                    <Style VerticalAlign="Middle">
+                      <Font Size="8pt" Bold="True" />
+                    </Style>
+                    <ShapeType>
+                      <LineShape Direction="EW" />
+                    </ShapeType>
+                  </Shape>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+          </Corner>
+          <Style BackgroundColor="220, 230, 242">
+            <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+            <BorderColor Top="White" Bottom="White" Left="White" Right="White" />
+            <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+          </Style>
+          <RowGroups>
+            <TableGroup Name="pTY_NAMEEMP_REP_LOCHIRE_DATE">
+              <ChildGroups>
+                <TableGroup Name="group29">
+                  <ReportItem>
+                    <TextBox Width="1.37499996203115in" Height="19px" Left="0cm" Top="0cm" Value="= Fields.ECS_PTY_NAME" CanShrink="False" Name="tbEcsPtyName" StyleName="">
+                      <Style BackgroundColor="" VerticalAlign="Top">
+                        <Font Size="8pt" />
+                        <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group6">
+                      <ReportItem>
+                        <TextBox Width="0.875000301971689in" Height="19px" Left="0cm" Top="0cm" Value="= Fields.ECS_MEMBER_ID" CanShrink="False" Name="tbEcsMemId" StyleName="">
+                          <Style BackgroundColor="" VerticalAlign="Top">
+                            <Font Size="8pt" />
+                            <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                            <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                            <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                            <Padding Bottom="0.1in" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group7">
+                          <ReportItem>
+                            <TextBox Width="0.749999979289718in" Height="19px" Left="0cm" Top="0cm" Value="= Fields.ECS_HIRE_DATE" Format="{0:MM-dd-yy}" CanShrink="False" Name="tbEcsHireDate" StyleName="">
+                              <Style BackgroundColor="" VerticalAlign="Top">
+                                <Font Size="8pt" />
+                                <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                <Padding Bottom="0.1in" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group9">
+                              <ReportItem>
+                                <TextBox Width="0.67708346683227in" Height="19px" Left="0cm" Top="0cm" Value="= Sum(Fields.ECS_BIL_AMT)" Format="{0:#,##0.00}" CanShrink="False" Name="tbSumEcsBilAmt" StyleName="">
+                                  <Style BackgroundColor="" TextAlign="Right" VerticalAlign="Top">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                                    <Padding Bottom="0.1in" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                              <ChildGroups>
+                                <TableGroup Name="group10" />
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+              <Groupings>
+                <Grouping Expression="= Fields.ECS_PTY_NAME" />
+                <Grouping Expression="= Fields.ECS_HIRE_DATE" />
+                <Grouping Expression="= Fields.ECS_EMP_REP_LOC" />
+                <Grouping Expression="= Fields.ECS_BIL_NETWORK" />
+              </Groupings>
+              <Sortings>
+                <Sorting Expression="= Fields.ECS_PTY_NAME" Direction="Asc" />
+                <Sorting Expression="= Fields.ECS_HIRE_DATE" Direction="Asc" />
+                <Sorting Expression="= Fields.ECS_EMP_REP_LOC" Direction="Asc" />
+              </Sortings>
+              <Filters>
+                <Filter Expression="= Sum(Fields.ECS_BIL_AMT+ Fields.ECS_BIL_AVG_AMT)" Operator="NotEqual" Value="0" />
+              </Filters>
+            </TableGroup>
+            <TableGroup Name="group37">
+              <ChildGroups>
+                <TableGroup Name="group38">
+                  <ReportItem>
+                    <TextBox Width="1.37500001263266in" Height="0.2in" Left="0cm" Top="0cm" Name="tbEmpty20" StyleName="">
+                      <Style VerticalAlign="Middle">
+                        <Font Size="8pt" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group40">
+                      <ReportItem>
+                        <TextBox Width="0.875000261525279in" Height="0.199999990260938in" Left="0cm" Top="0cm" Name="tbEmpty21" StyleName="">
+                          <Style VerticalAlign="Middle">
+                            <Font Size="8pt" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group41">
+                          <ReportItem>
+                            <TextBox Width="0.750000033272736in" Height="0.199999961948734in" Left="0cm" Top="0cm" Value="Totals" Name="tbTotals">
+                              <Style TextAlign="Right" VerticalAlign="Middle">
+                                <Font Size="8pt" Bold="True" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group42">
+                              <ReportItem>
+                                <TextBox Width="0.677083562051864in" Height="0.199999954498155in" Left="0cm" Top="0cm" Value="= Sum(Fields.ECS_BIL_AMT)" Format="{0:#,##0.00}" Name="tbSumEcsBilAmt1" StyleName="">
+                                  <Style TextAlign="Right" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                              <ChildGroups>
+                                <TableGroup Name="group43" />
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="fEE_DESCFEE_ORDER">
+              <ChildGroups>
+                <TableGroup Name="group3">
+                  <ChildGroups>
+                    <TableGroup Name="group52">
+                      <ChildGroups>
+                        <TableGroup Name="group51">
+                          <ChildGroups>
+                            <TableGroup Name="group47">
+                              <ChildGroups>
+                                <TableGroup Name="group32">
+                                  <ChildGroups>
+                                    <TableGroup Name="group31">
+                                      <ChildGroups>
+                                        <TableGroup Name="group1">
+                                          <ReportItem>
+                                            <Shape Width="67px" Height="0.104166664612976in" Left="2.5in" Top="0.284212678670883in" Name="HLine10" StyleName="">
+                                              <Style BackgroundColor="White" />
+                                              <ShapeType>
+                                                <LineShape Direction="EW" />
+                                              </ShapeType>
+                                            </Shape>
+                                          </ReportItem>
+                                          <ChildGroups>
+                                            <TableGroup Name="group">
+                                              <ReportItem>
+                                                <TextBox Width="67px" Height="0.239583298574696in" Left="0cm" Top="0cm" Value="= Fields.ECS_FEE_DESC" CanGrow="False" Name="tbEcsFeeDescHdr" StyleName="">
+                                                  <Style BackgroundColor="" TextAlign="Right" VerticalAlign="Middle">
+                                                    <Font Size="8pt" Bold="True" />
+                                                  </Style>
+                                                </TextBox>
+                                              </ReportItem>
+                                              <ChildGroups>
+                                                <TableGroup Name="group2">
+                                                  <ReportItem>
+                                                    <Shape Width="67px" Height="0.104166664612976in" Left="0cm" Top="0cm" Name="Hline15" StyleName="">
+                                                      <Style BackgroundColor="White" VerticalAlign="Middle">
+                                                        <Font Size="8pt" Bold="True" />
+                                                      </Style>
+                                                      <ShapeType>
+                                                        <LineShape Direction="EW" />
+                                                      </ShapeType>
+                                                    </Shape>
+                                                  </ReportItem>
+                                                </TableGroup>
+                                              </ChildGroups>
+                                            </TableGroup>
+                                          </ChildGroups>
+                                        </TableGroup>
+                                      </ChildGroups>
+                                    </TableGroup>
+                                  </ChildGroups>
+                                </TableGroup>
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+              <Groupings>
+                <Grouping Expression="= Fields.ECS_FEE_ORDER" />
+                <Grouping Expression="= Fields.ECS_FEE_DESC" />
+              </Groupings>
+              <Sortings>
+                <Sorting Expression="= Fields.ECS_FEE_ORDER" Direction="Asc" />
+                <Sorting Expression="= Fields.ECS_FEE_DESC" Direction="Asc" />
+              </Sortings>
+              <Filters>
+                <Filter Expression="= Sum(Fields.ECS_BIL_AMT + Fields.ECS_BIL_AVG_AMT )" Operator="NotEqual" Value="0" />
+              </Filters>
+            </TableGroup>
+          </ColumnGroups>
+          <Bindings>
+            <Binding Path="Visible" Expression="= IIf(Fields.BS_BIL_CENSUS_BREAK = 'N' , true , false)" />
+          </Bindings>
+        </Table>
+      </Items>
+    </DetailSection>
+    <PageFooterSection PrintOnFirstPage="True" PrintOnLastPage="True" Height="1.77800148468808cm" Name="pfsEmployeeCensus1">
+      <Items>
+        <TextBox Width="1.96261342366537in" Height="0.213517109553019in" Left="4.46869356791176in" Top="0.243241737236817in" Value="= 'PAGE : ' + PageNumber + ' of ' + PageCount" Name="tbPageCount">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="8pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="1.95000006755193in" Height="0.591070135434469in" Left="0.800000031789144in" Top="0in" Value="= Format(&quot;*{0:00}{1:00}*&quot;, PageNumber, PageCount)" Angle="0" CanGrow="False" Anchoring="Left" Name="tbBarcodeFtr">
+          <Style VerticalAlign="Middle">
+            <Font Name="IDAutomationHC39S" Size="16pt" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageFooterSection>
+    <PageHeaderSection Height="0.900000095367432in" Name="pageHeaderSection1">
+      <Items>
+        <TextBox Width="2in" Height="0.224409431219101in" Left="8.5500005086263in" Top="0.14996059735616in" Value="EMPLOYEE CENSUS" Name="tbEmployeeCensusHdr">
+          <Style TextAlign="Right" VerticalAlign="Middle">
+            <Font Size="12pt" Bold="True" Italic="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="5.90000009536743in" Height="0.19999997317791in" Left="0.199999968210856in" Top="0.14996059735616in" Value="= Fields.BS_GRP_NUM_NAME" CanGrow="False" Name="textBox1">
+          <Style>
+            <Font Size="8pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="3.67708373069763in" Height="0.200000047683716in" Left="0.199999968210856in" Top="0.399999936421712in" Value="= 'BILLING DATE : ' + Format(&quot;{0:MM-dd-yy}&quot;, Fields.BS_BILL_DATE) + '   BILL NUMBER : ' + Fields.BS_BIL_HDR_ID&#xD;&#xA;" Name="textBox2">
+          <Style>
+            <Font Size="8pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="5.90000033378601in" Height="0.200000047683716in" Left="0.199999968210856in" Top="0.650039354960124in" Value="EMP LOCATION :  {Fields.EMP_REP_LOC_CODE}" Name="textBox4">
+          <Style>
+            <Font Size="8pt" Bold="True" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageHeaderSection>
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="True" ContinuousPaper="False">
+    <Margins>
+      <MarginsU Left="0.200000002980232in" Right="0in" Top="0in" Bottom="0in" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <Groups>
+    <Group Name="group33">
+      <GroupHeader>
+        <GroupHeaderSection PrintOnEveryPage="False" PageBreak="None" KeepTogether="False" Height="0.13229166298691cm" Name="ghsEmpCensusHeader">
+          <Style Visible="False" BackgroundColor="253, 234, 218" />
+        </GroupHeaderSection>
+      </GroupHeader>
+      <GroupFooter>
+        <GroupFooterSection PrintAtBottom="True" PrintOnEveryPage="False" KeepTogether="False" Height="1.778000323987cm" Name="groupFooterSection">
+          <Style Visible="True" />
+          <Items>
+            <Panel Width="10.6999994913737in" Height="0.559045791625977in" Left="0in" Top="0in" Name="panel1">
+              <Items>
+                <Shape Width="10.4999999205271in" Height="0.0520833283662796in" Left="0.200000122189522in" Top="0.154898330569267in" Name="shape1">
+                  <ShapeType>
+                    <LineShape Direction="EW" />
+                  </ShapeType>
+                </Shape>
+                <TextBox Width="10.4999999205271in" Height="0.199960395693779in" Left="0.200000122189522in" Top="0.259045600891113in" Value="= Fields.CVG_CODE_DESC" Name="textBox3">
+                  <Style VerticalAlign="Middle">
+                    <Font Size="8pt" Bold="True" />
+                  </Style>
+                </TextBox>
+              </Items>
+            </Panel>
+          </Items>
+          <Bindings>
+            <Binding Path="Visible" Expression="= IIF(Fields.BS_BIL_CENSUS_BREAK = 'Y', True, False)" />
+          </Bindings>
+        </GroupFooterSection>
+      </GroupFooter>
+      <Groupings>
+        <Grouping Expression="= Fields.EMP_REP_LOC_CODE" />
+      </Groupings>
+    </Group>
+  </Groups>
+  <ReportParameters>
+    <ReportParameter Name="P_BIL_HDR_ID" Type="Integer">
+      <Value>
+        <String>2196474</String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_CENSUS_BREAKUP" AllowNull="True">
+      <Value>
+        <String>N</String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_REP_LOC_ID" Type="Integer" AllowNull="True">
+      <Value>
+        <String>76602</String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

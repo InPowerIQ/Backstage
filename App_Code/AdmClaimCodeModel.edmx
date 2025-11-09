@@ -1,0 +1,742 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="AdmClaimCodeModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="AdmClaimCodeModelStoreContainer">
+          <EntitySet Name="CONDITION_CODES" EntityType="AdmClaimCodeModel.Store.CONDITION_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="MODIFIERS" EntityType="AdmClaimCodeModel.Store.MODIFIERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="OCCURENCE_CODES" EntityType="AdmClaimCodeModel.Store.OCCURENCE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLACE_OF_SERVICES" EntityType="AdmClaimCodeModel.Store.PLACE_OF_SERVICES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PROCEDURE_CODES" EntityType="AdmClaimCodeModel.Store.PROCEDURE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PROVIDER_CLASSES" EntityType="AdmClaimCodeModel.Store.PROVIDER_CLASSES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="REVENUE_CODES" EntityType="AdmClaimCodeModel.Store.REVENUE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="SCHEDULES" EntityType="AdmClaimCodeModel.Store.SCHEDULES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="SURFACE_CODES" EntityType="AdmClaimCodeModel.Store.SURFACE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="TOOTH_CODES" EntityType="AdmClaimCodeModel.Store.TOOTH_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="TYPE_OF_SERVICES" EntityType="AdmClaimCodeModel.Store.TYPE_OF_SERVICES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="U_C_MODULES" EntityType="AdmClaimCodeModel.Store.U_C_MODULES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="U_C_SOURCES" EntityType="AdmClaimCodeModel.Store.U_C_SOURCES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="VALUE_CODES" EntityType="AdmClaimCodeModel.Store.VALUE_CODES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="SCH_UCS_FK" Association="AdmClaimCodeModel.Store.SCH_UCS_FK">
+            <End Role="U_C_SOURCES" EntitySet="U_C_SOURCES" />
+            <End Role="SCHEDULES" EntitySet="SCHEDULES" />
+          </AssociationSet>
+          <AssociationSet Name="UCM_UCS_FK" Association="AdmClaimCodeModel.Store.UCM_UCS_FK">
+            <End Role="U_C_SOURCES" EntitySet="U_C_SOURCES" />
+            <End Role="U_C_MODULES" EntitySet="U_C_MODULES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CONDITION_CODES">
+          <Key>
+            <PropertyRef Name="COND_ID" />
+          </Key>
+          <Property Name="COND_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="COND_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MODIFIERS">
+          <Key>
+            <PropertyRef Name="MOD_ID" />
+          </Key>
+          <Property Name="MOD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="MOD_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OCCURENCE_CODES">
+          <Key>
+            <PropertyRef Name="OCC_ID" />
+          </Key>
+          <Property Name="OCC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="OCC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLACE_OF_SERVICES">
+          <Key>
+            <PropertyRef Name="POS_ID" />
+          </Key>
+          <Property Name="POS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="POS_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PROCEDURE_CODES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Name="PRC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="PRC_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PROVIDER_CLASSES">
+          <Key>
+            <PropertyRef Name="PRV_CLS_ID" />
+          </Key>
+          <Property Name="PRV_CLS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRV_CLS_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="REVENUE_CODES">
+          <Key>
+            <PropertyRef Name="REV_COD_ID" />
+          </Key>
+          <Property Name="REV_COD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REV_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SCHEDULES">
+          <Key>
+            <PropertyRef Name="SCH_ID" />
+          </Key>
+          <Property Name="SCH_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="SCH_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="PERCENTILE" Type="number" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="UCS_ID" Type="number" Nullable="false" Precision="10" />
+        </EntityType>
+        <EntityType Name="SURFACE_CODES">
+          <Key>
+            <PropertyRef Name="SUR_ID" />
+          </Key>
+          <Property Name="SUR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="SUR_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TOOTH_CODES">
+          <Key>
+            <PropertyRef Name="TOH_ID" />
+          </Key>
+          <Property Name="TOH_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="TOH_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TYPE_OF_SERVICES">
+          <Key>
+            <PropertyRef Name="TOS_ID" />
+          </Key>
+          <Property Name="TOS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="TOS_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="U_C_MODULES">
+          <Key>
+            <PropertyRef Name="UCM_ID" />
+          </Key>
+          <Property Name="UCM_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="U_C_MODULE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CURRENT_VERSION" Type="varchar2" MaxLength="20" />
+          <Property Name="UCS_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="U_C_SOURCES">
+          <Key>
+            <PropertyRef Name="UCS_ID" />
+          </Key>
+          <Property Name="UCS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="UCS_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ALLOW_MODIFICATIONS" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="VALUE_CODES">
+          <Key>
+            <PropertyRef Name="VAL_ID" />
+          </Key>
+          <Property Name="VAL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="VAL_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="SCH_UCS_FK">
+          <End Role="U_C_SOURCES" Type="AdmClaimCodeModel.Store.U_C_SOURCES" Multiplicity="1" />
+          <End Role="SCHEDULES" Type="AdmClaimCodeModel.Store.SCHEDULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="U_C_SOURCES">
+              <PropertyRef Name="UCS_ID" />
+            </Principal>
+            <Dependent Role="SCHEDULES">
+              <PropertyRef Name="UCS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UCM_UCS_FK">
+          <End Role="U_C_SOURCES" Type="AdmClaimCodeModel.Store.U_C_SOURCES" Multiplicity="1" />
+          <End Role="U_C_MODULES" Type="AdmClaimCodeModel.Store.U_C_MODULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="U_C_SOURCES">
+              <PropertyRef Name="UCS_ID" />
+            </Principal>
+            <Dependent Role="U_C_MODULES">
+              <PropertyRef Name="UCS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AdmClaimCodeModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="AdmClaimCodeEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="PROVIDER_CLASSES" EntityType="AdmClaimCodeModel.PROVIDER_CLASSES" />
+          <EntitySet Name="CONDITION_CODES" EntityType="AdmClaimCodeModel.CONDITION_CODES" />
+          <EntitySet Name="MODIFIERS" EntityType="AdmClaimCodeModel.MODIFIERS" />
+          <EntitySet Name="OCCURENCE_CODES" EntityType="AdmClaimCodeModel.OCCURENCE_CODES" />
+          <EntitySet Name="PLACE_OF_SERVICES" EntityType="AdmClaimCodeModel.PLACE_OF_SERVICES" />
+          <EntitySet Name="PROCEDURE_CODES" EntityType="AdmClaimCodeModel.PROCEDURE_CODES" />
+          <EntitySet Name="REVENUE_CODES" EntityType="AdmClaimCodeModel.REVENUE_CODES" />
+          <EntitySet Name="SCHEDULES" EntityType="AdmClaimCodeModel.SCHEDULES" />
+          <EntitySet Name="SURFACE_CODES" EntityType="AdmClaimCodeModel.SURFACE_CODES" />
+          <EntitySet Name="TOOTH_CODES" EntityType="AdmClaimCodeModel.TOOTH_CODES" />
+          <EntitySet Name="TYPE_OF_SERVICES" EntityType="AdmClaimCodeModel.TYPE_OF_SERVICES" />
+          <EntitySet Name="U_C_MODULES" EntityType="AdmClaimCodeModel.U_C_MODULES" />
+          <EntitySet Name="U_C_SOURCES" EntityType="AdmClaimCodeModel.U_C_SOURCES" />
+          <EntitySet Name="VALUE_CODES" EntityType="AdmClaimCodeModel.VALUE_CODES" />
+          <AssociationSet Name="SCH_UCS_FK" Association="AdmClaimCodeModel.SCH_UCS_FK">
+            <End Role="U_C_SOURCES" EntitySet="U_C_SOURCES" />
+            <End Role="SCHEDULES" EntitySet="SCHEDULES" />
+          </AssociationSet>
+          <AssociationSet Name="UCM_UCS_FK" Association="AdmClaimCodeModel.UCM_UCS_FK">
+            <End Role="U_C_SOURCES" EntitySet="U_C_SOURCES" />
+            <End Role="U_C_MODULES" EntitySet="U_C_MODULES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="PROVIDER_CLASSES">
+          <Key>
+            <PropertyRef Name="PRV_CLS_ID" />
+          </Key>
+          <Property Name="PRV_CLS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRV_CLS_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="CONDITION_CODES">
+          <Key>
+            <PropertyRef Name="COND_ID" />
+          </Key>
+          <Property Type="Int32" Name="COND_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="COND_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MODIFIERS">
+          <Key>
+            <PropertyRef Name="MOD_ID" />
+          </Key>
+          <Property Type="Int32" Name="MOD_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="MOD_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OCCURENCE_CODES">
+          <Key>
+            <PropertyRef Name="OCC_ID" />
+          </Key>
+          <Property Type="Int32" Name="OCC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="OCC_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLACE_OF_SERVICES">
+          <Key>
+            <PropertyRef Name="POS_ID" />
+          </Key>
+          <Property Type="Int32" Name="POS_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="POS_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PROCEDURE_CODES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Type="Int32" Name="PRC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PRC_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRC_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="REVENUE_CODES">
+          <Key>
+            <PropertyRef Name="REV_COD_ID" />
+          </Key>
+          <Property Type="Int32" Name="REV_COD_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="REV_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SCHEDULES">
+          <Key>
+            <PropertyRef Name="SCH_ID" />
+          </Key>
+          <Property Type="Int32" Name="SCH_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="SCH_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="PERCENTILE" Nullable="false" Precision="6" Scale="3" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="UCS_ID" Nullable="false" />
+          <NavigationProperty Name="U_C_SOURCES" Relationship="AdmClaimCodeModel.SCH_UCS_FK" FromRole="SCHEDULES" ToRole="U_C_SOURCES" />
+        </EntityType>
+        <EntityType Name="SURFACE_CODES">
+          <Key>
+            <PropertyRef Name="SUR_ID" />
+          </Key>
+          <Property Type="Int32" Name="SUR_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="SUR_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TOOTH_CODES">
+          <Key>
+            <PropertyRef Name="TOH_ID" />
+          </Key>
+          <Property Type="Int32" Name="TOH_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="TOH_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TYPE_OF_SERVICES">
+          <Key>
+            <PropertyRef Name="TOS_ID" />
+          </Key>
+          <Property Type="Int32" Name="TOS_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="TOS_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="U_C_MODULES">
+          <Key>
+            <PropertyRef Name="UCM_ID" />
+          </Key>
+          <Property Type="Int32" Name="UCM_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="U_C_MODULE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CURRENT_VERSION" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="UCS_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="U_C_SOURCES" Relationship="AdmClaimCodeModel.UCM_UCS_FK" FromRole="U_C_MODULES" ToRole="U_C_SOURCES" />
+        </EntityType>
+        <EntityType Name="U_C_SOURCES">
+          <Key>
+            <PropertyRef Name="UCS_ID" />
+          </Key>
+          <Property Type="Int32" Name="UCS_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="UCS_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ALLOW_MODIFICATIONS" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="SCHEDULES" Relationship="AdmClaimCodeModel.SCH_UCS_FK" FromRole="U_C_SOURCES" ToRole="SCHEDULES" />
+          <NavigationProperty Name="U_C_MODULES" Relationship="AdmClaimCodeModel.UCM_UCS_FK" FromRole="U_C_SOURCES" ToRole="U_C_MODULES" />
+        </EntityType>
+        <EntityType Name="VALUE_CODES">
+          <Key>
+            <PropertyRef Name="VAL_ID" />
+          </Key>
+          <Property Type="Int32" Name="VAL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="VAL_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <Association Name="SCH_UCS_FK">
+          <End Type="AdmClaimCodeModel.U_C_SOURCES" Role="U_C_SOURCES" Multiplicity="1" />
+          <End Type="AdmClaimCodeModel.SCHEDULES" Role="SCHEDULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="U_C_SOURCES">
+              <PropertyRef Name="UCS_ID" />
+            </Principal>
+            <Dependent Role="SCHEDULES">
+              <PropertyRef Name="UCS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UCM_UCS_FK">
+          <End Type="AdmClaimCodeModel.U_C_SOURCES" Role="U_C_SOURCES" Multiplicity="1" />
+          <End Type="AdmClaimCodeModel.U_C_MODULES" Role="U_C_MODULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="U_C_SOURCES">
+              <PropertyRef Name="UCS_ID" />
+            </Principal>
+            <Dependent Role="U_C_MODULES">
+              <PropertyRef Name="UCS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AdmClaimCodeModelStoreContainer" CdmEntityContainer="AdmClaimCodeEntities">
+          <EntitySetMapping Name="PROVIDER_CLASSES">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.PROVIDER_CLASSES">
+              <MappingFragment StoreEntitySet="PROVIDER_CLASSES">
+                <ScalarProperty Name="PRV_CLS_ID" ColumnName="PRV_CLS_ID" />
+                <ScalarProperty Name="PRV_CLS_CODE" ColumnName="PRV_CLS_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CONDITION_CODES">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.CONDITION_CODES">
+              <MappingFragment StoreEntitySet="CONDITION_CODES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="COND_CODE" ColumnName="COND_CODE" />
+                <ScalarProperty Name="COND_ID" ColumnName="COND_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MODIFIERS">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.MODIFIERS">
+              <MappingFragment StoreEntitySet="MODIFIERS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="MOD_CODE" ColumnName="MOD_CODE" />
+                <ScalarProperty Name="MOD_ID" ColumnName="MOD_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OCCURENCE_CODES">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.OCCURENCE_CODES">
+              <MappingFragment StoreEntitySet="OCCURENCE_CODES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="OCC_CODE" ColumnName="OCC_CODE" />
+                <ScalarProperty Name="OCC_ID" ColumnName="OCC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLACE_OF_SERVICES">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.PLACE_OF_SERVICES">
+              <MappingFragment StoreEntitySet="PLACE_OF_SERVICES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="POS_CODE" ColumnName="POS_CODE" />
+                <ScalarProperty Name="POS_ID" ColumnName="POS_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PROCEDURE_CODES">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.PROCEDURE_CODES">
+              <MappingFragment StoreEntitySet="PROCEDURE_CODES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PRC_TYPE" ColumnName="PRC_TYPE" />
+                <ScalarProperty Name="PRC_CODE" ColumnName="PRC_CODE" />
+                <ScalarProperty Name="PRC_ID" ColumnName="PRC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REVENUE_CODES">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.REVENUE_CODES">
+              <MappingFragment StoreEntitySet="REVENUE_CODES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="REV_CODE" ColumnName="REV_CODE" />
+                <ScalarProperty Name="REV_COD_ID" ColumnName="REV_COD_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SCHEDULES">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.SCHEDULES">
+              <MappingFragment StoreEntitySet="SCHEDULES">
+                <ScalarProperty Name="UCS_ID" ColumnName="UCS_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PERCENTILE" ColumnName="PERCENTILE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="SCH_CODE" ColumnName="SCH_CODE" />
+                <ScalarProperty Name="SCH_ID" ColumnName="SCH_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SURFACE_CODES">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.SURFACE_CODES">
+              <MappingFragment StoreEntitySet="SURFACE_CODES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="SUR_CODE" ColumnName="SUR_CODE" />
+                <ScalarProperty Name="SUR_ID" ColumnName="SUR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TOOTH_CODES">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.TOOTH_CODES">
+              <MappingFragment StoreEntitySet="TOOTH_CODES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="TOH_CODE" ColumnName="TOH_CODE" />
+                <ScalarProperty Name="TOH_ID" ColumnName="TOH_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TYPE_OF_SERVICES">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.TYPE_OF_SERVICES">
+              <MappingFragment StoreEntitySet="TYPE_OF_SERVICES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="TOS_CODE" ColumnName="TOS_CODE" />
+                <ScalarProperty Name="TOS_ID" ColumnName="TOS_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="U_C_MODULES">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.U_C_MODULES">
+              <MappingFragment StoreEntitySet="U_C_MODULES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="UCS_ID" ColumnName="UCS_ID" />
+                <ScalarProperty Name="CURRENT_VERSION" ColumnName="CURRENT_VERSION" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="U_C_MODULE" ColumnName="U_C_MODULE" />
+                <ScalarProperty Name="UCM_ID" ColumnName="UCM_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="U_C_SOURCES">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.U_C_SOURCES">
+              <MappingFragment StoreEntitySet="U_C_SOURCES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ALLOW_MODIFICATIONS" ColumnName="ALLOW_MODIFICATIONS" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="UCS_CODE" ColumnName="UCS_CODE" />
+                <ScalarProperty Name="UCS_ID" ColumnName="UCS_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VALUE_CODES">
+            <EntityTypeMapping TypeName="AdmClaimCodeModel.VALUE_CODES">
+              <MappingFragment StoreEntitySet="VALUE_CODES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="VAL_CODE" ColumnName="VAL_CODE" />
+                <ScalarProperty Name="VAL_ID" ColumnName="VAL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="AdmClaimCodeModel">
+        <EntityTypeShape EntityType="AdmClaimCodeModel.PROVIDER_CLASSES" Width="1.5" PointX="0.75" PointY="0.75" Height="2.5571907552083335" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdmClaimCodeModel.CONDITION_CODES" Width="1.5" PointX="0.75" PointY="4.75" Height="2.5571907552083317" />
+        <EntityTypeShape EntityType="AdmClaimCodeModel.MODIFIERS" Width="1.5" PointX="2.75" PointY="7.75" Height="2.5571907552083326" />
+        <EntityTypeShape EntityType="AdmClaimCodeModel.OCCURENCE_CODES" Width="1.5" PointX="8.75" PointY="0.75" Height="2.5571907552083335" />
+        <EntityTypeShape EntityType="AdmClaimCodeModel.PLACE_OF_SERVICES" Width="1.5" PointX="8.75" PointY="4.75" Height="2.5571907552083335" />
+        <EntityTypeShape EntityType="AdmClaimCodeModel.PROCEDURE_CODES" Width="1.5" PointX="8.75" PointY="8.75" Height="2.7494921874999996" />
+        <EntityTypeShape EntityType="AdmClaimCodeModel.REVENUE_CODES" Width="1.5" PointX="4.75" PointY="9.75" Height="2.5571907552083317" />
+        <EntityTypeShape EntityType="AdmClaimCodeModel.SCHEDULES" Width="1.5" PointX="6" PointY="1.125" Height="3.1340950520833317" />
+        <EntityTypeShape EntityType="AdmClaimCodeModel.SURFACE_CODES" Width="1.5" PointX="10.75" PointY="0.75" Height="2.5571907552083317" />
+        <EntityTypeShape EntityType="AdmClaimCodeModel.TOOTH_CODES" Width="1.5" PointX="10.75" PointY="4.75" Height="2.5571907552083353" />
+        <EntityTypeShape EntityType="AdmClaimCodeModel.TYPE_OF_SERVICES" Width="1.5" PointX="10.75" PointY="8.75" Height="2.5571907552083317" />
+        <EntityTypeShape EntityType="AdmClaimCodeModel.U_C_MODULES" Width="1.5" PointX="6" PointY="5" Height="3.1340950520833326" />
+        <EntityTypeShape EntityType="AdmClaimCodeModel.U_C_SOURCES" Width="1.5" PointX="3.75" PointY="3.125" Height="3.1340950520833388" />
+        <EntityTypeShape EntityType="AdmClaimCodeModel.VALUE_CODES" Width="1.5" PointX="0.75" PointY="11.75" Height="2.5571907552083388" />
+        <AssociationConnector Association="AdmClaimCodeModel.SCH_UCS_FK" >
+          <ConnectorPoint PointX="5.25" PointY="3.6920475260416659" />
+          <ConnectorPoint PointX="6" PointY="3.6920475260416659" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdmClaimCodeModel.UCM_UCS_FK" >
+          <ConnectorPoint PointX="5.25" PointY="5.6295475260416694" />
+          <ConnectorPoint PointX="6" PointY="5.6295475260416694" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

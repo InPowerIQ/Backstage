@@ -1,0 +1,691 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ucContactsModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ucContactsModelStoreContainer">
+          <EntitySet Name="CONTACT_CONTACT_INFO" EntityType="ucContactsModel.Store.CONTACT_CONTACT_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CONTACT_INFO" EntityType="ucContactsModel.Store.CONTACT_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CONTACT_INFO_TYPES" EntityType="ucContactsModel.Store.CONTACT_INFO_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CONTACT_TYPES" EntityType="ucContactsModel.Store.CONTACT_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CONTACTS" EntityType="ucContactsModel.Store.CONTACTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="ucContactsModel.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="CON_CON_CON_FK" Association="ucContactsModel.Store.CON_CON_CON_FK">
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+            <End Role="CONTACT_CONTACT_INFO" EntitySet="CONTACT_CONTACT_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CON_CON_CON_INF_FK" Association="ucContactsModel.Store.CON_CON_CON_INF_FK">
+            <End Role="CONTACT_INFO" EntitySet="CONTACT_INFO" />
+            <End Role="CONTACT_CONTACT_INFO" EntitySet="CONTACT_CONTACT_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CON_CON_TYP_FK" Association="ucContactsModel.Store.CON_CON_TYP_FK">
+            <End Role="CONTACT_TYPES" EntitySet="CONTACT_TYPES" />
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+          </AssociationSet>
+          <AssociationSet Name="CON_INF_INF_TYP_FK" Association="ucContactsModel.Store.CON_INF_INF_TYP_FK">
+            <End Role="CONTACT_INFO_TYPES" EntitySet="CONTACT_INFO_TYPES" />
+            <End Role="CONTACT_INFO" EntitySet="CONTACT_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CON_INF_PTY_FK" Association="ucContactsModel.Store.CON_INF_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CONTACT_INFO" EntitySet="CONTACT_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CON_PTY_CONTACT_FK" Association="ucContactsModel.Store.CON_PTY_CONTACT_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+          </AssociationSet>
+          <AssociationSet Name="CON_PTY_FK" Association="ucContactsModel.Store.CON_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CONTACT_CONTACT_INFO">
+          <Key>
+            <PropertyRef Name="CON_CON_ID" />
+          </Key>
+          <Property Name="CON_CON_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CON_INF_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CON_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CONTACT_INFO">
+          <Key>
+            <PropertyRef Name="CON_INF_ID" />
+          </Key>
+          <Property Name="CON_INF_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INFO" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="QUALIFIER" Type="varchar2" MaxLength="20" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="NOTES" Type="varchar2" MaxLength="80" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INF_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="CONTACT_INFO_TYPES">
+          <Key>
+            <PropertyRef Name="INF_TYP_ID" />
+          </Key>
+          <Property Name="INF_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INF_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CONTACT_TYPES">
+          <Key>
+            <PropertyRef Name="CON_TYP_ID" />
+          </Key>
+          <Property Name="CON_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CON_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CONTACTS">
+          <Key>
+            <PropertyRef Name="CON_ID" />
+          </Key>
+          <Property Name="CON_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="CONTACT_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CON_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="PLN_ID" Type="number" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SHOW_IN_PORTAL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <Association Name="CON_CON_CON_FK">
+          <End Role="CONTACTS" Type="ucContactsModel.Store.CONTACTS" Multiplicity="1" />
+          <End Role="CONTACT_CONTACT_INFO" Type="ucContactsModel.Store.CONTACT_CONTACT_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACTS">
+              <PropertyRef Name="CON_ID" />
+            </Principal>
+            <Dependent Role="CONTACT_CONTACT_INFO">
+              <PropertyRef Name="CON_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CON_CON_CON_INF_FK">
+          <End Role="CONTACT_INFO" Type="ucContactsModel.Store.CONTACT_INFO" Multiplicity="1" />
+          <End Role="CONTACT_CONTACT_INFO" Type="ucContactsModel.Store.CONTACT_CONTACT_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACT_INFO">
+              <PropertyRef Name="CON_INF_ID" />
+            </Principal>
+            <Dependent Role="CONTACT_CONTACT_INFO">
+              <PropertyRef Name="CON_INF_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CON_CON_TYP_FK">
+          <End Role="CONTACT_TYPES" Type="ucContactsModel.Store.CONTACT_TYPES" Multiplicity="1" />
+          <End Role="CONTACTS" Type="ucContactsModel.Store.CONTACTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACT_TYPES">
+              <PropertyRef Name="CON_TYP_ID" />
+            </Principal>
+            <Dependent Role="CONTACTS">
+              <PropertyRef Name="CON_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CON_INF_INF_TYP_FK">
+          <End Role="CONTACT_INFO_TYPES" Type="ucContactsModel.Store.CONTACT_INFO_TYPES" Multiplicity="1" />
+          <End Role="CONTACT_INFO" Type="ucContactsModel.Store.CONTACT_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACT_INFO_TYPES">
+              <PropertyRef Name="INF_TYP_ID" />
+            </Principal>
+            <Dependent Role="CONTACT_INFO">
+              <PropertyRef Name="INF_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CON_INF_PTY_FK">
+          <End Role="PARTIES" Type="ucContactsModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="CONTACT_INFO" Type="ucContactsModel.Store.CONTACT_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CONTACT_INFO">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CON_PTY_CONTACT_FK">
+          <End Role="PARTIES" Type="ucContactsModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="CONTACTS" Type="ucContactsModel.Store.CONTACTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CONTACTS">
+              <PropertyRef Name="CONTACT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CON_PTY_FK">
+          <End Role="PARTIES" Type="ucContactsModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="CONTACTS" Type="ucContactsModel.Store.CONTACTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CONTACTS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ucContactsModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ucContactEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CONTACT_CONTACT_INFO" EntityType="ucContactsModel.CONTACT_CONTACT_INFO" />
+          <EntitySet Name="CONTACT_INFO" EntityType="ucContactsModel.CONTACT_INFO" />
+          <EntitySet Name="CONTACT_INFO_TYPES" EntityType="ucContactsModel.CONTACT_INFO_TYPES" />
+          <EntitySet Name="CONTACT_TYPES" EntityType="ucContactsModel.CONTACT_TYPES" />
+          <EntitySet Name="CONTACTS" EntityType="ucContactsModel.CONTACTS" />
+          <EntitySet Name="PARTIES" EntityType="ucContactsModel.PARTIES" />
+          <AssociationSet Name="CON_CON_CON_FK" Association="ucContactsModel.CON_CON_CON_FK">
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+            <End Role="CONTACT_CONTACT_INFO" EntitySet="CONTACT_CONTACT_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CON_CON_CON_INF_FK" Association="ucContactsModel.CON_CON_CON_INF_FK">
+            <End Role="CONTACT_INFO" EntitySet="CONTACT_INFO" />
+            <End Role="CONTACT_CONTACT_INFO" EntitySet="CONTACT_CONTACT_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CON_INF_INF_TYP_FK" Association="ucContactsModel.CON_INF_INF_TYP_FK">
+            <End Role="CONTACT_INFO_TYPES" EntitySet="CONTACT_INFO_TYPES" />
+            <End Role="CONTACT_INFO" EntitySet="CONTACT_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CON_INF_PTY_FK" Association="ucContactsModel.CON_INF_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CONTACT_INFO" EntitySet="CONTACT_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CON_CON_TYP_FK" Association="ucContactsModel.CON_CON_TYP_FK">
+            <End Role="CONTACT_TYPES" EntitySet="CONTACT_TYPES" />
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+          </AssociationSet>
+          <AssociationSet Name="CON_PTY_CONTACT_FK" Association="ucContactsModel.CON_PTY_CONTACT_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+          </AssociationSet>
+          <AssociationSet Name="CON_PTY_FK" Association="ucContactsModel.CON_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CONTACTS" EntitySet="CONTACTS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CONTACT_CONTACT_INFO">
+          <Key>
+            <PropertyRef Name="CON_CON_ID" />
+          </Key>
+          <Property Name="CON_CON_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CON_INF_ID" Type="Int32" Nullable="false" />
+          <Property Name="CON_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CONTACTS" Relationship="ucContactsModel.CON_CON_CON_FK" FromRole="CONTACT_CONTACT_INFO" ToRole="CONTACTS" />
+          <NavigationProperty Name="CONTACT_INFO" Relationship="ucContactsModel.CON_CON_CON_INF_FK" FromRole="CONTACT_CONTACT_INFO" ToRole="CONTACT_INFO" />
+        </EntityType>
+        <EntityType Name="CONTACT_INFO">
+          <Key>
+            <PropertyRef Name="CON_INF_ID" />
+          </Key>
+          <Property Name="CON_INF_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INFO" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="QUALIFIER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="NOTES" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="INF_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <NavigationProperty Name="CONTACT_CONTACT_INFO" Relationship="ucContactsModel.CON_CON_CON_INF_FK" FromRole="CONTACT_INFO" ToRole="CONTACT_CONTACT_INFO" />
+          <NavigationProperty Name="CONTACT_INFO_TYPES" Relationship="ucContactsModel.CON_INF_INF_TYP_FK" FromRole="CONTACT_INFO" ToRole="CONTACT_INFO_TYPES" />
+          <NavigationProperty Name="PARTIES" Relationship="ucContactsModel.CON_INF_PTY_FK" FromRole="CONTACT_INFO" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="CONTACT_INFO_TYPES">
+          <Key>
+            <PropertyRef Name="INF_TYP_ID" />
+          </Key>
+          <Property Name="INF_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INF_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CONTACT_INFO" Relationship="ucContactsModel.CON_INF_INF_TYP_FK" FromRole="CONTACT_INFO_TYPES" ToRole="CONTACT_INFO" />
+        </EntityType>
+        <EntityType Name="CONTACT_TYPES">
+          <Key>
+            <PropertyRef Name="CON_TYP_ID" />
+          </Key>
+          <Property Name="CON_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CON_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CONTACTS" Relationship="ucContactsModel.CON_CON_TYP_FK" FromRole="CONTACT_TYPES" ToRole="CONTACTS" />
+        </EntityType>
+        <EntityType Name="CONTACTS">
+          <Key>
+            <PropertyRef Name="CON_ID" />
+          </Key>
+          <Property Name="CON_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="CONTACT_PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="CON_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="GRP_ID" Type="Int32" />
+          <Property Name="REP_LOC_ID" Type="Int32" />
+          <Property Name="PLN_ID" Type="Int32" />
+          <Property Name="PTY_ID" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="SHOW_IN_PORTAL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CONTACT_CONTACT_INFO" Relationship="ucContactsModel.CON_CON_CON_FK" FromRole="CONTACTS" ToRole="CONTACT_CONTACT_INFO" />
+          <NavigationProperty Name="CONTACT_TYPES" Relationship="ucContactsModel.CON_CON_TYP_FK" FromRole="CONTACTS" ToRole="CONTACT_TYPES" />
+          <NavigationProperty Name="PARTIES" Relationship="ucContactsModel.CON_PTY_CONTACT_FK" FromRole="CONTACTS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES1" Relationship="ucContactsModel.CON_PTY_FK" FromRole="CONTACTS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="FID_SSN" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PAYMENT_METHOD" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ABA_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ROUTING_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_INITIAL" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BIRTH_DATE" Type="DateTime" />
+          <Property Name="GENDER" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MARITAL_STATUS" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATE_OF_DEATH" Type="DateTime" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="DateTime" />
+          <Property Name="INTERFACE_PTY_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="Decimal" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_CATEGORY" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="SUFFIX" Type="String" MaxLength="4" Unicode="false" FixedLength="false" />
+          <Property Name="DEPENDENT_SSN" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NPI" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CONTACT_INFO" Relationship="ucContactsModel.CON_INF_PTY_FK" FromRole="PARTIES" ToRole="CONTACT_INFO" />
+          <NavigationProperty Name="CONTACTS" Relationship="ucContactsModel.CON_PTY_CONTACT_FK" FromRole="PARTIES" ToRole="CONTACTS" />
+          <NavigationProperty Name="CONTACTS1" Relationship="ucContactsModel.CON_PTY_FK" FromRole="PARTIES" ToRole="CONTACTS" />
+        </EntityType>
+        <Association Name="CON_CON_CON_FK">
+          <End Role="CONTACTS" Type="ucContactsModel.CONTACTS" Multiplicity="1" />
+          <End Role="CONTACT_CONTACT_INFO" Type="ucContactsModel.CONTACT_CONTACT_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACTS">
+              <PropertyRef Name="CON_ID" />
+            </Principal>
+            <Dependent Role="CONTACT_CONTACT_INFO">
+              <PropertyRef Name="CON_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CON_CON_CON_INF_FK">
+          <End Role="CONTACT_INFO" Type="ucContactsModel.CONTACT_INFO" Multiplicity="1" />
+          <End Role="CONTACT_CONTACT_INFO" Type="ucContactsModel.CONTACT_CONTACT_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACT_INFO">
+              <PropertyRef Name="CON_INF_ID" />
+            </Principal>
+            <Dependent Role="CONTACT_CONTACT_INFO">
+              <PropertyRef Name="CON_INF_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CON_INF_INF_TYP_FK">
+          <End Role="CONTACT_INFO_TYPES" Type="ucContactsModel.CONTACT_INFO_TYPES" Multiplicity="1" />
+          <End Role="CONTACT_INFO" Type="ucContactsModel.CONTACT_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACT_INFO_TYPES">
+              <PropertyRef Name="INF_TYP_ID" />
+            </Principal>
+            <Dependent Role="CONTACT_INFO">
+              <PropertyRef Name="INF_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CON_INF_PTY_FK">
+          <End Role="PARTIES" Type="ucContactsModel.PARTIES" Multiplicity="1" />
+          <End Role="CONTACT_INFO" Type="ucContactsModel.CONTACT_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CONTACT_INFO">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CON_CON_TYP_FK">
+          <End Role="CONTACT_TYPES" Type="ucContactsModel.CONTACT_TYPES" Multiplicity="1" />
+          <End Role="CONTACTS" Type="ucContactsModel.CONTACTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CONTACT_TYPES">
+              <PropertyRef Name="CON_TYP_ID" />
+            </Principal>
+            <Dependent Role="CONTACTS">
+              <PropertyRef Name="CON_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CON_PTY_CONTACT_FK">
+          <End Role="PARTIES" Type="ucContactsModel.PARTIES" Multiplicity="1" />
+          <End Role="CONTACTS" Type="ucContactsModel.CONTACTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CONTACTS">
+              <PropertyRef Name="CONTACT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CON_PTY_FK">
+          <End Role="PARTIES" Type="ucContactsModel.PARTIES" Multiplicity="0..1" />
+          <End Role="CONTACTS" Type="ucContactsModel.CONTACTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CONTACTS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ucContactsModelStoreContainer" CdmEntityContainer="ucContactEntities">
+          <EntitySetMapping Name="CONTACT_CONTACT_INFO">
+            <EntityTypeMapping TypeName="ucContactsModel.CONTACT_CONTACT_INFO">
+              <MappingFragment StoreEntitySet="CONTACT_CONTACT_INFO">
+                <ScalarProperty Name="CON_CON_ID" ColumnName="CON_CON_ID" />
+                <ScalarProperty Name="CON_INF_ID" ColumnName="CON_INF_ID" />
+                <ScalarProperty Name="CON_ID" ColumnName="CON_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CONTACT_INFO">
+            <EntityTypeMapping TypeName="ucContactsModel.CONTACT_INFO">
+              <MappingFragment StoreEntitySet="CONTACT_INFO">
+                <ScalarProperty Name="CON_INF_ID" ColumnName="CON_INF_ID" />
+                <ScalarProperty Name="INFO" ColumnName="INFO" />
+                <ScalarProperty Name="QUALIFIER" ColumnName="QUALIFIER" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="INF_TYP_ID" ColumnName="INF_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CONTACT_INFO_TYPES">
+            <EntityTypeMapping TypeName="ucContactsModel.CONTACT_INFO_TYPES">
+              <MappingFragment StoreEntitySet="CONTACT_INFO_TYPES">
+                <ScalarProperty Name="INF_TYP_ID" ColumnName="INF_TYP_ID" />
+                <ScalarProperty Name="INF_TYP_CODE" ColumnName="INF_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CONTACT_TYPES">
+            <EntityTypeMapping TypeName="ucContactsModel.CONTACT_TYPES">
+              <MappingFragment StoreEntitySet="CONTACT_TYPES">
+                <ScalarProperty Name="CON_TYP_ID" ColumnName="CON_TYP_ID" />
+                <ScalarProperty Name="CON_TYP_CODE" ColumnName="CON_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CONTACTS">
+            <EntityTypeMapping TypeName="ucContactsModel.CONTACTS">
+              <MappingFragment StoreEntitySet="CONTACTS">
+                <ScalarProperty Name="CON_ID" ColumnName="CON_ID" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="CONTACT_PTY_ID" ColumnName="CONTACT_PTY_ID" />
+                <ScalarProperty Name="CON_TYP_ID" ColumnName="CON_TYP_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="SHOW_IN_PORTAL_FLAG" ColumnName="SHOW_IN_PORTAL_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="ucContactsModel.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ucContactsModel">
+        <EntityTypeShape EntityType="ucContactsModel.CONTACT_CONTACT_INFO" Width="1.5" PointX="8.25" PointY="6.625" Height="2.9417936197916648" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucContactsModel.CONTACT_INFO" Width="1.5" PointX="3" PointY="6" Height="4.2879036458333344" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucContactsModel.CONTACT_INFO_TYPES" Width="1.5" PointX="0.75" PointY="0.75" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucContactsModel.CONTACT_TYPES" Width="1.5" PointX="3.75" PointY="1.75" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucContactsModel.CONTACTS" Width="1.5" PointX="6" PointY="5.75" Height="4.6725065104166656" IsExpanded="true" />
+        <EntityTypeShape EntityType="ucContactsModel.PARTIES" Width="1.5" PointX="0.75" PointY="4.375" Height="7.5570279947916656" IsExpanded="true" />
+        <AssociationConnector Association="ucContactsModel.CON_CON_CON_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.5" PointY="8.0958968098958319" />
+          <ConnectorPoint PointX="7.791666666666667" PointY="8.0958968098958319" />
+          <ConnectorPoint PointX="7.958333333333333" PointY="8.0958968098958319" />
+          <ConnectorPoint PointX="8.25" PointY="8.0958968098958319" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucContactsModel.CON_CON_CON_INF_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="3.75" PointY="10.287903645833335" />
+          <ConnectorPoint PointX="3.75" PointY="10.672506510416667" />
+          <ConnectorPoint PointX="6.666666666666667" PointY="10.672506510416667" />
+          <ConnectorPoint PointX="6.833333333333333" PointY="10.672506510416667" />
+          <ConnectorPoint PointX="7.875" PointY="10.672506510416667" />
+          <ConnectorPoint PointX="7.875" PointY="7.3291964049479166" />
+          <ConnectorPoint PointX="8.25" PointY="7.3291964049479166" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucContactsModel.CON_INF_INF_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="1.21875" />
+          <ConnectorPoint PointX="3.34375" PointY="1.21875" />
+          <ConnectorPoint PointX="3.34375" PointY="6" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucContactsModel.CON_INF_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="8.1439518229166676" />
+          <ConnectorPoint PointX="3" PointY="8.1439518229166676" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucContactsModel.CON_CON_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.90625" PointY="4.4994921875" />
+          <ConnectorPoint PointX="4.90625" PointY="5.84375" />
+          <ConnectorPoint PointX="6" PointY="5.84375" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucContactsModel.CON_PTY_CONTACT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="10.386455078125001" />
+          <ConnectorPoint PointX="3.6666666666666665" PointY="10.386455078125001" />
+          <ConnectorPoint PointX="3.8333333333333335" PointY="10.386455078125001" />
+          <ConnectorPoint PointX="6" PointY="10.386455078125001" />
+        </AssociationConnector>
+        <AssociationConnector Association="ucContactsModel.CON_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="11.302267252604167" />
+          <ConnectorPoint PointX="6.75" PointY="11.302267252604167" />
+          <ConnectorPoint PointX="6.75" PointY="10.422506510416666" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

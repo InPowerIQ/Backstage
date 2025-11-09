@@ -1,0 +1,590 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="AdminScheduleModel.Store" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityType Name="EOD_JOBS">
+          <Key>
+            <PropertyRef Name="JOB_ID" />
+          </Key>
+          <Property Name="JOB_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="JOB_CODE" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="STATUS_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="RUN_SEQUENCE" Type="number" Precision="3" Scale="0" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="REPORT_DESTINATION_TYPES">
+          <Key>
+            <PropertyRef Name="DES_ID" />
+          </Key>
+          <Property Name="DES_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="DES_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="REPORT_OUTPUT_FORMATS">
+          <Key>
+            <PropertyRef Name="FMT_ID" />
+          </Key>
+          <Property Name="FMT_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="FMT_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="REPORT_PARAMETERS">
+          <Key>
+            <PropertyRef Name="PARAM_ID" />
+          </Key>
+          <Property Name="PARAM_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PARAM_NAME" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="PARAM_VALUE" Type="varchar2" MaxLength="200" />
+          <Property Name="REPORT_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="REPORT_SERVERS">
+          <Key>
+            <PropertyRef Name="REP_SVR_ID" />
+          </Key>
+          <Property Name="REP_SVR_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="REP_SERVER_NAME" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="REP_HOSTNAME" Type="varchar2" MaxLength="50" Nullable="false" />
+          <Property Name="CONNECT_STRING" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="EXECUTABLE" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SCH_REP_ALLOWED_FREQUENCIES">
+          <Key>
+            <PropertyRef Name="REP_ALL_FRQ_ID" />
+          </Key>
+          <Property Name="REP_ALL_FRQ_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="SCH_RPT_FRQ_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="REPORT_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SCH_RPT_FREQUENCIES">
+          <Key>
+            <PropertyRef Name="SCH_RPT_FRQ_ID" />
+          </Key>
+          <Property Name="SCH_RPT_FRQ_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="FREQUENCY" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SCHEDULED_REPORTS">
+          <Key>
+            <PropertyRef Name="REPORT_ID" />
+          </Key>
+          <Property Name="REPORT_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="REPORT_CODE" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="REPORT_NAME" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="REP_SVR_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="FAILURE_MESSAGE" Type="varchar2" MaxLength="256" />
+          <Property Name="FAILURE_EMAIL_TO" Type="varchar2" MaxLength="60" />
+          <Property Name="SECURE_EMAIL_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="TRDX_REPORT_NAME" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="CALLING_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="ALLOW_PDF_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ALLOW_EXCEL_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <Association Name="RPT_PARAM_SCH_RPT_FK">
+          <End Role="SCHEDULED_REPORTS" Type="Self.SCHEDULED_REPORTS" Multiplicity="1" />
+          <End Role="REPORT_PARAMETERS" Type="Self.REPORT_PARAMETERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SCHEDULED_REPORTS">
+              <PropertyRef Name="REPORT_ID" />
+            </Principal>
+            <Dependent Role="REPORT_PARAMETERS">
+              <PropertyRef Name="REPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SCH_RPT_REP_SVR_FK">
+          <End Role="REPORT_SERVERS" Type="Self.REPORT_SERVERS" Multiplicity="1" />
+          <End Role="SCHEDULED_REPORTS" Type="Self.SCHEDULED_REPORTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORT_SERVERS">
+              <PropertyRef Name="REP_SVR_ID" />
+            </Principal>
+            <Dependent Role="SCHEDULED_REPORTS">
+              <PropertyRef Name="REP_SVR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SRAF_SCH_RPT_FK">
+          <End Role="SCHEDULED_REPORTS" Type="Self.SCHEDULED_REPORTS" Multiplicity="1" />
+          <End Role="SCH_REP_ALLOWED_FREQUENCIES" Type="Self.SCH_REP_ALLOWED_FREQUENCIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SCHEDULED_REPORTS">
+              <PropertyRef Name="REPORT_ID" />
+            </Principal>
+            <Dependent Role="SCH_REP_ALLOWED_FREQUENCIES">
+              <PropertyRef Name="REPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SRAF_SRF_FK">
+          <End Role="SCH_RPT_FREQUENCIES" Type="Self.SCH_RPT_FREQUENCIES" Multiplicity="1" />
+          <End Role="SCH_REP_ALLOWED_FREQUENCIES" Type="Self.SCH_REP_ALLOWED_FREQUENCIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SCH_RPT_FREQUENCIES">
+              <PropertyRef Name="SCH_RPT_FRQ_ID" />
+            </Principal>
+            <Dependent Role="SCH_REP_ALLOWED_FREQUENCIES">
+              <PropertyRef Name="SCH_RPT_FRQ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="AdminScheduleModelStoreContainer">
+          <EntitySet Name="EOD_JOBS" EntityType="Self.EOD_JOBS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="REPORT_DESTINATION_TYPES" EntityType="Self.REPORT_DESTINATION_TYPES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="REPORT_OUTPUT_FORMATS" EntityType="Self.REPORT_OUTPUT_FORMATS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="REPORT_PARAMETERS" EntityType="Self.REPORT_PARAMETERS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="REPORT_SERVERS" EntityType="Self.REPORT_SERVERS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="SCH_REP_ALLOWED_FREQUENCIES" EntityType="Self.SCH_REP_ALLOWED_FREQUENCIES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="SCH_RPT_FREQUENCIES" EntityType="Self.SCH_RPT_FREQUENCIES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="SCHEDULED_REPORTS" EntityType="Self.SCHEDULED_REPORTS" Schema="ECS" store:Type="Tables" />
+          <AssociationSet Name="RPT_PARAM_SCH_RPT_FK" Association="Self.RPT_PARAM_SCH_RPT_FK">
+            <End Role="SCHEDULED_REPORTS" EntitySet="SCHEDULED_REPORTS" />
+            <End Role="REPORT_PARAMETERS" EntitySet="REPORT_PARAMETERS" />
+          </AssociationSet>
+          <AssociationSet Name="SCH_RPT_REP_SVR_FK" Association="Self.SCH_RPT_REP_SVR_FK">
+            <End Role="REPORT_SERVERS" EntitySet="REPORT_SERVERS" />
+            <End Role="SCHEDULED_REPORTS" EntitySet="SCHEDULED_REPORTS" />
+          </AssociationSet>
+          <AssociationSet Name="SRAF_SCH_RPT_FK" Association="Self.SRAF_SCH_RPT_FK">
+            <End Role="SCHEDULED_REPORTS" EntitySet="SCHEDULED_REPORTS" />
+            <End Role="SCH_REP_ALLOWED_FREQUENCIES" EntitySet="SCH_REP_ALLOWED_FREQUENCIES" />
+          </AssociationSet>
+          <AssociationSet Name="SRAF_SRF_FK" Association="Self.SRAF_SRF_FK">
+            <End Role="SCH_RPT_FREQUENCIES" EntitySet="SCH_RPT_FREQUENCIES" />
+            <End Role="SCH_REP_ALLOWED_FREQUENCIES" EntitySet="SCH_REP_ALLOWED_FREQUENCIES" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AdminScheduleModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="AdminScheduleEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="REPORT_DESTINATION_TYPES" EntityType="AdminScheduleModel.REPORT_DESTINATION_TYPES" />
+          <EntitySet Name="REPORT_OUTPUT_FORMATS" EntityType="AdminScheduleModel.REPORT_OUTPUT_FORMATS" />
+          <EntitySet Name="REPORT_PARAMETERS" EntityType="AdminScheduleModel.REPORT_PARAMETERS" />
+          <EntitySet Name="REPORT_SERVERS" EntityType="AdminScheduleModel.REPORT_SERVERS" />
+          <EntitySet Name="SCH_REP_ALLOWED_FREQUENCIES" EntityType="AdminScheduleModel.SCH_REP_ALLOWED_FREQUENCIES" />
+          <EntitySet Name="SCH_RPT_FREQUENCIES" EntityType="AdminScheduleModel.SCH_RPT_FREQUENCIES" />
+          <EntitySet Name="SCHEDULED_REPORTS" EntityType="AdminScheduleModel.SCHEDULED_REPORTS" />
+          <AssociationSet Name="RPT_PARAM_SCH_RPT_FK" Association="AdminScheduleModel.RPT_PARAM_SCH_RPT_FK">
+            <End Role="SCHEDULED_REPORTS" EntitySet="SCHEDULED_REPORTS" />
+            <End Role="REPORT_PARAMETERS" EntitySet="REPORT_PARAMETERS" />
+          </AssociationSet>
+          <AssociationSet Name="SCH_RPT_REP_SVR_FK" Association="AdminScheduleModel.SCH_RPT_REP_SVR_FK">
+            <End Role="REPORT_SERVERS" EntitySet="REPORT_SERVERS" />
+            <End Role="SCHEDULED_REPORTS" EntitySet="SCHEDULED_REPORTS" />
+          </AssociationSet>
+          <AssociationSet Name="SRAF_SCH_RPT_FK" Association="AdminScheduleModel.SRAF_SCH_RPT_FK">
+            <End Role="SCHEDULED_REPORTS" EntitySet="SCHEDULED_REPORTS" />
+            <End Role="SCH_REP_ALLOWED_FREQUENCIES" EntitySet="SCH_REP_ALLOWED_FREQUENCIES" />
+          </AssociationSet>
+          <AssociationSet Name="SRAF_SRF_FK" Association="AdminScheduleModel.SRAF_SRF_FK">
+            <End Role="SCH_RPT_FREQUENCIES" EntitySet="SCH_RPT_FREQUENCIES" />
+            <End Role="SCH_REP_ALLOWED_FREQUENCIES" EntitySet="SCH_REP_ALLOWED_FREQUENCIES" />
+          </AssociationSet>
+          <EntitySet Name="EOD_JOBS" EntityType="AdminScheduleModel.EOD_JOBS" />
+        </EntityContainer>
+        <EntityType Name="REPORT_DESTINATION_TYPES">
+          <Key>
+            <PropertyRef Name="DES_ID" />
+          </Key>
+          <Property Name="DES_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DES_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="REPORT_OUTPUT_FORMATS">
+          <Key>
+            <PropertyRef Name="FMT_ID" />
+          </Key>
+          <Property Name="FMT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FMT_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="REPORT_PARAMETERS">
+          <Key>
+            <PropertyRef Name="PARAM_ID" />
+          </Key>
+          <Property Name="PARAM_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PARAM_NAME" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="PARAM_VALUE" Type="String" MaxLength="200" Unicode="false" FixedLength="false" />
+          <Property Name="REPORT_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="SCHEDULED_REPORTS" Relationship="AdminScheduleModel.RPT_PARAM_SCH_RPT_FK" FromRole="REPORT_PARAMETERS" ToRole="SCHEDULED_REPORTS" />
+        </EntityType>
+        <EntityType Name="REPORT_SERVERS">
+          <Key>
+            <PropertyRef Name="REP_SVR_ID" />
+          </Key>
+          <Property Name="REP_SVR_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="REP_SERVER_NAME" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="REP_HOSTNAME" Type="String" Nullable="false" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="CONNECT_STRING" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="EXECUTABLE" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="SCHEDULED_REPORTS" Relationship="AdminScheduleModel.SCH_RPT_REP_SVR_FK" FromRole="REPORT_SERVERS" ToRole="SCHEDULED_REPORTS" />
+        </EntityType>
+        <EntityType Name="SCH_REP_ALLOWED_FREQUENCIES">
+          <Key>
+            <PropertyRef Name="REP_ALL_FRQ_ID" />
+          </Key>
+          <Property Name="REP_ALL_FRQ_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SCH_RPT_FRQ_ID" Type="Int32" Nullable="false" />
+          <Property Name="REPORT_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="SCHEDULED_REPORTS" Relationship="AdminScheduleModel.SRAF_SCH_RPT_FK" FromRole="SCH_REP_ALLOWED_FREQUENCIES" ToRole="SCHEDULED_REPORTS" />
+          <NavigationProperty Name="SCH_RPT_FREQUENCIES" Relationship="AdminScheduleModel.SRAF_SRF_FK" FromRole="SCH_REP_ALLOWED_FREQUENCIES" ToRole="SCH_RPT_FREQUENCIES" />
+        </EntityType>
+        <EntityType Name="SCH_RPT_FREQUENCIES">
+          <Key>
+            <PropertyRef Name="SCH_RPT_FRQ_ID" />
+          </Key>
+          <Property Name="SCH_RPT_FRQ_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FREQUENCY" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="SCH_REP_ALLOWED_FREQUENCIES" Relationship="AdminScheduleModel.SRAF_SRF_FK" FromRole="SCH_RPT_FREQUENCIES" ToRole="SCH_REP_ALLOWED_FREQUENCIES" />
+        </EntityType>
+        <EntityType Name="SCHEDULED_REPORTS">
+          <Key>
+            <PropertyRef Name="REPORT_ID" />
+          </Key>
+          <Property Name="REPORT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="REPORT_CODE" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="REPORT_NAME" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="REP_SVR_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="FAILURE_MESSAGE" Type="String" MaxLength="256" Unicode="false" FixedLength="false" />
+          <Property Name="FAILURE_EMAIL_TO" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SECURE_EMAIL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="REPORT_PARAMETERS" Relationship="AdminScheduleModel.RPT_PARAM_SCH_RPT_FK" FromRole="SCHEDULED_REPORTS" ToRole="REPORT_PARAMETERS" />
+          <NavigationProperty Name="REPORT_SERVERS" Relationship="AdminScheduleModel.SCH_RPT_REP_SVR_FK" FromRole="SCHEDULED_REPORTS" ToRole="REPORT_SERVERS" />
+          <NavigationProperty Name="SCH_REP_ALLOWED_FREQUENCIES" Relationship="AdminScheduleModel.SRAF_SCH_RPT_FK" FromRole="SCHEDULED_REPORTS" ToRole="SCH_REP_ALLOWED_FREQUENCIES" />
+          <Property Name="TRDX_REPORT_NAME" Type="String" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Name="CALLING_TYPE" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="ALLOW_PDF_FLAG" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="ALLOW_EXCEL_FLAG" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="RPT_PARAM_SCH_RPT_FK">
+          <End Role="SCHEDULED_REPORTS" Type="AdminScheduleModel.SCHEDULED_REPORTS" Multiplicity="1" />
+          <End Role="REPORT_PARAMETERS" Type="AdminScheduleModel.REPORT_PARAMETERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SCHEDULED_REPORTS">
+              <PropertyRef Name="REPORT_ID" />
+            </Principal>
+            <Dependent Role="REPORT_PARAMETERS">
+              <PropertyRef Name="REPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SCH_RPT_REP_SVR_FK">
+          <End Role="REPORT_SERVERS" Type="AdminScheduleModel.REPORT_SERVERS" Multiplicity="1" />
+          <End Role="SCHEDULED_REPORTS" Type="AdminScheduleModel.SCHEDULED_REPORTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORT_SERVERS">
+              <PropertyRef Name="REP_SVR_ID" />
+            </Principal>
+            <Dependent Role="SCHEDULED_REPORTS">
+              <PropertyRef Name="REP_SVR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SRAF_SCH_RPT_FK">
+          <End Role="SCHEDULED_REPORTS" Type="AdminScheduleModel.SCHEDULED_REPORTS" Multiplicity="1" />
+          <End Role="SCH_REP_ALLOWED_FREQUENCIES" Type="AdminScheduleModel.SCH_REP_ALLOWED_FREQUENCIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SCHEDULED_REPORTS">
+              <PropertyRef Name="REPORT_ID" />
+            </Principal>
+            <Dependent Role="SCH_REP_ALLOWED_FREQUENCIES">
+              <PropertyRef Name="REPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SRAF_SRF_FK">
+          <End Role="SCH_RPT_FREQUENCIES" Type="AdminScheduleModel.SCH_RPT_FREQUENCIES" Multiplicity="1" />
+          <End Role="SCH_REP_ALLOWED_FREQUENCIES" Type="AdminScheduleModel.SCH_REP_ALLOWED_FREQUENCIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SCH_RPT_FREQUENCIES">
+              <PropertyRef Name="SCH_RPT_FRQ_ID" />
+            </Principal>
+            <Dependent Role="SCH_REP_ALLOWED_FREQUENCIES">
+              <PropertyRef Name="SCH_RPT_FRQ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="EOD_JOBS">
+          <Key>
+            <PropertyRef Name="JOB_ID" />
+          </Key>
+          <Property Type="Int32" Name="JOB_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="JOB_CODE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int16" Name="RUN_SEQUENCE" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AdminScheduleModelStoreContainer" CdmEntityContainer="AdminScheduleEntities">
+          <EntitySetMapping Name="REPORT_DESTINATION_TYPES">
+            <EntityTypeMapping TypeName="AdminScheduleModel.REPORT_DESTINATION_TYPES">
+              <MappingFragment StoreEntitySet="REPORT_DESTINATION_TYPES">
+                <ScalarProperty Name="DES_ID" ColumnName="DES_ID" />
+                <ScalarProperty Name="DES_CODE" ColumnName="DES_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REPORT_OUTPUT_FORMATS">
+            <EntityTypeMapping TypeName="AdminScheduleModel.REPORT_OUTPUT_FORMATS">
+              <MappingFragment StoreEntitySet="REPORT_OUTPUT_FORMATS">
+                <ScalarProperty Name="FMT_ID" ColumnName="FMT_ID" />
+                <ScalarProperty Name="FMT_CODE" ColumnName="FMT_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REPORT_PARAMETERS">
+            <EntityTypeMapping TypeName="AdminScheduleModel.REPORT_PARAMETERS">
+              <MappingFragment StoreEntitySet="REPORT_PARAMETERS">
+                <ScalarProperty Name="PARAM_ID" ColumnName="PARAM_ID" />
+                <ScalarProperty Name="PARAM_NAME" ColumnName="PARAM_NAME" />
+                <ScalarProperty Name="PARAM_VALUE" ColumnName="PARAM_VALUE" />
+                <ScalarProperty Name="REPORT_ID" ColumnName="REPORT_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REPORT_SERVERS">
+            <EntityTypeMapping TypeName="AdminScheduleModel.REPORT_SERVERS">
+              <MappingFragment StoreEntitySet="REPORT_SERVERS">
+                <ScalarProperty Name="REP_SVR_ID" ColumnName="REP_SVR_ID" />
+                <ScalarProperty Name="REP_SERVER_NAME" ColumnName="REP_SERVER_NAME" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="REP_HOSTNAME" ColumnName="REP_HOSTNAME" />
+                <ScalarProperty Name="CONNECT_STRING" ColumnName="CONNECT_STRING" />
+                <ScalarProperty Name="EXECUTABLE" ColumnName="EXECUTABLE" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SCH_REP_ALLOWED_FREQUENCIES">
+            <EntityTypeMapping TypeName="AdminScheduleModel.SCH_REP_ALLOWED_FREQUENCIES">
+              <MappingFragment StoreEntitySet="SCH_REP_ALLOWED_FREQUENCIES">
+                <ScalarProperty Name="REP_ALL_FRQ_ID" ColumnName="REP_ALL_FRQ_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="SCH_RPT_FRQ_ID" ColumnName="SCH_RPT_FRQ_ID" />
+                <ScalarProperty Name="REPORT_ID" ColumnName="REPORT_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SCH_RPT_FREQUENCIES">
+            <EntityTypeMapping TypeName="AdminScheduleModel.SCH_RPT_FREQUENCIES">
+              <MappingFragment StoreEntitySet="SCH_RPT_FREQUENCIES">
+                <ScalarProperty Name="SCH_RPT_FRQ_ID" ColumnName="SCH_RPT_FRQ_ID" />
+                <ScalarProperty Name="FREQUENCY" ColumnName="FREQUENCY" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SCHEDULED_REPORTS">
+            <EntityTypeMapping TypeName="AdminScheduleModel.SCHEDULED_REPORTS">
+              <MappingFragment StoreEntitySet="SCHEDULED_REPORTS">
+                <ScalarProperty Name="ALLOW_EXCEL_FLAG" ColumnName="ALLOW_EXCEL_FLAG" />
+                <ScalarProperty Name="ALLOW_PDF_FLAG" ColumnName="ALLOW_PDF_FLAG" />
+                <ScalarProperty Name="CALLING_TYPE" ColumnName="CALLING_TYPE" />
+                <ScalarProperty Name="TRDX_REPORT_NAME" ColumnName="TRDX_REPORT_NAME" />
+                <ScalarProperty Name="REPORT_ID" ColumnName="REPORT_ID" />
+                <ScalarProperty Name="REPORT_CODE" ColumnName="REPORT_CODE" />
+                <ScalarProperty Name="REPORT_NAME" ColumnName="REPORT_NAME" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="REP_SVR_ID" ColumnName="REP_SVR_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="FAILURE_MESSAGE" ColumnName="FAILURE_MESSAGE" />
+                <ScalarProperty Name="FAILURE_EMAIL_TO" ColumnName="FAILURE_EMAIL_TO" />
+                <ScalarProperty Name="SECURE_EMAIL_FLAG" ColumnName="SECURE_EMAIL_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EOD_JOBS">
+            <EntityTypeMapping TypeName="AdminScheduleModel.EOD_JOBS">
+              <MappingFragment StoreEntitySet="EOD_JOBS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="RUN_SEQUENCE" ColumnName="RUN_SEQUENCE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="STATUS_FLAG" ColumnName="STATUS_FLAG" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="JOB_CODE" ColumnName="JOB_CODE" />
+                <ScalarProperty Name="JOB_ID" ColumnName="JOB_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="UseLegacyProvider" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="AdminScheduleModel">
+        <EntityTypeShape EntityType="AdminScheduleModel.REPORT_DESTINATION_TYPES" Width="1.5" PointX="2.75" PointY="9.375" Height="2.5571907552083317" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminScheduleModel.REPORT_OUTPUT_FORMATS" Width="1.5" PointX="10.75" PointY="7.375" Height="2.5571907552083317" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminScheduleModel.REPORT_PARAMETERS" Width="1.5" PointX="5.25" PointY="4.625" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminScheduleModel.REPORT_SERVERS" Width="1.5" PointX="0.75" PointY="4.5" Height="3.3263964843750031" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminScheduleModel.SCH_REP_ALLOWED_FREQUENCIES" Width="1.5" PointX="8.25" PointY="4.625" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminScheduleModel.SCH_RPT_FREQUENCIES" Width="1.5" PointX="6" PointY="0.75" Height="2.7494921875000031" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminScheduleModel.SCHEDULED_REPORTS" Width="1.5" PointX="3" PointY="4.125" Height="3.9033007812500031" IsExpanded="true" />
+        <AssociationConnector Association="AdminScheduleModel.RPT_PARAM_SCH_RPT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="6.0958968098958337" />
+          <ConnectorPoint PointX="5.25" PointY="6.0958968098958337" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminScheduleModel.SCH_RPT_REP_SVR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="6.1631982421875016" />
+          <ConnectorPoint PointX="3" PointY="6.1631982421875016" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminScheduleModel.SRAF_SCH_RPT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="4.3749994999999995" />
+          <ConnectorPoint PointX="7.791666666666667" PointY="4.3749994999999986" />
+          <ConnectorPoint PointX="7.958333333333333" PointY="4.3749994999999995" />
+          <ConnectorPoint PointX="9" PointY="4.3749994999999995" />
+          <ConnectorPoint PointX="9" PointY="4.625" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminScheduleModel.SRAF_SRF_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.5" PointY="3.4994921875000031" />
+          <ConnectorPoint PointX="7.875" PointY="3.8744921875000031" />
+          <ConnectorPoint PointX="7.875" PointY="6.0958968098958337" />
+          <ConnectorPoint PointX="8.25" PointY="6.0958968098958337" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdminScheduleModel.EOD_JOBS" Width="1.5" PointX="8.375" PointY="0.75" Height="2.9417936197916674" />
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,1673 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PayrollClientHR.Store" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ATTACHMENT_TYPES">
+          <Key>
+            <PropertyRef Name="ATT_TYP_ID" />
+          </Key>
+          <Property Name="ATT_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="ATT_TYP_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SHOW_IN_HIERARCHY" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="SECURE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLIENT_HR_EVENT_TYPES">
+          <Key>
+            <PropertyRef Name="CLI_HR_EVT_TYP_ID" />
+          </Key>
+          <Property Name="CLI_HR_EVT_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="EVENT_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAYROLL_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+          </Key>
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PAYROLL_PROCESS_LEVEL" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="LEGAL_NAME" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="LEGAL_ADDRESS1" Type="varchar2" MaxLength="60" />
+          <Property Name="LEGAL_ADDRESS2" Type="varchar2" MaxLength="60" />
+          <Property Name="LEGAL_CITY" Type="varchar2" MaxLength="30" />
+          <Property Name="LEGAL_ZIP" Type="varchar2" MaxLength="8" />
+          <Property Name="BUSINESS_PHONE" Type="varchar2" MaxLength="15" />
+          <Property Name="BUSINESS_FAX" Type="varchar2" MaxLength="15" />
+          <Property Name="CONTACT_FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_LAST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_MIDDLE_INITIAL" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_TITLE" Type="varchar2" MaxLength="40" />
+          <Property Name="CONTACT_PHONE" Type="varchar2" MaxLength="10" />
+          <Property Name="CONTACT_FAX" Type="varchar2" MaxLength="10" />
+          <Property Name="CONTACT_EMAIL" Type="varchar2" MaxLength="60" />
+          <Property Name="PAYROLL_STATE_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SERVICE_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="NO_OF_RATES" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="EEOC_INFO_REQUIRED" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="WORK_HOURS_PER_YEAR" Type="number" Precision="4" Scale="0" Nullable="false" />
+          <Property Name="INCLUDE_DATA_IN_MT_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="CONTACT_PHONE_EXT" Type="varchar2" MaxLength="10" />
+          <Property Name="BUSINESS_PHONE_EXT" Type="varchar2" MaxLength="10" />
+          <Property Name="ALLOWED_IP_ADDRESS" Type="varchar2" MaxLength="15" />
+          <Property Name="IP_ADDRESS_CHECK_METHOD" Type="varchar2" MaxLength="10" />
+          <Property Name="HOLD_CLIENT_PAYROLL_GEN_REQ" Type="varchar2" MaxLength="1" />
+          <Property Name="MANUAL_EXAMINE_NEEDED" Type="varchar2" MaxLength="1" />
+          <Property Name="PRINT_ACH_STUB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="CHECK_HANDLING_INSTRUCTION" Type="varchar2" MaxLength="512" />
+          <Property Name="TIMESHEET_IMPORT_FORMAT" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="SHIP_TO_ADDRESS" Type="varchar2" MaxLength="500" />
+          <Property Name="SHIP_TO_CONTACT_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="SHIP_TO_CONTACT_EMAIL" Type="varchar2" MaxLength="200" />
+          <Property Name="SHIP_TO_CONTACT_PHONE" Type="varchar2" MaxLength="60" />
+          <Property Name="TERM_BUSINESS_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="W2_EMPLOYMENT_CODE" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ACH_THROUGH" Type="varchar2" MaxLength="20" />
+          <Property Name="HOLD_REASON" Type="varchar2" MaxLength="4000" />
+          <Property Name="WEB_KEY" Type="varchar2" MaxLength="60" />
+          <Property Name="NETTIME_DATA_EXCHG_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="FTP_SITE_NAME" Type="varchar2" MaxLength="128" />
+          <Property Name="FTP_USERNAME" Type="varchar2" MaxLength="60" />
+          <Property Name="FTP_PASSWORD" Type="varchar2" MaxLength="60" />
+          <Property Name="USE_CLIENT_BANK_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ACH_METHOD_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="BLOCK_DIRECT_DEPOSIT_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="WEBSERVICE_KEY" Type="varchar2" MaxLength="80" />
+          <Property Name="SSO_WEBKEY" Type="varchar2" MaxLength="80" />
+          <Property Name="CLIENT_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="USERNAME" Type="varchar2" MaxLength="20" />
+          <Property Name="PASSWORD" Type="varchar2" MaxLength="20" />
+          <Property Name="LABOUR_LVL_COST_CEN_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="LABOUR_LVL_DEPART_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="LABOUR_LVL_WORKSITE_STRATUS" Type="varchar2" MaxLength="60" />
+          <Property Name="PSD_CODE" Type="varchar2" MaxLength="6" />
+          <Property Name="BUSINESS_DESC" Type="varchar2" MaxLength="40" />
+          <Property Name="NAICS_CODE" Type="varchar2" MaxLength="6" />
+        </EntityType>
+        <EntityType Name="CLIENT_REVIEW_INFO">
+          <Key>
+            <PropertyRef Name="CLI_REV_ID" />
+          </Key>
+          <Property Name="CLI_REV_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="REVIEW_TYPE" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="MONTHS_SINCE_HIRE" Type="number" Precision="5" Scale="0" Nullable="false" />
+          <Property Name="FREQUENCY" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLIENT_TRAINING_CATEGORIES">
+          <Key>
+            <PropertyRef Name="CLI_TRN_CAT_ID" />
+          </Key>
+          <Property Name="CLI_TRN_CAT_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="JOB_TRN_CAT_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLIENT_VIRTUAL_FILE_SETUP">
+          <Key>
+            <PropertyRef Name="CLI_VIR_FILE_ID" />
+          </Key>
+          <Property Name="CLI_VIR_FILE_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="EMPLOYEE_VIEW_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EMPLOYER_VIEW_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="CONFIDENTIAL_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="ATT_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EXIT_POTENTIAL_ANSWERS">
+          <Key>
+            <PropertyRef Name="EXT_ANS_ID" />
+          </Key>
+          <Property Name="EXT_ANS_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="EXT_ANS_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="ANSWER_TEXT" Type="varchar2" MaxLength="512" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="EXT_QUS_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EXIT_QUESTIONNAIRES">
+          <Key>
+            <PropertyRef Name="EXT_QUES_ID" />
+          </Key>
+          <Property Name="EXT_QUES_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="QUEST_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="QUEST_NAME" Type="varchar2" MaxLength="80" Nullable="false" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EXIT_QUESTIONS">
+          <Key>
+            <PropertyRef Name="EXT_QUS_ID" />
+          </Key>
+          <Property Name="EXT_QUS_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="EXT_QUS_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="DISPLAY_QUES_NUM" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DISPLAY_TEXT" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ANSWER_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="EXT_QUES_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="GATHER_DETAIL_ANS_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="NAME" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="TAX_ID" Type="varchar2" MaxLength="12" Nullable="false" />
+          <Property Name="STATUS" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="K_12_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="DEFAULT_STUDENT_PASSWORD" Type="varchar2" MaxLength="40" />
+        </EntityType>
+        <EntityType Name="JOB_TRAINING_CATEGORIES">
+          <Key>
+            <PropertyRef Name="JOB_TRN_CAT_ID" />
+          </Key>
+          <Property Name="JOB_TRN_CAT_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="JOB_TRN_CAT_CODE" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MANDATORY_TRAININGS">
+          <Key>
+            <PropertyRef Name="MAND_TRN_ID" />
+          </Key>
+          <Property Name="MAND_TRN_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CATEGORY" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="SEQUENCE" Type="number" Precision="4" Scale="0" Nullable="false" />
+          <Property Name="TRAINING_FREQUENCY" Type="varchar2" MaxLength="20" />
+          <Property Name="CLI_TRN_CAT_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="REVIEW_POTENTIAL_ANSWERS">
+          <Key>
+            <PropertyRef Name="REV_POTEN_ANS_ID" />
+          </Key>
+          <Property Name="REV_POTEN_ANS_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="REV_ANS_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="REV_DISPLAY_SEQ" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="REV_ANSWER_TEXT" Type="varchar2" MaxLength="512" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="REV_QUS_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="REVIEW_QUESTIONNAIRES">
+          <Key>
+            <PropertyRef Name="REV_QUES_ID" />
+          </Key>
+          <Property Name="REV_QUES_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="REV_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="REV_NAME" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="REV_EFF_DATE" Type="date" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="REV_TERM_DATE" Type="date" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="REVIEW_QUESTIONS">
+          <Key>
+            <PropertyRef Name="REV_QUS_ID" />
+          </Key>
+          <Property Name="REV_QUS_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="REV_QUS_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="REV_DISPLAY_SEQ" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="REV_DISPLAY_QUES_NUM" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="REV_TEXT" Type="varchar2" MaxLength="1024" Nullable="false" />
+          <Property Name="REV_ANS_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="REV_GATHER_DET_ANS_FLG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="REV_QUES_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="CHET_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="Self.CLIENT_PAYROLL_INFO" Multiplicity="0..1" />
+          <End Role="CLIENT_HR_EVENT_TYPES" Type="Self.CLIENT_HR_EVENT_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_HR_EVENT_TYPES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CHET_GRP_FK">
+          <End Role="GROUPS" Type="Self.GROUPS" Multiplicity="1" />
+          <End Role="CLIENT_HR_EVENT_TYPES" Type="Self.CLIENT_HR_EVENT_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_HR_EVENT_TYPES">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_GRP_FK">
+          <End Role="GROUPS" Type="Self.GROUPS" Multiplicity="1" />
+          <End Role="CLIENT_PAYROLL_INFO" Type="Self.CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRI_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="Self.CLIENT_PAYROLL_INFO" Multiplicity="0..1" />
+          <End Role="CLIENT_REVIEW_INFO" Type="Self.CLIENT_REVIEW_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_REVIEW_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRI_G_FK">
+          <End Role="GROUPS" Type="Self.GROUPS" Multiplicity="1" />
+          <End Role="CLIENT_REVIEW_INFO" Type="Self.CLIENT_REVIEW_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_REVIEW_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTC_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="Self.CLIENT_PAYROLL_INFO" Multiplicity="0..1" />
+          <End Role="CLIENT_TRAINING_CATEGORIES" Type="Self.CLIENT_TRAINING_CATEGORIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TRAINING_CATEGORIES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTC_G_FK">
+          <End Role="GROUPS" Type="Self.GROUPS" Multiplicity="1" />
+          <End Role="CLIENT_TRAINING_CATEGORIES" Type="Self.CLIENT_TRAINING_CATEGORIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TRAINING_CATEGORIES">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTC_JTC_FK">
+          <End Role="JOB_TRAINING_CATEGORIES" Type="Self.JOB_TRAINING_CATEGORIES" Multiplicity="1" />
+          <End Role="CLIENT_TRAINING_CATEGORIES" Type="Self.CLIENT_TRAINING_CATEGORIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="JOB_TRAINING_CATEGORIES">
+              <PropertyRef Name="JOB_TRN_CAT_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TRAINING_CATEGORIES">
+              <PropertyRef Name="JOB_TRN_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CVFS_ATT_TYP_FK">
+          <End Role="ATTACHMENT_TYPES" Type="Self.ATTACHMENT_TYPES" Multiplicity="1" />
+          <End Role="CLIENT_VIRTUAL_FILE_SETUP" Type="Self.CLIENT_VIRTUAL_FILE_SETUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ATTACHMENT_TYPES">
+              <PropertyRef Name="ATT_TYP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_VIRTUAL_FILE_SETUP">
+              <PropertyRef Name="ATT_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CVFS_GRP_FK">
+          <End Role="GROUPS" Type="Self.GROUPS" Multiplicity="1" />
+          <End Role="CLIENT_VIRTUAL_FILE_SETUP" Type="Self.CLIENT_VIRTUAL_FILE_SETUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_VIRTUAL_FILE_SETUP">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="EPA1_EQ1_FK">
+          <End Role="EXIT_QUESTIONS" Type="Self.EXIT_QUESTIONS" Multiplicity="1" />
+          <End Role="EXIT_POTENTIAL_ANSWERS" Type="Self.EXIT_POTENTIAL_ANSWERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EXIT_QUESTIONS">
+              <PropertyRef Name="EXT_QUS_ID" />
+            </Principal>
+            <Dependent Role="EXIT_POTENTIAL_ANSWERS">
+              <PropertyRef Name="EXT_QUS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="EQ_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="Self.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="EXIT_QUESTIONNAIRES" Type="Self.EXIT_QUESTIONNAIRES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="EXIT_QUESTIONNAIRES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="EQ1_EQ_FK">
+          <End Role="EXIT_QUESTIONNAIRES" Type="Self.EXIT_QUESTIONNAIRES" Multiplicity="1" />
+          <End Role="EXIT_QUESTIONS" Type="Self.EXIT_QUESTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EXIT_QUESTIONNAIRES">
+              <PropertyRef Name="EXT_QUES_ID" />
+            </Principal>
+            <Dependent Role="EXIT_QUESTIONS">
+              <PropertyRef Name="EXT_QUES_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="MT_CTC_FK">
+          <End Role="CLIENT_TRAINING_CATEGORIES" Type="Self.CLIENT_TRAINING_CATEGORIES" Multiplicity="1" />
+          <End Role="MANDATORY_TRAININGS" Type="Self.MANDATORY_TRAININGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_TRAINING_CATEGORIES">
+              <PropertyRef Name="CLI_TRN_CAT_ID" />
+            </Principal>
+            <Dependent Role="MANDATORY_TRAININGS">
+              <PropertyRef Name="CLI_TRN_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RPA_RQ1_FK">
+          <End Role="REVIEW_QUESTIONS" Type="Self.REVIEW_QUESTIONS" Multiplicity="1" />
+          <End Role="REVIEW_POTENTIAL_ANSWERS" Type="Self.REVIEW_POTENTIAL_ANSWERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REVIEW_QUESTIONS">
+              <PropertyRef Name="REV_QUS_ID" />
+            </Principal>
+            <Dependent Role="REVIEW_POTENTIAL_ANSWERS">
+              <PropertyRef Name="REV_QUS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RQ_CPI_FK">
+          <End Role="CLIENT_PAYROLL_INFO" Type="Self.CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="REVIEW_QUESTIONNAIRES" Type="Self.REVIEW_QUESTIONNAIRES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="REVIEW_QUESTIONNAIRES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RQ1_RQ_FK">
+          <End Role="REVIEW_QUESTIONNAIRES" Type="Self.REVIEW_QUESTIONNAIRES" Multiplicity="1" />
+          <End Role="REVIEW_QUESTIONS" Type="Self.REVIEW_QUESTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REVIEW_QUESTIONNAIRES">
+              <PropertyRef Name="REV_QUES_ID" />
+            </Principal>
+            <Dependent Role="REVIEW_QUESTIONS">
+              <PropertyRef Name="REV_QUES_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="PayrollClientHRStoreContainer">
+          <EntitySet Name="ATTACHMENT_TYPES" EntityType="Self.ATTACHMENT_TYPES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="CLIENT_HR_EVENT_TYPES" EntityType="Self.CLIENT_HR_EVENT_TYPES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="CLIENT_PAYROLL_INFO" EntityType="Self.CLIENT_PAYROLL_INFO" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="CLIENT_REVIEW_INFO" EntityType="Self.CLIENT_REVIEW_INFO" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="CLIENT_TRAINING_CATEGORIES" EntityType="Self.CLIENT_TRAINING_CATEGORIES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="CLIENT_VIRTUAL_FILE_SETUP" EntityType="Self.CLIENT_VIRTUAL_FILE_SETUP" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="EXIT_POTENTIAL_ANSWERS" EntityType="Self.EXIT_POTENTIAL_ANSWERS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="EXIT_QUESTIONNAIRES" EntityType="Self.EXIT_QUESTIONNAIRES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="EXIT_QUESTIONS" EntityType="Self.EXIT_QUESTIONS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="GROUPS" EntityType="Self.GROUPS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="JOB_TRAINING_CATEGORIES" EntityType="Self.JOB_TRAINING_CATEGORIES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="MANDATORY_TRAININGS" EntityType="Self.MANDATORY_TRAININGS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="REVIEW_POTENTIAL_ANSWERS" EntityType="Self.REVIEW_POTENTIAL_ANSWERS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="REVIEW_QUESTIONNAIRES" EntityType="Self.REVIEW_QUESTIONNAIRES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="REVIEW_QUESTIONS" EntityType="Self.REVIEW_QUESTIONS" Schema="ECS" store:Type="Tables" />
+          <AssociationSet Name="CHET_CPI_FK" Association="Self.CHET_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_HR_EVENT_TYPES" EntitySet="CLIENT_HR_EVENT_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="CHET_GRP_FK" Association="Self.CHET_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_HR_EVENT_TYPES" EntitySet="CLIENT_HR_EVENT_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_GRP_FK" Association="Self.CPI_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CRI_CPI_FK" Association="Self.CRI_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_REVIEW_INFO" EntitySet="CLIENT_REVIEW_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CRI_G_FK" Association="Self.CRI_G_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_REVIEW_INFO" EntitySet="CLIENT_REVIEW_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTC_CPI_FK" Association="Self.CTC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_TRAINING_CATEGORIES" EntitySet="CLIENT_TRAINING_CATEGORIES" />
+          </AssociationSet>
+          <AssociationSet Name="CTC_G_FK" Association="Self.CTC_G_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_TRAINING_CATEGORIES" EntitySet="CLIENT_TRAINING_CATEGORIES" />
+          </AssociationSet>
+          <AssociationSet Name="CTC_JTC_FK" Association="Self.CTC_JTC_FK">
+            <End Role="JOB_TRAINING_CATEGORIES" EntitySet="JOB_TRAINING_CATEGORIES" />
+            <End Role="CLIENT_TRAINING_CATEGORIES" EntitySet="CLIENT_TRAINING_CATEGORIES" />
+          </AssociationSet>
+          <AssociationSet Name="CVFS_ATT_TYP_FK" Association="Self.CVFS_ATT_TYP_FK">
+            <End Role="ATTACHMENT_TYPES" EntitySet="ATTACHMENT_TYPES" />
+            <End Role="CLIENT_VIRTUAL_FILE_SETUP" EntitySet="CLIENT_VIRTUAL_FILE_SETUP" />
+          </AssociationSet>
+          <AssociationSet Name="CVFS_GRP_FK" Association="Self.CVFS_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_VIRTUAL_FILE_SETUP" EntitySet="CLIENT_VIRTUAL_FILE_SETUP" />
+          </AssociationSet>
+          <AssociationSet Name="EPA1_EQ1_FK" Association="Self.EPA1_EQ1_FK">
+            <End Role="EXIT_QUESTIONS" EntitySet="EXIT_QUESTIONS" />
+            <End Role="EXIT_POTENTIAL_ANSWERS" EntitySet="EXIT_POTENTIAL_ANSWERS" />
+          </AssociationSet>
+          <AssociationSet Name="EQ_CPI_FK" Association="Self.EQ_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="EXIT_QUESTIONNAIRES" EntitySet="EXIT_QUESTIONNAIRES" />
+          </AssociationSet>
+          <AssociationSet Name="EQ1_EQ_FK" Association="Self.EQ1_EQ_FK">
+            <End Role="EXIT_QUESTIONNAIRES" EntitySet="EXIT_QUESTIONNAIRES" />
+            <End Role="EXIT_QUESTIONS" EntitySet="EXIT_QUESTIONS" />
+          </AssociationSet>
+          <AssociationSet Name="MT_CTC_FK" Association="Self.MT_CTC_FK">
+            <End Role="CLIENT_TRAINING_CATEGORIES" EntitySet="CLIENT_TRAINING_CATEGORIES" />
+            <End Role="MANDATORY_TRAININGS" EntitySet="MANDATORY_TRAININGS" />
+          </AssociationSet>
+          <AssociationSet Name="RPA_RQ1_FK" Association="Self.RPA_RQ1_FK">
+            <End Role="REVIEW_QUESTIONS" EntitySet="REVIEW_QUESTIONS" />
+            <End Role="REVIEW_POTENTIAL_ANSWERS" EntitySet="REVIEW_POTENTIAL_ANSWERS" />
+          </AssociationSet>
+          <AssociationSet Name="RQ_CPI_FK" Association="Self.RQ_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="REVIEW_QUESTIONNAIRES" EntitySet="REVIEW_QUESTIONNAIRES" />
+          </AssociationSet>
+          <AssociationSet Name="RQ1_RQ_FK" Association="Self.RQ1_RQ_FK">
+            <End Role="REVIEW_QUESTIONNAIRES" EntitySet="REVIEW_QUESTIONNAIRES" />
+            <End Role="REVIEW_QUESTIONS" EntitySet="REVIEW_QUESTIONS" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PayrollClientHR" Alias="Self" xmlns="http://schemas.microsoft.com/ado/2009/11/edm" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation">
+        <EntityContainer Name="EntitiesPayrollClientHR" annotation:LazyLoadingEnabled="true" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation">
+          <EntitySet Name="ATTACHMENT_TYPES" EntityType="PayrollClientHR.ATTACHMENT_TYPES" />
+          <EntitySet Name="CLIENT_HR_EVENT_TYPES" EntityType="PayrollClientHR.CLIENT_HR_EVENT_TYPES" />
+          <EntitySet Name="CLIENT_REVIEW_INFO" EntityType="PayrollClientHR.CLIENT_REVIEW_INFO" />
+          <EntitySet Name="CLIENT_TRAINING_CATEGORIES" EntityType="PayrollClientHR.CLIENT_TRAINING_CATEGORIES" />
+          <EntitySet Name="CLIENT_VIRTUAL_FILE_SETUP" EntityType="PayrollClientHR.CLIENT_VIRTUAL_FILE_SETUP" />
+          <EntitySet Name="EXIT_POTENTIAL_ANSWERS" EntityType="PayrollClientHR.EXIT_POTENTIAL_ANSWERS" />
+          <EntitySet Name="EXIT_QUESTIONNAIRES" EntityType="PayrollClientHR.EXIT_QUESTIONNAIRES" />
+          <EntitySet Name="EXIT_QUESTIONS" EntityType="PayrollClientHR.EXIT_QUESTIONS" />
+          <EntitySet Name="GROUPS" EntityType="PayrollClientHR.GROUPS" />
+          <EntitySet Name="JOB_TRAINING_CATEGORIES" EntityType="PayrollClientHR.JOB_TRAINING_CATEGORIES" />
+          <EntitySet Name="MANDATORY_TRAININGS" EntityType="PayrollClientHR.MANDATORY_TRAININGS" />
+          <EntitySet Name="REVIEW_POTENTIAL_ANSWERS" EntityType="PayrollClientHR.REVIEW_POTENTIAL_ANSWERS" />
+          <EntitySet Name="REVIEW_QUESTIONNAIRES" EntityType="PayrollClientHR.REVIEW_QUESTIONNAIRES" />
+          <EntitySet Name="REVIEW_QUESTIONS" EntityType="PayrollClientHR.REVIEW_QUESTIONS" />
+          <AssociationSet Name="CVFS_ATT_TYP_FK" Association="PayrollClientHR.CVFS_ATT_TYP_FK">
+            <End Role="ATTACHMENT_TYPES" EntitySet="ATTACHMENT_TYPES" />
+            <End Role="CLIENT_VIRTUAL_FILE_SETUP" EntitySet="CLIENT_VIRTUAL_FILE_SETUP" />
+          </AssociationSet>
+          <AssociationSet Name="CTC_JTC_FK" Association="PayrollClientHR.CTC_JTC_FK">
+            <End Role="JOB_TRAINING_CATEGORIES" EntitySet="JOB_TRAINING_CATEGORIES" />
+            <End Role="CLIENT_TRAINING_CATEGORIES" EntitySet="CLIENT_TRAINING_CATEGORIES" />
+          </AssociationSet>
+          <AssociationSet Name="MT_CTC_FK" Association="PayrollClientHR.MT_CTC_FK">
+            <End Role="CLIENT_TRAINING_CATEGORIES" EntitySet="CLIENT_TRAINING_CATEGORIES" />
+            <End Role="MANDATORY_TRAININGS" EntitySet="MANDATORY_TRAININGS" />
+          </AssociationSet>
+          <AssociationSet Name="EPA1_EQ1_FK" Association="PayrollClientHR.EPA1_EQ1_FK">
+            <End Role="EXIT_QUESTIONS" EntitySet="EXIT_QUESTIONS" />
+            <End Role="EXIT_POTENTIAL_ANSWERS" EntitySet="EXIT_POTENTIAL_ANSWERS" />
+          </AssociationSet>
+          <AssociationSet Name="EQ1_EQ_FK" Association="PayrollClientHR.EQ1_EQ_FK">
+            <End Role="EXIT_QUESTIONNAIRES" EntitySet="EXIT_QUESTIONNAIRES" />
+            <End Role="EXIT_QUESTIONS" EntitySet="EXIT_QUESTIONS" />
+          </AssociationSet>
+          <AssociationSet Name="RPA_RQ1_FK" Association="PayrollClientHR.RPA_RQ1_FK">
+            <End Role="REVIEW_QUESTIONS" EntitySet="REVIEW_QUESTIONS" />
+            <End Role="REVIEW_POTENTIAL_ANSWERS" EntitySet="REVIEW_POTENTIAL_ANSWERS" />
+          </AssociationSet>
+          <AssociationSet Name="RQ1_RQ_FK" Association="PayrollClientHR.RQ1_RQ_FK">
+            <End Role="REVIEW_QUESTIONNAIRES" EntitySet="REVIEW_QUESTIONNAIRES" />
+            <End Role="REVIEW_QUESTIONS" EntitySet="REVIEW_QUESTIONS" />
+          </AssociationSet>
+          <EntitySet Name="CLIENT_PAYROLL_INFO" EntityType="PayrollClientHR.CLIENT_PAYROLL_INFO" />
+          <AssociationSet Name="CHET_CPI_FK" Association="PayrollClientHR.CHET_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_HR_EVENT_TYPES" EntitySet="CLIENT_HR_EVENT_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="CPI_GRP_FK" Association="PayrollClientHR.CPI_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CRI_CPI_FK" Association="PayrollClientHR.CRI_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_REVIEW_INFO" EntitySet="CLIENT_REVIEW_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTC_CPI_FK" Association="PayrollClientHR.CTC_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_TRAINING_CATEGORIES" EntitySet="CLIENT_TRAINING_CATEGORIES" />
+          </AssociationSet>
+          <AssociationSet Name="CVFS_CPI_FK" Association="PayrollClientHR.CVFS_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="CLIENT_VIRTUAL_FILE_SETUP" EntitySet="CLIENT_VIRTUAL_FILE_SETUP" />
+          </AssociationSet>
+          <AssociationSet Name="EQ_CPI_FK" Association="PayrollClientHR.EQ_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="EXIT_QUESTIONNAIRES" EntitySet="EXIT_QUESTIONNAIRES" />
+          </AssociationSet>
+          <AssociationSet Name="RQ_CPI_FK" Association="PayrollClientHR.RQ_CPI_FK">
+            <End Role="CLIENT_PAYROLL_INFO" EntitySet="CLIENT_PAYROLL_INFO" />
+            <End Role="REVIEW_QUESTIONNAIRES" EntitySet="REVIEW_QUESTIONNAIRES" />
+          </AssociationSet>
+          <AssociationSet Name="CHET_GRP_FK" Association="PayrollClientHR.CHET_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_HR_EVENT_TYPES" EntitySet="CLIENT_HR_EVENT_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="CRI_G_FK" Association="PayrollClientHR.CRI_G_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_REVIEW_INFO" EntitySet="CLIENT_REVIEW_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CTC_G_FK" Association="PayrollClientHR.CTC_G_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_TRAINING_CATEGORIES" EntitySet="CLIENT_TRAINING_CATEGORIES" />
+          </AssociationSet>
+          <AssociationSet Name="CVFS_GRP_FK" Association="PayrollClientHR.CVFS_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLIENT_VIRTUAL_FILE_SETUP" EntitySet="CLIENT_VIRTUAL_FILE_SETUP" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="ATTACHMENT_TYPES">
+          <Key>
+            <PropertyRef Name="ATT_TYP_ID" />
+          </Key>
+          <Property Name="ATT_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="ATT_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="SHOW_IN_HIERARCHY" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SECURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CLIENT_VIRTUAL_FILE_SETUP" Relationship="PayrollClientHR.CVFS_ATT_TYP_FK" FromRole="ATTACHMENT_TYPES" ToRole="CLIENT_VIRTUAL_FILE_SETUP" />
+        </EntityType>
+        <EntityType Name="CLIENT_HR_EVENT_TYPES">
+          <Key>
+            <PropertyRef Name="CLI_HR_EVT_TYP_ID" />
+          </Key>
+          <Property Name="CLI_HR_EVT_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="EVENT_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayrollClientHR.CHET_CPI_FK" FromRole="CLIENT_HR_EVENT_TYPES" ToRole="CLIENT_PAYROLL_INFO" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="GROUPS" Relationship="PayrollClientHR.CHET_GRP_FK" FromRole="CLIENT_HR_EVENT_TYPES" ToRole="GROUPS" />
+        </EntityType>
+        <EntityType Name="CLIENT_REVIEW_INFO">
+          <Key>
+            <PropertyRef Name="CLI_REV_ID" />
+          </Key>
+          <Property Name="CLI_REV_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="REVIEW_TYPE" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="MONTHS_SINCE_HIRE" Type="Int16" Nullable="false" />
+          <Property Name="FREQUENCY" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayrollClientHR.CRI_CPI_FK" FromRole="CLIENT_REVIEW_INFO" ToRole="CLIENT_PAYROLL_INFO" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="GROUPS" Relationship="PayrollClientHR.CRI_G_FK" FromRole="CLIENT_REVIEW_INFO" ToRole="GROUPS" />
+        </EntityType>
+        <EntityType Name="CLIENT_TRAINING_CATEGORIES">
+          <Key>
+            <PropertyRef Name="CLI_TRN_CAT_ID" />
+          </Key>
+          <Property Name="CLI_TRN_CAT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="JOB_TRN_CAT_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="JOB_TRAINING_CATEGORIES" Relationship="PayrollClientHR.CTC_JTC_FK" FromRole="CLIENT_TRAINING_CATEGORIES" ToRole="JOB_TRAINING_CATEGORIES" />
+          <NavigationProperty Name="MANDATORY_TRAININGS" Relationship="PayrollClientHR.MT_CTC_FK" FromRole="CLIENT_TRAINING_CATEGORIES" ToRole="MANDATORY_TRAININGS" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayrollClientHR.CTC_CPI_FK" FromRole="CLIENT_TRAINING_CATEGORIES" ToRole="CLIENT_PAYROLL_INFO" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="GROUPS" Relationship="PayrollClientHR.CTC_G_FK" FromRole="CLIENT_TRAINING_CATEGORIES" ToRole="GROUPS" />
+        </EntityType>
+        <EntityType Name="CLIENT_VIRTUAL_FILE_SETUP">
+          <Key>
+            <PropertyRef Name="CLI_VIR_FILE_ID" />
+          </Key>
+          <Property Name="CLI_VIR_FILE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="EMPLOYEE_VIEW_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EMPLOYER_VIEW_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CONFIDENTIAL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="ATT_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ATTACHMENT_TYPES" Relationship="PayrollClientHR.CVFS_ATT_TYP_FK" FromRole="CLIENT_VIRTUAL_FILE_SETUP" ToRole="ATTACHMENT_TYPES" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayrollClientHR.CVFS_CPI_FK" FromRole="CLIENT_VIRTUAL_FILE_SETUP" ToRole="CLIENT_PAYROLL_INFO" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="GROUPS" Relationship="PayrollClientHR.CVFS_GRP_FK" FromRole="CLIENT_VIRTUAL_FILE_SETUP" ToRole="GROUPS" />
+        </EntityType>
+        <EntityType Name="EXIT_POTENTIAL_ANSWERS">
+          <Key>
+            <PropertyRef Name="EXT_ANS_ID" />
+          </Key>
+          <Property Name="EXT_ANS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="EXT_ANS_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_SEQ" Type="Int16" Nullable="false" />
+          <Property Name="ANSWER_TEXT" Type="String" Nullable="false" MaxLength="512" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="EXT_QUS_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="EXIT_QUESTIONS" Relationship="PayrollClientHR.EPA1_EQ1_FK" FromRole="EXIT_POTENTIAL_ANSWERS" ToRole="EXIT_QUESTIONS" />
+        </EntityType>
+        <EntityType Name="EXIT_QUESTIONNAIRES">
+          <Key>
+            <PropertyRef Name="EXT_QUES_ID" />
+          </Key>
+          <Property Name="EXT_QUES_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="QUEST_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="QUEST_NAME" Type="String" Nullable="false" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="EXIT_QUESTIONS" Relationship="PayrollClientHR.EQ1_EQ_FK" FromRole="EXIT_QUESTIONNAIRES" ToRole="EXIT_QUESTIONS" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayrollClientHR.EQ_CPI_FK" FromRole="EXIT_QUESTIONNAIRES" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="EXIT_QUESTIONS">
+          <Key>
+            <PropertyRef Name="EXT_QUS_ID" />
+          </Key>
+          <Property Name="EXT_QUS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="EXT_QUS_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_SEQ" Type="Int16" Nullable="false" />
+          <Property Name="DISPLAY_QUES_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_TEXT" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ANSWER_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="EXT_QUES_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="GATHER_DETAIL_ANS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="EXIT_POTENTIAL_ANSWERS" Relationship="PayrollClientHR.EPA1_EQ1_FK" FromRole="EXIT_QUESTIONS" ToRole="EXIT_POTENTIAL_ANSWERS" />
+          <NavigationProperty Name="EXIT_QUESTIONNAIRES" Relationship="PayrollClientHR.EQ1_EQ_FK" FromRole="EXIT_QUESTIONS" ToRole="EXIT_QUESTIONNAIRES" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="GRP_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_ID" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_GRP_NUM" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="MPI_C_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_OFFICE_KEY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="K_12_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CORPORATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_REPORT_BASIS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayrollClientHR.CPI_GRP_FK" FromRole="GROUPS" ToRole="CLIENT_PAYROLL_INFO" />
+          <Property Name="DEFAULT_STUDENT_PASSWORD" Type="String" MaxLength="40" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLIENT_HR_EVENT_TYPES" Relationship="PayrollClientHR.CHET_GRP_FK" FromRole="GROUPS" ToRole="CLIENT_HR_EVENT_TYPES" />
+          <NavigationProperty Name="CLIENT_REVIEW_INFO" Relationship="PayrollClientHR.CRI_G_FK" FromRole="GROUPS" ToRole="CLIENT_REVIEW_INFO" />
+          <NavigationProperty Name="CLIENT_TRAINING_CATEGORIES" Relationship="PayrollClientHR.CTC_G_FK" FromRole="GROUPS" ToRole="CLIENT_TRAINING_CATEGORIES" />
+          <NavigationProperty Name="CLIENT_VIRTUAL_FILE_SETUP" Relationship="PayrollClientHR.CVFS_GRP_FK" FromRole="GROUPS" ToRole="CLIENT_VIRTUAL_FILE_SETUP" />
+        </EntityType>
+        <EntityType Name="JOB_TRAINING_CATEGORIES">
+          <Key>
+            <PropertyRef Name="JOB_TRN_CAT_ID" />
+          </Key>
+          <Property Name="JOB_TRN_CAT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="JOB_TRN_CAT_CODE" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CLIENT_TRAINING_CATEGORIES" Relationship="PayrollClientHR.CTC_JTC_FK" FromRole="JOB_TRAINING_CATEGORIES" ToRole="CLIENT_TRAINING_CATEGORIES" />
+        </EntityType>
+        <EntityType Name="MANDATORY_TRAININGS">
+          <Key>
+            <PropertyRef Name="MAND_TRN_ID" />
+          </Key>
+          <Property Name="MAND_TRN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="CATEGORY" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SEQUENCE" Type="Int16" Nullable="false" />
+          <Property Name="TRAINING_FREQUENCY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="CLI_TRN_CAT_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CLIENT_TRAINING_CATEGORIES" Relationship="PayrollClientHR.MT_CTC_FK" FromRole="MANDATORY_TRAININGS" ToRole="CLIENT_TRAINING_CATEGORIES" />
+        </EntityType>
+        <EntityType Name="REVIEW_POTENTIAL_ANSWERS">
+          <Key>
+            <PropertyRef Name="REV_POTEN_ANS_ID" />
+          </Key>
+          <Property Name="REV_POTEN_ANS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="REV_ANS_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="REV_DISPLAY_SEQ" Type="Int16" Nullable="false" />
+          <Property Name="REV_ANSWER_TEXT" Type="String" Nullable="false" MaxLength="512" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="REV_QUS_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="REVIEW_QUESTIONS" Relationship="PayrollClientHR.RPA_RQ1_FK" FromRole="REVIEW_POTENTIAL_ANSWERS" ToRole="REVIEW_QUESTIONS" />
+        </EntityType>
+        <EntityType Name="REVIEW_QUESTIONNAIRES">
+          <Key>
+            <PropertyRef Name="REV_QUES_ID" />
+          </Key>
+          <Property Name="REV_QUES_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="REV_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="REV_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="REV_EFF_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="REV_TERM_DATE" Type="DateTime" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="REVIEW_QUESTIONS" Relationship="PayrollClientHR.RQ1_RQ_FK" FromRole="REVIEW_QUESTIONNAIRES" ToRole="REVIEW_QUESTIONS" />
+          <NavigationProperty Name="CLIENT_PAYROLL_INFO" Relationship="PayrollClientHR.RQ_CPI_FK" FromRole="REVIEW_QUESTIONNAIRES" ToRole="CLIENT_PAYROLL_INFO" />
+        </EntityType>
+        <EntityType Name="REVIEW_QUESTIONS">
+          <Key>
+            <PropertyRef Name="REV_QUS_ID" />
+          </Key>
+          <Property Name="REV_QUS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="REV_QUS_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="REV_DISPLAY_SEQ" Type="Int16" Nullable="false" />
+          <Property Name="REV_DISPLAY_QUES_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="REV_TEXT" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="REV_ANS_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="REV_GATHER_DET_ANS_FLG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="REV_QUES_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="REVIEW_POTENTIAL_ANSWERS" Relationship="PayrollClientHR.RPA_RQ1_FK" FromRole="REVIEW_QUESTIONS" ToRole="REVIEW_POTENTIAL_ANSWERS" />
+          <NavigationProperty Name="REVIEW_QUESTIONNAIRES" Relationship="PayrollClientHR.RQ1_RQ_FK" FromRole="REVIEW_QUESTIONS" ToRole="REVIEW_QUESTIONNAIRES" />
+        </EntityType>
+        <Association Name="CVFS_ATT_TYP_FK">
+          <End Role="ATTACHMENT_TYPES" Type="PayrollClientHR.ATTACHMENT_TYPES" Multiplicity="1" />
+          <End Role="CLIENT_VIRTUAL_FILE_SETUP" Type="PayrollClientHR.CLIENT_VIRTUAL_FILE_SETUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ATTACHMENT_TYPES">
+              <PropertyRef Name="ATT_TYP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_VIRTUAL_FILE_SETUP">
+              <PropertyRef Name="ATT_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTC_JTC_FK">
+          <End Role="JOB_TRAINING_CATEGORIES" Type="PayrollClientHR.JOB_TRAINING_CATEGORIES" Multiplicity="1" />
+          <End Role="CLIENT_TRAINING_CATEGORIES" Type="PayrollClientHR.CLIENT_TRAINING_CATEGORIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="JOB_TRAINING_CATEGORIES">
+              <PropertyRef Name="JOB_TRN_CAT_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TRAINING_CATEGORIES">
+              <PropertyRef Name="JOB_TRN_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="MT_CTC_FK">
+          <End Role="CLIENT_TRAINING_CATEGORIES" Type="PayrollClientHR.CLIENT_TRAINING_CATEGORIES" Multiplicity="1" />
+          <End Role="MANDATORY_TRAININGS" Type="PayrollClientHR.MANDATORY_TRAININGS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_TRAINING_CATEGORIES">
+              <PropertyRef Name="CLI_TRN_CAT_ID" />
+            </Principal>
+            <Dependent Role="MANDATORY_TRAININGS">
+              <PropertyRef Name="CLI_TRN_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="EPA1_EQ1_FK">
+          <End Role="EXIT_QUESTIONS" Type="PayrollClientHR.EXIT_QUESTIONS" Multiplicity="1" />
+          <End Role="EXIT_POTENTIAL_ANSWERS" Type="PayrollClientHR.EXIT_POTENTIAL_ANSWERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EXIT_QUESTIONS">
+              <PropertyRef Name="EXT_QUS_ID" />
+            </Principal>
+            <Dependent Role="EXIT_POTENTIAL_ANSWERS">
+              <PropertyRef Name="EXT_QUS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="EQ1_EQ_FK">
+          <End Role="EXIT_QUESTIONNAIRES" Type="PayrollClientHR.EXIT_QUESTIONNAIRES" Multiplicity="1" />
+          <End Role="EXIT_QUESTIONS" Type="PayrollClientHR.EXIT_QUESTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EXIT_QUESTIONNAIRES">
+              <PropertyRef Name="EXT_QUES_ID" />
+            </Principal>
+            <Dependent Role="EXIT_QUESTIONS">
+              <PropertyRef Name="EXT_QUES_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RPA_RQ1_FK">
+          <End Role="REVIEW_QUESTIONS" Type="PayrollClientHR.REVIEW_QUESTIONS" Multiplicity="1" />
+          <End Role="REVIEW_POTENTIAL_ANSWERS" Type="PayrollClientHR.REVIEW_POTENTIAL_ANSWERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REVIEW_QUESTIONS">
+              <PropertyRef Name="REV_QUS_ID" />
+            </Principal>
+            <Dependent Role="REVIEW_POTENTIAL_ANSWERS">
+              <PropertyRef Name="REV_QUS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RQ1_RQ_FK">
+          <End Role="REVIEW_QUESTIONNAIRES" Type="PayrollClientHR.REVIEW_QUESTIONNAIRES" Multiplicity="1" />
+          <End Role="REVIEW_QUESTIONS" Type="PayrollClientHR.REVIEW_QUESTIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REVIEW_QUESTIONNAIRES">
+              <PropertyRef Name="REV_QUES_ID" />
+            </Principal>
+            <Dependent Role="REVIEW_QUESTIONS">
+              <PropertyRef Name="REV_QUES_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CLIENT_PAYROLL_INFO">
+          <Key>
+            <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="PAYROLL_PROCESS_LEVEL" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ADDRESS1" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ADDRESS2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_CITY" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LEGAL_ZIP" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_PHONE" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_FAX" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_FIRST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_LAST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_MIDDLE_INITIAL" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_TITLE" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_PHONE" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_FAX" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_EMAIL" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PAYROLL_STATE_ID" Nullable="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="SERVICE_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="NO_OF_RATES" Nullable="false" />
+          <Property Type="String" Name="EEOC_INFO_REQUIRED" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="WORK_HOURS_PER_YEAR" Nullable="false" />
+          <Property Type="String" Name="INCLUDE_DATA_IN_MT_FLAG" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTACT_PHONE_EXT" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_PHONE_EXT" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ALLOWED_IP_ADDRESS" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="IP_ADDRESS_CHECK_METHOD" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HOLD_CLIENT_PAYROLL_GEN_REQ" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MANUAL_EXAMINE_NEEDED" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRINT_ACH_STUB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CHECK_HANDLING_INSTRUCTION" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TIMESHEET_IMPORT_FORMAT" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_ADDRESS" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_EMAIL" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHIP_TO_CONTACT_PHONE" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TERM_BUSINESS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="W2_EMPLOYMENT_CODE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACH_THROUGH" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HOLD_REASON" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEB_KEY" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NETTIME_DATA_EXCHG_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_SITE_NAME" MaxLength="128" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_USERNAME" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FTP_PASSWORD" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="USE_CLIENT_BANK_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ACH_METHOD_ID" Nullable="false" />
+          <Property Type="String" Name="BLOCK_DIRECT_DEPOSIT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEBSERVICE_KEY" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SSO_WEBKEY" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CLIENT_ID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="USERNAME" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PASSWORD" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_COST_CEN_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_DEPART_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LABOUR_LVL_WORKSITE_STRATUS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PSD_CODE" MaxLength="6" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BUSINESS_DESC" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAICS_CODE" MaxLength="6" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLIENT_HR_EVENT_TYPES" Relationship="PayrollClientHR.CHET_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_HR_EVENT_TYPES" />
+          <NavigationProperty Name="GROUPS" Relationship="PayrollClientHR.CPI_GRP_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="GROUPS" />
+          <NavigationProperty Name="CLIENT_REVIEW_INFO" Relationship="PayrollClientHR.CRI_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_REVIEW_INFO" />
+          <NavigationProperty Name="CLIENT_TRAINING_CATEGORIES" Relationship="PayrollClientHR.CTC_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_TRAINING_CATEGORIES" />
+          <NavigationProperty Name="CLIENT_VIRTUAL_FILE_SETUP" Relationship="PayrollClientHR.CVFS_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="CLIENT_VIRTUAL_FILE_SETUP" />
+          <NavigationProperty Name="EXIT_QUESTIONNAIRES" Relationship="PayrollClientHR.EQ_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="EXIT_QUESTIONNAIRES" />
+          <NavigationProperty Name="REVIEW_QUESTIONNAIRES" Relationship="PayrollClientHR.RQ_CPI_FK" FromRole="CLIENT_PAYROLL_INFO" ToRole="REVIEW_QUESTIONNAIRES" />
+        </EntityType>
+        <Association Name="CHET_CPI_FK">
+          <End Type="PayrollClientHR.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayrollClientHR.CLIENT_HR_EVENT_TYPES" Role="CLIENT_HR_EVENT_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_HR_EVENT_TYPES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CPI_GRP_FK">
+          <End Type="PayrollClientHR.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="PayrollClientHR.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRI_CPI_FK">
+          <End Type="PayrollClientHR.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayrollClientHR.CLIENT_REVIEW_INFO" Role="CLIENT_REVIEW_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_REVIEW_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTC_CPI_FK">
+          <End Type="PayrollClientHR.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayrollClientHR.CLIENT_TRAINING_CATEGORIES" Role="CLIENT_TRAINING_CATEGORIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TRAINING_CATEGORIES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CVFS_CPI_FK">
+          <End Type="PayrollClientHR.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayrollClientHR.CLIENT_VIRTUAL_FILE_SETUP" Role="CLIENT_VIRTUAL_FILE_SETUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_VIRTUAL_FILE_SETUP">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="EQ_CPI_FK">
+          <End Type="PayrollClientHR.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayrollClientHR.EXIT_QUESTIONNAIRES" Role="EXIT_QUESTIONNAIRES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="EXIT_QUESTIONNAIRES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RQ_CPI_FK">
+          <End Type="PayrollClientHR.CLIENT_PAYROLL_INFO" Role="CLIENT_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="PayrollClientHR.REVIEW_QUESTIONNAIRES" Role="REVIEW_QUESTIONNAIRES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAYROLL_INFO">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="REVIEW_QUESTIONNAIRES">
+              <PropertyRef Name="CLIENT_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CHET_GRP_FK">
+          <End Type="PayrollClientHR.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="PayrollClientHR.CLIENT_HR_EVENT_TYPES" Role="CLIENT_HR_EVENT_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_HR_EVENT_TYPES">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRI_G_FK">
+          <End Type="PayrollClientHR.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="PayrollClientHR.CLIENT_REVIEW_INFO" Role="CLIENT_REVIEW_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_REVIEW_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CTC_G_FK">
+          <End Type="PayrollClientHR.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="PayrollClientHR.CLIENT_TRAINING_CATEGORIES" Role="CLIENT_TRAINING_CATEGORIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_TRAINING_CATEGORIES">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CVFS_GRP_FK">
+          <End Type="PayrollClientHR.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="PayrollClientHR.CLIENT_VIRTUAL_FILE_SETUP" Role="CLIENT_VIRTUAL_FILE_SETUP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLIENT_VIRTUAL_FILE_SETUP">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PayrollClientHRStoreContainer" CdmEntityContainer="EntitiesPayrollClientHR">
+          <EntitySetMapping Name="ATTACHMENT_TYPES">
+            <EntityTypeMapping TypeName="PayrollClientHR.ATTACHMENT_TYPES">
+              <MappingFragment StoreEntitySet="ATTACHMENT_TYPES">
+                <ScalarProperty Name="ATT_TYP_ID" ColumnName="ATT_TYP_ID" />
+                <ScalarProperty Name="ATT_TYP_CODE" ColumnName="ATT_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="SHOW_IN_HIERARCHY" ColumnName="SHOW_IN_HIERARCHY" />
+                <ScalarProperty Name="SECURE_FLAG" ColumnName="SECURE_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_HR_EVENT_TYPES">
+            <EntityTypeMapping TypeName="PayrollClientHR.CLIENT_HR_EVENT_TYPES">
+              <MappingFragment StoreEntitySet="CLIENT_HR_EVENT_TYPES">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CLI_HR_EVT_TYP_ID" ColumnName="CLI_HR_EVT_TYP_ID" />
+                <ScalarProperty Name="EVENT_TYPE" ColumnName="EVENT_TYPE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_REVIEW_INFO">
+            <EntityTypeMapping TypeName="PayrollClientHR.CLIENT_REVIEW_INFO">
+              <MappingFragment StoreEntitySet="CLIENT_REVIEW_INFO">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CLI_REV_ID" ColumnName="CLI_REV_ID" />
+                <ScalarProperty Name="REVIEW_TYPE" ColumnName="REVIEW_TYPE" />
+                <ScalarProperty Name="MONTHS_SINCE_HIRE" ColumnName="MONTHS_SINCE_HIRE" />
+                <ScalarProperty Name="FREQUENCY" ColumnName="FREQUENCY" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_TRAINING_CATEGORIES">
+            <EntityTypeMapping TypeName="PayrollClientHR.CLIENT_TRAINING_CATEGORIES">
+              <MappingFragment StoreEntitySet="CLIENT_TRAINING_CATEGORIES">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CLI_TRN_CAT_ID" ColumnName="CLI_TRN_CAT_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="JOB_TRN_CAT_ID" ColumnName="JOB_TRN_CAT_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_VIRTUAL_FILE_SETUP">
+            <EntityTypeMapping TypeName="PayrollClientHR.CLIENT_VIRTUAL_FILE_SETUP">
+              <MappingFragment StoreEntitySet="CLIENT_VIRTUAL_FILE_SETUP">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CLI_VIR_FILE_ID" ColumnName="CLI_VIR_FILE_ID" />
+                <ScalarProperty Name="EMPLOYEE_VIEW_FLAG" ColumnName="EMPLOYEE_VIEW_FLAG" />
+                <ScalarProperty Name="EMPLOYER_VIEW_FLAG" ColumnName="EMPLOYER_VIEW_FLAG" />
+                <ScalarProperty Name="CONFIDENTIAL_FLAG" ColumnName="CONFIDENTIAL_FLAG" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="ATT_TYP_ID" ColumnName="ATT_TYP_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EXIT_POTENTIAL_ANSWERS">
+            <EntityTypeMapping TypeName="PayrollClientHR.EXIT_POTENTIAL_ANSWERS">
+              <MappingFragment StoreEntitySet="EXIT_POTENTIAL_ANSWERS">
+                <ScalarProperty Name="EXT_ANS_ID" ColumnName="EXT_ANS_ID" />
+                <ScalarProperty Name="EXT_ANS_CODE" ColumnName="EXT_ANS_CODE" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="ANSWER_TEXT" ColumnName="ANSWER_TEXT" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="EXT_QUS_ID" ColumnName="EXT_QUS_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EXIT_QUESTIONNAIRES">
+            <EntityTypeMapping TypeName="PayrollClientHR.EXIT_QUESTIONNAIRES">
+              <MappingFragment StoreEntitySet="EXIT_QUESTIONNAIRES">
+                <ScalarProperty Name="EXT_QUES_ID" ColumnName="EXT_QUES_ID" />
+                <ScalarProperty Name="QUEST_CODE" ColumnName="QUEST_CODE" />
+                <ScalarProperty Name="QUEST_NAME" ColumnName="QUEST_NAME" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EXIT_QUESTIONS">
+            <EntityTypeMapping TypeName="PayrollClientHR.EXIT_QUESTIONS">
+              <MappingFragment StoreEntitySet="EXIT_QUESTIONS">
+                <ScalarProperty Name="EXT_QUS_ID" ColumnName="EXT_QUS_ID" />
+                <ScalarProperty Name="EXT_QUS_CODE" ColumnName="EXT_QUS_CODE" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="DISPLAY_QUES_NUM" ColumnName="DISPLAY_QUES_NUM" />
+                <ScalarProperty Name="DISPLAY_TEXT" ColumnName="DISPLAY_TEXT" />
+                <ScalarProperty Name="ANSWER_TYPE" ColumnName="ANSWER_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="EXT_QUES_ID" ColumnName="EXT_QUES_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="GATHER_DETAIL_ANS_FLAG" ColumnName="GATHER_DETAIL_ANS_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="PayrollClientHR.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="DEFAULT_STUDENT_PASSWORD" ColumnName="DEFAULT_STUDENT_PASSWORD" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="JOB_TRAINING_CATEGORIES">
+            <EntityTypeMapping TypeName="PayrollClientHR.JOB_TRAINING_CATEGORIES">
+              <MappingFragment StoreEntitySet="JOB_TRAINING_CATEGORIES">
+                <ScalarProperty Name="JOB_TRN_CAT_ID" ColumnName="JOB_TRN_CAT_ID" />
+                <ScalarProperty Name="JOB_TRN_CAT_CODE" ColumnName="JOB_TRN_CAT_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MANDATORY_TRAININGS">
+            <EntityTypeMapping TypeName="PayrollClientHR.MANDATORY_TRAININGS">
+              <MappingFragment StoreEntitySet="MANDATORY_TRAININGS">
+                <ScalarProperty Name="MAND_TRN_ID" ColumnName="MAND_TRN_ID" />
+                <ScalarProperty Name="CATEGORY" ColumnName="CATEGORY" />
+                <ScalarProperty Name="SEQUENCE" ColumnName="SEQUENCE" />
+                <ScalarProperty Name="TRAINING_FREQUENCY" ColumnName="TRAINING_FREQUENCY" />
+                <ScalarProperty Name="CLI_TRN_CAT_ID" ColumnName="CLI_TRN_CAT_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REVIEW_POTENTIAL_ANSWERS">
+            <EntityTypeMapping TypeName="PayrollClientHR.REVIEW_POTENTIAL_ANSWERS">
+              <MappingFragment StoreEntitySet="REVIEW_POTENTIAL_ANSWERS">
+                <ScalarProperty Name="REV_POTEN_ANS_ID" ColumnName="REV_POTEN_ANS_ID" />
+                <ScalarProperty Name="REV_ANS_CODE" ColumnName="REV_ANS_CODE" />
+                <ScalarProperty Name="REV_DISPLAY_SEQ" ColumnName="REV_DISPLAY_SEQ" />
+                <ScalarProperty Name="REV_ANSWER_TEXT" ColumnName="REV_ANSWER_TEXT" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="REV_QUS_ID" ColumnName="REV_QUS_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REVIEW_QUESTIONNAIRES">
+            <EntityTypeMapping TypeName="PayrollClientHR.REVIEW_QUESTIONNAIRES">
+              <MappingFragment StoreEntitySet="REVIEW_QUESTIONNAIRES">
+                <ScalarProperty Name="REV_QUES_ID" ColumnName="REV_QUES_ID" />
+                <ScalarProperty Name="REV_CODE" ColumnName="REV_CODE" />
+                <ScalarProperty Name="REV_NAME" ColumnName="REV_NAME" />
+                <ScalarProperty Name="REV_EFF_DATE" ColumnName="REV_EFF_DATE" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="REV_TERM_DATE" ColumnName="REV_TERM_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REVIEW_QUESTIONS">
+            <EntityTypeMapping TypeName="PayrollClientHR.REVIEW_QUESTIONS">
+              <MappingFragment StoreEntitySet="REVIEW_QUESTIONS">
+                <ScalarProperty Name="REV_QUS_ID" ColumnName="REV_QUS_ID" />
+                <ScalarProperty Name="REV_QUS_CODE" ColumnName="REV_QUS_CODE" />
+                <ScalarProperty Name="REV_DISPLAY_SEQ" ColumnName="REV_DISPLAY_SEQ" />
+                <ScalarProperty Name="REV_DISPLAY_QUES_NUM" ColumnName="REV_DISPLAY_QUES_NUM" />
+                <ScalarProperty Name="REV_TEXT" ColumnName="REV_TEXT" />
+                <ScalarProperty Name="REV_ANS_TYPE" ColumnName="REV_ANS_TYPE" />
+                <ScalarProperty Name="REV_GATHER_DET_ANS_FLG" ColumnName="REV_GATHER_DET_ANS_FLG" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="REV_QUES_ID" ColumnName="REV_QUES_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_PAYROLL_INFO">
+            <EntityTypeMapping TypeName="PayrollClientHR.CLIENT_PAYROLL_INFO">
+              <MappingFragment StoreEntitySet="CLIENT_PAYROLL_INFO">
+                <ScalarProperty Name="NAICS_CODE" ColumnName="NAICS_CODE" />
+                <ScalarProperty Name="BUSINESS_DESC" ColumnName="BUSINESS_DESC" />
+                <ScalarProperty Name="PSD_CODE" ColumnName="PSD_CODE" />
+                <ScalarProperty Name="LABOUR_LVL_WORKSITE_STRATUS" ColumnName="LABOUR_LVL_WORKSITE_STRATUS" />
+                <ScalarProperty Name="LABOUR_LVL_DEPART_STRATUS" ColumnName="LABOUR_LVL_DEPART_STRATUS" />
+                <ScalarProperty Name="LABOUR_LVL_COST_CEN_STRATUS" ColumnName="LABOUR_LVL_COST_CEN_STRATUS" />
+                <ScalarProperty Name="PASSWORD" ColumnName="PASSWORD" />
+                <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+                <ScalarProperty Name="CLIENT_ID" ColumnName="CLIENT_ID" />
+                <ScalarProperty Name="SSO_WEBKEY" ColumnName="SSO_WEBKEY" />
+                <ScalarProperty Name="WEBSERVICE_KEY" ColumnName="WEBSERVICE_KEY" />
+                <ScalarProperty Name="BLOCK_DIRECT_DEPOSIT_FLAG" ColumnName="BLOCK_DIRECT_DEPOSIT_FLAG" />
+                <ScalarProperty Name="ACH_METHOD_ID" ColumnName="ACH_METHOD_ID" />
+                <ScalarProperty Name="USE_CLIENT_BANK_FLAG" ColumnName="USE_CLIENT_BANK_FLAG" />
+                <ScalarProperty Name="FTP_PASSWORD" ColumnName="FTP_PASSWORD" />
+                <ScalarProperty Name="FTP_USERNAME" ColumnName="FTP_USERNAME" />
+                <ScalarProperty Name="FTP_SITE_NAME" ColumnName="FTP_SITE_NAME" />
+                <ScalarProperty Name="NETTIME_DATA_EXCHG_FLAG" ColumnName="NETTIME_DATA_EXCHG_FLAG" />
+                <ScalarProperty Name="WEB_KEY" ColumnName="WEB_KEY" />
+                <ScalarProperty Name="HOLD_REASON" ColumnName="HOLD_REASON" />
+                <ScalarProperty Name="ACH_THROUGH" ColumnName="ACH_THROUGH" />
+                <ScalarProperty Name="W2_EMPLOYMENT_CODE" ColumnName="W2_EMPLOYMENT_CODE" />
+                <ScalarProperty Name="TERM_BUSINESS_FLAG" ColumnName="TERM_BUSINESS_FLAG" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_PHONE" ColumnName="SHIP_TO_CONTACT_PHONE" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_EMAIL" ColumnName="SHIP_TO_CONTACT_EMAIL" />
+                <ScalarProperty Name="SHIP_TO_CONTACT_NAME" ColumnName="SHIP_TO_CONTACT_NAME" />
+                <ScalarProperty Name="SHIP_TO_ADDRESS" ColumnName="SHIP_TO_ADDRESS" />
+                <ScalarProperty Name="TIMESHEET_IMPORT_FORMAT" ColumnName="TIMESHEET_IMPORT_FORMAT" />
+                <ScalarProperty Name="CHECK_HANDLING_INSTRUCTION" ColumnName="CHECK_HANDLING_INSTRUCTION" />
+                <ScalarProperty Name="PRINT_ACH_STUB_FLAG" ColumnName="PRINT_ACH_STUB_FLAG" />
+                <ScalarProperty Name="MANUAL_EXAMINE_NEEDED" ColumnName="MANUAL_EXAMINE_NEEDED" />
+                <ScalarProperty Name="HOLD_CLIENT_PAYROLL_GEN_REQ" ColumnName="HOLD_CLIENT_PAYROLL_GEN_REQ" />
+                <ScalarProperty Name="IP_ADDRESS_CHECK_METHOD" ColumnName="IP_ADDRESS_CHECK_METHOD" />
+                <ScalarProperty Name="ALLOWED_IP_ADDRESS" ColumnName="ALLOWED_IP_ADDRESS" />
+                <ScalarProperty Name="BUSINESS_PHONE_EXT" ColumnName="BUSINESS_PHONE_EXT" />
+                <ScalarProperty Name="CONTACT_PHONE_EXT" ColumnName="CONTACT_PHONE_EXT" />
+                <ScalarProperty Name="INCLUDE_DATA_IN_MT_FLAG" ColumnName="INCLUDE_DATA_IN_MT_FLAG" />
+                <ScalarProperty Name="WORK_HOURS_PER_YEAR" ColumnName="WORK_HOURS_PER_YEAR" />
+                <ScalarProperty Name="EEOC_INFO_REQUIRED" ColumnName="EEOC_INFO_REQUIRED" />
+                <ScalarProperty Name="NO_OF_RATES" ColumnName="NO_OF_RATES" />
+                <ScalarProperty Name="SERVICE_TYPE" ColumnName="SERVICE_TYPE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PAYROLL_STATE_ID" ColumnName="PAYROLL_STATE_ID" />
+                <ScalarProperty Name="CONTACT_EMAIL" ColumnName="CONTACT_EMAIL" />
+                <ScalarProperty Name="CONTACT_FAX" ColumnName="CONTACT_FAX" />
+                <ScalarProperty Name="CONTACT_PHONE" ColumnName="CONTACT_PHONE" />
+                <ScalarProperty Name="CONTACT_TITLE" ColumnName="CONTACT_TITLE" />
+                <ScalarProperty Name="CONTACT_MIDDLE_INITIAL" ColumnName="CONTACT_MIDDLE_INITIAL" />
+                <ScalarProperty Name="CONTACT_LAST_NAME" ColumnName="CONTACT_LAST_NAME" />
+                <ScalarProperty Name="CONTACT_FIRST_NAME" ColumnName="CONTACT_FIRST_NAME" />
+                <ScalarProperty Name="BUSINESS_FAX" ColumnName="BUSINESS_FAX" />
+                <ScalarProperty Name="BUSINESS_PHONE" ColumnName="BUSINESS_PHONE" />
+                <ScalarProperty Name="LEGAL_ZIP" ColumnName="LEGAL_ZIP" />
+                <ScalarProperty Name="LEGAL_CITY" ColumnName="LEGAL_CITY" />
+                <ScalarProperty Name="LEGAL_ADDRESS2" ColumnName="LEGAL_ADDRESS2" />
+                <ScalarProperty Name="LEGAL_ADDRESS1" ColumnName="LEGAL_ADDRESS1" />
+                <ScalarProperty Name="LEGAL_NAME" ColumnName="LEGAL_NAME" />
+                <ScalarProperty Name="PAYROLL_PROCESS_LEVEL" ColumnName="PAYROLL_PROCESS_LEVEL" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer>
+    <edmx:Connection>
+      <edmx:DesignerInfoPropertySet>
+        <edmx:DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </edmx:DesignerInfoPropertySet>
+    </edmx:Connection>
+    <edmx:Options>
+      <edmx:DesignerInfoPropertySet>
+        <edmx:DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <edmx:DesignerProperty Name="EnablePluralization" Value="False" />
+        <edmx:DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <edmx:DesignerProperty Name="UseLegacyProvider" Value="True" />
+      </edmx:DesignerInfoPropertySet>
+    </edmx:Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <edmx:Diagram Name="PayrollClientHRModel" ZoomLevel="97">
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.ATTACHMENT_TYPES" Width="1.5" PointX="7.75" PointY="6.125" Height="3.1340950520833335" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.CLIENT_HR_EVENT_TYPES" Width="1.5" PointX="0.75" PointY="10.75" Height="2.7494921874999996" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.CLIENT_REVIEW_INFO" Width="1.5" PointX="2.75" PointY="10.75" Height="2.9417936197916674" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.CLIENT_TRAINING_CATEGORIES" Width="1.5" PointX="10" PointY="1.125" Height="2.9417936197916656" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.CLIENT_VIRTUAL_FILE_SETUP" Width="1.5" PointX="10" PointY="6" Height="3.3263964843749987" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.EXIT_POTENTIAL_ANSWERS" Width="1.5" PointX="5.25" PointY="6.375" Height="3.1340950520833317" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.EXIT_QUESTIONNAIRES" Width="1.5" PointX="0.75" PointY="6.25" Height="3.3263964843750005" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.EXIT_QUESTIONS" Width="1.5" PointX="3" PointY="6" Height="3.9033007812499996" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.GROUPS" Width="1.5" PointX="4.75" PointY="10.75" Height="4.8648079427083353" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.JOB_TRAINING_CATEGORIES" Width="1.5" PointX="7.75" PointY="1.125" Height="2.7494921875000031" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.MANDATORY_TRAININGS" Width="1.5" PointX="12.25" PointY="1" Height="3.1340950520833317" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.REVIEW_POTENTIAL_ANSWERS" Width="1.5" PointX="5.25" PointY="1.375" Height="3.1340950520833317" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.REVIEW_QUESTIONNAIRES" Width="1.5" PointX="0.75" PointY="1.25" Height="3.3263964843750027" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.REVIEW_QUESTIONS" Width="1.5" PointX="3" PointY="1" Height="3.903300781249996" IsExpanded="true" />
+        <edmx:AssociationConnector Association="PayrollClientHR.CVFS_ATT_TYP_FK" ManuallyRouted="false">
+          <edmx:ConnectorPoint PointX="9.25" PointY="7.6920475260416667" />
+          <edmx:ConnectorPoint PointX="10" PointY="7.6920475260416667" />
+        </edmx:AssociationConnector>
+        <edmx:AssociationConnector Association="PayrollClientHR.CTC_JTC_FK" ManuallyRouted="false">
+          <edmx:ConnectorPoint PointX="9.25" PointY="2.4997460937500016" />
+          <edmx:ConnectorPoint PointX="10" PointY="2.4997460937500016" />
+        </edmx:AssociationConnector>
+        <edmx:AssociationConnector Association="PayrollClientHR.MT_CTC_FK" ManuallyRouted="false">
+          <edmx:ConnectorPoint PointX="11.5" PointY="2.6295475260416659" />
+          <edmx:ConnectorPoint PointX="12.25" PointY="2.6295475260416659" />
+        </edmx:AssociationConnector>
+        <edmx:AssociationConnector Association="PayrollClientHR.EPA1_EQ1_FK" ManuallyRouted="false">
+          <edmx:ConnectorPoint PointX="4.5" PointY="7.9420475260416659" />
+          <edmx:ConnectorPoint PointX="5.25" PointY="7.9420475260416659" />
+        </edmx:AssociationConnector>
+        <edmx:AssociationConnector Association="PayrollClientHR.EQ1_EQ_FK" ManuallyRouted="false">
+          <edmx:ConnectorPoint PointX="2.25" PointY="8.0093489583333337" />
+          <edmx:ConnectorPoint PointX="3" PointY="8.0093489583333337" />
+        </edmx:AssociationConnector>
+        <edmx:AssociationConnector Association="PayrollClientHR.RPA_RQ1_FK" ManuallyRouted="false">
+          <edmx:ConnectorPoint PointX="4.5" PointY="2.9420475260416659" />
+          <edmx:ConnectorPoint PointX="5.25" PointY="2.9420475260416659" />
+        </edmx:AssociationConnector>
+        <edmx:AssociationConnector Association="PayrollClientHR.RQ1_RQ_FK" ManuallyRouted="false">
+          <edmx:ConnectorPoint PointX="2.25" PointY="3.0093489583333328" />
+          <edmx:ConnectorPoint PointX="3" PointY="3.0093489583333328" />
+        </edmx:AssociationConnector>
+        <edmx:EntityTypeShape EntityType="PayrollClientHR.CLIENT_PAYROLL_INFO" Width="1.5" PointX="7" PointY="11" Height="14.672180989583332" />
+        <edmx:AssociationConnector Association="PayrollClientHR.CHET_CPI_FK">
+          <edmx:ConnectorPoint PointX="7" PointY="20.770895182291667" />
+          <edmx:ConnectorPoint PointX="1.5" PointY="20.770895182291667" />
+          <edmx:ConnectorPoint PointX="1.5" PointY="13.691793619791666" />
+        </edmx:AssociationConnector>
+        <edmx:AssociationConnector Association="PayrollClientHR.CPI_GRP_FK">
+          <edmx:ConnectorPoint PointX="6.25" PointY="13.403554687500002" />
+          <edmx:ConnectorPoint PointX="7" PointY="13.403554687500002" />
+        </edmx:AssociationConnector>
+        <edmx:AssociationConnector Association="PayrollClientHR.CRI_CPI_FK">
+          <edmx:ConnectorPoint PointX="7" PointY="18.288999778645842" />
+          <edmx:ConnectorPoint PointX="3.5" PointY="18.288999778645842" />
+          <edmx:ConnectorPoint PointX="3.5" PointY="13.884095052083332" />
+        </edmx:AssociationConnector>
+        <edmx:AssociationConnector Association="PayrollClientHR.CTC_CPI_FK">
+          <edmx:ConnectorPoint PointX="7.34375" PointY="11" />
+          <edmx:ConnectorPoint PointX="7.34375" PointY="4.0980436197916674" />
+          <edmx:ConnectorPoint PointX="10" PointY="4.0980436197916674" />
+        </edmx:AssociationConnector>
+        <edmx:AssociationConnector Association="PayrollClientHR.CVFS_CPI_FK">
+          <edmx:ConnectorPoint PointX="7.5468775" PointY="11" />
+          <edmx:ConnectorPoint PointX="7.5468775" PointY="9.420146484375" />
+          <edmx:ConnectorPoint PointX="10" PointY="9.420146484375" />
+        </edmx:AssociationConnector>
+        <edmx:AssociationConnector Association="PayrollClientHR.EQ_CPI_FK">
+          <edmx:ConnectorPoint PointX="7" PointY="23.252790085937491" />
+          <edmx:ConnectorPoint PointX="0.5" PointY="23.252790085937491" />
+          <edmx:ConnectorPoint PointX="0.5" PointY="10.143697916666666" />
+          <edmx:ConnectorPoint PointX="1.5" PointY="10.143697916666666" />
+          <edmx:ConnectorPoint PointX="1.5" PointY="9.7686979166666656" />
+        </edmx:AssociationConnector>
+        <edmx:AssociationConnector Association="PayrollClientHR.RQ_CPI_FK">
+          <edmx:ConnectorPoint PointX="7" PointY="17.048052076822927" />
+          <edmx:ConnectorPoint PointX="3.5833333333333335" PointY="17.048052076822927" />
+          <edmx:ConnectorPoint PointX="3.4166666666666665" PointY="17.048052076822927" />
+          <edmx:ConnectorPoint PointX="1.5833333333333333" PointY="17.048052076822927" />
+          <edmx:ConnectorPoint PointX="1.4166666666666667" PointY="17.048052076822927" />
+          <edmx:ConnectorPoint PointX="0.58333333333333337" PointY="17.048052076822927" />
+          <edmx:ConnectorPoint PointX="0.41666666666666669" PointY="17.048052076822927" />
+          <edmx:ConnectorPoint PointX="0.25" PointY="17.048052076822927" />
+          <edmx:ConnectorPoint PointX="0.25" PointY="5.1436979166666656" />
+          <edmx:ConnectorPoint PointX="1.5" PointY="5.1436979166666656" />
+          <edmx:ConnectorPoint PointX="1.5" PointY="4.7686979166666656" />
+        </edmx:AssociationConnector>
+        <edmx:AssociationConnector Association="PayrollClientHR.CHET_GRP_FK" />
+        <edmx:AssociationConnector Association="PayrollClientHR.CRI_G_FK" />
+        <edmx:AssociationConnector Association="PayrollClientHR.CTC_G_FK" />
+        <edmx:AssociationConnector Association="PayrollClientHR.CVFS_GRP_FK" />
+        </edmx:Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,936 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PMGroupKioskModel.Store" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="APPOINTMENT_REASONS">
+          <Key>
+            <PropertyRef Name="APPT_REA_ID" />
+          </Key>
+          <Property Name="APPT_REA_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="REASON" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="HC_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="APPOINTMENT_TYPES">
+          <Key>
+            <PropertyRef Name="APPT_TYP_ID" />
+          </Key>
+          <Property Name="APPT_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="HC_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="DEFAULT_DURATION" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="38" Scale="0" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COLOR_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="ALLOW_ONLINE_APPTS_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_ASSOC_SIGNS">
+          <Key>
+            <PropertyRef Name="HPI_ASS_SIGN_ID" />
+          </Key>
+          <Property Name="HPI_ASS_SIGN_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="HPI_ASS_SIGN_DESC" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="4" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_DURATIONS">
+          <Key>
+            <PropertyRef Name="HPI_DUR_ID" />
+          </Key>
+          <Property Name="HPI_DUR_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="HPI_DUR_DESC" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="4" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_LOCATIONS">
+          <Key>
+            <PropertyRef Name="HPI_LOC_ID" />
+          </Key>
+          <Property Name="HPI_LOC_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="HPI_LOC_DESC" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="4" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_MODI_FACTORS">
+          <Key>
+            <PropertyRef Name="HPI_MODI_FAC_ID" />
+          </Key>
+          <Property Name="HPI_MODI_FAC_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="HPI_MODI_FAC_DESC" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="4" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_QUALITIES">
+          <Key>
+            <PropertyRef Name="HPI_QUA_ID" />
+          </Key>
+          <Property Name="HPI_QUA_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="HPI_QUA_DESC" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="4" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_SEV_PAIN_SCALES">
+          <Key>
+            <PropertyRef Name="HPI_SEV_PAI_SCA_ID" />
+          </Key>
+          <Property Name="HPI_SEV_PAI_SCA_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="HPI_SEV_PAI_SCA_DESC" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="4" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_SEVERITIES">
+          <Key>
+            <PropertyRef Name="HPI_SEV_ID" />
+          </Key>
+          <Property Name="HPI_SEV_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="HPI_SEV_DESC" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="4" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_TIMINGS">
+          <Key>
+            <PropertyRef Name="HPI_TIMING_ID" />
+          </Key>
+          <Property Name="HPI_TIMING_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="HPI_TIMING_DESC" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="4" Scale="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="IMMUNIZATION_LIST">
+          <Key>
+            <PropertyRef Name="IMM_LIST_ID" />
+          </Key>
+          <Property Name="IMM_LIST_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="IMM_DESCRIPTION" Type="varchar2" MaxLength="255" Nullable="false" />
+          <Property Name="CPT_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="CVX_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="SHORT_DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="IMM_COMMENT" Type="varchar2" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KIOSK_ALLOWED_IP">
+          <Key>
+            <PropertyRef Name="KIO_ALL_IP_ID" />
+          </Key>
+          <Property Name="KIO_ALL_IP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="APPLICATION_NAME" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="IP_FIRST_3_OCTETS" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="IP_4TH_OCTET_FROM" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="IP_4TH_OCTET_TO" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="INTERNAL_MEMO" Type="varchar2" MaxLength="4000" />
+          <Property Name="LOCATION_NAME" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="PRINTER_ATTACHED_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ACADEMIC_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PM_CENTER_DX_CODES">
+          <Key>
+            <PropertyRef Name="PM_HC_DX_CODE_ID" />
+          </Key>
+          <Property Name="PM_HC_DX_CODE_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="DX_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="255" Nullable="false" />
+          <Property Name="HC_DESCRIPTION" Type="varchar2" MaxLength="255" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="HC_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="AMD_DX_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="SUP_BILL_CATE_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="ICD_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="NUTRITION_DX_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PM_CENTER_PROC_CODES">
+          <Key>
+            <PropertyRef Name="PM_HC_PROC_CODE_ID" />
+          </Key>
+          <Property Name="PM_HC_PROC_CODE_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="255" Nullable="false" />
+          <Property Name="HC_DESCRIPTION" Type="varchar2" MaxLength="255" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="AMD_PRC_ID" Type="varchar2" MaxLength="20" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="HC_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CHARGE_AMOUNT" Type="number" Precision="12" Scale="2" />
+          <Property Name="SUP_BILL_CATE_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="AMA_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="SELF_PAY_DISCOUNT" Type="number" Precision="12" Scale="2" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="NDC" Type="varchar2" MaxLength="48" />
+          <Property Name="DRUG_UNITS" Type="varchar2" MaxLength="15" />
+          <Property Name="DRUG_UNIT_MEASURE" Type="varchar2" MaxLength="2" />
+          <Property Name="MOD_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="MOD_CODE_2" Type="varchar2" MaxLength="10" />
+          <Property Name="MOD_CODE_3" Type="varchar2" MaxLength="10" />
+          <Property Name="MOD_CODE_4" Type="varchar2" MaxLength="10" />
+          <Property Name="EXTRA_DESCRIPTOR" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="SURGERY_LIST">
+          <Key>
+            <PropertyRef Name="SURG_LIST_ID" />
+          </Key>
+          <Property Name="SURG_LIST_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="SURGERY" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SURGERY_TYPES">
+          <Key>
+            <PropertyRef Name="SURG_TYP_ID" />
+          </Key>
+          <Property Name="SURG_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="GRP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityContainer Name="PMGroupKioskModelStoreContainer">
+          <EntitySet Name="APPOINTMENT_REASONS" EntityType="Self.APPOINTMENT_REASONS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="APPOINTMENT_TYPES" EntityType="Self.APPOINTMENT_TYPES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="HPI_ASSOC_SIGNS" EntityType="Self.HPI_ASSOC_SIGNS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="HPI_DURATIONS" EntityType="Self.HPI_DURATIONS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="HPI_LOCATIONS" EntityType="Self.HPI_LOCATIONS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="HPI_MODI_FACTORS" EntityType="Self.HPI_MODI_FACTORS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="HPI_QUALITIES" EntityType="Self.HPI_QUALITIES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="HPI_SEV_PAIN_SCALES" EntityType="Self.HPI_SEV_PAIN_SCALES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="HPI_SEVERITIES" EntityType="Self.HPI_SEVERITIES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="HPI_TIMINGS" EntityType="Self.HPI_TIMINGS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="IMMUNIZATION_LIST" EntityType="Self.IMMUNIZATION_LIST" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="KIOSK_ALLOWED_IP" EntityType="Self.KIOSK_ALLOWED_IP" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PM_CENTER_DX_CODES" EntityType="Self.PM_CENTER_DX_CODES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PM_CENTER_PROC_CODES" EntityType="Self.PM_CENTER_PROC_CODES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="SURGERY_LIST" EntityType="Self.SURGERY_LIST" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="SURGERY_TYPES" EntityType="Self.SURGERY_TYPES" Schema="ECS" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PMGroupKioskModel" Alias="Self" xmlns="http://schemas.microsoft.com/ado/2009/11/edm" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation">
+        <EntityContainer Name="PMGroupKioskEntities" annotation:LazyLoadingEnabled="true" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation">
+          <EntitySet Name="APPOINTMENT_REASONS" EntityType="PMGroupKioskModel.APPOINTMENT_REASONS" />
+          <EntitySet Name="APPOINTMENT_TYPES" EntityType="PMGroupKioskModel.APPOINTMENT_TYPES" />
+          <EntitySet Name="IMMUNIZATION_LIST" EntityType="PMGroupKioskModel.IMMUNIZATION_LIST" />
+          <EntitySet Name="PM_CENTER_DX_CODES" EntityType="PMGroupKioskModel.PM_CENTER_DX_CODES" />
+          <EntitySet Name="HPI_ASSOC_SIGNS" EntityType="PMGroupKioskModel.HPI_ASSOC_SIGNS" />
+          <EntitySet Name="HPI_DURATIONS" EntityType="PMGroupKioskModel.HPI_DURATIONS" />
+          <EntitySet Name="HPI_LOCATIONS" EntityType="PMGroupKioskModel.HPI_LOCATIONS" />
+          <EntitySet Name="HPI_MODI_FACTORS" EntityType="PMGroupKioskModel.HPI_MODI_FACTORS" />
+          <EntitySet Name="HPI_QUALITIES" EntityType="PMGroupKioskModel.HPI_QUALITIES" />
+          <EntitySet Name="HPI_SEV_PAIN_SCALES" EntityType="PMGroupKioskModel.HPI_SEV_PAIN_SCALES" />
+          <EntitySet Name="HPI_SEVERITIES" EntityType="PMGroupKioskModel.HPI_SEVERITIES" />
+          <EntitySet Name="HPI_TIMINGS" EntityType="PMGroupKioskModel.HPI_TIMINGS" />
+          <EntitySet Name="SURGERY_LIST" EntityType="PMGroupKioskModel.SURGERY_LIST" />
+          <EntitySet Name="SURGERY_TYPES" EntityType="PMGroupKioskModel.SURGERY_TYPES" />
+          <EntitySet Name="PM_CENTER_PROC_CODES" EntityType="PMGroupKioskModel.PM_CENTER_PROC_CODES" />
+          <EntitySet Name="KIOSK_ALLOWED_IP" EntityType="PMGroupKioskModel.KIOSK_ALLOWED_IP" />
+        </EntityContainer>
+        <EntityType Name="APPOINTMENT_REASONS">
+          <Key>
+            <PropertyRef Name="APPT_REA_ID" />
+          </Key>
+          <Property Type="Int32" Name="APPT_REA_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="REASON" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="HC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="APPOINTMENT_TYPES">
+          <Key>
+            <PropertyRef Name="APPT_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="APPT_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="Int32" Name="HC_ID" Nullable="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="DEFAULT_DURATION" Nullable="false" />
+          <Property Type="Decimal" Name="DISPLAY_SEQ" Nullable="false" Precision="38" Scale="0" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="COLOR_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ALLOW_ONLINE_APPTS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="IMMUNIZATION_LIST">
+          <Key>
+            <PropertyRef Name="IMM_LIST_ID" />
+          </Key>
+          <Property Type="Int32" Name="IMM_LIST_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="IMM_DESCRIPTION" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CPT_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CVX_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHORT_DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="IMM_COMMENT" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PM_CENTER_DX_CODES">
+          <Key>
+            <PropertyRef Name="PM_HC_DX_CODE_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_HC_DX_CODE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="DX_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HC_DESCRIPTION" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="HC_ID" Nullable="false" />
+          <Property Type="String" Name="AMD_DX_ID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="SUP_BILL_CATE_ID" />
+          <Property Type="String" Name="ICD_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NUTRITION_DX_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="HPI_ASSOC_SIGNS">
+          <Key>
+            <PropertyRef Name="HPI_ASS_SIGN_ID" />
+          </Key>
+          <Property Type="Int32" Name="HPI_ASS_SIGN_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="HPI_ASS_SIGN_DESC" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_DURATIONS">
+          <Key>
+            <PropertyRef Name="HPI_DUR_ID" />
+          </Key>
+          <Property Type="Int32" Name="HPI_DUR_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="HPI_DUR_DESC" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_LOCATIONS">
+          <Key>
+            <PropertyRef Name="HPI_LOC_ID" />
+          </Key>
+          <Property Type="Int32" Name="HPI_LOC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="HPI_LOC_DESC" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_MODI_FACTORS">
+          <Key>
+            <PropertyRef Name="HPI_MODI_FAC_ID" />
+          </Key>
+          <Property Type="Int32" Name="HPI_MODI_FAC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="HPI_MODI_FAC_DESC" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_QUALITIES">
+          <Key>
+            <PropertyRef Name="HPI_QUA_ID" />
+          </Key>
+          <Property Type="Int32" Name="HPI_QUA_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="HPI_QUA_DESC" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_SEV_PAIN_SCALES">
+          <Key>
+            <PropertyRef Name="HPI_SEV_PAI_SCA_ID" />
+          </Key>
+          <Property Type="Int32" Name="HPI_SEV_PAI_SCA_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="HPI_SEV_PAI_SCA_DESC" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_SEVERITIES">
+          <Key>
+            <PropertyRef Name="HPI_SEV_ID" />
+          </Key>
+          <Property Type="Int32" Name="HPI_SEV_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="HPI_SEV_DESC" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HPI_TIMINGS">
+          <Key>
+            <PropertyRef Name="HPI_TIMING_ID" />
+          </Key>
+          <Property Type="Int32" Name="HPI_TIMING_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="HPI_TIMING_DESC" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SURGERY_LIST">
+          <Key>
+            <PropertyRef Name="SURG_LIST_ID" />
+          </Key>
+          <Property Type="Int32" Name="SURG_LIST_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="SURGERY" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SURGERY_TYPES">
+          <Key>
+            <PropertyRef Name="SURG_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="SURG_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PM_CENTER_PROC_CODES">
+          <Key>
+            <PropertyRef Name="PM_HC_PROC_CODE_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_HC_PROC_CODE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="String" Name="PRC_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="HC_DESCRIPTION" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="AMD_PRC_ID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Type="Int32" Name="HC_ID" Nullable="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="CHARGE_AMOUNT" Precision="12" Scale="2" />
+          <Property Type="Int32" Name="SUP_BILL_CATE_ID" />
+          <Property Type="String" Name="AMA_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="SELF_PAY_DISCOUNT" Precision="12" Scale="2" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NDC" MaxLength="48" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DRUG_UNITS" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DRUG_UNIT_MEASURE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MOD_CODE" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MOD_CODE_2" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MOD_CODE_3" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MOD_CODE_4" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="EXTRA_DESCRIPTOR" Type="String" MaxLength="80" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="KIOSK_ALLOWED_IP">
+          <Key>
+            <PropertyRef Name="KIO_ALL_IP_ID" />
+          </Key>
+          <Property Name="KIO_ALL_IP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="APPLICATION_NAME" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="IP_FIRST_3_OCTETS" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="IP_4TH_OCTET_FROM" Type="Int16" Nullable="false" />
+          <Property Name="IP_4TH_OCTET_TO" Type="Int16" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" />
+          <Property Name="INTERNAL_MEMO" Type="String" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Name="LOCATION_NAME" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Name="PRINTER_ATTACHED_FLAG" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Name="ACADEMIC_FLAG" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PMGroupKioskModelStoreContainer" CdmEntityContainer="PMGroupKioskEntities">
+          <EntitySetMapping Name="APPOINTMENT_REASONS">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.APPOINTMENT_REASONS">
+              <MappingFragment StoreEntitySet="APPOINTMENT_REASONS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="HC_ID" ColumnName="HC_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="REASON" ColumnName="REASON" />
+                <ScalarProperty Name="APPT_REA_ID" ColumnName="APPT_REA_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="APPOINTMENT_TYPES">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.APPOINTMENT_TYPES">
+              <MappingFragment StoreEntitySet="APPOINTMENT_TYPES">
+                <ScalarProperty Name="ALLOW_ONLINE_APPTS_FLAG" ColumnName="ALLOW_ONLINE_APPTS_FLAG" />
+                <ScalarProperty Name="COLOR_CODE" ColumnName="COLOR_CODE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="DEFAULT_DURATION" ColumnName="DEFAULT_DURATION" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="HC_ID" ColumnName="HC_ID" />
+                <ScalarProperty Name="APPT_TYP_ID" ColumnName="APPT_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMMUNIZATION_LIST">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.IMMUNIZATION_LIST">
+              <MappingFragment StoreEntitySet="IMMUNIZATION_LIST">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="IMM_COMMENT" ColumnName="IMM_COMMENT" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="SHORT_DESCRIPTION" ColumnName="SHORT_DESCRIPTION" />
+                <ScalarProperty Name="CVX_CODE" ColumnName="CVX_CODE" />
+                <ScalarProperty Name="CPT_CODE" ColumnName="CPT_CODE" />
+                <ScalarProperty Name="IMM_DESCRIPTION" ColumnName="IMM_DESCRIPTION" />
+                <ScalarProperty Name="IMM_LIST_ID" ColumnName="IMM_LIST_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_CENTER_DX_CODES">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.PM_CENTER_DX_CODES">
+              <MappingFragment StoreEntitySet="PM_CENTER_DX_CODES">
+                <ScalarProperty Name="NUTRITION_DX_FLAG" ColumnName="NUTRITION_DX_FLAG" />
+                <ScalarProperty Name="ICD_TYPE" ColumnName="ICD_TYPE" />
+                <ScalarProperty Name="SUP_BILL_CATE_ID" ColumnName="SUP_BILL_CATE_ID" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="AMD_DX_ID" ColumnName="AMD_DX_ID" />
+                <ScalarProperty Name="HC_ID" ColumnName="HC_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="HC_DESCRIPTION" ColumnName="HC_DESCRIPTION" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="DX_CODE" ColumnName="DX_CODE" />
+                <ScalarProperty Name="PM_HC_DX_CODE_ID" ColumnName="PM_HC_DX_CODE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HPI_ASSOC_SIGNS">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.HPI_ASSOC_SIGNS">
+              <MappingFragment StoreEntitySet="HPI_ASSOC_SIGNS">
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="HPI_ASS_SIGN_DESC" ColumnName="HPI_ASS_SIGN_DESC" />
+                <ScalarProperty Name="HPI_ASS_SIGN_ID" ColumnName="HPI_ASS_SIGN_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HPI_DURATIONS">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.HPI_DURATIONS">
+              <MappingFragment StoreEntitySet="HPI_DURATIONS">
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="HPI_DUR_DESC" ColumnName="HPI_DUR_DESC" />
+                <ScalarProperty Name="HPI_DUR_ID" ColumnName="HPI_DUR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HPI_LOCATIONS">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.HPI_LOCATIONS">
+              <MappingFragment StoreEntitySet="HPI_LOCATIONS">
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="HPI_LOC_DESC" ColumnName="HPI_LOC_DESC" />
+                <ScalarProperty Name="HPI_LOC_ID" ColumnName="HPI_LOC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HPI_MODI_FACTORS">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.HPI_MODI_FACTORS">
+              <MappingFragment StoreEntitySet="HPI_MODI_FACTORS">
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="HPI_MODI_FAC_DESC" ColumnName="HPI_MODI_FAC_DESC" />
+                <ScalarProperty Name="HPI_MODI_FAC_ID" ColumnName="HPI_MODI_FAC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HPI_QUALITIES">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.HPI_QUALITIES">
+              <MappingFragment StoreEntitySet="HPI_QUALITIES">
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="HPI_QUA_DESC" ColumnName="HPI_QUA_DESC" />
+                <ScalarProperty Name="HPI_QUA_ID" ColumnName="HPI_QUA_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HPI_SEV_PAIN_SCALES">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.HPI_SEV_PAIN_SCALES">
+              <MappingFragment StoreEntitySet="HPI_SEV_PAIN_SCALES">
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="HPI_SEV_PAI_SCA_DESC" ColumnName="HPI_SEV_PAI_SCA_DESC" />
+                <ScalarProperty Name="HPI_SEV_PAI_SCA_ID" ColumnName="HPI_SEV_PAI_SCA_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HPI_SEVERITIES">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.HPI_SEVERITIES">
+              <MappingFragment StoreEntitySet="HPI_SEVERITIES">
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="HPI_SEV_DESC" ColumnName="HPI_SEV_DESC" />
+                <ScalarProperty Name="HPI_SEV_ID" ColumnName="HPI_SEV_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HPI_TIMINGS">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.HPI_TIMINGS">
+              <MappingFragment StoreEntitySet="HPI_TIMINGS">
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="HPI_TIMING_DESC" ColumnName="HPI_TIMING_DESC" />
+                <ScalarProperty Name="HPI_TIMING_ID" ColumnName="HPI_TIMING_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SURGERY_LIST">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.SURGERY_LIST">
+              <MappingFragment StoreEntitySet="SURGERY_LIST">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="SURGERY" ColumnName="SURGERY" />
+                <ScalarProperty Name="SURG_LIST_ID" ColumnName="SURG_LIST_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SURGERY_TYPES">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.SURGERY_TYPES">
+              <MappingFragment StoreEntitySet="SURGERY_TYPES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="SURG_TYP_ID" ColumnName="SURG_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_CENTER_PROC_CODES">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.PM_CENTER_PROC_CODES">
+              <MappingFragment StoreEntitySet="PM_CENTER_PROC_CODES">
+                <ScalarProperty Name="EXTRA_DESCRIPTOR" ColumnName="EXTRA_DESCRIPTOR" />
+                <ScalarProperty Name="MOD_CODE_4" ColumnName="MOD_CODE_4" />
+                <ScalarProperty Name="MOD_CODE_3" ColumnName="MOD_CODE_3" />
+                <ScalarProperty Name="MOD_CODE_2" ColumnName="MOD_CODE_2" />
+                <ScalarProperty Name="MOD_CODE" ColumnName="MOD_CODE" />
+                <ScalarProperty Name="DRUG_UNIT_MEASURE" ColumnName="DRUG_UNIT_MEASURE" />
+                <ScalarProperty Name="DRUG_UNITS" ColumnName="DRUG_UNITS" />
+                <ScalarProperty Name="NDC" ColumnName="NDC" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="SELF_PAY_DISCOUNT" ColumnName="SELF_PAY_DISCOUNT" />
+                <ScalarProperty Name="AMA_FLAG" ColumnName="AMA_FLAG" />
+                <ScalarProperty Name="SUP_BILL_CATE_ID" ColumnName="SUP_BILL_CATE_ID" />
+                <ScalarProperty Name="CHARGE_AMOUNT" ColumnName="CHARGE_AMOUNT" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="HC_ID" ColumnName="HC_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="AMD_PRC_ID" ColumnName="AMD_PRC_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="HC_DESCRIPTION" ColumnName="HC_DESCRIPTION" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PRC_CODE" ColumnName="PRC_CODE" />
+                <ScalarProperty Name="PM_HC_PROC_CODE_ID" ColumnName="PM_HC_PROC_CODE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KIOSK_ALLOWED_IP">
+            <EntityTypeMapping TypeName="PMGroupKioskModel.KIOSK_ALLOWED_IP">
+              <MappingFragment StoreEntitySet="KIOSK_ALLOWED_IP">
+                <ScalarProperty Name="ACADEMIC_FLAG" ColumnName="ACADEMIC_FLAG" />
+                <ScalarProperty Name="PRINTER_ATTACHED_FLAG" ColumnName="PRINTER_ATTACHED_FLAG" />
+                <ScalarProperty Name="LOCATION_NAME" ColumnName="LOCATION_NAME" />
+                <ScalarProperty Name="INTERNAL_MEMO" ColumnName="INTERNAL_MEMO" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="IP_4TH_OCTET_TO" ColumnName="IP_4TH_OCTET_TO" />
+                <ScalarProperty Name="IP_4TH_OCTET_FROM" ColumnName="IP_4TH_OCTET_FROM" />
+                <ScalarProperty Name="IP_FIRST_3_OCTETS" ColumnName="IP_FIRST_3_OCTETS" />
+                <ScalarProperty Name="APPLICATION_NAME" ColumnName="APPLICATION_NAME" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="KIO_ALL_IP_ID" ColumnName="KIO_ALL_IP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer>
+    <edmx:Connection>
+      <edmx:DesignerInfoPropertySet>
+        <edmx:DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </edmx:DesignerInfoPropertySet>
+    </edmx:Connection>
+    <edmx:Options>
+      <edmx:DesignerInfoPropertySet>
+        <edmx:DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <edmx:DesignerProperty Name="EnablePluralization" Value="False" />
+        <edmx:DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <edmx:DesignerProperty Name="UseLegacyProvider" Value="True" />
+      </edmx:DesignerInfoPropertySet>
+    </edmx:Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <edmx:Diagram Name="PMGroupKioskModel">
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.APPOINTMENT_REASONS" Width="1.5" PointX="0.75" PointY="0.75" Height="3.1340950520833335" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.APPOINTMENT_TYPES" Width="1.5" PointX="2.75" PointY="0.75" Height="3.7109993489583326" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.IMMUNIZATION_LIST" Width="1.5" PointX="4.75" PointY="0.75" Height="3.7109993489583335" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.PM_CENTER_DX_CODES" Width="1.5" PointX="2.75" PointY="5.75" Height="3.7109993489583335" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.HPI_ASSOC_SIGNS" Width="1.5" PointX="7.75" PointY="0.75" Height="2.9417936197916674" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.HPI_DURATIONS" Width="1.5" PointX="7.75" PointY="4.75" Height="2.9417936197916674" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.HPI_LOCATIONS" Width="1.5" PointX="7.75" PointY="8.75" Height="2.9417936197916674" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.HPI_MODI_FACTORS" Width="1.5" PointX="9.75" PointY="0.75" Height="2.9417936197916674" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.HPI_QUALITIES" Width="1.5" PointX="9.75" PointY="4.75" Height="2.9417936197916674" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.HPI_SEV_PAIN_SCALES" Width="1.5" PointX="9.75" PointY="8.75" Height="2.9417936197916674" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.HPI_SEVERITIES" Width="1.5" PointX="0.75" PointY="10.75" Height="2.9417936197916674" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.HPI_TIMINGS" Width="1.5" PointX="11.75" PointY="0.75" Height="2.9417936197916674" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.SURGERY_LIST" Width="1.5" PointX="2.75" PointY="11.75" Height="2.9417936197916674" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.SURGERY_TYPES" Width="1.5" PointX="11.75" PointY="4.75" Height="2.9417936197916674" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.PM_CENTER_PROC_CODES" Width="1.5" PointX="5.375" PointY="12.75" Height="5.6340136718750031" />
+        <edmx:EntityTypeShape EntityType="PMGroupKioskModel.KIOSK_ALLOWED_IP" Width="1.5" PointX="7.375" PointY="12.75" />
+      </edmx:Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

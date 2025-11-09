@@ -1,0 +1,762 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PMGroupExaminationModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="PMGroupExaminationModelStoreContainer">
+          <EntitySet Name="CARRIER_ONLINE_ACCESS_URL" EntityType="PMGroupExaminationModel.Store.CARRIER_ONLINE_ACCESS_URL" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FAMILY_HISTORY_CONDITIONS" EntityType="PMGroupExaminationModel.Store.FAMILY_HISTORY_CONDITIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="FAMILY_HISTORY_SECTIONS" EntityType="PMGroupExaminationModel.Store.FAMILY_HISTORY_SECTIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="INSURANCE_CARRIERS" EntityType="PMGroupExaminationModel.Store.INSURANCE_CARRIERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PERSONAL_HISTORY_CONDITIONS" EntityType="PMGroupExaminationModel.Store.PERSONAL_HISTORY_CONDITIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PERSONAL_HISTORY_SECTIONS" EntityType="PMGroupExaminationModel.Store.PERSONAL_HISTORY_SECTIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_INSURANCE_CARRIERS" EntityType="PMGroupExaminationModel.Store.PM_INSURANCE_CARRIERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="SYSTEM_CONDITIONS" EntityType="PMGroupExaminationModel.Store.SYSTEM_CONDITIONS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="COAU_IC1_FK" Association="PMGroupExaminationModel.Store.COAU_IC1_FK">
+            <End Role="INSURANCE_CARRIERS" EntitySet="INSURANCE_CARRIERS" />
+            <End Role="CARRIER_ONLINE_ACCESS_URL" EntitySet="CARRIER_ONLINE_ACCESS_URL" />
+          </AssociationSet>
+          <AssociationSet Name="COAU_PIC_FK" Association="PMGroupExaminationModel.Store.COAU_PIC_FK">
+            <End Role="PM_INSURANCE_CARRIERS" EntitySet="PM_INSURANCE_CARRIERS" />
+            <End Role="CARRIER_ONLINE_ACCESS_URL" EntitySet="CARRIER_ONLINE_ACCESS_URL" />
+          </AssociationSet>
+          <AssociationSet Name="FHC_FHS_FK" Association="PMGroupExaminationModel.Store.FHC_FHS_FK">
+            <End Role="FAMILY_HISTORY_SECTIONS" EntitySet="FAMILY_HISTORY_SECTIONS" />
+            <End Role="FAMILY_HISTORY_CONDITIONS" EntitySet="FAMILY_HISTORY_CONDITIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PHC_PHS_FK" Association="PMGroupExaminationModel.Store.PHC_PHS_FK">
+            <End Role="PERSONAL_HISTORY_SECTIONS" EntitySet="PERSONAL_HISTORY_SECTIONS" />
+            <End Role="PERSONAL_HISTORY_CONDITIONS" EntitySet="PERSONAL_HISTORY_CONDITIONS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CARRIER_ONLINE_ACCESS_URL">
+          <Key>
+            <PropertyRef Name="CAR_ONL_ACC_URL_ID" />
+          </Key>
+          <Property Name="CAR_ONL_ACC_URL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="URL_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="USER_ID" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="PASSWORD" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INS_CAR_ID" Type="number" Precision="10" />
+          <Property Name="PM_INS_CAR_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FAMILY_HISTORY_CONDITIONS">
+          <Key>
+            <PropertyRef Name="FAM_HIS_CON_ID" />
+          </Key>
+          <Property Name="FAM_HIS_CON_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="DISPLAY_SEQ" Type="number" Nullable="false" Precision="3" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="OTHER_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FAM_HIS_SEC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SHOW_TO_STUDENT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="FAMILY_HISTORY_SECTIONS">
+          <Key>
+            <PropertyRef Name="FAM_HIS_SEC_ID" />
+          </Key>
+          <Property Name="FAM_HIS_SEC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SHOW_TO_STUDENT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="DISPLAY_SEQ" Type="number" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="INSURANCE_CARRIERS">
+          <Key>
+            <PropertyRef Name="INS_CAR_ID" />
+          </Key>
+          <Property Name="INS_CAR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="AMD_CAR_ID" Type="varchar2" MaxLength="30" />
+          <Property Name="CARRIER_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ADDRESS_1" Type="varchar2" MaxLength="60" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="AMD_CAR_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CPID" Type="varchar2" MaxLength="10" />
+          <Property Name="BENEFIT_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="STATUS_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="PRE_AUTH_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="MED_REC_FAX" Type="varchar2" MaxLength="80" />
+          <Property Name="PRE_AUTH_FAX" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="PERSONAL_HISTORY_CONDITIONS">
+          <Key>
+            <PropertyRef Name="PER_HIS_CON_ID" />
+          </Key>
+          <Property Name="PER_HIS_CON_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DISPLAY_SEQ" Type="number" Nullable="false" Precision="3" />
+          <Property Name="OTHER_CONDITION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PER_HIS_SEC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SHOW_TO_STUDENT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="PERSONAL_HISTORY_SECTIONS">
+          <Key>
+            <PropertyRef Name="PER_HIS_SEC_ID" />
+          </Key>
+          <Property Name="PER_HIS_SEC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SHOW_TO_STUDENT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="DISPLAY_SEQ" Type="number" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="PM_INSURANCE_CARRIERS">
+          <Key>
+            <PropertyRef Name="PM_INS_CAR_ID" />
+          </Key>
+          <Property Name="PM_INS_CAR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ID_PAYER" Type="number" Precision="10" />
+          <Property Name="PAYER_SHORT_NAME" Type="varchar2" Nullable="false" MaxLength="45" />
+          <Property Name="PRIMARY_IDENTIFIER" Type="varchar2" MaxLength="20" />
+          <Property Name="EMCID" Type="varchar2" MaxLength="20" />
+          <Property Name="PAYER_TYPE" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="COMMERCIAL_ID" Type="varchar2" MaxLength="30" />
+          <Property Name="PAR_STATUS" Type="varchar2" MaxLength="1" />
+          <Property Name="ENROLLMENT_TYPE" Type="varchar2" MaxLength="1" />
+          <Property Name="ERA_PROF_AVAIL" Type="varchar2" MaxLength="1" />
+          <Property Name="ERA_INST_AVAIL" Type="varchar2" MaxLength="1" />
+          <Property Name="ACTIVE_PROF" Type="varchar2" MaxLength="1" />
+          <Property Name="ACTIVE_INST" Type="varchar2" MaxLength="1" />
+          <Property Name="STATUS_5010" Type="varchar2" MaxLength="10" />
+          <Property Name="STATUS_5010_INST" Type="varchar2" MaxLength="10" />
+          <Property Name="VIVATURE_PAYER_DESC" Type="varchar2" Nullable="false" MaxLength="125" />
+          <Property Name="CPID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="PAYER_NAME" Type="varchar2" Nullable="false" MaxLength="125" />
+          <Property Name="BENEFIT_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="STATUS_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="PRE_AUTH_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="MED_REC_FAX" Type="varchar2" MaxLength="80" />
+          <Property Name="PRE_AUTH_FAX" Type="varchar2" MaxLength="80" />
+          <Property Name="CLAIM_SUBMIT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ADDRESS_1" Type="varchar2" MaxLength="60" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" MaxLength="30" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="BCBS_MAPPING_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ADDR_STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ELIG_PAYER_ID" Type="varchar2" MaxLength="10" />
+          <Property Name="PROCESS_INACTIVE_EDI_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="SYSTEM_CONDITIONS">
+          <Key>
+            <PropertyRef Name="SYS_CON_ID" />
+          </Key>
+          <Property Name="SYS_CON_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="DISPLAY_SEQ" Type="number" Nullable="false" Precision="3" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="OTHER_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SYS_SEC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" />
+          <Property Name="SYSTEM_GENERATED_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="CONDITION_STATUS" Type="varchar2" MaxLength="10" />
+        </EntityType>
+        <Association Name="COAU_IC1_FK">
+          <End Role="INSURANCE_CARRIERS" Type="PMGroupExaminationModel.Store.INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Role="CARRIER_ONLINE_ACCESS_URL" Type="PMGroupExaminationModel.Store.CARRIER_ONLINE_ACCESS_URL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INSURANCE_CARRIERS">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="CARRIER_ONLINE_ACCESS_URL">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="COAU_PIC_FK">
+          <End Role="PM_INSURANCE_CARRIERS" Type="PMGroupExaminationModel.Store.PM_INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Role="CARRIER_ONLINE_ACCESS_URL" Type="PMGroupExaminationModel.Store.CARRIER_ONLINE_ACCESS_URL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_INSURANCE_CARRIERS">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="CARRIER_ONLINE_ACCESS_URL">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FHC_FHS_FK">
+          <End Role="FAMILY_HISTORY_SECTIONS" Type="PMGroupExaminationModel.Store.FAMILY_HISTORY_SECTIONS" Multiplicity="1" />
+          <End Role="FAMILY_HISTORY_CONDITIONS" Type="PMGroupExaminationModel.Store.FAMILY_HISTORY_CONDITIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FAMILY_HISTORY_SECTIONS">
+              <PropertyRef Name="FAM_HIS_SEC_ID" />
+            </Principal>
+            <Dependent Role="FAMILY_HISTORY_CONDITIONS">
+              <PropertyRef Name="FAM_HIS_SEC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PHC_PHS_FK">
+          <End Role="PERSONAL_HISTORY_SECTIONS" Type="PMGroupExaminationModel.Store.PERSONAL_HISTORY_SECTIONS" Multiplicity="1" />
+          <End Role="PERSONAL_HISTORY_CONDITIONS" Type="PMGroupExaminationModel.Store.PERSONAL_HISTORY_CONDITIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PERSONAL_HISTORY_SECTIONS">
+              <PropertyRef Name="PER_HIS_SEC_ID" />
+            </Principal>
+            <Dependent Role="PERSONAL_HISTORY_CONDITIONS">
+              <PropertyRef Name="PER_HIS_SEC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PMGroupExaminationModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="PMGroupExaminationEntities" annotation:LazyLoadingEnabled="true" >
+          <EntitySet Name="CARRIER_ONLINE_ACCESS_URL" EntityType="PMGroupExaminationModel.CARRIER_ONLINE_ACCESS_URL" />
+          <EntitySet Name="FAMILY_HISTORY_CONDITIONS" EntityType="PMGroupExaminationModel.FAMILY_HISTORY_CONDITIONS" />
+          <EntitySet Name="FAMILY_HISTORY_SECTIONS" EntityType="PMGroupExaminationModel.FAMILY_HISTORY_SECTIONS" />
+          <EntitySet Name="INSURANCE_CARRIERS" EntityType="PMGroupExaminationModel.INSURANCE_CARRIERS" />
+          <EntitySet Name="SYSTEM_CONDITIONS" EntityType="PMGroupExaminationModel.SYSTEM_CONDITIONS" />
+          <AssociationSet Name="COAU_IC1_FK" Association="PMGroupExaminationModel.COAU_IC1_FK">
+            <End Role="INSURANCE_CARRIERS" EntitySet="INSURANCE_CARRIERS" />
+            <End Role="CARRIER_ONLINE_ACCESS_URL" EntitySet="CARRIER_ONLINE_ACCESS_URL" />
+          </AssociationSet>
+          <AssociationSet Name="FHC_FHS_FK" Association="PMGroupExaminationModel.FHC_FHS_FK">
+            <End Role="FAMILY_HISTORY_SECTIONS" EntitySet="FAMILY_HISTORY_SECTIONS" />
+            <End Role="FAMILY_HISTORY_CONDITIONS" EntitySet="FAMILY_HISTORY_CONDITIONS" />
+          </AssociationSet>
+          <EntitySet Name="PERSONAL_HISTORY_CONDITIONS" EntityType="PMGroupExaminationModel.PERSONAL_HISTORY_CONDITIONS" />
+          <EntitySet Name="PERSONAL_HISTORY_SECTIONS" EntityType="PMGroupExaminationModel.PERSONAL_HISTORY_SECTIONS" />
+          <AssociationSet Name="PHC_PHS_FK" Association="PMGroupExaminationModel.PHC_PHS_FK">
+            <End Role="PERSONAL_HISTORY_SECTIONS" EntitySet="PERSONAL_HISTORY_SECTIONS" />
+            <End Role="PERSONAL_HISTORY_CONDITIONS" EntitySet="PERSONAL_HISTORY_CONDITIONS" />
+          </AssociationSet>
+          <EntitySet Name="PM_INSURANCE_CARRIERS" EntityType="PMGroupExaminationModel.PM_INSURANCE_CARRIERS" />
+          <AssociationSet Name="COAU_PIC_FK" Association="PMGroupExaminationModel.COAU_PIC_FK">
+            <End Role="PM_INSURANCE_CARRIERS" EntitySet="PM_INSURANCE_CARRIERS" />
+            <End Role="CARRIER_ONLINE_ACCESS_URL" EntitySet="CARRIER_ONLINE_ACCESS_URL" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CARRIER_ONLINE_ACCESS_URL">
+          <Key>
+            <PropertyRef Name="CAR_ONL_ACC_URL_ID" />
+          </Key>
+          <Property Type="Int32" Name="CAR_ONL_ACC_URL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="URL_NAME" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="USER_ID" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PASSWORD" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="INS_CAR_ID" />
+          <Property Type="Int32" Name="PM_INS_CAR_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="INSURANCE_CARRIERS" Relationship="PMGroupExaminationModel.COAU_IC1_FK" FromRole="CARRIER_ONLINE_ACCESS_URL" ToRole="INSURANCE_CARRIERS" />
+          <NavigationProperty Name="PM_INSURANCE_CARRIERS" Relationship="PMGroupExaminationModel.COAU_PIC_FK" FromRole="CARRIER_ONLINE_ACCESS_URL" ToRole="PM_INSURANCE_CARRIERS" />
+        </EntityType>
+        <EntityType Name="FAMILY_HISTORY_CONDITIONS">
+          <Key>
+            <PropertyRef Name="FAM_HIS_CON_ID" />
+          </Key>
+          <Property Type="Int32" Name="FAM_HIS_CON_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="OTHER_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="FAM_HIS_SEC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="SHOW_TO_STUDENT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <NavigationProperty Name="FAMILY_HISTORY_SECTIONS" Relationship="PMGroupExaminationModel.FHC_FHS_FK" FromRole="FAMILY_HISTORY_CONDITIONS" ToRole="FAMILY_HISTORY_SECTIONS" />
+        </EntityType>
+        <EntityType Name="FAMILY_HISTORY_SECTIONS">
+          <Key>
+            <PropertyRef Name="FAM_HIS_SEC_ID" />
+          </Key>
+          <Property Type="Int32" Name="FAM_HIS_SEC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="SHOW_TO_STUDENT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+          <NavigationProperty Name="FAMILY_HISTORY_CONDITIONS" Relationship="PMGroupExaminationModel.FHC_FHS_FK" FromRole="FAMILY_HISTORY_SECTIONS" ToRole="FAMILY_HISTORY_CONDITIONS" />
+        </EntityType>
+        <EntityType Name="INSURANCE_CARRIERS">
+          <Key>
+            <PropertyRef Name="INS_CAR_ID" />
+          </Key>
+          <Property Type="Int32" Name="INS_CAR_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="AMD_CAR_ID" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CARRIER_NAME" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_1" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CITY" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ZIP" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="AMD_CAR_CODE" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="String" Name="CPID" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BENEFIT_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_AUTH_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MED_REC_FAX" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_AUTH_FAX" MaxLength="80" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CARRIER_ONLINE_ACCESS_URL" Relationship="PMGroupExaminationModel.COAU_IC1_FK" FromRole="INSURANCE_CARRIERS" ToRole="CARRIER_ONLINE_ACCESS_URL" />
+        </EntityType>
+        <EntityType Name="SYSTEM_CONDITIONS">
+          <Key>
+            <PropertyRef Name="SYS_CON_ID" />
+          </Key>
+          <Property Type="Int32" Name="SYS_CON_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="OTHER_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="SYS_SEC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="GRP_ID" />
+          <Property Type="String" Name="CREATED_BY" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" />
+          <Property Type="String" Name="LAST_UPDATED_BY" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" />
+          <Property Type="String" Name="SYSTEM_GENERATED_FLAG" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONDITION_STATUS" MaxLength="10" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="COAU_IC1_FK">
+          <End Type="PMGroupExaminationModel.INSURANCE_CARRIERS" Role="INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Type="PMGroupExaminationModel.CARRIER_ONLINE_ACCESS_URL" Role="CARRIER_ONLINE_ACCESS_URL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INSURANCE_CARRIERS">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="CARRIER_ONLINE_ACCESS_URL">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FHC_FHS_FK">
+          <End Type="PMGroupExaminationModel.FAMILY_HISTORY_SECTIONS" Role="FAMILY_HISTORY_SECTIONS" Multiplicity="1" />
+          <End Type="PMGroupExaminationModel.FAMILY_HISTORY_CONDITIONS" Role="FAMILY_HISTORY_CONDITIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="FAMILY_HISTORY_SECTIONS">
+              <PropertyRef Name="FAM_HIS_SEC_ID" />
+            </Principal>
+            <Dependent Role="FAMILY_HISTORY_CONDITIONS">
+              <PropertyRef Name="FAM_HIS_SEC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PERSONAL_HISTORY_CONDITIONS">
+          <Key>
+            <PropertyRef Name="PER_HIS_CON_ID" />
+          </Key>
+          <Property Type="Int32" Name="PER_HIS_CON_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+          <Property Type="String" Name="OTHER_CONDITION_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PER_HIS_SEC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="SHOW_TO_STUDENT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <NavigationProperty Name="PERSONAL_HISTORY_SECTIONS" Relationship="PMGroupExaminationModel.PHC_PHS_FK" FromRole="PERSONAL_HISTORY_CONDITIONS" ToRole="PERSONAL_HISTORY_SECTIONS" />
+        </EntityType>
+        <EntityType Name="PERSONAL_HISTORY_SECTIONS">
+          <Key>
+            <PropertyRef Name="PER_HIS_SEC_ID" />
+          </Key>
+          <Property Type="Int32" Name="PER_HIS_SEC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DISPLAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="SHOW_TO_STUDENT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int16" Name="DISPLAY_SEQ" Nullable="false" />
+          <NavigationProperty Name="PERSONAL_HISTORY_CONDITIONS" Relationship="PMGroupExaminationModel.PHC_PHS_FK" FromRole="PERSONAL_HISTORY_SECTIONS" ToRole="PERSONAL_HISTORY_CONDITIONS" />
+        </EntityType>
+        <Association Name="PHC_PHS_FK">
+          <End Type="PMGroupExaminationModel.PERSONAL_HISTORY_SECTIONS" Role="PERSONAL_HISTORY_SECTIONS" Multiplicity="1" />
+          <End Type="PMGroupExaminationModel.PERSONAL_HISTORY_CONDITIONS" Role="PERSONAL_HISTORY_CONDITIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PERSONAL_HISTORY_SECTIONS">
+              <PropertyRef Name="PER_HIS_SEC_ID" />
+            </Principal>
+            <Dependent Role="PERSONAL_HISTORY_CONDITIONS">
+              <PropertyRef Name="PER_HIS_SEC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PM_INSURANCE_CARRIERS">
+          <Key>
+            <PropertyRef Name="PM_INS_CAR_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_INS_CAR_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ID_PAYER" />
+          <Property Type="String" Name="PAYER_SHORT_NAME" Nullable="false" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRIMARY_IDENTIFIER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMCID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYER_TYPE" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="COMMERCIAL_ID" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAR_STATUS" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ENROLLMENT_TYPE" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ERA_PROF_AVAIL" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ERA_INST_AVAIL" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACTIVE_PROF" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACTIVE_INST" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS_5010" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS_5010_INST" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="VIVATURE_PAYER_DESC" Nullable="false" MaxLength="125" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CPID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYER_NAME" Nullable="false" MaxLength="125" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BENEFIT_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_AUTH_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MED_REC_FAX" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_AUTH_FAX" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CLAIM_SUBMIT_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_1" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CITY" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ZIP" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BCBS_MAPPING_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDR_STATE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BILLABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ELIG_PAYER_ID" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROCESS_INACTIVE_EDI_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CARRIER_ONLINE_ACCESS_URL" Relationship="PMGroupExaminationModel.COAU_PIC_FK" FromRole="PM_INSURANCE_CARRIERS" ToRole="CARRIER_ONLINE_ACCESS_URL" />
+        </EntityType>
+        <Association Name="COAU_PIC_FK">
+          <End Type="PMGroupExaminationModel.PM_INSURANCE_CARRIERS" Role="PM_INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Type="PMGroupExaminationModel.CARRIER_ONLINE_ACCESS_URL" Role="CARRIER_ONLINE_ACCESS_URL" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_INSURANCE_CARRIERS">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="CARRIER_ONLINE_ACCESS_URL">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PMGroupExaminationModelStoreContainer" CdmEntityContainer="PMGroupExaminationEntities" >
+          <EntitySetMapping Name="CARRIER_ONLINE_ACCESS_URL">
+            <EntityTypeMapping TypeName="PMGroupExaminationModel.CARRIER_ONLINE_ACCESS_URL">
+              <MappingFragment StoreEntitySet="CARRIER_ONLINE_ACCESS_URL">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PM_INS_CAR_ID" ColumnName="PM_INS_CAR_ID" />
+                <ScalarProperty Name="INS_CAR_ID" ColumnName="INS_CAR_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PASSWORD" ColumnName="PASSWORD" />
+                <ScalarProperty Name="USER_ID" ColumnName="USER_ID" />
+                <ScalarProperty Name="URL_NAME" ColumnName="URL_NAME" />
+                <ScalarProperty Name="CAR_ONL_ACC_URL_ID" ColumnName="CAR_ONL_ACC_URL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FAMILY_HISTORY_CONDITIONS">
+            <EntityTypeMapping TypeName="PMGroupExaminationModel.FAMILY_HISTORY_CONDITIONS">
+              <MappingFragment StoreEntitySet="FAMILY_HISTORY_CONDITIONS">
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="SHOW_TO_STUDENT_FLAG" ColumnName="SHOW_TO_STUDENT_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="FAM_HIS_SEC_ID" ColumnName="FAM_HIS_SEC_ID" />
+                <ScalarProperty Name="OTHER_FLAG" ColumnName="OTHER_FLAG" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="FAM_HIS_CON_ID" ColumnName="FAM_HIS_CON_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FAMILY_HISTORY_SECTIONS">
+            <EntityTypeMapping TypeName="PMGroupExaminationModel.FAMILY_HISTORY_SECTIONS">
+              <MappingFragment StoreEntitySet="FAMILY_HISTORY_SECTIONS">
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="SHOW_TO_STUDENT_FLAG" ColumnName="SHOW_TO_STUDENT_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="FAM_HIS_SEC_ID" ColumnName="FAM_HIS_SEC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="INSURANCE_CARRIERS">
+            <EntityTypeMapping TypeName="PMGroupExaminationModel.INSURANCE_CARRIERS">
+              <MappingFragment StoreEntitySet="INSURANCE_CARRIERS">
+                <ScalarProperty Name="PRE_AUTH_FAX" ColumnName="PRE_AUTH_FAX" />
+                <ScalarProperty Name="MED_REC_FAX" ColumnName="MED_REC_FAX" />
+                <ScalarProperty Name="PRE_AUTH_PHONE" ColumnName="PRE_AUTH_PHONE" />
+                <ScalarProperty Name="STATUS_PHONE" ColumnName="STATUS_PHONE" />
+                <ScalarProperty Name="BENEFIT_PHONE" ColumnName="BENEFIT_PHONE" />
+                <ScalarProperty Name="CPID" ColumnName="CPID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="AMD_CAR_CODE" ColumnName="AMD_CAR_CODE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="ADDRESS_1" ColumnName="ADDRESS_1" />
+                <ScalarProperty Name="CARRIER_NAME" ColumnName="CARRIER_NAME" />
+                <ScalarProperty Name="AMD_CAR_ID" ColumnName="AMD_CAR_ID" />
+                <ScalarProperty Name="INS_CAR_ID" ColumnName="INS_CAR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SYSTEM_CONDITIONS">
+            <EntityTypeMapping TypeName="PMGroupExaminationModel.SYSTEM_CONDITIONS">
+              <MappingFragment StoreEntitySet="SYSTEM_CONDITIONS">
+                <ScalarProperty Name="CONDITION_STATUS" ColumnName="CONDITION_STATUS" />
+                <ScalarProperty Name="SYSTEM_GENERATED_FLAG" ColumnName="SYSTEM_GENERATED_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="SYS_SEC_ID" ColumnName="SYS_SEC_ID" />
+                <ScalarProperty Name="OTHER_FLAG" ColumnName="OTHER_FLAG" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="SYS_CON_ID" ColumnName="SYS_CON_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PERSONAL_HISTORY_CONDITIONS">
+            <EntityTypeMapping TypeName="PMGroupExaminationModel.PERSONAL_HISTORY_CONDITIONS">
+              <MappingFragment StoreEntitySet="PERSONAL_HISTORY_CONDITIONS">
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="SHOW_TO_STUDENT_FLAG" ColumnName="SHOW_TO_STUDENT_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PER_HIS_SEC_ID" ColumnName="PER_HIS_SEC_ID" />
+                <ScalarProperty Name="OTHER_CONDITION_FLAG" ColumnName="OTHER_CONDITION_FLAG" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PER_HIS_CON_ID" ColumnName="PER_HIS_CON_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PERSONAL_HISTORY_SECTIONS">
+            <EntityTypeMapping TypeName="PMGroupExaminationModel.PERSONAL_HISTORY_SECTIONS">
+              <MappingFragment StoreEntitySet="PERSONAL_HISTORY_SECTIONS">
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="SHOW_TO_STUDENT_FLAG" ColumnName="SHOW_TO_STUDENT_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PER_HIS_SEC_ID" ColumnName="PER_HIS_SEC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_INSURANCE_CARRIERS">
+            <EntityTypeMapping TypeName="PMGroupExaminationModel.PM_INSURANCE_CARRIERS">
+              <MappingFragment StoreEntitySet="PM_INSURANCE_CARRIERS">
+                <ScalarProperty Name="PROCESS_INACTIVE_EDI_FLAG" ColumnName="PROCESS_INACTIVE_EDI_FLAG" />
+                <ScalarProperty Name="ELIG_PAYER_ID" ColumnName="ELIG_PAYER_ID" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="ADDR_STATE" ColumnName="ADDR_STATE" />
+                <ScalarProperty Name="BCBS_MAPPING_FLAG" ColumnName="BCBS_MAPPING_FLAG" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="ADDRESS_1" ColumnName="ADDRESS_1" />
+                <ScalarProperty Name="CLAIM_SUBMIT_TYPE" ColumnName="CLAIM_SUBMIT_TYPE" />
+                <ScalarProperty Name="PRE_AUTH_FAX" ColumnName="PRE_AUTH_FAX" />
+                <ScalarProperty Name="MED_REC_FAX" ColumnName="MED_REC_FAX" />
+                <ScalarProperty Name="PRE_AUTH_PHONE" ColumnName="PRE_AUTH_PHONE" />
+                <ScalarProperty Name="STATUS_PHONE" ColumnName="STATUS_PHONE" />
+                <ScalarProperty Name="BENEFIT_PHONE" ColumnName="BENEFIT_PHONE" />
+                <ScalarProperty Name="PAYER_NAME" ColumnName="PAYER_NAME" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CPID" ColumnName="CPID" />
+                <ScalarProperty Name="VIVATURE_PAYER_DESC" ColumnName="VIVATURE_PAYER_DESC" />
+                <ScalarProperty Name="STATUS_5010_INST" ColumnName="STATUS_5010_INST" />
+                <ScalarProperty Name="STATUS_5010" ColumnName="STATUS_5010" />
+                <ScalarProperty Name="ACTIVE_INST" ColumnName="ACTIVE_INST" />
+                <ScalarProperty Name="ACTIVE_PROF" ColumnName="ACTIVE_PROF" />
+                <ScalarProperty Name="ERA_INST_AVAIL" ColumnName="ERA_INST_AVAIL" />
+                <ScalarProperty Name="ERA_PROF_AVAIL" ColumnName="ERA_PROF_AVAIL" />
+                <ScalarProperty Name="ENROLLMENT_TYPE" ColumnName="ENROLLMENT_TYPE" />
+                <ScalarProperty Name="PAR_STATUS" ColumnName="PAR_STATUS" />
+                <ScalarProperty Name="COMMERCIAL_ID" ColumnName="COMMERCIAL_ID" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="PAYER_TYPE" ColumnName="PAYER_TYPE" />
+                <ScalarProperty Name="EMCID" ColumnName="EMCID" />
+                <ScalarProperty Name="PRIMARY_IDENTIFIER" ColumnName="PRIMARY_IDENTIFIER" />
+                <ScalarProperty Name="PAYER_SHORT_NAME" ColumnName="PAYER_SHORT_NAME" />
+                <ScalarProperty Name="ID_PAYER" ColumnName="ID_PAYER" />
+                <ScalarProperty Name="PM_INS_CAR_ID" ColumnName="PM_INS_CAR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="PMGroupExaminationModel" ZoomLevel="77" >
+        <EntityTypeShape EntityType="PMGroupExaminationModel.CARRIER_ONLINE_ACCESS_URL" Width="1.5" PointX="3" PointY="1.875" Height="3.7109993489583331" />
+        <EntityTypeShape EntityType="PMGroupExaminationModel.FAMILY_HISTORY_CONDITIONS" Width="1.5" PointX="8" PointY="1" Height="3.7109993489583317" />
+        <EntityTypeShape EntityType="PMGroupExaminationModel.FAMILY_HISTORY_SECTIONS" Width="1.5" PointX="5.75" PointY="1.125" Height="3.5186979166666661" />
+        <EntityTypeShape EntityType="PMGroupExaminationModel.INSURANCE_CARRIERS" Width="1.5" PointX="0.75" PointY="1.125" Height="5.2494108072916656" />
+        <EntityTypeShape EntityType="PMGroupExaminationModel.SYSTEM_CONDITIONS" Width="1.5" PointX="5.75" PointY="5.75" Height="3.9033007812499996" />
+        <AssociationConnector Association="PMGroupExaminationModel.COAU_IC1_FK" >
+          <ConnectorPoint PointX="2.25" PointY="3.7304996744791659" />
+          <ConnectorPoint PointX="3" PointY="3.7304996744791659" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMGroupExaminationModel.FHC_FHS_FK" >
+          <ConnectorPoint PointX="7.25" PointY="2.8843489583333328" />
+          <ConnectorPoint PointX="8" PointY="2.8843489583333328" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMGroupExaminationModel.PERSONAL_HISTORY_CONDITIONS" Width="1.5" PointX="10.625" PointY="6" Height="3.7109993489583317" />
+        <EntityTypeShape EntityType="PMGroupExaminationModel.PERSONAL_HISTORY_SECTIONS" Width="1.5" PointX="8.375" PointY="6.125" Height="3.5186979166666674" />
+        <AssociationConnector Association="PMGroupExaminationModel.PHC_PHS_FK" >
+          <ConnectorPoint PointX="9.875" PointY="7.8843489583333337" />
+          <ConnectorPoint PointX="10.625" PointY="7.8843489583333337" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMGroupExaminationModel.PM_INSURANCE_CARRIERS" Width="1.5" PointX="0.75" PointY="8.25" Height="8.7108365885416674" />
+        <AssociationConnector Association="PMGroupExaminationModel.COAU_PIC_FK" >
+          <ConnectorPoint PointX="2.25" PointY="12.605418294270834" />
+          <ConnectorPoint PointX="3.75" PointY="12.605418294270834" />
+          <ConnectorPoint PointX="3.75" PointY="5.5859993489583326" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

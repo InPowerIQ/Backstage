@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report DataSourceName="sdsHeader" Width="19.3000005086263in" Name="BeneficiariesPlans" xmlns="http://schemas.telerik.com/reporting/2017/3.0">
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT 'Group : ' || grp_num || ' - ' || name grp_name  FROM groups WHERE grp_id = :P_GRP_ID" Name="sdsHeader">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_GRP_ID">
+          <Value>
+            <String>= Parameters.P_GRP_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ConnectionString="MyConnStr" SelectCommand="SELECT&#xD;&#xA;                g.grp_num&#xD;&#xA;                , g.name grp_name&#xD;&#xA;                , plt.pln_typ_code plan_type&#xD;&#xA;                , p.pln_num&#xD;&#xA;                , p.description plan_desc&#xD;&#xA;                , pty_pkg.get_pty_name ( pp.pty_id ) emp_name&#xD;&#xA;                , pp.effective_date &quot;EFF_DATE&quot;&#xD;&#xA;                , pp.termination_date &quot;TERM_DATE&quot;&#xD;&#xA;                , pb.last_name || ', ' || pb.first_name ben_name&#xD;&#xA;                , pb.relation&#xD;&#xA;                , decode(primary_beneficiary_flag, 'Y', 'YES', 'NO') &quot;PRIMARY?&quot;&#xD;&#xA;                , percentage&#xD;&#xA;                , addr_line_1&#xD;&#xA;                , city&#xD;&#xA;                , zip&#xD;&#xA;                , email&#xD;&#xA;FROM&#xD;&#xA;                part_beneficiaries &#x9;pb&#xD;&#xA;                JOIN plan_participants  pp &#x9;ON ( pp.pln_prt_id = pb.pln_prt_id )&#xD;&#xA;                JOIN plans &#x9;&#x9;p &#x9;ON ( p.pln_id = pp.pln_id )&#xD;&#xA;                JOIN plan_types &#x9;plt &#x9;ON ( p.pln_typ_id = plt.pln_typ_id )&#xD;&#xA;                JOIN groups &#x9;&#x9;g &#x9;ON ( g.grp_id = p.grp_id )&#xD;&#xA;WHERE&#xD;&#xA;                g.grp_id = :P_GRP_ID&#xD;&#xA;&#x9;&#x9;AND p.pln_id = NVL(:P_PLN_ID, p.pln_id)&#xD;&#xA;                AND TRUNC(:P_AS_OF_DATE) BETWEEN pp.effective_date AND NVL(pp.termination_date, p.termination_date)&#xD;&#xA;ORDER BY&#xD;&#xA;                plan_type&#xD;&#xA;                , p.pln_num&#xD;&#xA;                , emp_name&#xD;&#xA;                , ben_name&#xD;&#xA;               &#xD;&#xA;" Name="sdsBeneficiaries">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_GRP_ID">
+          <Value>
+            <String>= Parameters.P_GRP_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="Int64" Name="P_PLN_ID">
+          <Value>
+            <String>= Parameters.P_PLN_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="DateTime" Name="P_AS_OF_DATE">
+          <Value>
+            <String>= Parameters.P_AS_OF_DATE.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <PageHeaderSection Height="0.76007874806722in" Name="pageHeaderSection1">
+      <Items>
+        <TextBox Width="19.1978829701742in" Height="0.29992135365804in" Left="0.0000394185384113in" Top="0in" Value="Beneficiaries Plans" Name="textBox1">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="12pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="19.197883605957in" Height="0.23in" Left="0.00003941853841205in" Top="0.300000031789144in" Value="= Fields.GRP_NAME" Name="textBox8">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="11pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="19.2in" Height="0.23in" Left="0in" Top="0.530078728993734in" Value="= &quot; As Of Date: &quot; + Format(&quot;{0:MM-dd-yyyy}&quot;, Parameters.P_AS_OF_DATE.Value)" Format="{0:MM-dd-yyyy}" Name="textBox10" StyleName="">
+          <Style TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="11pt" Bold="True" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageHeaderSection>
+    <DetailSection Height="0.510416666666667in" Name="detailSection1">
+      <Items>
+        <Table DataSourceName="sdsBeneficiaries" Width="19.1979226386815in" Height="0.51041665627906in" Left="0in" Top="0in" Name="table1">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.937500135467291in" Height="0.239583333333333in" Left="0in" Top="0in" Value="= Fields.PLAN_TYPE" Name="textBox3" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.947916597060272in" Height="0.239583333333333in" Left="0in" Top="0in" Value="= Fields.PLN_NUM" Name="textBox5" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.4479172654745in" Height="0.239583326627222in" Left="0in" Top="0in" Value="= Fields.PLAN_DESC" Name="textBox7" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.60416686562907in" Height="0.239583304640853in" Left="0in" Top="0in" Value="= Fields.EMP_NAME" Name="textBox13" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1in" Height="0.239583333333333in" Left="0in" Top="0in" Value="= Fields.EFF_DATE" Format="{0:MM-dd-yyyy}" Name="textBox15" StyleName="">
+                    <Style TextAlign="Center" />
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.35416701639758in" Height="0.239583326627222in" Left="0in" Top="0in" Value="= Fields.TERM_DATE" Format="{0:MM-dd-yyyy}" Name="textBox17" StyleName="">
+                    <Style TextAlign="Center" />
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="2.37500063795697in" Height="0.239583304640853in" Left="0in" Top="0in" Value="= Fields.BEN_NAME" Name="textBox21" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="7" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1in" Height="0.239583333333333in" Left="0in" Top="0in" Value="= Fields.RELATION" Name="textBox23" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="8" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.739583511184932in" Height="0.239583326627222in" Left="0in" Top="0in" Value="= Fields.[PRIMARY?]" Name="textBox25" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="9" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="0.92708324912014in" Height="0.239583304640853in" Left="0in" Top="0in" Value="= Fields.PERCENTAGE" Name="textBox27" StyleName="">
+                    <Style TextAlign="Right" />
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="10" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1.86458339596007in" Height="0.239583304640853in" Left="0in" Top="0in" Value="= Fields.ADDR_LINE_1" Name="textBox29" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="11" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1in" Height="0.239583333333333in" Left="0in" Top="0in" Value="= Fields.CITY" Name="textBox31" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="12" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1in" Height="0.239583333333333in" Left="0in" Top="0in" Value="= Fields.ZIP" Name="textBox33" StyleName="" />
+                </ReportItem>
+              </TableCell>
+              <TableCell RowIndex="0" ColumnIndex="13" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="1in" Height="0.239583333333333in" Left="0in" Top="0in" Value="= Fields.EMAIL" Name="textBox35" StyleName="" />
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="0.937501408988538in" />
+              <Column Width="0.947916408257583in" />
+              <Column Width="2.4479213231027in" />
+              <Column Width="2.60416633713217in" />
+              <Column Width="0.999999986743006in" />
+              <Column Width="1.35416660401584in" />
+              <Column Width="2.37500059429569in" />
+              <Column Width="0.999999986743006in" />
+              <Column Width="0.739583667708262in" />
+              <Column Width="0.927083262934754in" />
+              <Column Width="1.86458309853092in" />
+              <Column Width="0.999999986743006in" />
+              <Column Width="0.999999986743006in" />
+              <Column Width="0.999999986743006in" />
+            </Columns>
+            <Rows>
+              <Row Height="0.239583305484895in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="detailTableGroup">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="group12">
+              <ReportItem>
+                <TextBox Width="0.937500542238572in" Height="0.270833336413571in" Left="0in" Top="0in" Value="Plan Type" Name="textBox2">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group13">
+              <ReportItem>
+                <TextBox Width="0.947916021933328in" Height="0.270833336413571in" Left="0in" Top="0in" Value="Plan Num" Name="textBox4">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group14">
+              <ReportItem>
+                <TextBox Width="2.44791721075929in" Height="0.270833336413571in" Left="0in" Top="0in" Value="Plan Description" Name="textBox6">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group15">
+              <ReportItem>
+                <TextBox Width="2.60416686562907in" Height="0.270833341371744in" Left="0in" Top="0in" Value="Employee Name" Name="textBox12" StyleName="">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group16">
+              <ReportItem>
+                <TextBox Width="1.00000021595841in" Height="0.270833336413571in" Left="0in" Top="0in" Value="Effective Date" Name="textBox14" StyleName="">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group17">
+              <ReportItem>
+                <TextBox Width="1.35416631044408in" Height="0.270833336413571in" Left="0in" Top="0in" Value="Termination Date" Name="textBox16" StyleName="">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group19">
+              <ReportItem>
+                <TextBox Width="2.37500063795697in" Height="0.270833341371744in" Left="0in" Top="0in" Value="Beneficiary Name" Name="textBox20" StyleName="">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group20">
+              <ReportItem>
+                <TextBox Width="1.00000021595841in" Height="0.270833336413571in" Left="0in" Top="0in" Value="Relation" Name="textBox22" StyleName="">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group21">
+              <ReportItem>
+                <TextBox Width="0.739583384941529in" Height="0.270833336413571in" Left="0in" Top="0in" Value="Primary?" Name="textBox24" StyleName="">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group22">
+              <ReportItem>
+                <TextBox Width="0.92708324912014in" Height="0.270833341371745in" Left="0in" Top="0in" Value="Percentage" Name="textBox26" StyleName="">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group23">
+              <ReportItem>
+                <TextBox Width="1.86458339596007in" Height="0.270833341371744in" Left="0in" Top="0in" Value="Address" Name="textBox28" StyleName="">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group24">
+              <ReportItem>
+                <TextBox Width="1.00000021595841in" Height="0.270833336413571in" Left="0in" Top="0in" Value="City" Name="textBox30" StyleName="">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group25">
+              <ReportItem>
+                <TextBox Width="1.00000021595841in" Height="0.270833336413571in" Left="0in" Top="0in" Value="Zip" Name="textBox32" StyleName="">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+            <TableGroup Name="group26">
+              <ReportItem>
+                <TextBox Width="1.00000021595841in" Height="0.270833336413571in" Left="0in" Top="0in" Value="Email" Name="textBox34" StyleName="">
+                  <Style>
+                    <Font Bold="True" />
+                  </Style>
+                </TextBox>
+              </ReportItem>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="True" ColumnCount="1" ColumnSpacing="0in" ContinuousPaper="False">
+    <Margins>
+      <MarginsU Left="1in" Right="1in" Top="1in" Bottom="1in" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <ReportParameters>
+    <ReportParameter Name="P_GRP_ID" Type="Integer">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_AS_OF_DATE" Type="DateTime">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_PLN_ID" Type="Integer" AllowNull="True">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

@@ -1,0 +1,617 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Model.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ModelStoreContainer">
+          <EntitySet Name="GUARDIAN_ELIGIBLE_CARRIERS" EntityType="Model.Store.GUARDIAN_ELIGIBLE_CARRIERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="Model.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTY_RELATIONSHIPS" EntityType="Model.Store.PARTY_RELATIONSHIPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTY_TYPES" EntityType="Model.Store.PARTY_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTY_USAGES" EntityType="Model.Store.PARTY_USAGES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="RELATIONSHIP_TYPES" EntityType="Model.Store.RELATIONSHIP_TYPES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="GEC_PTY_FK" Association="Model.Store.GEC_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="GUARDIAN_ELIGIBLE_CARRIERS" EntitySet="GUARDIAN_ELIGIBLE_CARRIERS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_REL_PTY_FK" Association="Model.Store.PTY_REL_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PARTY_RELATIONSHIPS" EntitySet="PARTY_RELATIONSHIPS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_REL_PTY_PRINCIPAL_FK" Association="Model.Store.PTY_REL_PTY_PRINCIPAL_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PARTY_RELATIONSHIPS" EntitySet="PARTY_RELATIONSHIPS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_REL_REL_TYP_FK" Association="Model.Store.PTY_REL_REL_TYP_FK">
+            <End Role="RELATIONSHIP_TYPES" EntitySet="RELATIONSHIP_TYPES" />
+            <End Role="PARTY_RELATIONSHIPS" EntitySet="PARTY_RELATIONSHIPS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_USG_PTY_FK" Association="Model.Store.PTY_USG_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_USG_PTY_TYP_FK" Association="Model.Store.PTY_USG_PTY_TYP_FK">
+            <End Role="PARTY_TYPES" EntitySet="PARTY_TYPES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="GUARDIAN_ELIGIBLE_CARRIERS">
+          <Key>
+            <PropertyRef Name="GUAR_ELIG_CAR_ID" />
+          </Key>
+          <Property Name="GUAR_ELIG_CAR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+          <Property Name="MEMBER_ID" Type="varchar2" MaxLength="12" />
+        </EntityType>
+        <EntityType Name="PARTY_RELATIONSHIPS">
+          <Key>
+            <PropertyRef Name="PTY_REL_ID" />
+          </Key>
+          <Property Name="PTY_REL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRINCIPAL_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="RELATED_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="REL_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTY_TYPES">
+          <Key>
+            <PropertyRef Name="PTY_TYP_ID" />
+          </Key>
+          <Property Name="PTY_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTY_USAGES">
+          <Key>
+            <PropertyRef Name="PTY_USG_ID" />
+          </Key>
+          <Property Name="PTY_USG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RELATIONSHIP_TYPES">
+          <Key>
+            <PropertyRef Name="REL_TYP_ID" />
+          </Key>
+          <Property Name="REL_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REL_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EDI_RELATIONSHIP_CODE" Type="varchar2" Nullable="false" MaxLength="2" />
+        </EntityType>
+        <Association Name="GEC_PTY_FK">
+          <End Role="PARTIES" Type="Model.Store.PARTIES" Multiplicity="1" />
+          <End Role="GUARDIAN_ELIGIBLE_CARRIERS" Type="Model.Store.GUARDIAN_ELIGIBLE_CARRIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="GUARDIAN_ELIGIBLE_CARRIERS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_REL_PTY_FK">
+          <End Role="PARTIES" Type="Model.Store.PARTIES" Multiplicity="1" />
+          <End Role="PARTY_RELATIONSHIPS" Type="Model.Store.PARTY_RELATIONSHIPS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_RELATIONSHIPS">
+              <PropertyRef Name="RELATED_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_REL_PTY_PRINCIPAL_FK">
+          <End Role="PARTIES" Type="Model.Store.PARTIES" Multiplicity="1" />
+          <End Role="PARTY_RELATIONSHIPS" Type="Model.Store.PARTY_RELATIONSHIPS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_RELATIONSHIPS">
+              <PropertyRef Name="PRINCIPAL_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_REL_REL_TYP_FK">
+          <End Role="RELATIONSHIP_TYPES" Type="Model.Store.RELATIONSHIP_TYPES" Multiplicity="1" />
+          <End Role="PARTY_RELATIONSHIPS" Type="Model.Store.PARTY_RELATIONSHIPS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RELATIONSHIP_TYPES">
+              <PropertyRef Name="REL_TYP_ID" />
+            </Principal>
+            <Dependent Role="PARTY_RELATIONSHIPS">
+              <PropertyRef Name="REL_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_USG_PTY_FK">
+          <End Role="PARTIES" Type="Model.Store.PARTIES" Multiplicity="1" />
+          <End Role="PARTY_USAGES" Type="Model.Store.PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_USG_PTY_TYP_FK">
+          <End Role="PARTY_TYPES" Type="Model.Store.PARTY_TYPES" Multiplicity="1" />
+          <End Role="PARTY_USAGES" Type="Model.Store.PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTY_TYPES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Model" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="PARTY_TYPES" EntityType="Model.PARTY_TYPES" />
+          <EntitySet Name="PARTY_USAGES" EntityType="Model.PARTY_USAGES" />
+          <AssociationSet Name="PTY_USG_PTY_TYP_FK" Association="Model.PTY_USG_PTY_TYP_FK">
+            <End Role="PARTY_TYPES" EntitySet="PARTY_TYPES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+          <EntitySet Name="PARTY_RELATIONSHIPS" EntityType="Model.PARTY_RELATIONSHIPS" />
+          <EntitySet Name="RELATIONSHIP_TYPES" EntityType="Model.RELATIONSHIP_TYPES" />
+          <AssociationSet Name="PTY_REL_REL_TYP_FK" Association="Model.PTY_REL_REL_TYP_FK">
+            <End Role="RELATIONSHIP_TYPES" EntitySet="RELATIONSHIP_TYPES" />
+            <End Role="PARTY_RELATIONSHIPS" EntitySet="PARTY_RELATIONSHIPS" />
+          </AssociationSet>
+          <EntitySet Name="GUARDIAN_ELIGIBLE_CARRIERS" EntityType="Model.GUARDIAN_ELIGIBLE_CARRIERS" />
+          <EntitySet Name="PARTIES" EntityType="Model.PARTIES" />
+          <AssociationSet Name="GEC_PTY_FK" Association="Model.GEC_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="GUARDIAN_ELIGIBLE_CARRIERS" EntitySet="GUARDIAN_ELIGIBLE_CARRIERS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_REL_PTY_FK" Association="Model.PTY_REL_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PARTY_RELATIONSHIPS" EntitySet="PARTY_RELATIONSHIPS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_REL_PTY_PRINCIPAL_FK" Association="Model.PTY_REL_PTY_PRINCIPAL_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PARTY_RELATIONSHIPS" EntitySet="PARTY_RELATIONSHIPS" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_USG_PTY_FK" Association="Model.PTY_USG_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="PARTY_TYPES">
+          <Key>
+            <PropertyRef Name="PTY_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="PTY_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PTY_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="PARTY_USAGES" Relationship="Model.PTY_USG_PTY_TYP_FK" FromRole="PARTY_TYPES" ToRole="PARTY_USAGES" />
+        </EntityType>
+        <EntityType Name="PARTY_USAGES">
+          <Key>
+            <PropertyRef Name="PTY_USG_ID" />
+          </Key>
+          <Property Type="Int32" Name="PTY_USG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PTY_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" annotation:StoreGeneratedPattern="None" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="PARTY_TYPES" Relationship="Model.PTY_USG_PTY_TYP_FK" FromRole="PARTY_USAGES" ToRole="PARTY_TYPES" />
+          <NavigationProperty Name="PARTIES" Relationship="Model.PTY_USG_PTY_FK" FromRole="PARTY_USAGES" ToRole="PARTIES" />
+        </EntityType>
+        <Association Name="PTY_USG_PTY_TYP_FK">
+          <End Type="Model.PARTY_TYPES" Role="PARTY_TYPES" Multiplicity="1" />
+          <End Type="Model.PARTY_USAGES" Role="PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTY_TYPES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PARTY_RELATIONSHIPS">
+          <Key>
+            <PropertyRef Name="PTY_REL_ID" />
+          </Key>
+          <Property Type="Int32" Name="PTY_REL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PRINCIPAL_PTY_ID" Nullable="false" />
+          <Property Type="Int32" Name="RELATED_PTY_ID" Nullable="false" />
+          <Property Type="Int32" Name="REL_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="RELATIONSHIP_TYPES" Relationship="Model.PTY_REL_REL_TYP_FK" FromRole="PARTY_RELATIONSHIPS" ToRole="RELATIONSHIP_TYPES" />
+          <NavigationProperty Name="PARTIES" Relationship="Model.PTY_REL_PTY_FK" FromRole="PARTY_RELATIONSHIPS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES1" Relationship="Model.PTY_REL_PTY_PRINCIPAL_FK" FromRole="PARTY_RELATIONSHIPS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="RELATIONSHIP_TYPES">
+          <Key>
+            <PropertyRef Name="REL_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="REL_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="REL_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="EDI_RELATIONSHIP_CODE" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PARTY_RELATIONSHIPS" Relationship="Model.PTY_REL_REL_TYP_FK" FromRole="RELATIONSHIP_TYPES" ToRole="PARTY_RELATIONSHIPS" />
+        </EntityType>
+        <Association Name="PTY_REL_REL_TYP_FK">
+          <End Type="Model.RELATIONSHIP_TYPES" Role="RELATIONSHIP_TYPES" Multiplicity="1" />
+          <End Type="Model.PARTY_RELATIONSHIPS" Role="PARTY_RELATIONSHIPS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RELATIONSHIP_TYPES">
+              <PropertyRef Name="REL_TYP_ID" />
+            </Principal>
+            <Dependent Role="PARTY_RELATIONSHIPS">
+              <PropertyRef Name="REL_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="GUARDIAN_ELIGIBLE_CARRIERS">
+          <Key>
+            <PropertyRef Name="GUAR_ELIG_CAR_ID" />
+          </Key>
+          <Property Type="Int32" Name="GUAR_ELIG_CAR_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" />
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="PARTIES" Relationship="Model.GEC_PTY_FK" FromRole="GUARDIAN_ELIGIBLE_CARRIERS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PTY_NUM" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FID_SSN" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYMENT_METHOD" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ABA_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACCOUNT_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ROUTING_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FIRST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MIDDLE_INITIAL" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="BIRTH_DATE" />
+          <Property Type="String" Name="GENDER" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MARITAL_STATUS" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RISK_POOL_CANDIDATE" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="DATE_OF_DEATH" />
+          <Property Type="DateTime" Name="SCHOOL_ENROLLMENT_DATE" />
+          <Property Type="String" Name="INTERFACE_PTY_NUM" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PTY_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="HOLDBACK_PERCENT" Precision="6" Scale="3" />
+          <Property Type="String" Name="DEP_ID" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROVIDER_CATEGORY" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEB_NETWORK_SEARCH" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="SUFFIX" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEPENDENT_SSN" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NPI" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MEMBER_ID" MaxLength="12" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="GUARDIAN_ELIGIBLE_CARRIERS" Relationship="Model.GEC_PTY_FK" FromRole="PARTIES" ToRole="GUARDIAN_ELIGIBLE_CARRIERS" />
+          <NavigationProperty Name="PARTY_RELATIONSHIPS" Relationship="Model.PTY_REL_PTY_FK" FromRole="PARTIES" ToRole="PARTY_RELATIONSHIPS" />
+          <NavigationProperty Name="PARTY_RELATIONSHIPS1" Relationship="Model.PTY_REL_PTY_PRINCIPAL_FK" FromRole="PARTIES" ToRole="PARTY_RELATIONSHIPS" />
+          <NavigationProperty Name="PARTY_USAGES" Relationship="Model.PTY_USG_PTY_FK" FromRole="PARTIES" ToRole="PARTY_USAGES" />
+        </EntityType>
+        <Association Name="GEC_PTY_FK">
+          <End Type="Model.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="Model.GUARDIAN_ELIGIBLE_CARRIERS" Role="GUARDIAN_ELIGIBLE_CARRIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="GUARDIAN_ELIGIBLE_CARRIERS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_REL_PTY_FK">
+          <End Type="Model.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="Model.PARTY_RELATIONSHIPS" Role="PARTY_RELATIONSHIPS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_RELATIONSHIPS">
+              <PropertyRef Name="RELATED_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_REL_PTY_PRINCIPAL_FK">
+          <End Type="Model.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="Model.PARTY_RELATIONSHIPS" Role="PARTY_RELATIONSHIPS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_RELATIONSHIPS">
+              <PropertyRef Name="PRINCIPAL_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_USG_PTY_FK">
+          <End Type="Model.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="Model.PARTY_USAGES" Role="PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ModelStoreContainer" CdmEntityContainer="Entities">
+          <EntitySetMapping Name="PARTY_TYPES">
+            <EntityTypeMapping TypeName="Model.PARTY_TYPES">
+              <MappingFragment StoreEntitySet="PARTY_TYPES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PTY_TYP_CODE" ColumnName="PTY_TYP_CODE" />
+                <ScalarProperty Name="PTY_TYP_ID" ColumnName="PTY_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTY_USAGES">
+            <EntityTypeMapping TypeName="Model.PARTY_USAGES">
+              <MappingFragment StoreEntitySet="PARTY_USAGES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PTY_TYP_ID" ColumnName="PTY_TYP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_USG_ID" ColumnName="PTY_USG_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTY_RELATIONSHIPS">
+            <EntityTypeMapping TypeName="Model.PARTY_RELATIONSHIPS">
+              <MappingFragment StoreEntitySet="PARTY_RELATIONSHIPS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="REL_TYP_ID" ColumnName="REL_TYP_ID" />
+                <ScalarProperty Name="RELATED_PTY_ID" ColumnName="RELATED_PTY_ID" />
+                <ScalarProperty Name="PRINCIPAL_PTY_ID" ColumnName="PRINCIPAL_PTY_ID" />
+                <ScalarProperty Name="PTY_REL_ID" ColumnName="PTY_REL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RELATIONSHIP_TYPES">
+            <EntityTypeMapping TypeName="Model.RELATIONSHIP_TYPES">
+              <MappingFragment StoreEntitySet="RELATIONSHIP_TYPES">
+                <ScalarProperty Name="EDI_RELATIONSHIP_CODE" ColumnName="EDI_RELATIONSHIP_CODE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="REL_CODE" ColumnName="REL_CODE" />
+                <ScalarProperty Name="REL_TYP_ID" ColumnName="REL_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GUARDIAN_ELIGIBLE_CARRIERS">
+            <EntityTypeMapping TypeName="Model.GUARDIAN_ELIGIBLE_CARRIERS">
+              <MappingFragment StoreEntitySet="GUARDIAN_ELIGIBLE_CARRIERS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="GUAR_ELIG_CAR_ID" ColumnName="GUAR_ELIG_CAR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="Model.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="MEMBER_ID" ColumnName="MEMBER_ID" />
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="PartyModel" ZoomLevel="81">
+        <EntityTypeShape EntityType="Model.PARTY_TYPES" Width="1.5" PointX="3.375" PointY="1.125" Height="2.7494921874999996" />
+        <EntityTypeShape EntityType="Model.PARTY_USAGES" Width="1.5" PointX="5.625" PointY="2.875" Height="2.9417936197916656" />
+        <AssociationConnector Association="Model.PTY_USG_PTY_TYP_FK" >
+          <ConnectorPoint PointX="4.875" PointY="3.37474609375" />
+          <ConnectorPoint PointX="5.625" PointY="3.37474609375" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="Model.PARTY_RELATIONSHIPS" Width="1.5" PointX="3" PointY="4.875" Height="3.3263964843749987" />
+        <EntityTypeShape EntityType="Model.RELATIONSHIP_TYPES" Width="1.5" PointX="0.75" PointY="9" Height="2.9417936197916639" />
+        <AssociationConnector Association="Model.PTY_REL_REL_TYP_FK" >
+          <ConnectorPoint PointX="2.25" PointY="9.0011528461538468" />
+          <ConnectorPoint PointX="2.625" PointY="8.6261528461538468" />
+          <ConnectorPoint PointX="2.625" PointY="6.5381982421875" />
+          <ConnectorPoint PointX="3" PointY="6.5381982421875" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="Model.GUARDIAN_ELIGIBLE_CARRIERS" Width="1.5" PointX="3" PointY="9.125" Height="2.9417936197916674" />
+        <EntityTypeShape EntityType="Model.PARTIES" Width="1.5" PointX="0.75" PointY="3.5" Height="7.9416308593750031" />
+        <AssociationConnector Association="Model.GEC_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="10.283315429687502" />
+          <ConnectorPoint PointX="3" PointY="10.283315429687502" />
+        </AssociationConnector>
+        <AssociationConnector Association="Model.PTY_REL_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="5.64409912109375" />
+          <ConnectorPoint PointX="3" PointY="5.64409912109375" />
+        </AssociationConnector>
+        <AssociationConnector Association="Model.PTY_REL_PTY_PRINCIPAL_FK" >
+          <ConnectorPoint PointX="2.25" PointY="7.43229736328125" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="7.4322973632812488" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="7.43229736328125" />
+          <ConnectorPoint PointX="3" PointY="7.43229736328125" />
+        </AssociationConnector>
+        <AssociationConnector Association="Model.PTY_USG_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="4.37474609375" />
+          <ConnectorPoint PointX="5.625" PointY="4.37474609375" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

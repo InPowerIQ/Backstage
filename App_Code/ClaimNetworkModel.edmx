@@ -1,0 +1,727 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ClaimNetworkModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ClaimNetworkModelStoreContainer">
+          <EntitySet Name="GROUPS" EntityType="ClaimNetworkModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="NETWORK_PAYMENT_STATUS" EntityType="ClaimNetworkModel.Store.NETWORK_PAYMENT_STATUS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="NETWORK_RATES" EntityType="ClaimNetworkModel.Store.NETWORK_RATES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ORGANIZATION_USERS" EntityType="ClaimNetworkModel.Store.ORGANIZATION_USERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="ClaimNetworkModel.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_FUNDING_TYPES" EntityType="ClaimNetworkModel.Store.PLAN_FUNDING_TYPES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="NET_RATE_GRP_FK" Association="ClaimNetworkModel.Store.NET_RATE_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="NETWORK_RATES" EntitySet="NETWORK_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="NET_RATE_ORG_USR_FK" Association="ClaimNetworkModel.Store.NET_RATE_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="NETWORK_RATES" EntitySet="NETWORK_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="NET_RATE_PLN_FND_FK" Association="ClaimNetworkModel.Store.NET_RATE_PLN_FND_FK">
+            <End Role="PLAN_FUNDING_TYPES" EntitySet="PLAN_FUNDING_TYPES" />
+            <End Role="NETWORK_RATES" EntitySet="NETWORK_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="NET_RATE_PTY_INSURED_FK" Association="ClaimNetworkModel.Store.NET_RATE_PTY_INSURED_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="NETWORK_RATES" EntitySet="NETWORK_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="NET_RATE_PTY_NETWORK_FK" Association="ClaimNetworkModel.Store.NET_RATE_PTY_NETWORK_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="NETWORK_RATES" EntitySet="NETWORK_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="NET_RATE_PTY_PROVIDER_FK" Association="ClaimNetworkModel.Store.NET_RATE_PTY_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="NETWORK_RATES" EntitySet="NETWORK_RATES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="NETWORK_PAYMENT_STATUS">
+          <Key>
+            <PropertyRef Name="NET_STA_ID" />
+          </Key>
+          <Property Name="NET_STA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="NET_STA_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NETWORK_RATES">
+          <Key>
+            <PropertyRef Name="RATE_ID" />
+          </Key>
+          <Property Name="RATE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="HEADCOUNT_INCLUDE_DEPENDENT" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PAYMENT_DETERMINATION" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="PERSON_FEE_RATE" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="RUN_DAY_OF_MONTH" Type="number" Nullable="false" Precision="2" />
+          <Property Name="PROVIDER_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INSURED_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="NETWORK_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_FND_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLM_ROUTE_EXAMINER_USR_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SELF_FUNDED_OVER_PAY" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="RETRO_ENR" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="IPA_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EMAIL_PDF" Type="varchar2" MaxLength="300" />
+          <Property Name="EMAIL_XLS" Type="varchar2" MaxLength="300" />
+          <Property Name="CREATE_CLM_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="ORGANIZATION_USERS">
+          <Key>
+            <PropertyRef Name="ORG_USR_ID" />
+          </Key>
+          <Property Name="ORG_USR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="USERNAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="FIRST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="LAST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="40" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="AUDIT_PERCENT" Type="number" Precision="3" />
+          <Property Name="AUDIT_DOLLAR_THRESHOLD" Type="number" Precision="8" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="COMMENTS" Type="varchar2" />
+          <Property Name="SSO_ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SSO_PORT_USER_ID" Type="number" Precision="10" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="PLAN_FUNDING_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_FND_ID" />
+          </Key>
+          <Property Name="PLN_FND_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_FND_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="NET_RATE_GRP_FK">
+          <End Role="GROUPS" Type="ClaimNetworkModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="NETWORK_RATES" Type="ClaimNetworkModel.Store.NETWORK_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_RATES">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NET_RATE_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="ClaimNetworkModel.Store.ORGANIZATION_USERS" Multiplicity="0..1" />
+          <End Role="NETWORK_RATES" Type="ClaimNetworkModel.Store.NETWORK_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_RATES">
+              <PropertyRef Name="CLM_ROUTE_EXAMINER_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NET_RATE_PLN_FND_FK">
+          <End Role="PLAN_FUNDING_TYPES" Type="ClaimNetworkModel.Store.PLAN_FUNDING_TYPES" Multiplicity="1" />
+          <End Role="NETWORK_RATES" Type="ClaimNetworkModel.Store.NETWORK_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FUNDING_TYPES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_RATES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NET_RATE_PTY_INSURED_FK">
+          <End Role="PARTIES" Type="ClaimNetworkModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="NETWORK_RATES" Type="ClaimNetworkModel.Store.NETWORK_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_RATES">
+              <PropertyRef Name="INSURED_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NET_RATE_PTY_NETWORK_FK">
+          <End Role="PARTIES" Type="ClaimNetworkModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="NETWORK_RATES" Type="ClaimNetworkModel.Store.NETWORK_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_RATES">
+              <PropertyRef Name="NETWORK_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NET_RATE_PTY_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimNetworkModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="NETWORK_RATES" Type="ClaimNetworkModel.Store.NETWORK_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_RATES">
+              <PropertyRef Name="PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ClaimNetworkModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ClaimNetworkEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="GROUPS" EntityType="ClaimNetworkModel.GROUPS" />
+          <EntitySet Name="NETWORK_PAYMENT_STATUS" EntityType="ClaimNetworkModel.NETWORK_PAYMENT_STATUS" />
+          <EntitySet Name="NETWORK_RATES" EntityType="ClaimNetworkModel.NETWORK_RATES" />
+          <EntitySet Name="ORGANIZATION_USERS" EntityType="ClaimNetworkModel.ORGANIZATION_USERS" />
+          <EntitySet Name="PARTIES" EntityType="ClaimNetworkModel.PARTIES" />
+          <EntitySet Name="PLAN_FUNDING_TYPES" EntityType="ClaimNetworkModel.PLAN_FUNDING_TYPES" />
+          <AssociationSet Name="NET_RATE_GRP_FK" Association="ClaimNetworkModel.NET_RATE_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="NETWORK_RATES" EntitySet="NETWORK_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="NET_RATE_ORG_USR_FK" Association="ClaimNetworkModel.NET_RATE_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="NETWORK_RATES" EntitySet="NETWORK_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="NET_RATE_PLN_FND_FK" Association="ClaimNetworkModel.NET_RATE_PLN_FND_FK">
+            <End Role="PLAN_FUNDING_TYPES" EntitySet="PLAN_FUNDING_TYPES" />
+            <End Role="NETWORK_RATES" EntitySet="NETWORK_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="NET_RATE_PTY_INSURED_FK" Association="ClaimNetworkModel.NET_RATE_PTY_INSURED_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="NETWORK_RATES" EntitySet="NETWORK_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="NET_RATE_PTY_NETWORK_FK" Association="ClaimNetworkModel.NET_RATE_PTY_NETWORK_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="NETWORK_RATES" EntitySet="NETWORK_RATES" />
+          </AssociationSet>
+          <AssociationSet Name="NET_RATE_PTY_PROVIDER_FK" Association="ClaimNetworkModel.NET_RATE_PTY_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="NETWORK_RATES" EntitySet="NETWORK_RATES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_ID" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_GRP_NUM" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="MPI_C_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_OFFICE_KEY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="K_12_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CORPORATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_REPORT_BASIS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="NETWORK_RATES" Relationship="ClaimNetworkModel.NET_RATE_GRP_FK" FromRole="GROUPS" ToRole="NETWORK_RATES" />
+        </EntityType>
+        <EntityType Name="NETWORK_PAYMENT_STATUS">
+          <Key>
+            <PropertyRef Name="NET_STA_ID" />
+          </Key>
+          <Property Name="NET_STA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="NET_STA_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NETWORK_RATES">
+          <Key>
+            <PropertyRef Name="RATE_ID" />
+          </Key>
+          <Property Name="RATE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HEADCOUNT_INCLUDE_DEPENDENT" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PAYMENT_DETERMINATION" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="PERSON_FEE_RATE" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="RUN_DAY_OF_MONTH" Type="Int16" Nullable="false" />
+          <Property Name="PROVIDER_PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="INSURED_PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="NETWORK_PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_FND_ID" Type="Int32" Nullable="false" />
+          <Property Name="REP_LOC_ID" Type="Int32" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLM_ROUTE_EXAMINER_USR_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="SELF_FUNDED_OVER_PAY" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="RETRO_ENR" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="IPA_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EMAIL_PDF" Type="String" MaxLength="300" Unicode="false" FixedLength="false" />
+          <Property Name="EMAIL_XLS" Type="String" MaxLength="300" Unicode="false" FixedLength="false" />
+          <Property Name="CREATE_CLM_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="GROUPS" Relationship="ClaimNetworkModel.NET_RATE_GRP_FK" FromRole="NETWORK_RATES" ToRole="GROUPS" />
+          <NavigationProperty Name="ORGANIZATION_USERS" Relationship="ClaimNetworkModel.NET_RATE_ORG_USR_FK" FromRole="NETWORK_RATES" ToRole="ORGANIZATION_USERS" />
+          <NavigationProperty Name="PLAN_FUNDING_TYPES" Relationship="ClaimNetworkModel.NET_RATE_PLN_FND_FK" FromRole="NETWORK_RATES" ToRole="PLAN_FUNDING_TYPES" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimNetworkModel.NET_RATE_PTY_INSURED_FK" FromRole="NETWORK_RATES" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES1" Relationship="ClaimNetworkModel.NET_RATE_PTY_NETWORK_FK" FromRole="NETWORK_RATES" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES2" Relationship="ClaimNetworkModel.NET_RATE_PTY_PROVIDER_FK" FromRole="NETWORK_RATES" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="ORGANIZATION_USERS">
+          <Key>
+            <PropertyRef Name="ORG_USR_ID" />
+          </Key>
+          <Property Name="ORG_USR_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USERNAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_INITIAL" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="AUDIT_PERCENT" Type="Int16" />
+          <Property Name="AUDIT_DOLLAR_THRESHOLD" Type="Int32" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="MEMO" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="COMMENTS" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="SSO_ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SSO_PORT_USER_ID" Type="Int32" />
+          <Property Name="ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="NETWORK_RATES" Relationship="ClaimNetworkModel.NET_RATE_ORG_USR_FK" FromRole="ORGANIZATION_USERS" ToRole="NETWORK_RATES" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="FID_SSN" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PAYMENT_METHOD" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ABA_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ROUTING_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_INITIAL" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BIRTH_DATE" Type="DateTime" />
+          <Property Name="GENDER" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MARITAL_STATUS" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATE_OF_DEATH" Type="DateTime" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="DateTime" />
+          <Property Name="INTERFACE_PTY_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="Decimal" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_CATEGORY" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="SUFFIX" Type="String" MaxLength="4" Unicode="false" FixedLength="false" />
+          <Property Name="DEPENDENT_SSN" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NPI" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="NETWORK_RATES" Relationship="ClaimNetworkModel.NET_RATE_PTY_INSURED_FK" FromRole="PARTIES" ToRole="NETWORK_RATES" />
+          <NavigationProperty Name="NETWORK_RATES1" Relationship="ClaimNetworkModel.NET_RATE_PTY_NETWORK_FK" FromRole="PARTIES" ToRole="NETWORK_RATES" />
+          <NavigationProperty Name="NETWORK_RATES2" Relationship="ClaimNetworkModel.NET_RATE_PTY_PROVIDER_FK" FromRole="PARTIES" ToRole="NETWORK_RATES" />
+        </EntityType>
+        <EntityType Name="PLAN_FUNDING_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_FND_ID" />
+          </Key>
+          <Property Name="PLN_FND_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_FND_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="NETWORK_RATES" Relationship="ClaimNetworkModel.NET_RATE_PLN_FND_FK" FromRole="PLAN_FUNDING_TYPES" ToRole="NETWORK_RATES" />
+        </EntityType>
+        <Association Name="NET_RATE_GRP_FK">
+          <End Role="GROUPS" Type="ClaimNetworkModel.GROUPS" Multiplicity="1" />
+          <End Role="NETWORK_RATES" Type="ClaimNetworkModel.NETWORK_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_RATES">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NET_RATE_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="ClaimNetworkModel.ORGANIZATION_USERS" Multiplicity="0..1" />
+          <End Role="NETWORK_RATES" Type="ClaimNetworkModel.NETWORK_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_RATES">
+              <PropertyRef Name="CLM_ROUTE_EXAMINER_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NET_RATE_PLN_FND_FK">
+          <End Role="PLAN_FUNDING_TYPES" Type="ClaimNetworkModel.PLAN_FUNDING_TYPES" Multiplicity="1" />
+          <End Role="NETWORK_RATES" Type="ClaimNetworkModel.NETWORK_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FUNDING_TYPES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_RATES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NET_RATE_PTY_INSURED_FK">
+          <End Role="PARTIES" Type="ClaimNetworkModel.PARTIES" Multiplicity="1" />
+          <End Role="NETWORK_RATES" Type="ClaimNetworkModel.NETWORK_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_RATES">
+              <PropertyRef Name="INSURED_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NET_RATE_PTY_NETWORK_FK">
+          <End Role="PARTIES" Type="ClaimNetworkModel.PARTIES" Multiplicity="1" />
+          <End Role="NETWORK_RATES" Type="ClaimNetworkModel.NETWORK_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_RATES">
+              <PropertyRef Name="NETWORK_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NET_RATE_PTY_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimNetworkModel.PARTIES" Multiplicity="1" />
+          <End Role="NETWORK_RATES" Type="ClaimNetworkModel.NETWORK_RATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_RATES">
+              <PropertyRef Name="PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ClaimNetworkModelStoreContainer" CdmEntityContainer="ClaimNetworkEntities">
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="ClaimNetworkModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NETWORK_PAYMENT_STATUS">
+            <EntityTypeMapping TypeName="ClaimNetworkModel.NETWORK_PAYMENT_STATUS">
+              <MappingFragment StoreEntitySet="NETWORK_PAYMENT_STATUS">
+                <ScalarProperty Name="NET_STA_ID" ColumnName="NET_STA_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="NET_STA_CODE" ColumnName="NET_STA_CODE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NETWORK_RATES">
+            <EntityTypeMapping TypeName="ClaimNetworkModel.NETWORK_RATES">
+              <MappingFragment StoreEntitySet="NETWORK_RATES">
+                <ScalarProperty Name="RATE_ID" ColumnName="RATE_ID" />
+                <ScalarProperty Name="HEADCOUNT_INCLUDE_DEPENDENT" ColumnName="HEADCOUNT_INCLUDE_DEPENDENT" />
+                <ScalarProperty Name="PAYMENT_DETERMINATION" ColumnName="PAYMENT_DETERMINATION" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="PERSON_FEE_RATE" ColumnName="PERSON_FEE_RATE" />
+                <ScalarProperty Name="RUN_DAY_OF_MONTH" ColumnName="RUN_DAY_OF_MONTH" />
+                <ScalarProperty Name="PROVIDER_PTY_ID" ColumnName="PROVIDER_PTY_ID" />
+                <ScalarProperty Name="INSURED_PTY_ID" ColumnName="INSURED_PTY_ID" />
+                <ScalarProperty Name="NETWORK_PTY_ID" ColumnName="NETWORK_PTY_ID" />
+                <ScalarProperty Name="PLN_FND_ID" ColumnName="PLN_FND_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CLM_ROUTE_EXAMINER_USR_ID" ColumnName="CLM_ROUTE_EXAMINER_USR_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="SELF_FUNDED_OVER_PAY" ColumnName="SELF_FUNDED_OVER_PAY" />
+                <ScalarProperty Name="RETRO_ENR" ColumnName="RETRO_ENR" />
+                <ScalarProperty Name="IPA_FLAG" ColumnName="IPA_FLAG" />
+                <ScalarProperty Name="EMAIL_PDF" ColumnName="EMAIL_PDF" />
+                <ScalarProperty Name="EMAIL_XLS" ColumnName="EMAIL_XLS" />
+                <ScalarProperty Name="CREATE_CLM_FLAG" ColumnName="CREATE_CLM_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ORGANIZATION_USERS">
+            <EntityTypeMapping TypeName="ClaimNetworkModel.ORGANIZATION_USERS">
+              <MappingFragment StoreEntitySet="ORGANIZATION_USERS">
+                <ScalarProperty Name="ORG_USR_ID" ColumnName="ORG_USR_ID" />
+                <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="LAST_NAME" ColumnName="LAST_NAME" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="AUDIT_PERCENT" ColumnName="AUDIT_PERCENT" />
+                <ScalarProperty Name="AUDIT_DOLLAR_THRESHOLD" ColumnName="AUDIT_DOLLAR_THRESHOLD" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="COMMENTS" ColumnName="COMMENTS" />
+                <ScalarProperty Name="SSO_ACTIVE_FLAG" ColumnName="SSO_ACTIVE_FLAG" />
+                <ScalarProperty Name="SSO_PORT_USER_ID" ColumnName="SSO_PORT_USER_ID" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="ClaimNetworkModel.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_FUNDING_TYPES">
+            <EntityTypeMapping TypeName="ClaimNetworkModel.PLAN_FUNDING_TYPES">
+              <MappingFragment StoreEntitySet="PLAN_FUNDING_TYPES">
+                <ScalarProperty Name="PLN_FND_ID" ColumnName="PLN_FND_ID" />
+                <ScalarProperty Name="PLN_FND_TYP_CODE" ColumnName="PLN_FND_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ClaimNetworkModel" ZoomLevel="73">
+        <EntityTypeShape EntityType="ClaimNetworkModel.GROUPS" Width="1.5" PointX="0.75" PointY="10.75" Height="5.057109375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimNetworkModel.NETWORK_PAYMENT_STATUS" Width="1.5" PointX="5.75" PointY="0.75" Height="2.5571907552083326" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimNetworkModel.NETWORK_RATES" Width="1.5" PointX="3" PointY="1.5" Height="6.9801236979166656" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimNetworkModel.ORGANIZATION_USERS" Width="1.5" PointX="0.75" PointY="16.625" Height="4.8648079427083317" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimNetworkModel.PARTIES" Width="1.5" PointX="0.75" PointY="1.25" Height="7.5570279947916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimNetworkModel.PLAN_FUNDING_TYPES" Width="1.5" PointX="0.75" PointY="22.25" Height="2.749492187499996" IsExpanded="true" />
+        <AssociationConnector Association="ClaimNetworkModel.NET_RATE_GRP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="13.2785546875" />
+          <ConnectorPoint PointX="3.2604141666666666" PointY="13.2785546875" />
+          <ConnectorPoint PointX="3.4270808333333336" PointY="13.2785546875" />
+          <ConnectorPoint PointX="3.75" PointY="13.2785546875" />
+          <ConnectorPoint PointX="3.75" PointY="8.4801236979166656" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimNetworkModel.NET_RATE_ORG_USR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="19.057403971354166" />
+          <ConnectorPoint PointX="3.3437475" PointY="19.057403971354166" />
+          <ConnectorPoint PointX="3.3437475" PointY="8.4801236979166656" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimNetworkModel.NET_RATE_PLN_FND_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="23.624746093749998" />
+          <ConnectorPoint PointX="4.1562525" PointY="23.624746093749998" />
+          <ConnectorPoint PointX="4.1562525" PointY="8.4801236979166656" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimNetworkModel.NET_RATE_PTY_INSURED_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="4.9900618489583328" />
+          <ConnectorPoint PointX="3" PointY="4.9900618489583328" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimNetworkModel.NET_RATE_PTY_NETWORK_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="3.1825309244791664" />
+          <ConnectorPoint PointX="3" PointY="3.1825309244791664" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimNetworkModel.NET_RATE_PTY_PROVIDER_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="6.7975927734374988" />
+          <ConnectorPoint PointX="3" PointY="6.7975927734374988" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

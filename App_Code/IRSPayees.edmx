@@ -1,0 +1,691 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="IRSPayees.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="IRSPayeesStoreContainer">
+          <EntitySet Name="ATTACHMENT_TYPES" EntityType="IRSPayees.Store.ATTACHMENT_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ATTACHMENTS" EntityType="IRSPayees.Store.ATTACHMENTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="IRS_PAYEE_PROVIDERS" EntityType="IRSPayees.Store.IRS_PAYEE_PROVIDERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="IRS_PAYEES" EntityType="IRSPayees.Store.IRS_PAYEES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="IRSPayees.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="ATT_ATT_TYP_FK" Association="IRSPayees.Store.ATT_ATT_TYP_FK">
+            <End Role="ATTACHMENT_TYPES" EntitySet="ATTACHMENT_TYPES" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="ATT_PTY_FK" Association="IRSPayees.Store.ATT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="IRSPAYPROV_IRS_PAYEE_FK" Association="IRSPayees.Store.IRSPAYPROV_IRS_PAYEE_FK">
+            <End Role="IRS_PAYEES" EntitySet="IRS_PAYEES" />
+            <End Role="IRS_PAYEE_PROVIDERS" EntitySet="IRS_PAYEE_PROVIDERS" />
+          </AssociationSet>
+          <AssociationSet Name="IRSPAYPROV_PTY_FK" Association="IRSPayees.Store.IRSPAYPROV_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="IRS_PAYEE_PROVIDERS" EntitySet="IRS_PAYEE_PROVIDERS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ATTACHMENT_TYPES">
+          <Key>
+            <PropertyRef Name="ATT_TYP_ID" />
+          </Key>
+          <Property Name="ATT_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ATT_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SHOW_IN_HIERARCHY" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SECURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="ATTACHMENTS">
+          <Key>
+            <PropertyRef Name="ATT_ID" />
+          </Key>
+          <Property Name="ATT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="FILE_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CLM_HDR_ID" Type="number" Precision="10" />
+          <Property Name="PLN_ID" Type="number" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="ATT_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Precision="10" />
+          <Property Name="TRY_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="OUT_COR_ID" Type="number" Precision="10" />
+          <Property Name="LET_ID" Type="number" Precision="10" />
+          <Property Name="STAGE_ID" Type="number" Precision="10" />
+          <Property Name="DOC_TYPE" Type="varchar2" MaxLength="40" />
+          <Property Name="RECEIVED_DATE" Type="date" />
+          <Property Name="STAGE_BAT_ID" Type="number" Precision="10" />
+          <Property Name="STAGE_TYPE" Type="varchar2" MaxLength="40" />
+          <Property Name="STAGE_STATUS" Type="varchar2" MaxLength="10" />
+          <Property Name="ATT_REJ_ID" Type="number" Precision="10" />
+          <Property Name="REJECTED_GRP_ID" Type="number" Precision="10" />
+          <Property Name="ATT_COMMENT" Type="varchar2" MaxLength="80" />
+          <Property Name="GRP_ASO_TXN_ID" Type="number" Precision="10" />
+          <Property Name="COMM_REC_HDR_ID" Type="number" Precision="10" />
+          <Property Name="REF_REC_ID" Type="number" Precision="10" />
+          <Property Name="PORT_OTHER_LINK_ID" Type="number" Precision="10" />
+          <Property Name="EMP_PAY_INFO_ID" Type="number" Precision="10" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Precision="10" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COMM_GRP_ID" Type="number" Precision="10" />
+          <Property Name="STU_FILL_IN_DOC_HDR_ID" Type="number" Precision="10" />
+          <Property Name="STU_COMP_DOC_ID" Type="number" Precision="10" />
+          <Property Name="GRP_COMP_DOC_ID" Type="number" Precision="10" />
+          <Property Name="INJ_INC_ID" Type="number" Precision="10" />
+          <Property Name="GRP_ATT_TYP_ID" Type="number" Precision="10" />
+          <Property Name="STU_ID" Type="number" Precision="10" />
+          <Property Name="HIST_INJ_INC_ID" Type="number" Precision="10" />
+          <Property Name="STU_INS_INFO_ID" Type="number" Precision="10" />
+          <Property Name="FILE_PATH" Type="varchar2" Nullable="false" MaxLength="256" />
+          <Property Name="PM_REC_ID" Type="number" Precision="10" />
+          <Property Name="COUN_ATT_TYPE_ID" Type="number" Precision="10" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="COUN_VISIT_ID" Type="number" Precision="10" />
+          <Property Name="VISIT_ANC_ID" Type="number" Precision="10" />
+          <Property Name="COUN_VISIT_STU_ID" Type="number" Precision="10" />
+          <Property Name="GRP_COUN_ATT_FOR" Type="varchar2" MaxLength="10" />
+          <Property Name="PATIENT_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DRUG_LIST_ID" Type="number" Precision="10" />
+          <Property Name="RELEASE_NOTE_ID" Type="number" Precision="10" />
+          <Property Name="EDI_EXT_IMG_ID" Type="number" Precision="10" />
+          <Property Name="PM_INV_REC_ID" Type="number" Precision="10" />
+          <Property Name="BAC_MEN_ID" Type="number" Precision="10" />
+          <Property Name="PM_AR_QUEUE_TXN_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="IRS_PAYEE_PROVIDERS">
+          <Key>
+            <PropertyRef Name="IRS_PAY_PROV_ID" />
+          </Key>
+          <Property Name="IRS_PAY_PROV_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="IRS_PAYEE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="USER_CAN_UPDATE" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="IRS_PAYEES">
+          <Key>
+            <PropertyRef Name="IRS_PAYEE_ID" />
+          </Key>
+          <Property Name="IRS_PAYEE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="IRS_YEAR" Type="number" Nullable="false" Precision="4" />
+          <Property Name="PAYEE_TIN" Type="varchar2" Nullable="false" MaxLength="9" />
+          <Property Name="TIN_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FIRST_PAYEE_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="SECOND_PAYEE_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="ADDRESS" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="CITY" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" Nullable="false" MaxLength="9" />
+          <Property Name="PHONE" Type="varchar2" MaxLength="15" />
+          <Property Name="FOREIGN_CORP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="SECOND_TIN_NOTICE" Type="varchar2" MaxLength="1" />
+          <Property Name="GENERATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="USER_CAN_UPDATE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="W9_VERIFIED" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="W9_REQUEST_DATE" Type="date" />
+          <Property Name="ECS_ADDRESS" Type="varchar2" Nullable="false" MaxLength="180" />
+          <Property Name="ADDRESS_VERIFIED" Type="varchar2" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <Association Name="ATT_ATT_TYP_FK">
+          <End Role="ATTACHMENT_TYPES" Type="IRSPayees.Store.ATTACHMENT_TYPES" Multiplicity="1" />
+          <End Role="ATTACHMENTS" Type="IRSPayees.Store.ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ATTACHMENT_TYPES">
+              <PropertyRef Name="ATT_TYP_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="ATT_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ATT_PTY_FK">
+          <End Role="PARTIES" Type="IRSPayees.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="ATTACHMENTS" Type="IRSPayees.Store.ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="IRSPAYPROV_IRS_PAYEE_FK">
+          <End Role="IRS_PAYEES" Type="IRSPayees.Store.IRS_PAYEES" Multiplicity="1" />
+          <End Role="IRS_PAYEE_PROVIDERS" Type="IRSPayees.Store.IRS_PAYEE_PROVIDERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IRS_PAYEES">
+              <PropertyRef Name="IRS_PAYEE_ID" />
+            </Principal>
+            <Dependent Role="IRS_PAYEE_PROVIDERS">
+              <PropertyRef Name="IRS_PAYEE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="IRSPAYPROV_PTY_FK">
+          <End Role="PARTIES" Type="IRSPayees.Store.PARTIES" Multiplicity="1" />
+          <End Role="IRS_PAYEE_PROVIDERS" Type="IRSPayees.Store.IRS_PAYEE_PROVIDERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="IRS_PAYEE_PROVIDERS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="IRSPayees" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="IRSPayeesEntity" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="IRS_PAYEE_PROVIDERS" EntityType="IRSPayees.IRS_PAYEE_PROVIDERS" />
+          <EntitySet Name="IRS_PAYEES" EntityType="IRSPayees.IRS_PAYEES" />
+          <AssociationSet Name="IRSPAYPROV_IRS_PAYEE_FK" Association="IRSPayees.IRSPAYPROV_IRS_PAYEE_FK">
+            <End Role="IRS_PAYEES" EntitySet="IRS_PAYEES" />
+            <End Role="IRS_PAYEE_PROVIDERS" EntitySet="IRS_PAYEE_PROVIDERS" />
+          </AssociationSet>
+          <EntitySet Name="ATTACHMENTS" EntityType="IRSPayees.ATTACHMENTS" />
+          <EntitySet Name="PARTIES" EntityType="IRSPayees.PARTIES" />
+          <AssociationSet Name="ATT_PTY_FK" Association="IRSPayees.ATT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="IRSPAYPROV_PTY_FK" Association="IRSPayees.IRSPAYPROV_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="IRS_PAYEE_PROVIDERS" EntitySet="IRS_PAYEE_PROVIDERS" />
+          </AssociationSet>
+          <EntitySet Name="ATTACHMENT_TYPES" EntityType="IRSPayees.ATTACHMENT_TYPES" />
+          <AssociationSet Name="ATT_ATT_TYP_FK" Association="IRSPayees.ATT_ATT_TYP_FK">
+            <End Role="ATTACHMENT_TYPES" EntitySet="ATTACHMENT_TYPES" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="IRS_PAYEE_PROVIDERS">
+          <Key>
+            <PropertyRef Name="IRS_PAY_PROV_ID" />
+          </Key>
+          <Property Name="IRS_PAY_PROV_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="IRS_PAYEE_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="USER_CAN_UPDATE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="IRS_PAYEES" Relationship="IRSPayees.IRSPAYPROV_IRS_PAYEE_FK" FromRole="IRS_PAYEE_PROVIDERS" ToRole="IRS_PAYEES" />
+          <NavigationProperty Name="PARTIES" Relationship="IRSPayees.IRSPAYPROV_PTY_FK" FromRole="IRS_PAYEE_PROVIDERS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="IRS_PAYEES">
+          <Key>
+            <PropertyRef Name="IRS_PAYEE_ID" />
+          </Key>
+          <Property Name="IRS_PAYEE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IRS_YEAR" Type="Int16" Nullable="false" />
+          <Property Name="PAYEE_TIN" Type="String" Nullable="false" MaxLength="9" Unicode="false" FixedLength="false" />
+          <Property Name="TIN_TYPE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_PAYEE_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="SECOND_PAYEE_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="CITY" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="STATE" Type="String" Nullable="false" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP" Type="String" Nullable="false" MaxLength="9" Unicode="false" FixedLength="false" />
+          <Property Name="PHONE" Type="String" MaxLength="15" Unicode="false" FixedLength="false" />
+          <Property Name="FOREIGN_CORP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SECOND_TIN_NOTICE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="GENERATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="USER_CAN_UPDATE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="W9_VERIFIED" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="W9_REQUEST_DATE" Type="DateTime" />
+          <Property Name="ECS_ADDRESS" Type="String" Nullable="false" MaxLength="180" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_VERIFIED" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="IRS_PAYEE_PROVIDERS" Relationship="IRSPayees.IRSPAYPROV_IRS_PAYEE_FK" FromRole="IRS_PAYEES" ToRole="IRS_PAYEE_PROVIDERS" />
+        </EntityType>
+        <Association Name="IRSPAYPROV_IRS_PAYEE_FK">
+          <End Role="IRS_PAYEES" Type="IRSPayees.IRS_PAYEES" Multiplicity="1" />
+          <End Role="IRS_PAYEE_PROVIDERS" Type="IRSPayees.IRS_PAYEE_PROVIDERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IRS_PAYEES">
+              <PropertyRef Name="IRS_PAYEE_ID" />
+            </Principal>
+            <Dependent Role="IRS_PAYEE_PROVIDERS">
+              <PropertyRef Name="IRS_PAYEE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ATTACHMENTS">
+          <Key>
+            <PropertyRef Name="ATT_ID" />
+          </Key>
+          <Property Type="Int32" Name="ATT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="FILE_NAME" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CLM_HDR_ID" />
+          <Property Type="Int32" Name="PLN_ID" />
+          <Property Type="Int32" Name="GRP_ID" />
+          <Property Type="Int32" Name="ATT_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="REP_LOC_ID" />
+          <Property Type="Int32" Name="PTY_ID" />
+          <Property Type="Int32" Name="TRY_ID" />
+          <Property Type="Int32" Name="ORG_ID" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="OUT_COR_ID" />
+          <Property Type="Int32" Name="LET_ID" />
+          <Property Type="Int32" Name="STAGE_ID" />
+          <Property Type="String" Name="DOC_TYPE" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="RECEIVED_DATE" />
+          <Property Type="Int32" Name="STAGE_BAT_ID" />
+          <Property Type="String" Name="STAGE_TYPE" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STAGE_STATUS" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ATT_REJ_ID" />
+          <Property Type="Int32" Name="REJECTED_GRP_ID" />
+          <Property Type="String" Name="ATT_COMMENT" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ASO_TXN_ID" />
+          <Property Type="Int32" Name="COMM_REC_HDR_ID" />
+          <Property Type="Int32" Name="REF_REC_ID" />
+          <Property Type="Int32" Name="PORT_OTHER_LINK_ID" />
+          <Property Type="Int32" Name="EMP_PAY_INFO_ID" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" />
+          <Property Type="String" Name="PORTAL_VIEW_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="COMM_GRP_ID" />
+          <Property Type="Int32" Name="STU_FILL_IN_DOC_HDR_ID" />
+          <Property Type="Int32" Name="STU_COMP_DOC_ID" />
+          <Property Type="Int32" Name="GRP_COMP_DOC_ID" />
+          <Property Type="Int32" Name="INJ_INC_ID" />
+          <Property Type="Int32" Name="GRP_ATT_TYP_ID" />
+          <Property Type="Int32" Name="STU_ID" />
+          <Property Type="Int32" Name="HIST_INJ_INC_ID" />
+          <Property Type="Int32" Name="STU_INS_INFO_ID" />
+          <Property Type="String" Name="FILE_PATH" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PM_REC_ID" />
+          <Property Type="Int32" Name="COUN_ATT_TYPE_ID" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="COUN_VISIT_ID" />
+          <Property Type="Int32" Name="VISIT_ANC_ID" />
+          <Property Type="Int32" Name="COUN_VISIT_STU_ID" />
+          <Property Type="String" Name="GRP_COUN_ATT_FOR" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PATIENT_VIEW_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="DRUG_LIST_ID" />
+          <Property Type="Int32" Name="RELEASE_NOTE_ID" />
+          <Property Type="Int32" Name="EDI_EXT_IMG_ID" />
+          <Property Type="Int32" Name="PM_INV_REC_ID" />
+          <Property Type="Int32" Name="BAC_MEN_ID" />
+          <Property Type="Int32" Name="PM_AR_QUEUE_TXN_ID" />
+          <NavigationProperty Name="PARTIES" Relationship="IRSPayees.ATT_PTY_FK" FromRole="ATTACHMENTS" ToRole="PARTIES" />
+          <NavigationProperty Name="ATTACHMENT_TYPES" Relationship="IRSPayees.ATT_ATT_TYP_FK" FromRole="ATTACHMENTS" ToRole="ATTACHMENT_TYPES" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PTY_NUM" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FID_SSN" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYMENT_METHOD" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ABA_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACCOUNT_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ROUTING_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FIRST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MIDDLE_INITIAL" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="BIRTH_DATE" />
+          <Property Type="String" Name="GENDER" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MARITAL_STATUS" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RISK_POOL_CANDIDATE" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="DATE_OF_DEATH" />
+          <Property Type="DateTime" Name="SCHOOL_ENROLLMENT_DATE" />
+          <Property Type="String" Name="INTERFACE_PTY_NUM" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PTY_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="HOLDBACK_PERCENT" Precision="6" Scale="3" />
+          <Property Type="String" Name="DEP_ID" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROVIDER_CATEGORY" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEB_NETWORK_SEARCH" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="SUFFIX" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEPENDENT_SSN" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NPI" MaxLength="80" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ATTACHMENTS" Relationship="IRSPayees.ATT_PTY_FK" FromRole="PARTIES" ToRole="ATTACHMENTS" />
+          <NavigationProperty Name="IRS_PAYEE_PROVIDERS" Relationship="IRSPayees.IRSPAYPROV_PTY_FK" FromRole="PARTIES" ToRole="IRS_PAYEE_PROVIDERS" />
+        </EntityType>
+        <Association Name="ATT_PTY_FK">
+          <End Type="IRSPayees.PARTIES" Role="PARTIES" Multiplicity="0..1" />
+          <End Type="IRSPayees.ATTACHMENTS" Role="ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="IRSPAYPROV_PTY_FK">
+          <End Type="IRSPayees.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="IRSPayees.IRS_PAYEE_PROVIDERS" Role="IRS_PAYEE_PROVIDERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="IRS_PAYEE_PROVIDERS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ATTACHMENT_TYPES">
+          <Key>
+            <PropertyRef Name="ATT_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="ATT_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="ATT_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="SHOW_IN_HIERARCHY" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SECURE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ATTACHMENTS" Relationship="IRSPayees.ATT_ATT_TYP_FK" FromRole="ATTACHMENT_TYPES" ToRole="ATTACHMENTS" />
+        </EntityType>
+        <Association Name="ATT_ATT_TYP_FK">
+          <End Type="IRSPayees.ATTACHMENT_TYPES" Role="ATTACHMENT_TYPES" Multiplicity="1" />
+          <End Type="IRSPayees.ATTACHMENTS" Role="ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ATTACHMENT_TYPES">
+              <PropertyRef Name="ATT_TYP_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="ATT_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="IRSPayeesStoreContainer" CdmEntityContainer="IRSPayeesEntity">
+          <EntitySetMapping Name="IRS_PAYEE_PROVIDERS">
+            <EntityTypeMapping TypeName="IRSPayees.IRS_PAYEE_PROVIDERS">
+              <MappingFragment StoreEntitySet="IRS_PAYEE_PROVIDERS">
+                <ScalarProperty Name="IRS_PAY_PROV_ID" ColumnName="IRS_PAY_PROV_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="IRS_PAYEE_ID" ColumnName="IRS_PAYEE_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="USER_CAN_UPDATE" ColumnName="USER_CAN_UPDATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IRS_PAYEES">
+            <EntityTypeMapping TypeName="IRSPayees.IRS_PAYEES">
+              <MappingFragment StoreEntitySet="IRS_PAYEES">
+                <ScalarProperty Name="IRS_PAYEE_ID" ColumnName="IRS_PAYEE_ID" />
+                <ScalarProperty Name="IRS_YEAR" ColumnName="IRS_YEAR" />
+                <ScalarProperty Name="PAYEE_TIN" ColumnName="PAYEE_TIN" />
+                <ScalarProperty Name="TIN_TYPE" ColumnName="TIN_TYPE" />
+                <ScalarProperty Name="FIRST_PAYEE_NAME" ColumnName="FIRST_PAYEE_NAME" />
+                <ScalarProperty Name="SECOND_PAYEE_NAME" ColumnName="SECOND_PAYEE_NAME" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+                <ScalarProperty Name="FOREIGN_CORP_FLAG" ColumnName="FOREIGN_CORP_FLAG" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="SECOND_TIN_NOTICE" ColumnName="SECOND_TIN_NOTICE" />
+                <ScalarProperty Name="GENERATE_FLAG" ColumnName="GENERATE_FLAG" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="USER_CAN_UPDATE" ColumnName="USER_CAN_UPDATE" />
+                <ScalarProperty Name="W9_VERIFIED" ColumnName="W9_VERIFIED" />
+                <ScalarProperty Name="W9_REQUEST_DATE" ColumnName="W9_REQUEST_DATE" />
+                <ScalarProperty Name="ECS_ADDRESS" ColumnName="ECS_ADDRESS" />
+                <ScalarProperty Name="ADDRESS_VERIFIED" ColumnName="ADDRESS_VERIFIED" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ATTACHMENTS">
+            <EntityTypeMapping TypeName="IRSPayees.ATTACHMENTS">
+              <MappingFragment StoreEntitySet="ATTACHMENTS">
+                <ScalarProperty Name="PM_AR_QUEUE_TXN_ID" ColumnName="PM_AR_QUEUE_TXN_ID" />
+                <ScalarProperty Name="BAC_MEN_ID" ColumnName="BAC_MEN_ID" />
+                <ScalarProperty Name="PM_INV_REC_ID" ColumnName="PM_INV_REC_ID" />
+                <ScalarProperty Name="EDI_EXT_IMG_ID" ColumnName="EDI_EXT_IMG_ID" />
+                <ScalarProperty Name="RELEASE_NOTE_ID" ColumnName="RELEASE_NOTE_ID" />
+                <ScalarProperty Name="DRUG_LIST_ID" ColumnName="DRUG_LIST_ID" />
+                <ScalarProperty Name="PATIENT_VIEW_FLAG" ColumnName="PATIENT_VIEW_FLAG" />
+                <ScalarProperty Name="GRP_COUN_ATT_FOR" ColumnName="GRP_COUN_ATT_FOR" />
+                <ScalarProperty Name="COUN_VISIT_STU_ID" ColumnName="COUN_VISIT_STU_ID" />
+                <ScalarProperty Name="VISIT_ANC_ID" ColumnName="VISIT_ANC_ID" />
+                <ScalarProperty Name="COUN_VISIT_ID" ColumnName="COUN_VISIT_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="COUN_ATT_TYPE_ID" ColumnName="COUN_ATT_TYPE_ID" />
+                <ScalarProperty Name="PM_REC_ID" ColumnName="PM_REC_ID" />
+                <ScalarProperty Name="FILE_PATH" ColumnName="FILE_PATH" />
+                <ScalarProperty Name="STU_INS_INFO_ID" ColumnName="STU_INS_INFO_ID" />
+                <ScalarProperty Name="HIST_INJ_INC_ID" ColumnName="HIST_INJ_INC_ID" />
+                <ScalarProperty Name="STU_ID" ColumnName="STU_ID" />
+                <ScalarProperty Name="GRP_ATT_TYP_ID" ColumnName="GRP_ATT_TYP_ID" />
+                <ScalarProperty Name="INJ_INC_ID" ColumnName="INJ_INC_ID" />
+                <ScalarProperty Name="GRP_COMP_DOC_ID" ColumnName="GRP_COMP_DOC_ID" />
+                <ScalarProperty Name="STU_COMP_DOC_ID" ColumnName="STU_COMP_DOC_ID" />
+                <ScalarProperty Name="STU_FILL_IN_DOC_HDR_ID" ColumnName="STU_FILL_IN_DOC_HDR_ID" />
+                <ScalarProperty Name="COMM_GRP_ID" ColumnName="COMM_GRP_ID" />
+                <ScalarProperty Name="PORTAL_VIEW_FLAG" ColumnName="PORTAL_VIEW_FLAG" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="EMP_PAY_INFO_ID" ColumnName="EMP_PAY_INFO_ID" />
+                <ScalarProperty Name="PORT_OTHER_LINK_ID" ColumnName="PORT_OTHER_LINK_ID" />
+                <ScalarProperty Name="REF_REC_ID" ColumnName="REF_REC_ID" />
+                <ScalarProperty Name="COMM_REC_HDR_ID" ColumnName="COMM_REC_HDR_ID" />
+                <ScalarProperty Name="GRP_ASO_TXN_ID" ColumnName="GRP_ASO_TXN_ID" />
+                <ScalarProperty Name="ATT_COMMENT" ColumnName="ATT_COMMENT" />
+                <ScalarProperty Name="REJECTED_GRP_ID" ColumnName="REJECTED_GRP_ID" />
+                <ScalarProperty Name="ATT_REJ_ID" ColumnName="ATT_REJ_ID" />
+                <ScalarProperty Name="STAGE_STATUS" ColumnName="STAGE_STATUS" />
+                <ScalarProperty Name="STAGE_TYPE" ColumnName="STAGE_TYPE" />
+                <ScalarProperty Name="STAGE_BAT_ID" ColumnName="STAGE_BAT_ID" />
+                <ScalarProperty Name="RECEIVED_DATE" ColumnName="RECEIVED_DATE" />
+                <ScalarProperty Name="DOC_TYPE" ColumnName="DOC_TYPE" />
+                <ScalarProperty Name="STAGE_ID" ColumnName="STAGE_ID" />
+                <ScalarProperty Name="LET_ID" ColumnName="LET_ID" />
+                <ScalarProperty Name="OUT_COR_ID" ColumnName="OUT_COR_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="TRY_ID" ColumnName="TRY_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="ATT_TYP_ID" ColumnName="ATT_TYP_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="CLM_HDR_ID" ColumnName="CLM_HDR_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="FILE_NAME" ColumnName="FILE_NAME" />
+                <ScalarProperty Name="ATT_ID" ColumnName="ATT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="IRSPayees.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ATTACHMENT_TYPES">
+            <EntityTypeMapping TypeName="IRSPayees.ATTACHMENT_TYPES">
+              <MappingFragment StoreEntitySet="ATTACHMENT_TYPES">
+                <ScalarProperty Name="SECURE_FLAG" ColumnName="SECURE_FLAG" />
+                <ScalarProperty Name="SHOW_IN_HIERARCHY" ColumnName="SHOW_IN_HIERARCHY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ATT_TYP_CODE" ColumnName="ATT_TYP_CODE" />
+                <ScalarProperty Name="ATT_TYP_ID" ColumnName="ATT_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="IRSPayees" ZoomLevel="64">
+        <EntityTypeShape EntityType="IRSPayees.IRS_PAYEE_PROVIDERS" Width="1.5" PointX="6.875" PointY="0.875" Height="3.1340950520833326" IsExpanded="true" />
+        <EntityTypeShape EntityType="IRSPayees.IRS_PAYEES" Width="1.5" PointX="4.25" PointY="1.125" Height="6.0186165364583317" IsExpanded="true" />
+        <AssociationConnector Association="IRSPayees.IRSPAYPROV_IRS_PAYEE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="5.75" PointY="2.5670475260416663" />
+          <ConnectorPoint PointX="6.875" PointY="2.5670475260416663" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="IRSPayees.ATTACHMENTS" Width="1.5" PointX="3.875" PointY="10.375" Height="12.172262369791669" />
+        <EntityTypeShape EntityType="IRSPayees.PARTIES" Width="1.5" PointX="10.875" PointY="0.5" Height="7.364726562499996" />
+        <AssociationConnector Association="IRSPayees.ATT_PTY_FK" >
+          <ConnectorPoint PointX="11.625" PointY="7.864726562499996" />
+          <ConnectorPoint PointX="11.625" PointY="16.557281901041669" />
+          <ConnectorPoint PointX="5.375" PointY="16.557281901041669" />
+        </AssociationConnector>
+        <AssociationConnector Association="IRSPayees.IRSPAYPROV_PTY_FK" >
+          <ConnectorPoint PointX="10.875" PointY="2.4420475260416663" />
+          <ConnectorPoint PointX="8.375" PointY="2.4420475260416663" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="IRSPayees.ATTACHMENT_TYPES" Width="1.5" PointX="0.75" PointY="1" Height="3.1340950520833313" />
+        <AssociationConnector Association="IRSPayees.ATT_ATT_TYP_FK" >
+          <ConnectorPoint PointX="1.5" PointY="4.1340950520833317" />
+          <ConnectorPoint PointX="1.5" PointY="16.557281901041669" />
+          <ConnectorPoint PointX="3.875" PointY="16.557281901041669" />
+        </AssociationConnector>
+        </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

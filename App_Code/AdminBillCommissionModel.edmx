@@ -1,0 +1,641 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="AdminBillCommissionModel.Store" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityType Name="BILL_CYCLES">
+          <Key>
+            <PropertyRef Name="BIL_CYL_ID" />
+          </Key>
+          <Property Name="BIL_CYL_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="BIL_CYL_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BILL_STATUS_TYPES">
+          <Key>
+            <PropertyRef Name="BIL_STA_ID" />
+          </Key>
+          <Property Name="BIL_STA_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="BILL_STATUS_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BILL_TYPES">
+          <Key>
+            <PropertyRef Name="BIL_TYP_ID" />
+          </Key>
+          <Property Name="BIL_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="BIL_TYP_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="COMM_INTERFACE_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="COMM_ACC_ID" />
+          </Key>
+          <Property Name="COMM_ACC_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="COMM_GL_NUMBER" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="COMM_PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="COMM_PLN_TYP_ID" />
+          </Key>
+          <Property Name="COMM_PLN_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="COMM_PLN_TYP_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="COMM_PLN_TYP_DESC" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="AUTO_GEN_RECEIVABLE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="DISPLAY_SEQ" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="FEE_TYPES">
+          <Key>
+            <PropertyRef Name="FEE_TYP_ID" />
+          </Key>
+          <Property Name="FEE_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="FEE_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="DETAIL_BY_PARTICIPANT" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="APPLY_PER" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="REPORT_TO_IRS_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" MaxLength="12" Nullable="false" />
+          <Property Name="FID_SSN" Type="varchar2" MaxLength="12" Nullable="false" />
+          <Property Name="NAME" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+          <Property Name="MEMBER_ID" Type="varchar2" MaxLength="12" />
+        </EntityType>
+        <EntityType Name="PARTY_TYPES">
+          <Key>
+            <PropertyRef Name="PTY_TYP_ID" />
+          </Key>
+          <Property Name="PTY_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_TYP_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTY_USAGES">
+          <Key>
+            <PropertyRef Name="PTY_USG_ID" />
+          </Key>
+          <Property Name="PTY_USG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="PTY_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PAYMENT_TERMS">
+          <Key>
+            <PropertyRef Name="PAY_TRM_ID" />
+          </Key>
+          <Property Name="PAY_TRM_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PAY_TRM_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="PAY_TRM_DAYS" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="PTY_USG_PTY_FK">
+          <End Role="PARTIES" Type="Self.PARTIES" Multiplicity="1" />
+          <End Role="PARTY_USAGES" Type="Self.PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_USG_PTY_TYP_FK">
+          <End Role="PARTY_TYPES" Type="Self.PARTY_TYPES" Multiplicity="1" />
+          <End Role="PARTY_USAGES" Type="Self.PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTY_TYPES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="AdminBillCommissionModelStoreContainer">
+          <EntitySet Name="BILL_CYCLES" EntityType="Self.BILL_CYCLES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="BILL_STATUS_TYPES" EntityType="Self.BILL_STATUS_TYPES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="BILL_TYPES" EntityType="Self.BILL_TYPES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="COMM_INTERFACE_ACCOUNTS" EntityType="Self.COMM_INTERFACE_ACCOUNTS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="COMM_PLAN_TYPES" EntityType="Self.COMM_PLAN_TYPES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="FEE_TYPES" EntityType="Self.FEE_TYPES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PARTIES" EntityType="Self.PARTIES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PARTY_TYPES" EntityType="Self.PARTY_TYPES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PARTY_USAGES" EntityType="Self.PARTY_USAGES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PAYMENT_TERMS" EntityType="Self.PAYMENT_TERMS" Schema="ECS" store:Type="Tables" />
+          <AssociationSet Name="PTY_USG_PTY_FK" Association="Self.PTY_USG_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_USG_PTY_TYP_FK" Association="Self.PTY_USG_PTY_TYP_FK">
+            <End Role="PARTY_TYPES" EntitySet="PARTY_TYPES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AdminBillCommissionModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="AdminBillCommissionEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BILL_CYCLES" EntityType="AdminBillCommissionModel.BILL_CYCLES" />
+          <EntitySet Name="BILL_STATUS_TYPES" EntityType="AdminBillCommissionModel.BILL_STATUS_TYPES" />
+          <EntitySet Name="BILL_TYPES" EntityType="AdminBillCommissionModel.BILL_TYPES" />
+          <EntitySet Name="COMM_INTERFACE_ACCOUNTS" EntityType="AdminBillCommissionModel.COMM_INTERFACE_ACCOUNTS" />
+          <EntitySet Name="COMM_PLAN_TYPES" EntityType="AdminBillCommissionModel.COMM_PLAN_TYPES" />
+          <EntitySet Name="FEE_TYPES" EntityType="AdminBillCommissionModel.FEE_TYPES" />
+          <EntitySet Name="PARTIES" EntityType="AdminBillCommissionModel.PARTIES" />
+          <EntitySet Name="PARTY_TYPES" EntityType="AdminBillCommissionModel.PARTY_TYPES" />
+          <EntitySet Name="PARTY_USAGES" EntityType="AdminBillCommissionModel.PARTY_USAGES" />
+          <EntitySet Name="PAYMENT_TERMS" EntityType="AdminBillCommissionModel.PAYMENT_TERMS" />
+          <AssociationSet Name="PTY_USG_PTY_FK" Association="AdminBillCommissionModel.PTY_USG_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+          <AssociationSet Name="PTY_USG_PTY_TYP_FK" Association="AdminBillCommissionModel.PTY_USG_PTY_TYP_FK">
+            <End Role="PARTY_TYPES" EntitySet="PARTY_TYPES" />
+            <End Role="PARTY_USAGES" EntitySet="PARTY_USAGES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BILL_CYCLES">
+          <Key>
+            <PropertyRef Name="BIL_CYL_ID" />
+          </Key>
+          <Property Name="BIL_CYL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BIL_CYL_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BILL_STATUS_TYPES">
+          <Key>
+            <PropertyRef Name="BIL_STA_ID" />
+          </Key>
+          <Property Name="BIL_STA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BILL_STATUS_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BILL_TYPES">
+          <Key>
+            <PropertyRef Name="BIL_TYP_ID" />
+          </Key>
+          <Property Name="BIL_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BIL_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="COMM_INTERFACE_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="COMM_ACC_ID" />
+          </Key>
+          <Property Name="COMM_ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="COMM_GL_NUMBER" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="COMM_PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="COMM_PLN_TYP_ID" />
+          </Key>
+          <Property Name="COMM_PLN_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="COMM_PLN_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="COMM_PLN_TYP_DESC" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="AUTO_GEN_RECEIVABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_SEQ" Type="Int32" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="FEE_TYPES">
+          <Key>
+            <PropertyRef Name="FEE_TYP_ID" />
+          </Key>
+          <Property Name="FEE_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FEE_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="DETAIL_BY_PARTICIPANT" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="APPLY_PER" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="REPORT_TO_IRS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="FID_SSN" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PAYMENT_METHOD" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ABA_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ROUTING_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_INITIAL" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BIRTH_DATE" Type="DateTime" />
+          <Property Name="GENDER" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MARITAL_STATUS" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATE_OF_DEATH" Type="DateTime" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="DateTime" />
+          <Property Name="INTERFACE_PTY_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="Decimal" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_CATEGORY" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="SUFFIX" Type="String" MaxLength="4" Unicode="false" FixedLength="false" />
+          <Property Name="DEPENDENT_SSN" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NPI" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PARTY_USAGES" Relationship="AdminBillCommissionModel.PTY_USG_PTY_FK" FromRole="PARTIES" ToRole="PARTY_USAGES" />
+          <Property Name="MEMBER_ID" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="PARTY_TYPES">
+          <Key>
+            <PropertyRef Name="PTY_TYP_ID" />
+          </Key>
+          <Property Name="PTY_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PARTY_USAGES" Relationship="AdminBillCommissionModel.PTY_USG_PTY_TYP_FK" FromRole="PARTY_TYPES" ToRole="PARTY_USAGES" />
+        </EntityType>
+        <EntityType Name="PARTY_USAGES">
+          <Key>
+            <PropertyRef Name="PTY_USG_ID" />
+          </Key>
+          <Property Name="PTY_USG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PARTIES" Relationship="AdminBillCommissionModel.PTY_USG_PTY_FK" FromRole="PARTY_USAGES" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTY_TYPES" Relationship="AdminBillCommissionModel.PTY_USG_PTY_TYP_FK" FromRole="PARTY_USAGES" ToRole="PARTY_TYPES" />
+        </EntityType>
+        <EntityType Name="PAYMENT_TERMS">
+          <Key>
+            <PropertyRef Name="PAY_TRM_ID" />
+          </Key>
+          <Property Name="PAY_TRM_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PAY_TRM_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="PAY_TRM_DAYS" Type="Int16" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <Association Name="PTY_USG_PTY_FK">
+          <End Role="PARTIES" Type="AdminBillCommissionModel.PARTIES" Multiplicity="1" />
+          <End Role="PARTY_USAGES" Type="AdminBillCommissionModel.PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PTY_USG_PTY_TYP_FK">
+          <End Role="PARTY_TYPES" Type="AdminBillCommissionModel.PARTY_TYPES" Multiplicity="1" />
+          <End Role="PARTY_USAGES" Type="AdminBillCommissionModel.PARTY_USAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTY_TYPES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Principal>
+            <Dependent Role="PARTY_USAGES">
+              <PropertyRef Name="PTY_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AdminBillCommissionModelStoreContainer" CdmEntityContainer="AdminBillCommissionEntities">
+          <EntitySetMapping Name="BILL_CYCLES">
+            <EntityTypeMapping TypeName="AdminBillCommissionModel.BILL_CYCLES">
+              <MappingFragment StoreEntitySet="BILL_CYCLES">
+                <ScalarProperty Name="BIL_CYL_ID" ColumnName="BIL_CYL_ID" />
+                <ScalarProperty Name="BIL_CYL_TYPE" ColumnName="BIL_CYL_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BILL_STATUS_TYPES">
+            <EntityTypeMapping TypeName="AdminBillCommissionModel.BILL_STATUS_TYPES">
+              <MappingFragment StoreEntitySet="BILL_STATUS_TYPES">
+                <ScalarProperty Name="BIL_STA_ID" ColumnName="BIL_STA_ID" />
+                <ScalarProperty Name="BILL_STATUS_CODE" ColumnName="BILL_STATUS_CODE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BILL_TYPES">
+            <EntityTypeMapping TypeName="AdminBillCommissionModel.BILL_TYPES">
+              <MappingFragment StoreEntitySet="BILL_TYPES">
+                <ScalarProperty Name="BIL_TYP_ID" ColumnName="BIL_TYP_ID" />
+                <ScalarProperty Name="BIL_TYP_CODE" ColumnName="BIL_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COMM_INTERFACE_ACCOUNTS">
+            <EntityTypeMapping TypeName="AdminBillCommissionModel.COMM_INTERFACE_ACCOUNTS">
+              <MappingFragment StoreEntitySet="COMM_INTERFACE_ACCOUNTS">
+                <ScalarProperty Name="COMM_ACC_ID" ColumnName="COMM_ACC_ID" />
+                <ScalarProperty Name="COMM_GL_NUMBER" ColumnName="COMM_GL_NUMBER" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COMM_PLAN_TYPES">
+            <EntityTypeMapping TypeName="AdminBillCommissionModel.COMM_PLAN_TYPES">
+              <MappingFragment StoreEntitySet="COMM_PLAN_TYPES">
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="COMM_PLN_TYP_ID" ColumnName="COMM_PLN_TYP_ID" />
+                <ScalarProperty Name="COMM_PLN_TYP_CODE" ColumnName="COMM_PLN_TYP_CODE" />
+                <ScalarProperty Name="COMM_PLN_TYP_DESC" ColumnName="COMM_PLN_TYP_DESC" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="AUTO_GEN_RECEIVABLE_FLAG" ColumnName="AUTO_GEN_RECEIVABLE_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FEE_TYPES">
+            <EntityTypeMapping TypeName="AdminBillCommissionModel.FEE_TYPES">
+              <MappingFragment StoreEntitySet="FEE_TYPES">
+                <ScalarProperty Name="FEE_TYP_ID" ColumnName="FEE_TYP_ID" />
+                <ScalarProperty Name="FEE_CODE" ColumnName="FEE_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="DETAIL_BY_PARTICIPANT" ColumnName="DETAIL_BY_PARTICIPANT" />
+                <ScalarProperty Name="APPLY_PER" ColumnName="APPLY_PER" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="REPORT_TO_IRS_FLAG" ColumnName="REPORT_TO_IRS_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="AdminBillCommissionModel.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="MEMBER_ID" ColumnName="MEMBER_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTY_TYPES">
+            <EntityTypeMapping TypeName="AdminBillCommissionModel.PARTY_TYPES">
+              <MappingFragment StoreEntitySet="PARTY_TYPES">
+                <ScalarProperty Name="PTY_TYP_ID" ColumnName="PTY_TYP_ID" />
+                <ScalarProperty Name="PTY_TYP_CODE" ColumnName="PTY_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTY_USAGES">
+            <EntityTypeMapping TypeName="AdminBillCommissionModel.PARTY_USAGES">
+              <MappingFragment StoreEntitySet="PARTY_USAGES">
+                <ScalarProperty Name="PTY_USG_ID" ColumnName="PTY_USG_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_TYP_ID" ColumnName="PTY_TYP_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYMENT_TERMS">
+            <EntityTypeMapping TypeName="AdminBillCommissionModel.PAYMENT_TERMS">
+              <MappingFragment StoreEntitySet="PAYMENT_TERMS">
+                <ScalarProperty Name="PAY_TRM_ID" ColumnName="PAY_TRM_ID" />
+                <ScalarProperty Name="PAY_TRM_CODE" ColumnName="PAY_TRM_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PAY_TRM_DAYS" ColumnName="PAY_TRM_DAYS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="UseLegacyProvider" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="AdminBillCommissionModel">
+        <EntityTypeShape EntityType="AdminBillCommissionModel.BILL_CYCLES" Width="1.5" PointX="0.75" PointY="4.75" Height="2.3648893229166674" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminBillCommissionModel.BILL_STATUS_TYPES" Width="1.5" PointX="2.75" PointY="4.75" Height="2.3648893229166674" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminBillCommissionModel.BILL_TYPES" Width="1.5" PointX="4.75" PointY="4.75" Height="2.5571907552083335" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminBillCommissionModel.COMM_INTERFACE_ACCOUNTS" Width="1.5" PointX="5.75" PointY="0.75" Height="2.5571907552083335" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminBillCommissionModel.COMM_PLAN_TYPES" Width="1.5" PointX="6.75" PointY="4.75" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminBillCommissionModel.FEE_TYPES" Width="1.5" PointX="7.75" PointY="0.75" Height="3.1340950520833326" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminBillCommissionModel.PARTIES" Width="1.5" PointX="0.75" PointY="10.375" Height="7.1724251302083353" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminBillCommissionModel.PARTY_TYPES" Width="1.5" PointX="0.75" PointY="1.125" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminBillCommissionModel.PARTY_USAGES" Width="1.5" PointX="3" PointY="1" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminBillCommissionModel.PAYMENT_TERMS" Width="1.5" PointX="2.75" PointY="8.75" Height="2.7494921875000031" IsExpanded="true" />
+        <AssociationConnector Association="AdminBillCommissionModel.PTY_USG_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="14.554708658854169" />
+          <ConnectorPoint PointX="4.40625" PointY="14.554708658854169" />
+          <ConnectorPoint PointX="4.40625" PointY="3.9417936197916674" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminBillCommissionModel.PTY_USG_PTY_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="2.49974609375" />
+          <ConnectorPoint PointX="3" PointY="2.49974609375" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

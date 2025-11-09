@@ -1,0 +1,738 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ADSBodyAreas.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ADSBodyAreasStoreContainer">
+          <EntitySet Name="ADDL_ENCOUNTER_STATUSES" EntityType="ADSBodyAreas.Store.ADDL_ENCOUNTER_STATUSES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="BODY_AREAS" EntityType="ADSBodyAreas.Store.BODY_AREAS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="BODY_PARTS" EntityType="ADSBodyAreas.Store.BODY_PARTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="INJ_ENC_STATUSES" EntityType="ADSBodyAreas.Store.INJ_ENC_STATUSES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="INJ_SITE_ENC_STATUSES" EntityType="ADSBodyAreas.Store.INJ_SITE_ENC_STATUSES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="INJURIES" EntityType="ADSBodyAreas.Store.INJURIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="INJURY_SITES" EntityType="ADSBodyAreas.Store.INJURY_SITES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="BP_BA_FK" Association="ADSBodyAreas.Store.BP_BA_FK">
+            <End Role="BODY_AREAS" EntitySet="BODY_AREAS" />
+            <End Role="BODY_PARTS" EntitySet="BODY_PARTS" />
+          </AssociationSet>
+          <AssociationSet Name="IES_AES_FK" Association="ADSBodyAreas.Store.IES_AES_FK">
+            <End Role="ADDL_ENCOUNTER_STATUSES" EntitySet="ADDL_ENCOUNTER_STATUSES" />
+            <End Role="INJ_ENC_STATUSES" EntitySet="INJ_ENC_STATUSES" />
+          </AssociationSet>
+          <AssociationSet Name="IES_INJ_FK" Association="ADSBodyAreas.Store.IES_INJ_FK">
+            <End Role="INJURIES" EntitySet="INJURIES" />
+            <End Role="INJ_ENC_STATUSES" EntitySet="INJ_ENC_STATUSES" />
+          </AssociationSet>
+          <AssociationSet Name="INJ_BP_FK" Association="ADSBodyAreas.Store.INJ_BP_FK">
+            <End Role="BODY_PARTS" EntitySet="BODY_PARTS" />
+            <End Role="INJURIES" EntitySet="INJURIES" />
+          </AssociationSet>
+          <AssociationSet Name="ISES_AES_FK" Association="ADSBodyAreas.Store.ISES_AES_FK">
+            <End Role="ADDL_ENCOUNTER_STATUSES" EntitySet="ADDL_ENCOUNTER_STATUSES" />
+            <End Role="INJ_SITE_ENC_STATUSES" EntitySet="INJ_SITE_ENC_STATUSES" />
+          </AssociationSet>
+          <AssociationSet Name="ISES_SIT_FK" Association="ADSBodyAreas.Store.ISES_SIT_FK">
+            <End Role="INJURY_SITES" EntitySet="INJURY_SITES" />
+            <End Role="INJ_SITE_ENC_STATUSES" EntitySet="INJ_SITE_ENC_STATUSES" />
+          </AssociationSet>
+          <AssociationSet Name="SIT_INJ_FK" Association="ADSBodyAreas.Store.SIT_INJ_FK">
+            <End Role="INJURIES" EntitySet="INJURIES" />
+            <End Role="INJURY_SITES" EntitySet="INJURY_SITES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ADDL_ENCOUNTER_STATUSES">
+          <Key>
+            <PropertyRef Name="ADD_ENC_STA_ID" />
+          </Key>
+          <Property Name="ADD_ENC_STA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ENC_STA_CODE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="ENC_STA_DESC" Type="varchar2" Nullable="false" MaxLength="120" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ENC_STA_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="BODY_AREAS">
+          <Key>
+            <PropertyRef Name="BODY_AREA_ID" />
+          </Key>
+          <Property Name="BODY_AREA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DATALYS_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="REPORT_TO_DATALYS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="BODY_PARTS">
+          <Key>
+            <PropertyRef Name="BODY_PART_ID" />
+          </Key>
+          <Property Name="BODY_PART_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BODY_AREA_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DATALYS_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="REPORT_TO_DATALYS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="INJ_ENC_STATUSES">
+          <Key>
+            <PropertyRef Name="INJ_ENC_STA_ID" />
+          </Key>
+          <Property Name="INJ_ENC_STA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INJ_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ADD_ENC_STA_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="INJ_SITE_ENC_STATUSES">
+          <Key>
+            <PropertyRef Name="INJ_SITE_ENC_STA_ID" />
+          </Key>
+          <Property Name="INJ_SITE_ENC_STA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ADD_ENC_STA_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INJ_SITE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="INJURIES">
+          <Key>
+            <PropertyRef Name="INJ_ID" />
+          </Key>
+          <Property Name="INJ_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ICD_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" />
+          <Property Name="BODY_PART_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DATALYS_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="REPORT_TO_DATALYS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DATALYS_COMPLETION_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="GATHER_CONCUSSION_INFO_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DATALYS_BODY_STRUCTURE_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BASE_ICD10_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="LATERALITY_RIGHT" Type="varchar2" MaxLength="2" />
+          <Property Name="LATERALITY_LEFT" Type="varchar2" MaxLength="2" />
+          <Property Name="BILATERAL" Type="varchar2" MaxLength="2" />
+          <Property Name="LATERALITY_UNSPECIFIED" Type="varchar2" MaxLength="2" />
+          <Property Name="ENC_INITIAL_DEF" Type="varchar2" MaxLength="2" />
+          <Property Name="ENC_SUBSEQUENT_DEF" Type="varchar2" MaxLength="2" />
+          <Property Name="ICD10_CHAR_REQ" Type="number" Precision="2" />
+          <Property Name="EXCLUDE_EVAL_FLAG" Type="varchar2" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="INJURY_SITES">
+          <Key>
+            <PropertyRef Name="INJ_SITE_ID" />
+          </Key>
+          <Property Name="INJ_SITE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ICD_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="INJ_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DATALYS_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="REPORT_TO_DATALYS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DATALYS_COMPLETION_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="GATHER_CONCUSSION_INFO_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DATALYS_BODY_STRUCTURE_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="BASE_ICD10_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="LATERALITY_RIGHT" Type="varchar2" MaxLength="2" />
+          <Property Name="BILATERAL" Type="varchar2" MaxLength="2" />
+          <Property Name="LATERALITY_UNSPECIFIED" Type="varchar2" MaxLength="2" />
+          <Property Name="ENC_INITIAL_DEF" Type="varchar2" MaxLength="2" />
+          <Property Name="ENC_SUBSEQUENT_DEF" Type="varchar2" MaxLength="2" />
+          <Property Name="ICD10_CHAR_REQ" Type="number" Precision="2" />
+          <Property Name="LATERALITY_LEFT" Type="varchar2" MaxLength="2" />
+          <Property Name="EXCLUDE_EVAL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="BP_BA_FK">
+          <End Role="BODY_AREAS" Type="ADSBodyAreas.Store.BODY_AREAS" Multiplicity="1" />
+          <End Role="BODY_PARTS" Type="ADSBodyAreas.Store.BODY_PARTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BODY_AREAS">
+              <PropertyRef Name="BODY_AREA_ID" />
+            </Principal>
+            <Dependent Role="BODY_PARTS">
+              <PropertyRef Name="BODY_AREA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="IES_AES_FK">
+          <End Role="ADDL_ENCOUNTER_STATUSES" Type="ADSBodyAreas.Store.ADDL_ENCOUNTER_STATUSES" Multiplicity="1" />
+          <End Role="INJ_ENC_STATUSES" Type="ADSBodyAreas.Store.INJ_ENC_STATUSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADDL_ENCOUNTER_STATUSES">
+              <PropertyRef Name="ADD_ENC_STA_ID" />
+            </Principal>
+            <Dependent Role="INJ_ENC_STATUSES">
+              <PropertyRef Name="ADD_ENC_STA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="IES_INJ_FK">
+          <End Role="INJURIES" Type="ADSBodyAreas.Store.INJURIES" Multiplicity="1" />
+          <End Role="INJ_ENC_STATUSES" Type="ADSBodyAreas.Store.INJ_ENC_STATUSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INJURIES">
+              <PropertyRef Name="INJ_ID" />
+            </Principal>
+            <Dependent Role="INJ_ENC_STATUSES">
+              <PropertyRef Name="INJ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="INJ_BP_FK">
+          <End Role="BODY_PARTS" Type="ADSBodyAreas.Store.BODY_PARTS" Multiplicity="1" />
+          <End Role="INJURIES" Type="ADSBodyAreas.Store.INJURIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BODY_PARTS">
+              <PropertyRef Name="BODY_PART_ID" />
+            </Principal>
+            <Dependent Role="INJURIES">
+              <PropertyRef Name="BODY_PART_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ISES_AES_FK">
+          <End Role="ADDL_ENCOUNTER_STATUSES" Type="ADSBodyAreas.Store.ADDL_ENCOUNTER_STATUSES" Multiplicity="1" />
+          <End Role="INJ_SITE_ENC_STATUSES" Type="ADSBodyAreas.Store.INJ_SITE_ENC_STATUSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADDL_ENCOUNTER_STATUSES">
+              <PropertyRef Name="ADD_ENC_STA_ID" />
+            </Principal>
+            <Dependent Role="INJ_SITE_ENC_STATUSES">
+              <PropertyRef Name="ADD_ENC_STA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ISES_SIT_FK">
+          <End Role="INJURY_SITES" Type="ADSBodyAreas.Store.INJURY_SITES" Multiplicity="1" />
+          <End Role="INJ_SITE_ENC_STATUSES" Type="ADSBodyAreas.Store.INJ_SITE_ENC_STATUSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INJURY_SITES">
+              <PropertyRef Name="INJ_SITE_ID" />
+            </Principal>
+            <Dependent Role="INJ_SITE_ENC_STATUSES">
+              <PropertyRef Name="INJ_SITE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SIT_INJ_FK">
+          <End Role="INJURIES" Type="ADSBodyAreas.Store.INJURIES" Multiplicity="1" />
+          <End Role="INJURY_SITES" Type="ADSBodyAreas.Store.INJURY_SITES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INJURIES">
+              <PropertyRef Name="INJ_ID" />
+            </Principal>
+            <Dependent Role="INJURY_SITES">
+              <PropertyRef Name="INJ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ADSBodyAreas" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ADSBodyArea" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ADDL_ENCOUNTER_STATUSES" EntityType="ADSBodyAreas.ADDL_ENCOUNTER_STATUSES" />
+          <EntitySet Name="BODY_AREAS" EntityType="ADSBodyAreas.BODY_AREAS" />
+          <EntitySet Name="BODY_PARTS" EntityType="ADSBodyAreas.BODY_PARTS" />
+          <EntitySet Name="INJ_ENC_STATUSES" EntityType="ADSBodyAreas.INJ_ENC_STATUSES" />
+          <EntitySet Name="INJ_SITE_ENC_STATUSES" EntityType="ADSBodyAreas.INJ_SITE_ENC_STATUSES" />
+          <EntitySet Name="INJURIES" EntityType="ADSBodyAreas.INJURIES" />
+          <EntitySet Name="INJURY_SITES" EntityType="ADSBodyAreas.INJURY_SITES" />
+          <AssociationSet Name="IES_AES_FK" Association="ADSBodyAreas.IES_AES_FK">
+            <End Role="ADDL_ENCOUNTER_STATUSES" EntitySet="ADDL_ENCOUNTER_STATUSES" />
+            <End Role="INJ_ENC_STATUSES" EntitySet="INJ_ENC_STATUSES" />
+          </AssociationSet>
+          <AssociationSet Name="ISES_AES_FK" Association="ADSBodyAreas.ISES_AES_FK">
+            <End Role="ADDL_ENCOUNTER_STATUSES" EntitySet="ADDL_ENCOUNTER_STATUSES" />
+            <End Role="INJ_SITE_ENC_STATUSES" EntitySet="INJ_SITE_ENC_STATUSES" />
+          </AssociationSet>
+          <AssociationSet Name="BP_BA_FK" Association="ADSBodyAreas.BP_BA_FK">
+            <End Role="BODY_AREAS" EntitySet="BODY_AREAS" />
+            <End Role="BODY_PARTS" EntitySet="BODY_PARTS" />
+          </AssociationSet>
+          <AssociationSet Name="INJ_BP_FK" Association="ADSBodyAreas.INJ_BP_FK">
+            <End Role="BODY_PARTS" EntitySet="BODY_PARTS" />
+            <End Role="INJURIES" EntitySet="INJURIES" />
+          </AssociationSet>
+          <AssociationSet Name="IES_INJ_FK" Association="ADSBodyAreas.IES_INJ_FK">
+            <End Role="INJURIES" EntitySet="INJURIES" />
+            <End Role="INJ_ENC_STATUSES" EntitySet="INJ_ENC_STATUSES" />
+          </AssociationSet>
+          <AssociationSet Name="ISES_SIT_FK" Association="ADSBodyAreas.ISES_SIT_FK">
+            <End Role="INJURY_SITES" EntitySet="INJURY_SITES" />
+            <End Role="INJ_SITE_ENC_STATUSES" EntitySet="INJ_SITE_ENC_STATUSES" />
+          </AssociationSet>
+          <AssociationSet Name="SIT_INJ_FK" Association="ADSBodyAreas.SIT_INJ_FK">
+            <End Role="INJURIES" EntitySet="INJURIES" />
+            <End Role="INJURY_SITES" EntitySet="INJURY_SITES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ADDL_ENCOUNTER_STATUSES">
+          <Key>
+            <PropertyRef Name="ADD_ENC_STA_ID" />
+          </Key>
+          <Property Name="ADD_ENC_STA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ENC_STA_CODE" Type="String" Nullable="false" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ENC_STA_DESC" Type="String" Nullable="false" MaxLength="120" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ENC_STA_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="INJ_ENC_STATUSES" Relationship="ADSBodyAreas.IES_AES_FK" FromRole="ADDL_ENCOUNTER_STATUSES" ToRole="INJ_ENC_STATUSES" />
+          <NavigationProperty Name="INJ_SITE_ENC_STATUSES" Relationship="ADSBodyAreas.ISES_AES_FK" FromRole="ADDL_ENCOUNTER_STATUSES" ToRole="INJ_SITE_ENC_STATUSES" />
+        </EntityType>
+        <EntityType Name="BODY_AREAS">
+          <Key>
+            <PropertyRef Name="BODY_AREA_ID" />
+          </Key>
+          <Property Name="BODY_AREA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DATALYS_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="REPORT_TO_DATALYS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="BODY_PARTS" Relationship="ADSBodyAreas.BP_BA_FK" FromRole="BODY_AREAS" ToRole="BODY_PARTS" />
+        </EntityType>
+        <EntityType Name="BODY_PARTS">
+          <Key>
+            <PropertyRef Name="BODY_PART_ID" />
+          </Key>
+          <Property Name="BODY_PART_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BODY_AREA_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DATALYS_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="REPORT_TO_DATALYS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="BODY_AREAS" Relationship="ADSBodyAreas.BP_BA_FK" FromRole="BODY_PARTS" ToRole="BODY_AREAS" />
+          <NavigationProperty Name="INJURIES" Relationship="ADSBodyAreas.INJ_BP_FK" FromRole="BODY_PARTS" ToRole="INJURIES" />
+        </EntityType>
+        <EntityType Name="INJ_ENC_STATUSES">
+          <Key>
+            <PropertyRef Name="INJ_ENC_STA_ID" />
+          </Key>
+          <Property Name="INJ_ENC_STA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INJ_ID" Type="Int32" Nullable="false" />
+          <Property Name="ADD_ENC_STA_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ADDL_ENCOUNTER_STATUSES" Relationship="ADSBodyAreas.IES_AES_FK" FromRole="INJ_ENC_STATUSES" ToRole="ADDL_ENCOUNTER_STATUSES" />
+          <NavigationProperty Name="INJURIES" Relationship="ADSBodyAreas.IES_INJ_FK" FromRole="INJ_ENC_STATUSES" ToRole="INJURIES" />
+        </EntityType>
+        <EntityType Name="INJ_SITE_ENC_STATUSES">
+          <Key>
+            <PropertyRef Name="INJ_SITE_ENC_STA_ID" />
+          </Key>
+          <Property Name="INJ_SITE_ENC_STA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ADD_ENC_STA_ID" Type="Int32" Nullable="false" />
+          <Property Name="INJ_SITE_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ADDL_ENCOUNTER_STATUSES" Relationship="ADSBodyAreas.ISES_AES_FK" FromRole="INJ_SITE_ENC_STATUSES" ToRole="ADDL_ENCOUNTER_STATUSES" />
+          <NavigationProperty Name="INJURY_SITES" Relationship="ADSBodyAreas.ISES_SIT_FK" FromRole="INJ_SITE_ENC_STATUSES" ToRole="INJURY_SITES" />
+        </EntityType>
+        <EntityType Name="INJURIES">
+          <Key>
+            <PropertyRef Name="INJ_ID" />
+          </Key>
+          <Property Name="INJ_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ICD_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="BODY_PART_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DATALYS_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="REPORT_TO_DATALYS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATALYS_COMPLETION_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="GATHER_CONCUSSION_INFO_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATALYS_BODY_STRUCTURE_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="BILLABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="BASE_ICD10_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LATERALITY_RIGHT" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="LATERALITY_LEFT" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="BILATERAL" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="LATERALITY_UNSPECIFIED" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ENC_INITIAL_DEF" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ENC_SUBSEQUENT_DEF" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ICD10_CHAR_REQ" Type="Int16" />
+          <Property Name="EXCLUDE_EVAL_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="BODY_PARTS" Relationship="ADSBodyAreas.INJ_BP_FK" FromRole="INJURIES" ToRole="BODY_PARTS" />
+          <NavigationProperty Name="INJ_ENC_STATUSES" Relationship="ADSBodyAreas.IES_INJ_FK" FromRole="INJURIES" ToRole="INJ_ENC_STATUSES" />
+          <NavigationProperty Name="INJURY_SITES" Relationship="ADSBodyAreas.SIT_INJ_FK" FromRole="INJURIES" ToRole="INJURY_SITES" />
+        </EntityType>
+        <EntityType Name="INJURY_SITES">
+          <Key>
+            <PropertyRef Name="INJ_SITE_ID" />
+          </Key>
+          <Property Name="INJ_SITE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ICD_CODE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="INJ_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DATALYS_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="REPORT_TO_DATALYS_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="BILLABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATALYS_COMPLETION_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="GATHER_CONCUSSION_INFO_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATALYS_BODY_STRUCTURE_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BASE_ICD10_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LATERALITY_RIGHT" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="BILATERAL" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="LATERALITY_UNSPECIFIED" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ENC_INITIAL_DEF" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ENC_SUBSEQUENT_DEF" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ICD10_CHAR_REQ" Type="Int16" />
+          <Property Name="LATERALITY_LEFT" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="EXCLUDE_EVAL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="INJ_SITE_ENC_STATUSES" Relationship="ADSBodyAreas.ISES_SIT_FK" FromRole="INJURY_SITES" ToRole="INJ_SITE_ENC_STATUSES" />
+          <NavigationProperty Name="INJURIES" Relationship="ADSBodyAreas.SIT_INJ_FK" FromRole="INJURY_SITES" ToRole="INJURIES" />
+        </EntityType>
+        <Association Name="IES_AES_FK">
+          <End Role="ADDL_ENCOUNTER_STATUSES" Type="ADSBodyAreas.ADDL_ENCOUNTER_STATUSES" Multiplicity="1" />
+          <End Role="INJ_ENC_STATUSES" Type="ADSBodyAreas.INJ_ENC_STATUSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADDL_ENCOUNTER_STATUSES">
+              <PropertyRef Name="ADD_ENC_STA_ID" />
+            </Principal>
+            <Dependent Role="INJ_ENC_STATUSES">
+              <PropertyRef Name="ADD_ENC_STA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ISES_AES_FK">
+          <End Role="ADDL_ENCOUNTER_STATUSES" Type="ADSBodyAreas.ADDL_ENCOUNTER_STATUSES" Multiplicity="1" />
+          <End Role="INJ_SITE_ENC_STATUSES" Type="ADSBodyAreas.INJ_SITE_ENC_STATUSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADDL_ENCOUNTER_STATUSES">
+              <PropertyRef Name="ADD_ENC_STA_ID" />
+            </Principal>
+            <Dependent Role="INJ_SITE_ENC_STATUSES">
+              <PropertyRef Name="ADD_ENC_STA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BP_BA_FK">
+          <End Role="BODY_AREAS" Type="ADSBodyAreas.BODY_AREAS" Multiplicity="1" />
+          <End Role="BODY_PARTS" Type="ADSBodyAreas.BODY_PARTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BODY_AREAS">
+              <PropertyRef Name="BODY_AREA_ID" />
+            </Principal>
+            <Dependent Role="BODY_PARTS">
+              <PropertyRef Name="BODY_AREA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="INJ_BP_FK">
+          <End Role="BODY_PARTS" Type="ADSBodyAreas.BODY_PARTS" Multiplicity="1" />
+          <End Role="INJURIES" Type="ADSBodyAreas.INJURIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BODY_PARTS">
+              <PropertyRef Name="BODY_PART_ID" />
+            </Principal>
+            <Dependent Role="INJURIES">
+              <PropertyRef Name="BODY_PART_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="IES_INJ_FK">
+          <End Role="INJURIES" Type="ADSBodyAreas.INJURIES" Multiplicity="1" />
+          <End Role="INJ_ENC_STATUSES" Type="ADSBodyAreas.INJ_ENC_STATUSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INJURIES">
+              <PropertyRef Name="INJ_ID" />
+            </Principal>
+            <Dependent Role="INJ_ENC_STATUSES">
+              <PropertyRef Name="INJ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ISES_SIT_FK">
+          <End Role="INJURY_SITES" Type="ADSBodyAreas.INJURY_SITES" Multiplicity="1" />
+          <End Role="INJ_SITE_ENC_STATUSES" Type="ADSBodyAreas.INJ_SITE_ENC_STATUSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INJURY_SITES">
+              <PropertyRef Name="INJ_SITE_ID" />
+            </Principal>
+            <Dependent Role="INJ_SITE_ENC_STATUSES">
+              <PropertyRef Name="INJ_SITE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SIT_INJ_FK">
+          <End Role="INJURIES" Type="ADSBodyAreas.INJURIES" Multiplicity="1" />
+          <End Role="INJURY_SITES" Type="ADSBodyAreas.INJURY_SITES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INJURIES">
+              <PropertyRef Name="INJ_ID" />
+            </Principal>
+            <Dependent Role="INJURY_SITES">
+              <PropertyRef Name="INJ_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ADSBodyAreasStoreContainer" CdmEntityContainer="ADSBodyArea">
+          <EntitySetMapping Name="ADDL_ENCOUNTER_STATUSES">
+            <EntityTypeMapping TypeName="ADSBodyAreas.ADDL_ENCOUNTER_STATUSES">
+              <MappingFragment StoreEntitySet="ADDL_ENCOUNTER_STATUSES">
+                <ScalarProperty Name="ADD_ENC_STA_ID" ColumnName="ADD_ENC_STA_ID" />
+                <ScalarProperty Name="ENC_STA_CODE" ColumnName="ENC_STA_CODE" />
+                <ScalarProperty Name="ENC_STA_DESC" ColumnName="ENC_STA_DESC" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ENC_STA_TYPE" ColumnName="ENC_STA_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BODY_AREAS">
+            <EntityTypeMapping TypeName="ADSBodyAreas.BODY_AREAS">
+              <MappingFragment StoreEntitySet="BODY_AREAS">
+                <ScalarProperty Name="BODY_AREA_ID" ColumnName="BODY_AREA_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DATALYS_CODE" ColumnName="DATALYS_CODE" />
+                <ScalarProperty Name="REPORT_TO_DATALYS_FLAG" ColumnName="REPORT_TO_DATALYS_FLAG" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BODY_PARTS">
+            <EntityTypeMapping TypeName="ADSBodyAreas.BODY_PARTS">
+              <MappingFragment StoreEntitySet="BODY_PARTS">
+                <ScalarProperty Name="BODY_PART_ID" ColumnName="BODY_PART_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="BODY_AREA_ID" ColumnName="BODY_AREA_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DATALYS_CODE" ColumnName="DATALYS_CODE" />
+                <ScalarProperty Name="REPORT_TO_DATALYS_FLAG" ColumnName="REPORT_TO_DATALYS_FLAG" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="INJ_ENC_STATUSES">
+            <EntityTypeMapping TypeName="ADSBodyAreas.INJ_ENC_STATUSES">
+              <MappingFragment StoreEntitySet="INJ_ENC_STATUSES">
+                <ScalarProperty Name="INJ_ENC_STA_ID" ColumnName="INJ_ENC_STA_ID" />
+                <ScalarProperty Name="INJ_ID" ColumnName="INJ_ID" />
+                <ScalarProperty Name="ADD_ENC_STA_ID" ColumnName="ADD_ENC_STA_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="INJ_SITE_ENC_STATUSES">
+            <EntityTypeMapping TypeName="ADSBodyAreas.INJ_SITE_ENC_STATUSES">
+              <MappingFragment StoreEntitySet="INJ_SITE_ENC_STATUSES">
+                <ScalarProperty Name="INJ_SITE_ENC_STA_ID" ColumnName="INJ_SITE_ENC_STA_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ADD_ENC_STA_ID" ColumnName="ADD_ENC_STA_ID" />
+                <ScalarProperty Name="INJ_SITE_ID" ColumnName="INJ_SITE_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="INJURIES">
+            <EntityTypeMapping TypeName="ADSBodyAreas.INJURIES">
+              <MappingFragment StoreEntitySet="INJURIES">
+                <ScalarProperty Name="INJ_ID" ColumnName="INJ_ID" />
+                <ScalarProperty Name="ICD_CODE" ColumnName="ICD_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BODY_PART_ID" ColumnName="BODY_PART_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DATALYS_CODE" ColumnName="DATALYS_CODE" />
+                <ScalarProperty Name="REPORT_TO_DATALYS_FLAG" ColumnName="REPORT_TO_DATALYS_FLAG" />
+                <ScalarProperty Name="DATALYS_COMPLETION_CODE" ColumnName="DATALYS_COMPLETION_CODE" />
+                <ScalarProperty Name="GATHER_CONCUSSION_INFO_FLAG" ColumnName="GATHER_CONCUSSION_INFO_FLAG" />
+                <ScalarProperty Name="DATALYS_BODY_STRUCTURE_CODE" ColumnName="DATALYS_BODY_STRUCTURE_CODE" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="BASE_ICD10_CODE" ColumnName="BASE_ICD10_CODE" />
+                <ScalarProperty Name="LATERALITY_RIGHT" ColumnName="LATERALITY_RIGHT" />
+                <ScalarProperty Name="LATERALITY_LEFT" ColumnName="LATERALITY_LEFT" />
+                <ScalarProperty Name="BILATERAL" ColumnName="BILATERAL" />
+                <ScalarProperty Name="LATERALITY_UNSPECIFIED" ColumnName="LATERALITY_UNSPECIFIED" />
+                <ScalarProperty Name="ENC_INITIAL_DEF" ColumnName="ENC_INITIAL_DEF" />
+                <ScalarProperty Name="ENC_SUBSEQUENT_DEF" ColumnName="ENC_SUBSEQUENT_DEF" />
+                <ScalarProperty Name="ICD10_CHAR_REQ" ColumnName="ICD10_CHAR_REQ" />
+                <ScalarProperty Name="EXCLUDE_EVAL_FLAG" ColumnName="EXCLUDE_EVAL_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="INJURY_SITES">
+            <EntityTypeMapping TypeName="ADSBodyAreas.INJURY_SITES">
+              <MappingFragment StoreEntitySet="INJURY_SITES">
+                <ScalarProperty Name="INJ_SITE_ID" ColumnName="INJ_SITE_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ICD_CODE" ColumnName="ICD_CODE" />
+                <ScalarProperty Name="INJ_ID" ColumnName="INJ_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DATALYS_CODE" ColumnName="DATALYS_CODE" />
+                <ScalarProperty Name="REPORT_TO_DATALYS_FLAG" ColumnName="REPORT_TO_DATALYS_FLAG" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="DATALYS_COMPLETION_CODE" ColumnName="DATALYS_COMPLETION_CODE" />
+                <ScalarProperty Name="GATHER_CONCUSSION_INFO_FLAG" ColumnName="GATHER_CONCUSSION_INFO_FLAG" />
+                <ScalarProperty Name="DATALYS_BODY_STRUCTURE_CODE" ColumnName="DATALYS_BODY_STRUCTURE_CODE" />
+                <ScalarProperty Name="BASE_ICD10_CODE" ColumnName="BASE_ICD10_CODE" />
+                <ScalarProperty Name="LATERALITY_RIGHT" ColumnName="LATERALITY_RIGHT" />
+                <ScalarProperty Name="BILATERAL" ColumnName="BILATERAL" />
+                <ScalarProperty Name="LATERALITY_UNSPECIFIED" ColumnName="LATERALITY_UNSPECIFIED" />
+                <ScalarProperty Name="ENC_INITIAL_DEF" ColumnName="ENC_INITIAL_DEF" />
+                <ScalarProperty Name="ENC_SUBSEQUENT_DEF" ColumnName="ENC_SUBSEQUENT_DEF" />
+                <ScalarProperty Name="ICD10_CHAR_REQ" ColumnName="ICD10_CHAR_REQ" />
+                <ScalarProperty Name="LATERALITY_LEFT" ColumnName="LATERALITY_LEFT" />
+                <ScalarProperty Name="EXCLUDE_EVAL_FLAG" ColumnName="EXCLUDE_EVAL_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ADSBodyArea">
+        <EntityTypeShape EntityType="ADSBodyAreas.ADDL_ENCOUNTER_STATUSES" Width="1.5" PointX="5.25" PointY="0.75" Height="3.1340950520833335" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSBodyAreas.BODY_AREAS" Width="1.5" PointX="0.75" PointY="6.75" Height="3.1340950520833308" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSBodyAreas.BODY_PARTS" Width="1.5" PointX="3" PointY="6.5" Height="3.5186979166666656" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSBodyAreas.INJ_ENC_STATUSES" Width="1.5" PointX="7.5" PointY="4.875" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSBodyAreas.INJ_SITE_ENC_STATUSES" Width="1.5" PointX="9.75" PointY="10.5" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSBodyAreas.INJURIES" Width="1.5" PointX="5.25" PointY="5.125" Height="6.4032194010416656" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSBodyAreas.INJURY_SITES" Width="1.5" PointX="7.5" PointY="8.875" Height="6.210917968749996" IsExpanded="true" />
+        <AssociationConnector Association="ADSBodyAreas.IES_AES_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="2.3170475260416667" />
+          <ConnectorPoint PointX="8.25" PointY="2.3170475260416667" />
+          <ConnectorPoint PointX="8.25" PointY="4.875" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSBodyAreas.ISES_AES_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="3.1318237890625" />
+          <ConnectorPoint PointX="8.1666666666666661" PointY="3.1318237890624996" />
+          <ConnectorPoint PointX="8.3333333333333339" PointY="3.1318237890625" />
+          <ConnectorPoint PointX="10.5" PointY="3.1318237890625" />
+          <ConnectorPoint PointX="10.5" PointY="10.5" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSBodyAreas.BP_BA_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="8.3170475260416659" />
+          <ConnectorPoint PointX="3" PointY="8.3170475260416659" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSBodyAreas.INJ_BP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="8.2593489583333337" />
+          <ConnectorPoint PointX="5.25" PointY="8.2593489583333337" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSBodyAreas.IES_INJ_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="6.4708968098958328" />
+          <ConnectorPoint PointX="7.5" PointY="6.4708968098958328" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSBodyAreas.ISES_SIT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="9" PointY="11.970896809895834" />
+          <ConnectorPoint PointX="9.75" PointY="11.970896809895834" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSBodyAreas.SIT_INJ_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="10.201609700520834" />
+          <ConnectorPoint PointX="7.5" PointY="10.201609700520834" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

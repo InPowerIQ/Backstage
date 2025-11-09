@@ -1,0 +1,2278 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ClaimsPrelogModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ClaimsPrelogModelStoreContainer">
+          <EntitySet Name="ATTACHMENT_REJECTION_CODES" EntityType="ClaimsPrelogModel.Store.ATTACHMENT_REJECTION_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLAIM_FORM_TYPES" EntityType="ClaimsPrelogModel.Store.CLAIM_FORM_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLAIM_HDRS" EntityType="ClaimsPrelogModel.Store.CLAIM_HDRS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CONFINEMENTS" EntityType="ClaimsPrelogModel.Store.CONFINEMENTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CUSTOMER_SERVICE_CALLS" EntityType="ClaimsPrelogModel.Store.CUSTOMER_SERVICE_CALLS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="IRS_PAYEE_PROVIDERS" EntityType="ClaimsPrelogModel.Store.IRS_PAYEE_PROVIDERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="IRS_PAYEES" EntityType="ClaimsPrelogModel.Store.IRS_PAYEES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ORGANIZATION_USERS" EntityType="ClaimsPrelogModel.Store.ORGANIZATION_USERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="ClaimsPrelogModel.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PRE_CERTS" EntityType="ClaimsPrelogModel.Store.PRE_CERTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PRELOGGER_FORM_TYPES" EntityType="ClaimsPrelogModel.Store.PRELOGGER_FORM_TYPES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="ADJ_CLM_HDR_CLM_HDR_FK" Association="ClaimsPrelogModel.Store.ADJ_CLM_HDR_CLM_HDR_FK">
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+            <End Role="CLAIM_HDRS1" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_FRM_TYP_FK" Association="ClaimsPrelogModel.Store.CLM_HDR_FRM_TYP_FK">
+            <End Role="CLAIM_FORM_TYPES" EntitySet="CLAIM_FORM_TYPES" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_ORG_USR_FK" Association="ClaimsPrelogModel.Store.CLM_HDR_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_PRE_CERT_FK" Association="ClaimsPrelogModel.Store.CLM_HDR_PRE_CERT_FK">
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_PTY_FK" Association="ClaimsPrelogModel.Store.CLM_HDR_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_PTY_INSURED_FK" Association="ClaimsPrelogModel.Store.CLM_HDR_PTY_INSURED_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_PTY_PATIENT_FK" Association="ClaimsPrelogModel.Store.CLM_HDR_PTY_PATIENT_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_PTY_PROVIDER_FK" Association="ClaimsPrelogModel.Store.CLM_HDR_PTY_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_PTY_REPRICE_NET_FK" Association="ClaimsPrelogModel.Store.CLM_HDR_PTY_REPRICE_NET_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CONF_PRE_CERT_FK" Association="ClaimsPrelogModel.Store.CONF_PRE_CERT_FK">
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+            <End Role="CONFINEMENTS" EntitySet="CONFINEMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="CONF_PTY_PATIENT_FK" Association="ClaimsPrelogModel.Store.CONF_PTY_PATIENT_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CONFINEMENTS" EntitySet="CONFINEMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="CS_ORG_USR_FK" Association="ClaimsPrelogModel.Store.CS_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="CSC_CLM_HDR_FK" Association="ClaimsPrelogModel.Store.CSC_CLM_HDR_FK">
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="CSC_EMP_PTY_FK" Association="ClaimsPrelogModel.Store.CSC_EMP_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="CSC_PATIENT_PTY_FK" Association="ClaimsPrelogModel.Store.CSC_PATIENT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="FLEX_SOURCE_CLM_HDR_FK" Association="ClaimsPrelogModel.Store.FLEX_SOURCE_CLM_HDR_FK">
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+            <End Role="CLAIM_HDRS1" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="IRSPAYPROV_IRS_PAYEE_FK" Association="ClaimsPrelogModel.Store.IRSPAYPROV_IRS_PAYEE_FK">
+            <End Role="IRS_PAYEES" EntitySet="IRS_PAYEES" />
+            <End Role="IRS_PAYEE_PROVIDERS" EntitySet="IRS_PAYEE_PROVIDERS" />
+          </AssociationSet>
+          <AssociationSet Name="IRSPAYPROV_PTY_FK" Association="ClaimsPrelogModel.Store.IRSPAYPROV_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="IRS_PAYEE_PROVIDERS" EntitySet="IRS_PAYEE_PROVIDERS" />
+          </AssociationSet>
+          <AssociationSet Name="ORG_CLM_HDR_CLM_HDR_FK" Association="ClaimsPrelogModel.Store.ORG_CLM_HDR_CLM_HDR_FK">
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+            <End Role="CLAIM_HDRS1" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="PFT_FRM_TYP_FK" Association="ClaimsPrelogModel.Store.PFT_FRM_TYP_FK">
+            <End Role="CLAIM_FORM_TYPES" EntitySet="CLAIM_FORM_TYPES" />
+            <End Role="PRELOGGER_FORM_TYPES" EntitySet="PRELOGGER_FORM_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PFT_ORG_USR_FK" Association="ClaimsPrelogModel.Store.PFT_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="PRELOGGER_FORM_TYPES" EntitySet="PRELOGGER_FORM_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_FACILITY_FK" Association="ClaimsPrelogModel.Store.PRE_CERT_PTY_FACILITY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_FK" Association="ClaimsPrelogModel.Store.PRE_CERT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_PROVIDER_FK" Association="ClaimsPrelogModel.Store.PRE_CERT_PTY_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_REF_PROVIDER_FK" Association="ClaimsPrelogModel.Store.PRE_CERT_PTY_REF_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_SSO_PROVIDER_FK" Association="ClaimsPrelogModel.Store.PRE_CERT_PTY_SSO_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="REPR_CLM_HDR_FK" Association="ClaimsPrelogModel.Store.REPR_CLM_HDR_FK">
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+            <End Role="CLAIM_HDRS1" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="RESOLV_ORG_USR_FK" Association="ClaimsPrelogModel.Store.RESOLV_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="REVERSAL_CLM_HDR_CLM_HDR_FK" Association="ClaimsPrelogModel.Store.REVERSAL_CLM_HDR_CLM_HDR_FK">
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+            <End Role="CLAIM_HDRS1" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ATTACHMENT_REJECTION_CODES">
+          <Key>
+            <PropertyRef Name="ATT_REJ_ID" />
+          </Key>
+          <Property Name="ATT_REJ_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ATT_REJ_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLAIM_FORM_TYPES">
+          <Key>
+            <PropertyRef Name="FRM_TYP_ID" />
+          </Key>
+          <Property Name="FRM_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="FRM_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLAIM_HDRS">
+          <Key>
+            <PropertyRef Name="CLM_HDR_ID" />
+          </Key>
+          <Property Name="CLM_HDR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLAIM_REF" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="CLAIM_DATE" Type="date" />
+          <Property Name="AUTO_ACCIDENT" Type="varchar2" MaxLength="1" />
+          <Property Name="EMPLOYMENT_RELATED" Type="varchar2" MaxLength="1" />
+          <Property Name="OTHER_ACCIDENT" Type="varchar2" MaxLength="1" />
+          <Property Name="ANOTHER_HEALTH_PLAN" Type="varchar2" MaxLength="1" />
+          <Property Name="SIGNATURE_ON_FILE" Type="varchar2" MaxLength="1" />
+          <Property Name="PATIENT_AC_NUM" Type="varchar2" MaxLength="30" />
+          <Property Name="ACCEPT_ASSIGNMENT" Type="varchar2" MaxLength="1" />
+          <Property Name="TOTAL_CHARGE" Type="number" Precision="20" Scale="4" />
+          <Property Name="AMOUNT_PAID" Type="number" Precision="20" Scale="4" />
+          <Property Name="BALANCE_DUE" Type="number" Precision="20" Scale="4" />
+          <Property Name="DATE_OF_CURRENT" Type="date" />
+          <Property Name="DATE_OF_FIRST_SYMPTOM" Type="date" />
+          <Property Name="ADMISSION_DATE" Type="date" />
+          <Property Name="ADMISSION_HOUR" Type="number" Precision="6" Scale="2" />
+          <Property Name="ADMISSION_TYPE" Type="varchar2" MaxLength="3" />
+          <Property Name="ADMISSION_SRC" Type="varchar2" MaxLength="3" />
+          <Property Name="ALLOW_BENE_OVERRIDE" Type="varchar2" MaxLength="1" />
+          <Property Name="OTHER_EMPLOYER" Type="varchar2" MaxLength="10" />
+          <Property Name="RECEIVED_DATE" Type="date" Nullable="false" />
+          <Property Name="REPRICED_DATE" Type="date" />
+          <Property Name="COB_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="COMPLETE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PROCESS_METHOD" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="INITIAL_PROTHESIS_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="NO_OF_RADIOGRAPHS" Type="number" Precision="2" />
+          <Property Name="ORTHODONTICS_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="ACC_LVL_ID" Type="number" Precision="10" />
+          <Property Name="FRM_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INE_ID" Type="number" Precision="10" />
+          <Property Name="PATIENT_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INSURED_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PROVIDER_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="REFERRING_PTY_ID" Type="number" Precision="10" />
+          <Property Name="REPRICE_NET_PTY_ID" Type="number" Precision="10" />
+          <Property Name="INSURED_ADD_ID" Type="number" Precision="10" />
+          <Property Name="PATIENT_ADD_ID" Type="number" Precision="10" />
+          <Property Name="FACILITY_ADD_ID" Type="number" Precision="10" />
+          <Property Name="BILLING_ADD_ID" Type="number" Precision="10" />
+          <Property Name="CLM_STA_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_USR_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PRE_CERT_ID" Type="number" Precision="10" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="TOTAL_REPRICED" Type="number" Precision="12" Scale="2" />
+          <Property Name="REJECT_STATUS_CHANGE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PAID_DATE" Type="date" />
+          <Property Name="ADJ_CLM_HDR_ID" Type="number" Precision="10" />
+          <Property Name="ORIG_CLM_HDR_ID" Type="number" Precision="10" />
+          <Property Name="FLX_BEN_ID" Type="number" Precision="10" />
+          <Property Name="REPR_CLM_HDR_ID" Type="number" Precision="10" />
+          <Property Name="FLEX_SOURCE_CLM_HDR_ID" Type="number" Precision="10" />
+          <Property Name="REVERSAL_CLM_HDR_ID" Type="number" Precision="10" />
+          <Property Name="COMBINE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="STOP_FLEX_ROLLOVER_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ADJ_COM_ID" Type="number" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="PLN_TYP_ID" Type="number" Precision="10" />
+          <Property Name="DOS_FROM" Type="date" />
+          <Property Name="DOS_TO" Type="date" />
+          <Property Name="FYI_COMMENT" Type="varchar2" MaxLength="80" />
+          <Property Name="FLEX_BALANCE_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="OVERRIDE_AGING_DATE" Type="date" />
+          <Property Name="CLAIM_AGE_DATE" Type="date" Nullable="false" />
+          <Property Name="AGE_BASIS_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORIGINAL_SOURCE_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="EDI_SOURCE" Type="varchar2" MaxLength="20" />
+          <Property Name="EDI_CLAIM_REF" Type="varchar2" MaxLength="50" />
+          <Property Name="EDI_NETWORK_CLAIM_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EDI_TRD_PART_ID" Type="number" Precision="10" />
+          <Property Name="FILING_INDICATOR" Type="varchar2" MaxLength="2" />
+          <Property Name="DRG_CODE" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="CONFINEMENTS">
+          <Key>
+            <PropertyRef Name="CONF_ID" />
+          </Key>
+          <Property Name="CONF_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CONF_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" />
+          <Property Name="ADMISSION_DATE" Type="date" Nullable="false" />
+          <Property Name="DISCHARGE_DATE" Type="date" Nullable="false" />
+          <Property Name="PATIENT_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PRE_CERT_ID" Type="number" Nullable="false" Precision="10" />
+        </EntityType>
+        <EntityType Name="CUSTOMER_SERVICE_CALLS">
+          <Key>
+            <PropertyRef Name="CST_CALL_ID" />
+          </Key>
+          <Property Name="CST_CALL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CST_SOURCE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="CALL_TIME" Type="date" Nullable="false" />
+          <Property Name="CST_STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NEEDS_RESOLUTION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="NEEDS_OUT_CORR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CALLED_BY" Type="varchar2" MaxLength="30" />
+          <Property Name="CS_REP_COMMENT" Type="varchar2" />
+          <Property Name="RESOLVED_DATE" Type="date" />
+          <Property Name="RESOLVER_COMMENT" Type="varchar2" />
+          <Property Name="EMP_PTY_ID" Type="number" Precision="10" />
+          <Property Name="PATIENT_PTY_ID" Type="number" Precision="10" />
+          <Property Name="CST_CALL_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLM_HDR_ID" Type="number" Precision="10" />
+          <Property Name="CS_ORG_USR_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PROVIDER_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="PROVIDER_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="PROVIDER_FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="PROVIDER_ADDRESS" Type="varchar2" MaxLength="60" />
+          <Property Name="PROVIDER_CITY" Type="varchar2" MaxLength="30" />
+          <Property Name="PROVIDER_STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="RESOLV_ORG_USR_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CS_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="CONTACT_INFO" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="IRS_PAYEE_PROVIDERS">
+          <Key>
+            <PropertyRef Name="IRS_PAY_PROV_ID" />
+          </Key>
+          <Property Name="IRS_PAY_PROV_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="IRS_PAYEE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="USER_CAN_UPDATE" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="IRS_PAYEES">
+          <Key>
+            <PropertyRef Name="IRS_PAYEE_ID" />
+          </Key>
+          <Property Name="IRS_PAYEE_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="IRS_YEAR" Type="number" Nullable="false" Precision="4" />
+          <Property Name="PAYEE_TIN" Type="varchar2" Nullable="false" MaxLength="9" />
+          <Property Name="TIN_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FIRST_PAYEE_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="SECOND_PAYEE_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="ADDRESS" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="CITY" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" Nullable="false" MaxLength="9" />
+          <Property Name="PHONE" Type="varchar2" MaxLength="15" />
+          <Property Name="FOREIGN_CORP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="SECOND_TIN_NOTICE" Type="varchar2" MaxLength="1" />
+          <Property Name="GENERATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="USER_CAN_UPDATE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="W9_VERIFIED" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="W9_REQUEST_DATE" Type="date" />
+          <Property Name="ECS_ADDRESS" Type="varchar2" Nullable="false" MaxLength="180" />
+          <Property Name="ADDRESS_VERIFIED" Type="varchar2" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="ORGANIZATION_USERS">
+          <Key>
+            <PropertyRef Name="ORG_USR_ID" />
+          </Key>
+          <Property Name="ORG_USR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="USERNAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="FIRST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="LAST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="40" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="AUDIT_PERCENT" Type="number" Precision="3" />
+          <Property Name="AUDIT_DOLLAR_THRESHOLD" Type="number" Precision="8" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="COMMENTS" Type="varchar2" />
+          <Property Name="SSO_ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SSO_PORT_USER_ID" Type="number" Precision="10" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="PRE_CERTS">
+          <Key>
+            <PropertyRef Name="PRE_CERT_ID" />
+          </Key>
+          <Property Name="PRE_CERT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_CERT_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="PRE_CERT_DATE" Type="date" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PATIENT_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="FACILITY_PTY_ID" Type="number" Precision="10" />
+          <Property Name="REF_PROVIDER_PTY_ID" Type="number" Precision="10" />
+          <Property Name="SSO_PROVIDER_PTY_ID" Type="number" Precision="10" />
+          <Property Name="PROVIDER_PTY_ID" Type="number" Precision="10" />
+          <Property Name="HHC_DAYS" Type="number" Precision="3" />
+          <Property Name="CONTACTED_BY" Type="varchar2" MaxLength="60" />
+          <Property Name="CONTACT_DATE" Type="date" />
+          <Property Name="SCH_AUTH_DATE" Type="date" />
+          <Property Name="SCH_SURGERY_DATE" Type="date" />
+          <Property Name="REVIEW_DATE" Type="date" />
+          <Property Name="REVIEWED_BY" Type="varchar2" MaxLength="30" />
+          <Property Name="SSO_REQUIRED_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="RC_TEAM" Type="varchar2" MaxLength="240" />
+          <Property Name="SYMPTOM_START_DATE" Type="date" />
+          <Property Name="SAME_DAY_ADMISSION_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="LATE_AUTH_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="INITIAL_REQUESTED_DAYS" Type="number" Precision="3" />
+          <Property Name="TOTAL_REQUESTED_DAYS" Type="number" Precision="3" />
+          <Property Name="TOTAL_GRANTED_DAYS" Type="number" Precision="3" />
+          <Property Name="PRE_REA_ID" Type="number" Precision="10" />
+          <Property Name="PRE_CON_TYP_ID" Type="number" Precision="10" />
+          <Property Name="INE_ID" Type="number" Precision="10" />
+          <Property Name="REV_COD_ID" Type="number" Precision="10" />
+          <Property Name="BEN_ID" Type="number" Precision="10" />
+          <Property Name="PRE_ACU_ID" Type="number" Precision="10" />
+          <Property Name="PRE_ADM_ID" Type="number" Precision="10" />
+          <Property Name="NO_AUTH_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ESTIMATED_COST" Type="number" Precision="12" Scale="2" />
+          <Property Name="DISCHARGE_INFO" Type="varchar2" MaxLength="60" />
+        </EntityType>
+        <EntityType Name="PRELOGGER_FORM_TYPES">
+          <Key>
+            <PropertyRef Name="PFT_ID" />
+          </Key>
+          <Property Name="PFT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_USR_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="FRM_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="ADJ_CLM_HDR_CLM_HDR_FK">
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS1" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_HDRS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS1">
+              <PropertyRef Name="ADJ_CLM_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_FRM_TYP_FK">
+          <End Role="CLAIM_FORM_TYPES" Type="ClaimsPrelogModel.Store.CLAIM_FORM_TYPES" Multiplicity="1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_FORM_TYPES">
+              <PropertyRef Name="FRM_TYP_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="FRM_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="ClaimsPrelogModel.Store.ORGANIZATION_USERS" Multiplicity="1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_PRE_CERT_FK">
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.Store.PRE_CERTS" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_CERTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_PTY_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="REFERRING_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_PTY_INSURED_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="INSURED_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_PTY_PATIENT_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="PATIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_PTY_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_PTY_REPRICE_NET_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="REPRICE_NET_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CONF_PRE_CERT_FK">
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.Store.PRE_CERTS" Multiplicity="1" />
+          <End Role="CONFINEMENTS" Type="ClaimsPrelogModel.Store.CONFINEMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_CERTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Principal>
+            <Dependent Role="CONFINEMENTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CONF_PTY_PATIENT_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="CONFINEMENTS" Type="ClaimsPrelogModel.Store.CONFINEMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CONFINEMENTS">
+              <PropertyRef Name="PATIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CS_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="ClaimsPrelogModel.Store.ORGANIZATION_USERS" Multiplicity="1" />
+          <End Role="CUSTOMER_SERVICE_CALLS" Type="ClaimsPrelogModel.Store.CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="CS_ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSC_CLM_HDR_FK">
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="0..1" />
+          <End Role="CUSTOMER_SERVICE_CALLS" Type="ClaimsPrelogModel.Store.CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_HDRS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSC_EMP_PTY_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="CUSTOMER_SERVICE_CALLS" Type="ClaimsPrelogModel.Store.CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="EMP_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSC_PATIENT_PTY_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="CUSTOMER_SERVICE_CALLS" Type="ClaimsPrelogModel.Store.CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="PATIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLEX_SOURCE_CLM_HDR_FK">
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS1" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_HDRS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS1">
+              <PropertyRef Name="FLEX_SOURCE_CLM_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="IRSPAYPROV_IRS_PAYEE_FK">
+          <End Role="IRS_PAYEES" Type="ClaimsPrelogModel.Store.IRS_PAYEES" Multiplicity="1" />
+          <End Role="IRS_PAYEE_PROVIDERS" Type="ClaimsPrelogModel.Store.IRS_PAYEE_PROVIDERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IRS_PAYEES">
+              <PropertyRef Name="IRS_PAYEE_ID" />
+            </Principal>
+            <Dependent Role="IRS_PAYEE_PROVIDERS">
+              <PropertyRef Name="IRS_PAYEE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="IRSPAYPROV_PTY_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="IRS_PAYEE_PROVIDERS" Type="ClaimsPrelogModel.Store.IRS_PAYEE_PROVIDERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="IRS_PAYEE_PROVIDERS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ORG_CLM_HDR_CLM_HDR_FK">
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS1" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_HDRS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS1">
+              <PropertyRef Name="ORIG_CLM_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PFT_FRM_TYP_FK">
+          <End Role="CLAIM_FORM_TYPES" Type="ClaimsPrelogModel.Store.CLAIM_FORM_TYPES" Multiplicity="1" />
+          <End Role="PRELOGGER_FORM_TYPES" Type="ClaimsPrelogModel.Store.PRELOGGER_FORM_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_FORM_TYPES">
+              <PropertyRef Name="FRM_TYP_ID" />
+            </Principal>
+            <Dependent Role="PRELOGGER_FORM_TYPES">
+              <PropertyRef Name="FRM_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PFT_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="ClaimsPrelogModel.Store.ORGANIZATION_USERS" Multiplicity="1" />
+          <End Role="PRELOGGER_FORM_TYPES" Type="ClaimsPrelogModel.Store.PRELOGGER_FORM_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="PRELOGGER_FORM_TYPES">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_FACILITY_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="FACILITY_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PATIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_REF_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="REF_PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_SSO_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.Store.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="SSO_PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REPR_CLM_HDR_FK">
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS1" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_HDRS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS1">
+              <PropertyRef Name="REPR_CLM_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RESOLV_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="ClaimsPrelogModel.Store.ORGANIZATION_USERS" Multiplicity="0..1" />
+          <End Role="CUSTOMER_SERVICE_CALLS" Type="ClaimsPrelogModel.Store.CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="RESOLV_ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REVERSAL_CLM_HDR_CLM_HDR_FK">
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS1" Type="ClaimsPrelogModel.Store.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_HDRS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS1">
+              <PropertyRef Name="REVERSAL_CLM_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ClaimsPrelogModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ClaimsPrelogEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ATTACHMENT_REJECTION_CODES" EntityType="ClaimsPrelogModel.ATTACHMENT_REJECTION_CODES" />
+          <EntitySet Name="CLAIM_FORM_TYPES" EntityType="ClaimsPrelogModel.CLAIM_FORM_TYPES" />
+          <EntitySet Name="CLAIM_HDRS" EntityType="ClaimsPrelogModel.CLAIM_HDRS" />
+          <EntitySet Name="CONFINEMENTS" EntityType="ClaimsPrelogModel.CONFINEMENTS" />
+          <EntitySet Name="IRS_PAYEE_PROVIDERS" EntityType="ClaimsPrelogModel.IRS_PAYEE_PROVIDERS" />
+          <EntitySet Name="IRS_PAYEES" EntityType="ClaimsPrelogModel.IRS_PAYEES" />
+          <EntitySet Name="ORGANIZATION_USERS" EntityType="ClaimsPrelogModel.ORGANIZATION_USERS" />
+          <EntitySet Name="PARTIES" EntityType="ClaimsPrelogModel.PARTIES" />
+          <EntitySet Name="PRE_CERTS" EntityType="ClaimsPrelogModel.PRE_CERTS" />
+          <EntitySet Name="PRELOGGER_FORM_TYPES" EntityType="ClaimsPrelogModel.PRELOGGER_FORM_TYPES" />
+          <AssociationSet Name="CLM_HDR_FRM_TYP_FK" Association="ClaimsPrelogModel.CLM_HDR_FRM_TYP_FK">
+            <End Role="CLAIM_FORM_TYPES" EntitySet="CLAIM_FORM_TYPES" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="PFT_FRM_TYP_FK" Association="ClaimsPrelogModel.PFT_FRM_TYP_FK">
+            <End Role="CLAIM_FORM_TYPES" EntitySet="CLAIM_FORM_TYPES" />
+            <End Role="PRELOGGER_FORM_TYPES" EntitySet="PRELOGGER_FORM_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="ADJ_CLM_HDR_CLM_HDR_FK" Association="ClaimsPrelogModel.ADJ_CLM_HDR_CLM_HDR_FK">
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+            <End Role="CLAIM_HDRS1" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_ORG_USR_FK" Association="ClaimsPrelogModel.CLM_HDR_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_PRE_CERT_FK" Association="ClaimsPrelogModel.CLM_HDR_PRE_CERT_FK">
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_PTY_FK" Association="ClaimsPrelogModel.CLM_HDR_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_PTY_INSURED_FK" Association="ClaimsPrelogModel.CLM_HDR_PTY_INSURED_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_PTY_PATIENT_FK" Association="ClaimsPrelogModel.CLM_HDR_PTY_PATIENT_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_PTY_PROVIDER_FK" Association="ClaimsPrelogModel.CLM_HDR_PTY_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_HDR_PTY_REPRICE_NET_FK" Association="ClaimsPrelogModel.CLM_HDR_PTY_REPRICE_NET_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="FLEX_SOURCE_CLM_HDR_FK" Association="ClaimsPrelogModel.FLEX_SOURCE_CLM_HDR_FK">
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+            <End Role="CLAIM_HDRS1" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="ORG_CLM_HDR_CLM_HDR_FK" Association="ClaimsPrelogModel.ORG_CLM_HDR_CLM_HDR_FK">
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+            <End Role="CLAIM_HDRS1" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="REPR_CLM_HDR_FK" Association="ClaimsPrelogModel.REPR_CLM_HDR_FK">
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+            <End Role="CLAIM_HDRS1" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="REVERSAL_CLM_HDR_CLM_HDR_FK" Association="ClaimsPrelogModel.REVERSAL_CLM_HDR_CLM_HDR_FK">
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+            <End Role="CLAIM_HDRS1" EntitySet="CLAIM_HDRS" />
+          </AssociationSet>
+          <AssociationSet Name="CONF_PRE_CERT_FK" Association="ClaimsPrelogModel.CONF_PRE_CERT_FK">
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+            <End Role="CONFINEMENTS" EntitySet="CONFINEMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="CONF_PTY_PATIENT_FK" Association="ClaimsPrelogModel.CONF_PTY_PATIENT_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CONFINEMENTS" EntitySet="CONFINEMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="IRSPAYPROV_IRS_PAYEE_FK" Association="ClaimsPrelogModel.IRSPAYPROV_IRS_PAYEE_FK">
+            <End Role="IRS_PAYEES" EntitySet="IRS_PAYEES" />
+            <End Role="IRS_PAYEE_PROVIDERS" EntitySet="IRS_PAYEE_PROVIDERS" />
+          </AssociationSet>
+          <AssociationSet Name="IRSPAYPROV_PTY_FK" Association="ClaimsPrelogModel.IRSPAYPROV_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="IRS_PAYEE_PROVIDERS" EntitySet="IRS_PAYEE_PROVIDERS" />
+          </AssociationSet>
+          <AssociationSet Name="PFT_ORG_USR_FK" Association="ClaimsPrelogModel.PFT_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="PRELOGGER_FORM_TYPES" EntitySet="PRELOGGER_FORM_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_FACILITY_FK" Association="ClaimsPrelogModel.PRE_CERT_PTY_FACILITY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_FK" Association="ClaimsPrelogModel.PRE_CERT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_PROVIDER_FK" Association="ClaimsPrelogModel.PRE_CERT_PTY_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_REF_PROVIDER_FK" Association="ClaimsPrelogModel.PRE_CERT_PTY_REF_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRE_CERT_PTY_SSO_PROVIDER_FK" Association="ClaimsPrelogModel.PRE_CERT_PTY_SSO_PROVIDER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PRE_CERTS" EntitySet="PRE_CERTS" />
+          </AssociationSet>
+          <EntitySet Name="CUSTOMER_SERVICE_CALLS" EntityType="ClaimsPrelogModel.CUSTOMER_SERVICE_CALLS" />
+          <AssociationSet Name="CSC_CLM_HDR_FK" Association="ClaimsPrelogModel.CSC_CLM_HDR_FK">
+            <End Role="CLAIM_HDRS" EntitySet="CLAIM_HDRS" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="CS_ORG_USR_FK" Association="ClaimsPrelogModel.CS_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="CSC_EMP_PTY_FK" Association="ClaimsPrelogModel.CSC_EMP_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="CSC_PATIENT_PTY_FK" Association="ClaimsPrelogModel.CSC_PATIENT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="RESOLV_ORG_USR_FK" Association="ClaimsPrelogModel.RESOLV_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ATTACHMENT_REJECTION_CODES">
+          <Key>
+            <PropertyRef Name="ATT_REJ_ID" />
+          </Key>
+          <Property Name="ATT_REJ_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ATT_REJ_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLAIM_FORM_TYPES">
+          <Key>
+            <PropertyRef Name="FRM_TYP_ID" />
+          </Key>
+          <Property Name="FRM_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FRM_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CLAIM_HDRS" Relationship="ClaimsPrelogModel.CLM_HDR_FRM_TYP_FK" FromRole="CLAIM_FORM_TYPES" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="PRELOGGER_FORM_TYPES" Relationship="ClaimsPrelogModel.PFT_FRM_TYP_FK" FromRole="CLAIM_FORM_TYPES" ToRole="PRELOGGER_FORM_TYPES" />
+        </EntityType>
+        <EntityType Name="CLAIM_HDRS">
+          <Key>
+            <PropertyRef Name="CLM_HDR_ID" />
+          </Key>
+          <Property Name="CLM_HDR_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CLAIM_REF" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="CLAIM_DATE" Type="DateTime" />
+          <Property Name="AUTO_ACCIDENT" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EMPLOYMENT_RELATED" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="OTHER_ACCIDENT" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ANOTHER_HEALTH_PLAN" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SIGNATURE_ON_FILE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PATIENT_AC_NUM" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="ACCEPT_ASSIGNMENT" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="TOTAL_CHARGE" Type="Decimal" Precision="20" Scale="4" />
+          <Property Name="AMOUNT_PAID" Type="Decimal" Precision="20" Scale="4" />
+          <Property Name="BALANCE_DUE" Type="Decimal" Precision="20" Scale="4" />
+          <Property Name="DATE_OF_CURRENT" Type="DateTime" />
+          <Property Name="DATE_OF_FIRST_SYMPTOM" Type="DateTime" />
+          <Property Name="ADMISSION_DATE" Type="DateTime" />
+          <Property Name="ADMISSION_HOUR" Type="Decimal" Precision="6" Scale="2" />
+          <Property Name="ADMISSION_TYPE" Type="String" MaxLength="3" Unicode="false" FixedLength="false" />
+          <Property Name="ADMISSION_SRC" Type="String" MaxLength="3" Unicode="false" FixedLength="false" />
+          <Property Name="ALLOW_BENE_OVERRIDE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="OTHER_EMPLOYER" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="RECEIVED_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="REPRICED_DATE" Type="DateTime" />
+          <Property Name="COB_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="COMPLETE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PROCESS_METHOD" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="INITIAL_PROTHESIS_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="NO_OF_RADIOGRAPHS" Type="Int16" />
+          <Property Name="ORTHODONTICS_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACC_LVL_ID" Type="Int32" />
+          <Property Name="FRM_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="INE_ID" Type="Int32" />
+          <Property Name="PATIENT_PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="INSURED_PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="PROVIDER_PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="REFERRING_PTY_ID" Type="Int32" />
+          <Property Name="REPRICE_NET_PTY_ID" Type="Int32" />
+          <Property Name="INSURED_ADD_ID" Type="Int32" />
+          <Property Name="PATIENT_ADD_ID" Type="Int32" />
+          <Property Name="FACILITY_ADD_ID" Type="Int32" />
+          <Property Name="BILLING_ADD_ID" Type="Int32" />
+          <Property Name="CLM_STA_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_USR_ID" Type="Int32" Nullable="false" />
+          <Property Name="PRE_CERT_ID" Type="Int32" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="TOTAL_REPRICED" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="REJECT_STATUS_CHANGE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PAID_DATE" Type="DateTime" />
+          <Property Name="ADJ_CLM_HDR_ID" Type="Int32" />
+          <Property Name="ORIG_CLM_HDR_ID" Type="Int32" />
+          <Property Name="FLX_BEN_ID" Type="Int32" />
+          <Property Name="REPR_CLM_HDR_ID" Type="Int32" />
+          <Property Name="FLEX_SOURCE_CLM_HDR_ID" Type="Int32" />
+          <Property Name="REVERSAL_CLM_HDR_ID" Type="Int32" />
+          <Property Name="COMBINE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="STOP_FLEX_ROLLOVER_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ADJ_COM_ID" Type="Int32" />
+          <Property Name="GRP_ID" Type="Int32" />
+          <Property Name="PLN_TYP_ID" Type="Int32" />
+          <Property Name="DOS_FROM" Type="DateTime" />
+          <Property Name="DOS_TO" Type="DateTime" />
+          <Property Name="FYI_COMMENT" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="FLEX_BALANCE_AMT" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="OVERRIDE_AGING_DATE" Type="DateTime" />
+          <Property Name="CLAIM_AGE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="AGE_BASIS_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORIGINAL_SOURCE_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="EDI_SOURCE" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="EDI_CLAIM_REF" Type="String" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="EDI_NETWORK_CLAIM_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EDI_TRD_PART_ID" Type="Int32" />
+          <Property Name="FILING_INDICATOR" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="DRG_CODE" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CLAIM_FORM_TYPES" Relationship="ClaimsPrelogModel.CLM_HDR_FRM_TYP_FK" FromRole="CLAIM_HDRS" ToRole="CLAIM_FORM_TYPES" />
+          <NavigationProperty Name="CLAIM_HDRS1" Relationship="ClaimsPrelogModel.ADJ_CLM_HDR_CLM_HDR_FK" FromRole="CLAIM_HDRS" ToRole="CLAIM_HDRS1" />
+          <NavigationProperty Name="CLAIM_HDRS2" Relationship="ClaimsPrelogModel.ADJ_CLM_HDR_CLM_HDR_FK" FromRole="CLAIM_HDRS1" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="ORGANIZATION_USERS" Relationship="ClaimsPrelogModel.CLM_HDR_ORG_USR_FK" FromRole="CLAIM_HDRS" ToRole="ORGANIZATION_USERS" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimsPrelogModel.CLM_HDR_PRE_CERT_FK" FromRole="CLAIM_HDRS" ToRole="PRE_CERTS" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimsPrelogModel.CLM_HDR_PTY_FK" FromRole="CLAIM_HDRS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES1" Relationship="ClaimsPrelogModel.CLM_HDR_PTY_INSURED_FK" FromRole="CLAIM_HDRS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES2" Relationship="ClaimsPrelogModel.CLM_HDR_PTY_PATIENT_FK" FromRole="CLAIM_HDRS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES3" Relationship="ClaimsPrelogModel.CLM_HDR_PTY_PROVIDER_FK" FromRole="CLAIM_HDRS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES4" Relationship="ClaimsPrelogModel.CLM_HDR_PTY_REPRICE_NET_FK" FromRole="CLAIM_HDRS" ToRole="PARTIES" />
+          <NavigationProperty Name="CLAIM_HDRS11" Relationship="ClaimsPrelogModel.FLEX_SOURCE_CLM_HDR_FK" FromRole="CLAIM_HDRS" ToRole="CLAIM_HDRS1" />
+          <NavigationProperty Name="CLAIM_HDRS3" Relationship="ClaimsPrelogModel.FLEX_SOURCE_CLM_HDR_FK" FromRole="CLAIM_HDRS1" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="CLAIM_HDRS12" Relationship="ClaimsPrelogModel.ORG_CLM_HDR_CLM_HDR_FK" FromRole="CLAIM_HDRS" ToRole="CLAIM_HDRS1" />
+          <NavigationProperty Name="CLAIM_HDRS4" Relationship="ClaimsPrelogModel.ORG_CLM_HDR_CLM_HDR_FK" FromRole="CLAIM_HDRS1" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="CLAIM_HDRS13" Relationship="ClaimsPrelogModel.REPR_CLM_HDR_FK" FromRole="CLAIM_HDRS" ToRole="CLAIM_HDRS1" />
+          <NavigationProperty Name="CLAIM_HDRS5" Relationship="ClaimsPrelogModel.REPR_CLM_HDR_FK" FromRole="CLAIM_HDRS1" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="CLAIM_HDRS14" Relationship="ClaimsPrelogModel.REVERSAL_CLM_HDR_CLM_HDR_FK" FromRole="CLAIM_HDRS" ToRole="CLAIM_HDRS1" />
+          <NavigationProperty Name="CLAIM_HDRS6" Relationship="ClaimsPrelogModel.REVERSAL_CLM_HDR_CLM_HDR_FK" FromRole="CLAIM_HDRS1" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="CUSTOMER_SERVICE_CALLS" Relationship="ClaimsPrelogModel.CSC_CLM_HDR_FK" FromRole="CLAIM_HDRS" ToRole="CUSTOMER_SERVICE_CALLS" />
+        </EntityType>
+        <EntityType Name="CONFINEMENTS">
+          <Key>
+            <PropertyRef Name="CONF_ID" />
+          </Key>
+          <Property Name="CONF_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CONF_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ADMISSION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DISCHARGE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PATIENT_PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PRE_CERT_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimsPrelogModel.CONF_PRE_CERT_FK" FromRole="CONFINEMENTS" ToRole="PRE_CERTS" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimsPrelogModel.CONF_PTY_PATIENT_FK" FromRole="CONFINEMENTS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="IRS_PAYEE_PROVIDERS">
+          <Key>
+            <PropertyRef Name="IRS_PAY_PROV_ID" />
+          </Key>
+          <Property Name="IRS_PAY_PROV_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="IRS_PAYEE_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="USER_CAN_UPDATE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="IRS_PAYEES" Relationship="ClaimsPrelogModel.IRSPAYPROV_IRS_PAYEE_FK" FromRole="IRS_PAYEE_PROVIDERS" ToRole="IRS_PAYEES" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimsPrelogModel.IRSPAYPROV_PTY_FK" FromRole="IRS_PAYEE_PROVIDERS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="IRS_PAYEES">
+          <Key>
+            <PropertyRef Name="IRS_PAYEE_ID" />
+          </Key>
+          <Property Name="IRS_PAYEE_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IRS_YEAR" Type="Int16" Nullable="false" />
+          <Property Name="PAYEE_TIN" Type="String" Nullable="false" MaxLength="9" Unicode="false" FixedLength="false" />
+          <Property Name="TIN_TYPE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_PAYEE_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="SECOND_PAYEE_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="CITY" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="STATE" Type="String" Nullable="false" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP" Type="String" Nullable="false" MaxLength="9" Unicode="false" FixedLength="false" />
+          <Property Name="PHONE" Type="String" MaxLength="15" Unicode="false" FixedLength="false" />
+          <Property Name="FOREIGN_CORP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SECOND_TIN_NOTICE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="GENERATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="USER_CAN_UPDATE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="W9_VERIFIED" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="W9_REQUEST_DATE" Type="DateTime" />
+          <Property Name="ECS_ADDRESS" Type="String" Nullable="false" MaxLength="180" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_VERIFIED" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="IRS_PAYEE_PROVIDERS" Relationship="ClaimsPrelogModel.IRSPAYPROV_IRS_PAYEE_FK" FromRole="IRS_PAYEES" ToRole="IRS_PAYEE_PROVIDERS" />
+        </EntityType>
+        <EntityType Name="ORGANIZATION_USERS">
+          <Key>
+            <PropertyRef Name="ORG_USR_ID" />
+          </Key>
+          <Property Name="ORG_USR_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USERNAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_INITIAL" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="AUDIT_PERCENT" Type="Int16" />
+          <Property Name="AUDIT_DOLLAR_THRESHOLD" Type="Int32" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="MEMO" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="COMMENTS" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="SSO_ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SSO_PORT_USER_ID" Type="Int32" />
+          <Property Name="ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CLAIM_HDRS" Relationship="ClaimsPrelogModel.CLM_HDR_ORG_USR_FK" FromRole="ORGANIZATION_USERS" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="PRELOGGER_FORM_TYPES" Relationship="ClaimsPrelogModel.PFT_ORG_USR_FK" FromRole="ORGANIZATION_USERS" ToRole="PRELOGGER_FORM_TYPES" />
+          <NavigationProperty Name="CUSTOMER_SERVICE_CALLS" Relationship="ClaimsPrelogModel.CS_ORG_USR_FK" FromRole="ORGANIZATION_USERS" ToRole="CUSTOMER_SERVICE_CALLS" />
+          <NavigationProperty Name="CUSTOMER_SERVICE_CALLS1" Relationship="ClaimsPrelogModel.RESOLV_ORG_USR_FK" FromRole="ORGANIZATION_USERS" ToRole="CUSTOMER_SERVICE_CALLS" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="FID_SSN" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PAYMENT_METHOD" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ABA_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ROUTING_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_INITIAL" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BIRTH_DATE" Type="DateTime" />
+          <Property Name="GENDER" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MARITAL_STATUS" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATE_OF_DEATH" Type="DateTime" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="DateTime" />
+          <Property Name="INTERFACE_PTY_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="Decimal" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_CATEGORY" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="SUFFIX" Type="String" MaxLength="4" Unicode="false" FixedLength="false" />
+          <Property Name="DEPENDENT_SSN" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NPI" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CLAIM_HDRS" Relationship="ClaimsPrelogModel.CLM_HDR_PTY_FK" FromRole="PARTIES" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="CLAIM_HDRS1" Relationship="ClaimsPrelogModel.CLM_HDR_PTY_INSURED_FK" FromRole="PARTIES" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="CLAIM_HDRS2" Relationship="ClaimsPrelogModel.CLM_HDR_PTY_PATIENT_FK" FromRole="PARTIES" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="CLAIM_HDRS3" Relationship="ClaimsPrelogModel.CLM_HDR_PTY_PROVIDER_FK" FromRole="PARTIES" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="CLAIM_HDRS4" Relationship="ClaimsPrelogModel.CLM_HDR_PTY_REPRICE_NET_FK" FromRole="PARTIES" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="CONFINEMENTS" Relationship="ClaimsPrelogModel.CONF_PTY_PATIENT_FK" FromRole="PARTIES" ToRole="CONFINEMENTS" />
+          <NavigationProperty Name="IRS_PAYEE_PROVIDERS" Relationship="ClaimsPrelogModel.IRSPAYPROV_PTY_FK" FromRole="PARTIES" ToRole="IRS_PAYEE_PROVIDERS" />
+          <NavigationProperty Name="PRE_CERTS" Relationship="ClaimsPrelogModel.PRE_CERT_PTY_FACILITY_FK" FromRole="PARTIES" ToRole="PRE_CERTS" />
+          <NavigationProperty Name="PRE_CERTS1" Relationship="ClaimsPrelogModel.PRE_CERT_PTY_FK" FromRole="PARTIES" ToRole="PRE_CERTS" />
+          <NavigationProperty Name="PRE_CERTS2" Relationship="ClaimsPrelogModel.PRE_CERT_PTY_PROVIDER_FK" FromRole="PARTIES" ToRole="PRE_CERTS" />
+          <NavigationProperty Name="PRE_CERTS3" Relationship="ClaimsPrelogModel.PRE_CERT_PTY_REF_PROVIDER_FK" FromRole="PARTIES" ToRole="PRE_CERTS" />
+          <NavigationProperty Name="PRE_CERTS4" Relationship="ClaimsPrelogModel.PRE_CERT_PTY_SSO_PROVIDER_FK" FromRole="PARTIES" ToRole="PRE_CERTS" />
+          <NavigationProperty Name="CUSTOMER_SERVICE_CALLS" Relationship="ClaimsPrelogModel.CSC_EMP_PTY_FK" FromRole="PARTIES" ToRole="CUSTOMER_SERVICE_CALLS" />
+          <NavigationProperty Name="CUSTOMER_SERVICE_CALLS1" Relationship="ClaimsPrelogModel.CSC_PATIENT_PTY_FK" FromRole="PARTIES" ToRole="CUSTOMER_SERVICE_CALLS" />
+        </EntityType>
+        <EntityType Name="PRE_CERTS">
+          <Key>
+            <PropertyRef Name="PRE_CERT_ID" />
+          </Key>
+          <Property Name="PRE_CERT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_CERT_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_CERT_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PATIENT_PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="FACILITY_PTY_ID" Type="Int32" />
+          <Property Name="REF_PROVIDER_PTY_ID" Type="Int32" />
+          <Property Name="SSO_PROVIDER_PTY_ID" Type="Int32" />
+          <Property Name="PROVIDER_PTY_ID" Type="Int32" />
+          <Property Name="HHC_DAYS" Type="Int16" />
+          <Property Name="CONTACTED_BY" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CONTACT_DATE" Type="DateTime" />
+          <Property Name="SCH_AUTH_DATE" Type="DateTime" />
+          <Property Name="SCH_SURGERY_DATE" Type="DateTime" />
+          <Property Name="REVIEW_DATE" Type="DateTime" />
+          <Property Name="REVIEWED_BY" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="SSO_REQUIRED_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="RC_TEAM" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <Property Name="SYMPTOM_START_DATE" Type="DateTime" />
+          <Property Name="SAME_DAY_ADMISSION_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="LATE_AUTH_FLAG" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="INITIAL_REQUESTED_DAYS" Type="Int16" />
+          <Property Name="TOTAL_REQUESTED_DAYS" Type="Int16" />
+          <Property Name="TOTAL_GRANTED_DAYS" Type="Int16" />
+          <Property Name="PRE_REA_ID" Type="Int32" />
+          <Property Name="PRE_CON_TYP_ID" Type="Int32" />
+          <Property Name="INE_ID" Type="Int32" />
+          <Property Name="REV_COD_ID" Type="Int32" />
+          <Property Name="BEN_ID" Type="Int32" />
+          <Property Name="PRE_ACU_ID" Type="Int32" />
+          <Property Name="PRE_ADM_ID" Type="Int32" />
+          <Property Name="NO_AUTH_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ESTIMATED_COST" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="DISCHARGE_INFO" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CLAIM_HDRS" Relationship="ClaimsPrelogModel.CLM_HDR_PRE_CERT_FK" FromRole="PRE_CERTS" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="CONFINEMENTS" Relationship="ClaimsPrelogModel.CONF_PRE_CERT_FK" FromRole="PRE_CERTS" ToRole="CONFINEMENTS" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimsPrelogModel.PRE_CERT_PTY_FACILITY_FK" FromRole="PRE_CERTS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES1" Relationship="ClaimsPrelogModel.PRE_CERT_PTY_FK" FromRole="PRE_CERTS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES2" Relationship="ClaimsPrelogModel.PRE_CERT_PTY_PROVIDER_FK" FromRole="PRE_CERTS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES3" Relationship="ClaimsPrelogModel.PRE_CERT_PTY_REF_PROVIDER_FK" FromRole="PRE_CERTS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES4" Relationship="ClaimsPrelogModel.PRE_CERT_PTY_SSO_PROVIDER_FK" FromRole="PRE_CERTS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="PRELOGGER_FORM_TYPES">
+          <Key>
+            <PropertyRef Name="PFT_ID" />
+          </Key>
+          <Property Name="PFT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_USR_ID" Type="Int32" Nullable="false" />
+          <Property Name="FRM_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="CLAIM_FORM_TYPES" Relationship="ClaimsPrelogModel.PFT_FRM_TYP_FK" FromRole="PRELOGGER_FORM_TYPES" ToRole="CLAIM_FORM_TYPES" />
+          <NavigationProperty Name="ORGANIZATION_USERS" Relationship="ClaimsPrelogModel.PFT_ORG_USR_FK" FromRole="PRELOGGER_FORM_TYPES" ToRole="ORGANIZATION_USERS" />
+        </EntityType>
+        <Association Name="CLM_HDR_FRM_TYP_FK">
+          <End Role="CLAIM_FORM_TYPES" Type="ClaimsPrelogModel.CLAIM_FORM_TYPES" Multiplicity="1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_FORM_TYPES">
+              <PropertyRef Name="FRM_TYP_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="FRM_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PFT_FRM_TYP_FK">
+          <End Role="CLAIM_FORM_TYPES" Type="ClaimsPrelogModel.CLAIM_FORM_TYPES" Multiplicity="1" />
+          <End Role="PRELOGGER_FORM_TYPES" Type="ClaimsPrelogModel.PRELOGGER_FORM_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_FORM_TYPES">
+              <PropertyRef Name="FRM_TYP_ID" />
+            </Principal>
+            <Dependent Role="PRELOGGER_FORM_TYPES">
+              <PropertyRef Name="FRM_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ADJ_CLM_HDR_CLM_HDR_FK">
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS1" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_HDRS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS1">
+              <PropertyRef Name="ADJ_CLM_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="ClaimsPrelogModel.ORGANIZATION_USERS" Multiplicity="1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_PRE_CERT_FK">
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.PRE_CERTS" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_CERTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_PTY_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.PARTIES" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="REFERRING_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_PTY_INSURED_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.PARTIES" Multiplicity="1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="INSURED_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_PTY_PATIENT_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.PARTIES" Multiplicity="1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="PATIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_PTY_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.PARTIES" Multiplicity="1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_HDR_PTY_REPRICE_NET_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.PARTIES" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS">
+              <PropertyRef Name="REPRICE_NET_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FLEX_SOURCE_CLM_HDR_FK">
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS1" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_HDRS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS1">
+              <PropertyRef Name="FLEX_SOURCE_CLM_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ORG_CLM_HDR_CLM_HDR_FK">
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS1" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_HDRS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS1">
+              <PropertyRef Name="ORIG_CLM_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REPR_CLM_HDR_FK">
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS1" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_HDRS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS1">
+              <PropertyRef Name="REPR_CLM_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REVERSAL_CLM_HDR_CLM_HDR_FK">
+          <End Role="CLAIM_HDRS" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="0..1" />
+          <End Role="CLAIM_HDRS1" Type="ClaimsPrelogModel.CLAIM_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_HDRS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_HDRS1">
+              <PropertyRef Name="REVERSAL_CLM_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CONF_PRE_CERT_FK">
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.PRE_CERTS" Multiplicity="1" />
+          <End Role="CONFINEMENTS" Type="ClaimsPrelogModel.CONFINEMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PRE_CERTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Principal>
+            <Dependent Role="CONFINEMENTS">
+              <PropertyRef Name="PRE_CERT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CONF_PTY_PATIENT_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.PARTIES" Multiplicity="1" />
+          <End Role="CONFINEMENTS" Type="ClaimsPrelogModel.CONFINEMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CONFINEMENTS">
+              <PropertyRef Name="PATIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="IRSPAYPROV_IRS_PAYEE_FK">
+          <End Role="IRS_PAYEES" Type="ClaimsPrelogModel.IRS_PAYEES" Multiplicity="1" />
+          <End Role="IRS_PAYEE_PROVIDERS" Type="ClaimsPrelogModel.IRS_PAYEE_PROVIDERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IRS_PAYEES">
+              <PropertyRef Name="IRS_PAYEE_ID" />
+            </Principal>
+            <Dependent Role="IRS_PAYEE_PROVIDERS">
+              <PropertyRef Name="IRS_PAYEE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="IRSPAYPROV_PTY_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.PARTIES" Multiplicity="1" />
+          <End Role="IRS_PAYEE_PROVIDERS" Type="ClaimsPrelogModel.IRS_PAYEE_PROVIDERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="IRS_PAYEE_PROVIDERS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PFT_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="ClaimsPrelogModel.ORGANIZATION_USERS" Multiplicity="1" />
+          <End Role="PRELOGGER_FORM_TYPES" Type="ClaimsPrelogModel.PRELOGGER_FORM_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="PRELOGGER_FORM_TYPES">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_FACILITY_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.PARTIES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="FACILITY_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.PARTIES" Multiplicity="1" />
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PATIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.PARTIES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_REF_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.PARTIES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="REF_PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRE_CERT_PTY_SSO_PROVIDER_FK">
+          <End Role="PARTIES" Type="ClaimsPrelogModel.PARTIES" Multiplicity="0..1" />
+          <End Role="PRE_CERTS" Type="ClaimsPrelogModel.PRE_CERTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PRE_CERTS">
+              <PropertyRef Name="SSO_PROVIDER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CUSTOMER_SERVICE_CALLS">
+          <Key>
+            <PropertyRef Name="CST_CALL_ID" />
+          </Key>
+          <Property Type="Int32" Name="CST_CALL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CST_SOURCE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CALL_TIME" Nullable="false" />
+          <Property Type="String" Name="CST_STATUS" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NEEDS_RESOLUTION_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NEEDS_OUT_CORR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CALLED_BY" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CS_REP_COMMENT" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="RESOLVED_DATE" />
+          <Property Type="String" Name="RESOLVER_COMMENT" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="EMP_PTY_ID" />
+          <Property Type="Int32" Name="PATIENT_PTY_ID" />
+          <Property Type="Int32" Name="CST_CALL_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="CLM_HDR_ID" />
+          <Property Type="Int32" Name="CS_ORG_USR_ID" Nullable="false" />
+          <Property Type="String" Name="PROVIDER_SSN" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROVIDER_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROVIDER_FIRST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROVIDER_ADDRESS" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROVIDER_CITY" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROVIDER_STATE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROVIDER_ZIP" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="RESOLV_ORG_USR_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="CS_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" />
+          <Property Type="String" Name="CONTACT_INFO" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLAIM_HDRS" Relationship="ClaimsPrelogModel.CSC_CLM_HDR_FK" FromRole="CUSTOMER_SERVICE_CALLS" ToRole="CLAIM_HDRS" />
+          <NavigationProperty Name="ORGANIZATION_USERS" Relationship="ClaimsPrelogModel.CS_ORG_USR_FK" FromRole="CUSTOMER_SERVICE_CALLS" ToRole="ORGANIZATION_USERS" />
+          <NavigationProperty Name="PARTIES" Relationship="ClaimsPrelogModel.CSC_EMP_PTY_FK" FromRole="CUSTOMER_SERVICE_CALLS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES1" Relationship="ClaimsPrelogModel.CSC_PATIENT_PTY_FK" FromRole="CUSTOMER_SERVICE_CALLS" ToRole="PARTIES" />
+          <NavigationProperty Name="ORGANIZATION_USERS1" Relationship="ClaimsPrelogModel.RESOLV_ORG_USR_FK" FromRole="CUSTOMER_SERVICE_CALLS" ToRole="ORGANIZATION_USERS" />
+        </EntityType>
+        <Association Name="CSC_CLM_HDR_FK">
+          <End Type="ClaimsPrelogModel.CLAIM_HDRS" Role="CLAIM_HDRS" Multiplicity="0..1" />
+          <End Type="ClaimsPrelogModel.CUSTOMER_SERVICE_CALLS" Role="CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_HDRS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="CLM_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CS_ORG_USR_FK">
+          <End Type="ClaimsPrelogModel.ORGANIZATION_USERS" Role="ORGANIZATION_USERS" Multiplicity="1" />
+          <End Type="ClaimsPrelogModel.CUSTOMER_SERVICE_CALLS" Role="CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="CS_ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSC_EMP_PTY_FK">
+          <End Type="ClaimsPrelogModel.PARTIES" Role="PARTIES" Multiplicity="0..1" />
+          <End Type="ClaimsPrelogModel.CUSTOMER_SERVICE_CALLS" Role="CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="EMP_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSC_PATIENT_PTY_FK">
+          <End Type="ClaimsPrelogModel.PARTIES" Role="PARTIES" Multiplicity="0..1" />
+          <End Type="ClaimsPrelogModel.CUSTOMER_SERVICE_CALLS" Role="CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="PATIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RESOLV_ORG_USR_FK">
+          <End Type="ClaimsPrelogModel.ORGANIZATION_USERS" Role="ORGANIZATION_USERS" Multiplicity="0..1" />
+          <End Type="ClaimsPrelogModel.CUSTOMER_SERVICE_CALLS" Role="CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="RESOLV_ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ClaimsPrelogModelStoreContainer" CdmEntityContainer="ClaimsPrelogEntities">
+          <EntitySetMapping Name="ATTACHMENT_REJECTION_CODES">
+            <EntityTypeMapping TypeName="ClaimsPrelogModel.ATTACHMENT_REJECTION_CODES">
+              <MappingFragment StoreEntitySet="ATTACHMENT_REJECTION_CODES">
+                <ScalarProperty Name="ATT_REJ_ID" ColumnName="ATT_REJ_ID" />
+                <ScalarProperty Name="ATT_REJ_CODE" ColumnName="ATT_REJ_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLAIM_FORM_TYPES">
+            <EntityTypeMapping TypeName="ClaimsPrelogModel.CLAIM_FORM_TYPES">
+              <MappingFragment StoreEntitySet="CLAIM_FORM_TYPES">
+                <ScalarProperty Name="FRM_TYP_ID" ColumnName="FRM_TYP_ID" />
+                <ScalarProperty Name="FRM_TYP_CODE" ColumnName="FRM_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLAIM_HDRS">
+            <EntityTypeMapping TypeName="ClaimsPrelogModel.CLAIM_HDRS">
+              <MappingFragment StoreEntitySet="CLAIM_HDRS">
+                <ScalarProperty Name="CLM_HDR_ID" ColumnName="CLM_HDR_ID" />
+                <ScalarProperty Name="CLAIM_REF" ColumnName="CLAIM_REF" />
+                <ScalarProperty Name="CLAIM_DATE" ColumnName="CLAIM_DATE" />
+                <ScalarProperty Name="AUTO_ACCIDENT" ColumnName="AUTO_ACCIDENT" />
+                <ScalarProperty Name="EMPLOYMENT_RELATED" ColumnName="EMPLOYMENT_RELATED" />
+                <ScalarProperty Name="OTHER_ACCIDENT" ColumnName="OTHER_ACCIDENT" />
+                <ScalarProperty Name="ANOTHER_HEALTH_PLAN" ColumnName="ANOTHER_HEALTH_PLAN" />
+                <ScalarProperty Name="SIGNATURE_ON_FILE" ColumnName="SIGNATURE_ON_FILE" />
+                <ScalarProperty Name="PATIENT_AC_NUM" ColumnName="PATIENT_AC_NUM" />
+                <ScalarProperty Name="ACCEPT_ASSIGNMENT" ColumnName="ACCEPT_ASSIGNMENT" />
+                <ScalarProperty Name="TOTAL_CHARGE" ColumnName="TOTAL_CHARGE" />
+                <ScalarProperty Name="AMOUNT_PAID" ColumnName="AMOUNT_PAID" />
+                <ScalarProperty Name="BALANCE_DUE" ColumnName="BALANCE_DUE" />
+                <ScalarProperty Name="DATE_OF_CURRENT" ColumnName="DATE_OF_CURRENT" />
+                <ScalarProperty Name="DATE_OF_FIRST_SYMPTOM" ColumnName="DATE_OF_FIRST_SYMPTOM" />
+                <ScalarProperty Name="ADMISSION_DATE" ColumnName="ADMISSION_DATE" />
+                <ScalarProperty Name="ADMISSION_HOUR" ColumnName="ADMISSION_HOUR" />
+                <ScalarProperty Name="ADMISSION_TYPE" ColumnName="ADMISSION_TYPE" />
+                <ScalarProperty Name="ADMISSION_SRC" ColumnName="ADMISSION_SRC" />
+                <ScalarProperty Name="ALLOW_BENE_OVERRIDE" ColumnName="ALLOW_BENE_OVERRIDE" />
+                <ScalarProperty Name="OTHER_EMPLOYER" ColumnName="OTHER_EMPLOYER" />
+                <ScalarProperty Name="RECEIVED_DATE" ColumnName="RECEIVED_DATE" />
+                <ScalarProperty Name="REPRICED_DATE" ColumnName="REPRICED_DATE" />
+                <ScalarProperty Name="COB_FLAG" ColumnName="COB_FLAG" />
+                <ScalarProperty Name="COMPLETE_FLAG" ColumnName="COMPLETE_FLAG" />
+                <ScalarProperty Name="PROCESS_METHOD" ColumnName="PROCESS_METHOD" />
+                <ScalarProperty Name="INITIAL_PROTHESIS_FLAG" ColumnName="INITIAL_PROTHESIS_FLAG" />
+                <ScalarProperty Name="NO_OF_RADIOGRAPHS" ColumnName="NO_OF_RADIOGRAPHS" />
+                <ScalarProperty Name="ORTHODONTICS_FLAG" ColumnName="ORTHODONTICS_FLAG" />
+                <ScalarProperty Name="ACC_LVL_ID" ColumnName="ACC_LVL_ID" />
+                <ScalarProperty Name="FRM_TYP_ID" ColumnName="FRM_TYP_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="PATIENT_PTY_ID" ColumnName="PATIENT_PTY_ID" />
+                <ScalarProperty Name="INSURED_PTY_ID" ColumnName="INSURED_PTY_ID" />
+                <ScalarProperty Name="PROVIDER_PTY_ID" ColumnName="PROVIDER_PTY_ID" />
+                <ScalarProperty Name="REFERRING_PTY_ID" ColumnName="REFERRING_PTY_ID" />
+                <ScalarProperty Name="REPRICE_NET_PTY_ID" ColumnName="REPRICE_NET_PTY_ID" />
+                <ScalarProperty Name="INSURED_ADD_ID" ColumnName="INSURED_ADD_ID" />
+                <ScalarProperty Name="PATIENT_ADD_ID" ColumnName="PATIENT_ADD_ID" />
+                <ScalarProperty Name="FACILITY_ADD_ID" ColumnName="FACILITY_ADD_ID" />
+                <ScalarProperty Name="BILLING_ADD_ID" ColumnName="BILLING_ADD_ID" />
+                <ScalarProperty Name="CLM_STA_ID" ColumnName="CLM_STA_ID" />
+                <ScalarProperty Name="ORG_USR_ID" ColumnName="ORG_USR_ID" />
+                <ScalarProperty Name="PRE_CERT_ID" ColumnName="PRE_CERT_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="TOTAL_REPRICED" ColumnName="TOTAL_REPRICED" />
+                <ScalarProperty Name="REJECT_STATUS_CHANGE_FLAG" ColumnName="REJECT_STATUS_CHANGE_FLAG" />
+                <ScalarProperty Name="PAID_DATE" ColumnName="PAID_DATE" />
+                <ScalarProperty Name="ADJ_CLM_HDR_ID" ColumnName="ADJ_CLM_HDR_ID" />
+                <ScalarProperty Name="ORIG_CLM_HDR_ID" ColumnName="ORIG_CLM_HDR_ID" />
+                <ScalarProperty Name="FLX_BEN_ID" ColumnName="FLX_BEN_ID" />
+                <ScalarProperty Name="REPR_CLM_HDR_ID" ColumnName="REPR_CLM_HDR_ID" />
+                <ScalarProperty Name="FLEX_SOURCE_CLM_HDR_ID" ColumnName="FLEX_SOURCE_CLM_HDR_ID" />
+                <ScalarProperty Name="REVERSAL_CLM_HDR_ID" ColumnName="REVERSAL_CLM_HDR_ID" />
+                <ScalarProperty Name="COMBINE_FLAG" ColumnName="COMBINE_FLAG" />
+                <ScalarProperty Name="STOP_FLEX_ROLLOVER_FLAG" ColumnName="STOP_FLEX_ROLLOVER_FLAG" />
+                <ScalarProperty Name="ADJ_COM_ID" ColumnName="ADJ_COM_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="DOS_FROM" ColumnName="DOS_FROM" />
+                <ScalarProperty Name="DOS_TO" ColumnName="DOS_TO" />
+                <ScalarProperty Name="FYI_COMMENT" ColumnName="FYI_COMMENT" />
+                <ScalarProperty Name="FLEX_BALANCE_AMT" ColumnName="FLEX_BALANCE_AMT" />
+                <ScalarProperty Name="OVERRIDE_AGING_DATE" ColumnName="OVERRIDE_AGING_DATE" />
+                <ScalarProperty Name="CLAIM_AGE_DATE" ColumnName="CLAIM_AGE_DATE" />
+                <ScalarProperty Name="AGE_BASIS_TYPE" ColumnName="AGE_BASIS_TYPE" />
+                <ScalarProperty Name="ORIGINAL_SOURCE_TYPE" ColumnName="ORIGINAL_SOURCE_TYPE" />
+                <ScalarProperty Name="EDI_SOURCE" ColumnName="EDI_SOURCE" />
+                <ScalarProperty Name="EDI_CLAIM_REF" ColumnName="EDI_CLAIM_REF" />
+                <ScalarProperty Name="EDI_NETWORK_CLAIM_FLAG" ColumnName="EDI_NETWORK_CLAIM_FLAG" />
+                <ScalarProperty Name="EDI_TRD_PART_ID" ColumnName="EDI_TRD_PART_ID" />
+                <ScalarProperty Name="FILING_INDICATOR" ColumnName="FILING_INDICATOR" />
+                <ScalarProperty Name="DRG_CODE" ColumnName="DRG_CODE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CONFINEMENTS">
+            <EntityTypeMapping TypeName="ClaimsPrelogModel.CONFINEMENTS">
+              <MappingFragment StoreEntitySet="CONFINEMENTS">
+                <ScalarProperty Name="CONF_ID" ColumnName="CONF_ID" />
+                <ScalarProperty Name="CONF_CODE" ColumnName="CONF_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ADMISSION_DATE" ColumnName="ADMISSION_DATE" />
+                <ScalarProperty Name="DISCHARGE_DATE" ColumnName="DISCHARGE_DATE" />
+                <ScalarProperty Name="PATIENT_PTY_ID" ColumnName="PATIENT_PTY_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PRE_CERT_ID" ColumnName="PRE_CERT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IRS_PAYEE_PROVIDERS">
+            <EntityTypeMapping TypeName="ClaimsPrelogModel.IRS_PAYEE_PROVIDERS">
+              <MappingFragment StoreEntitySet="IRS_PAYEE_PROVIDERS">
+                <ScalarProperty Name="IRS_PAY_PROV_ID" ColumnName="IRS_PAY_PROV_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="IRS_PAYEE_ID" ColumnName="IRS_PAYEE_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="USER_CAN_UPDATE" ColumnName="USER_CAN_UPDATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IRS_PAYEES">
+            <EntityTypeMapping TypeName="ClaimsPrelogModel.IRS_PAYEES">
+              <MappingFragment StoreEntitySet="IRS_PAYEES">
+                <ScalarProperty Name="IRS_PAYEE_ID" ColumnName="IRS_PAYEE_ID" />
+                <ScalarProperty Name="IRS_YEAR" ColumnName="IRS_YEAR" />
+                <ScalarProperty Name="PAYEE_TIN" ColumnName="PAYEE_TIN" />
+                <ScalarProperty Name="TIN_TYPE" ColumnName="TIN_TYPE" />
+                <ScalarProperty Name="FIRST_PAYEE_NAME" ColumnName="FIRST_PAYEE_NAME" />
+                <ScalarProperty Name="SECOND_PAYEE_NAME" ColumnName="SECOND_PAYEE_NAME" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="PHONE" ColumnName="PHONE" />
+                <ScalarProperty Name="FOREIGN_CORP_FLAG" ColumnName="FOREIGN_CORP_FLAG" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="SECOND_TIN_NOTICE" ColumnName="SECOND_TIN_NOTICE" />
+                <ScalarProperty Name="GENERATE_FLAG" ColumnName="GENERATE_FLAG" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="USER_CAN_UPDATE" ColumnName="USER_CAN_UPDATE" />
+                <ScalarProperty Name="W9_VERIFIED" ColumnName="W9_VERIFIED" />
+                <ScalarProperty Name="W9_REQUEST_DATE" ColumnName="W9_REQUEST_DATE" />
+                <ScalarProperty Name="ECS_ADDRESS" ColumnName="ECS_ADDRESS" />
+                <ScalarProperty Name="ADDRESS_VERIFIED" ColumnName="ADDRESS_VERIFIED" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ORGANIZATION_USERS">
+            <EntityTypeMapping TypeName="ClaimsPrelogModel.ORGANIZATION_USERS">
+              <MappingFragment StoreEntitySet="ORGANIZATION_USERS">
+                <ScalarProperty Name="ORG_USR_ID" ColumnName="ORG_USR_ID" />
+                <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="LAST_NAME" ColumnName="LAST_NAME" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="AUDIT_PERCENT" ColumnName="AUDIT_PERCENT" />
+                <ScalarProperty Name="AUDIT_DOLLAR_THRESHOLD" ColumnName="AUDIT_DOLLAR_THRESHOLD" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="COMMENTS" ColumnName="COMMENTS" />
+                <ScalarProperty Name="SSO_ACTIVE_FLAG" ColumnName="SSO_ACTIVE_FLAG" />
+                <ScalarProperty Name="SSO_PORT_USER_ID" ColumnName="SSO_PORT_USER_ID" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="ClaimsPrelogModel.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRE_CERTS">
+            <EntityTypeMapping TypeName="ClaimsPrelogModel.PRE_CERTS">
+              <MappingFragment StoreEntitySet="PRE_CERTS">
+                <ScalarProperty Name="PRE_CERT_ID" ColumnName="PRE_CERT_ID" />
+                <ScalarProperty Name="PRE_CERT_CODE" ColumnName="PRE_CERT_CODE" />
+                <ScalarProperty Name="PRE_CERT_DATE" ColumnName="PRE_CERT_DATE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PATIENT_PTY_ID" ColumnName="PATIENT_PTY_ID" />
+                <ScalarProperty Name="FACILITY_PTY_ID" ColumnName="FACILITY_PTY_ID" />
+                <ScalarProperty Name="REF_PROVIDER_PTY_ID" ColumnName="REF_PROVIDER_PTY_ID" />
+                <ScalarProperty Name="SSO_PROVIDER_PTY_ID" ColumnName="SSO_PROVIDER_PTY_ID" />
+                <ScalarProperty Name="PROVIDER_PTY_ID" ColumnName="PROVIDER_PTY_ID" />
+                <ScalarProperty Name="HHC_DAYS" ColumnName="HHC_DAYS" />
+                <ScalarProperty Name="CONTACTED_BY" ColumnName="CONTACTED_BY" />
+                <ScalarProperty Name="CONTACT_DATE" ColumnName="CONTACT_DATE" />
+                <ScalarProperty Name="SCH_AUTH_DATE" ColumnName="SCH_AUTH_DATE" />
+                <ScalarProperty Name="SCH_SURGERY_DATE" ColumnName="SCH_SURGERY_DATE" />
+                <ScalarProperty Name="REVIEW_DATE" ColumnName="REVIEW_DATE" />
+                <ScalarProperty Name="REVIEWED_BY" ColumnName="REVIEWED_BY" />
+                <ScalarProperty Name="SSO_REQUIRED_FLAG" ColumnName="SSO_REQUIRED_FLAG" />
+                <ScalarProperty Name="RC_TEAM" ColumnName="RC_TEAM" />
+                <ScalarProperty Name="SYMPTOM_START_DATE" ColumnName="SYMPTOM_START_DATE" />
+                <ScalarProperty Name="SAME_DAY_ADMISSION_FLAG" ColumnName="SAME_DAY_ADMISSION_FLAG" />
+                <ScalarProperty Name="LATE_AUTH_FLAG" ColumnName="LATE_AUTH_FLAG" />
+                <ScalarProperty Name="INITIAL_REQUESTED_DAYS" ColumnName="INITIAL_REQUESTED_DAYS" />
+                <ScalarProperty Name="TOTAL_REQUESTED_DAYS" ColumnName="TOTAL_REQUESTED_DAYS" />
+                <ScalarProperty Name="TOTAL_GRANTED_DAYS" ColumnName="TOTAL_GRANTED_DAYS" />
+                <ScalarProperty Name="PRE_REA_ID" ColumnName="PRE_REA_ID" />
+                <ScalarProperty Name="PRE_CON_TYP_ID" ColumnName="PRE_CON_TYP_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="REV_COD_ID" ColumnName="REV_COD_ID" />
+                <ScalarProperty Name="BEN_ID" ColumnName="BEN_ID" />
+                <ScalarProperty Name="PRE_ACU_ID" ColumnName="PRE_ACU_ID" />
+                <ScalarProperty Name="PRE_ADM_ID" ColumnName="PRE_ADM_ID" />
+                <ScalarProperty Name="NO_AUTH_FLAG" ColumnName="NO_AUTH_FLAG" />
+                <ScalarProperty Name="ESTIMATED_COST" ColumnName="ESTIMATED_COST" />
+                <ScalarProperty Name="DISCHARGE_INFO" ColumnName="DISCHARGE_INFO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRELOGGER_FORM_TYPES">
+            <EntityTypeMapping TypeName="ClaimsPrelogModel.PRELOGGER_FORM_TYPES">
+              <MappingFragment StoreEntitySet="PRELOGGER_FORM_TYPES">
+                <ScalarProperty Name="PFT_ID" ColumnName="PFT_ID" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ORG_USR_ID" ColumnName="ORG_USR_ID" />
+                <ScalarProperty Name="FRM_TYP_ID" ColumnName="FRM_TYP_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CUSTOMER_SERVICE_CALLS">
+            <EntityTypeMapping TypeName="ClaimsPrelogModel.CUSTOMER_SERVICE_CALLS">
+              <MappingFragment StoreEntitySet="CUSTOMER_SERVICE_CALLS">
+                <ScalarProperty Name="CONTACT_INFO" ColumnName="CONTACT_INFO" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CS_TYPE" ColumnName="CS_TYPE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="RESOLV_ORG_USR_ID" ColumnName="RESOLV_ORG_USR_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PROVIDER_ZIP" ColumnName="PROVIDER_ZIP" />
+                <ScalarProperty Name="PROVIDER_STATE" ColumnName="PROVIDER_STATE" />
+                <ScalarProperty Name="PROVIDER_CITY" ColumnName="PROVIDER_CITY" />
+                <ScalarProperty Name="PROVIDER_ADDRESS" ColumnName="PROVIDER_ADDRESS" />
+                <ScalarProperty Name="PROVIDER_FIRST_NAME" ColumnName="PROVIDER_FIRST_NAME" />
+                <ScalarProperty Name="PROVIDER_NAME" ColumnName="PROVIDER_NAME" />
+                <ScalarProperty Name="PROVIDER_SSN" ColumnName="PROVIDER_SSN" />
+                <ScalarProperty Name="CS_ORG_USR_ID" ColumnName="CS_ORG_USR_ID" />
+                <ScalarProperty Name="CLM_HDR_ID" ColumnName="CLM_HDR_ID" />
+                <ScalarProperty Name="CST_CALL_TYP_ID" ColumnName="CST_CALL_TYP_ID" />
+                <ScalarProperty Name="PATIENT_PTY_ID" ColumnName="PATIENT_PTY_ID" />
+                <ScalarProperty Name="EMP_PTY_ID" ColumnName="EMP_PTY_ID" />
+                <ScalarProperty Name="RESOLVER_COMMENT" ColumnName="RESOLVER_COMMENT" />
+                <ScalarProperty Name="RESOLVED_DATE" ColumnName="RESOLVED_DATE" />
+                <ScalarProperty Name="CS_REP_COMMENT" ColumnName="CS_REP_COMMENT" />
+                <ScalarProperty Name="CALLED_BY" ColumnName="CALLED_BY" />
+                <ScalarProperty Name="NEEDS_OUT_CORR_FLAG" ColumnName="NEEDS_OUT_CORR_FLAG" />
+                <ScalarProperty Name="NEEDS_RESOLUTION_FLAG" ColumnName="NEEDS_RESOLUTION_FLAG" />
+                <ScalarProperty Name="CST_STATUS" ColumnName="CST_STATUS" />
+                <ScalarProperty Name="CALL_TIME" ColumnName="CALL_TIME" />
+                <ScalarProperty Name="CST_SOURCE" ColumnName="CST_SOURCE" />
+                <ScalarProperty Name="CST_CALL_ID" ColumnName="CST_CALL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ClaimsPrelogModel">
+        <EntityTypeShape EntityType="ClaimsPrelogModel.ATTACHMENT_REJECTION_CODES" Width="1.5" PointX="0.75" PointY="0.75" Height="2.5571907552083335" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimsPrelogModel.CLAIM_FORM_TYPES" Width="1.5" PointX="6" PointY="29.875" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimsPrelogModel.CLAIM_HDRS" Width="1.5" PointX="8.25" PointY="26.5" Height="19.287415364583335" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimsPrelogModel.CONFINEMENTS" Width="1.5" PointX="5.25" PointY="34.375" Height="3.7109993489583388" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimsPrelogModel.IRS_PAYEE_PROVIDERS" Width="1.5" PointX="3" PointY="20.25" Height="3.1340950520833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimsPrelogModel.IRS_PAYEES" Width="1.5" PointX="0.75" PointY="9.875" Height="6.0186165364583317" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimsPrelogModel.ORGANIZATION_USERS" Width="1.5" PointX="6" PointY="39.5" Height="5.057109374999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimsPrelogModel.PARTIES" Width="1.5" PointX="0.75" PointY="17.25" Height="9.2877408854166674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimsPrelogModel.PRE_CERTS" Width="1.5" PointX="3" PointY="45.25" Height="9.8646451822916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="ClaimsPrelogModel.PRELOGGER_FORM_TYPES" Width="1.5" PointX="11.25" PointY="35.5" Height="3.326396484374996" IsExpanded="true" />
+        <AssociationConnector Association="ClaimsPrelogModel.CLM_HDR_FRM_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.5" PointY="31.345896809895834" />
+          <ConnectorPoint PointX="7.916666666666667" PointY="31.345896809895834" />
+          <ConnectorPoint PointX="8.0833333333333339" PointY="31.345896809895834" />
+          <ConnectorPoint PointX="8.25" PointY="31.345896809895834" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.PFT_FRM_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.5" PointY="32.112597214843753" />
+          <ConnectorPoint PointX="8" PointY="32.112597214843753" />
+          <ConnectorPoint PointX="8" PointY="26.25" />
+          <ConnectorPoint PointX="8.6627588541666665" PointY="26.25" />
+          <ConnectorPoint PointX="8.8294255208333343" PointY="26.25" />
+          <ConnectorPoint PointX="9.2213560416666649" PointY="26.25" />
+          <ConnectorPoint PointX="9.3880227083333327" PointY="26.25" />
+          <ConnectorPoint PointX="10.760414166666665" PointY="26.25" />
+          <ConnectorPoint PointX="10.927080833333333" PointY="26.25" />
+          <ConnectorPoint PointX="11.166666666666666" PointY="26.25" />
+          <ConnectorPoint PointX="11.333333333333334" PointY="26.25" />
+          <ConnectorPoint PointX="12.25" PointY="26.25" />
+          <ConnectorPoint PointX="12.25" PointY="35.125" />
+          <ConnectorPoint PointX="12" PointY="35.125" />
+          <ConnectorPoint PointX="12" PointY="35.5" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.ADJ_CLM_HDR_CLM_HDR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="8.5949999999999989" PointY="45.979716796874996" />
+          <ConnectorPoint PointX="8.5949999999999989" PointY="46.729716796874996" />
+          <ConnectorPoint PointX="8.8546153846153839" PointY="46.729716796874996" />
+          <ConnectorPoint PointX="8.8546153846153839" PointY="45.979716796874996" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.CLM_HDR_ORG_USR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.5" PointY="42.899868791666663" />
+          <ConnectorPoint PointX="7.916666666666667" PointY="42.899868791666663" />
+          <ConnectorPoint PointX="8.0833333333333339" PointY="42.899868791666663" />
+          <ConnectorPoint PointX="8.25" PointY="42.899868791666663" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.CLM_HDR_PRE_CERT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="45.6148583984375" />
+          <ConnectorPoint PointX="7.916666666666667" PointY="45.6148583984375" />
+          <ConnectorPoint PointX="8.0833333333333339" PointY="45.6148583984375" />
+          <ConnectorPoint PointX="8.25" PointY="45.6148583984375" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.CLM_HDR_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="26.711171874999998" />
+          <ConnectorPoint PointX="7.916666666666667" PointY="26.711171874999998" />
+          <ConnectorPoint PointX="8.0833333333333339" PointY="26.711171874999998" />
+          <ConnectorPoint PointX="8.25" PointY="26.711171874999998" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.CLM_HDR_PTY_INSURED_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="26.5430859375" />
+          <ConnectorPoint PointX="7.916666666666667" PointY="26.5430859375" />
+          <ConnectorPoint PointX="8.0833333333333339" PointY="26.5430859375" />
+          <ConnectorPoint PointX="8.25" PointY="26.5430859375" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.CLM_HDR_PTY_PATIENT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="26.879257812499997" />
+          <ConnectorPoint PointX="7.916666666666667" PointY="26.879257812499997" />
+          <ConnectorPoint PointX="8.0833333333333339" PointY="26.879257812499997" />
+          <ConnectorPoint PointX="8.25" PointY="26.879257812499997" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.CLM_HDR_PTY_PROVIDER_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="18.71875" />
+          <ConnectorPoint PointX="3.6666666666666665" PointY="18.71875" />
+          <ConnectorPoint PointX="3.8333333333333335" PointY="18.71875" />
+          <ConnectorPoint PointX="9.3046893749999988" PointY="18.71875" />
+          <ConnectorPoint PointX="9.3046893749999988" PointY="26.5" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.CLM_HDR_PTY_REPRICE_NET_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="24.848297526041666" />
+          <ConnectorPoint PointX="8.7460921875" PointY="24.848297526041666" />
+          <ConnectorPoint PointX="8.7460921875" PointY="26.5" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.FLEX_SOURCE_CLM_HDR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="8.906538461538462" PointY="26.5" />
+          <ConnectorPoint PointX="8.906538461538462" PointY="26.234375" />
+          <ConnectorPoint PointX="9.2284615384615378" PointY="26.234375" />
+          <ConnectorPoint PointX="9.2284615384615378" PointY="26.5" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.ORG_CLM_HDR_CLM_HDR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="9.1142307692307689" PointY="45.979716796874996" />
+          <ConnectorPoint PointX="9.1142307692307689" PointY="46.479716796874996" />
+          <ConnectorPoint PointX="9.3738461538461539" PointY="46.479716796874996" />
+          <ConnectorPoint PointX="9.3738461538461539" PointY="45.979716796874996" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.REPR_CLM_HDR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="9.75" PointY="30.440943359374998" />
+          <ConnectorPoint PointX="10" PointY="30.440943359374998" />
+          <ConnectorPoint PointX="10" PointY="34.158196589543266" />
+          <ConnectorPoint PointX="9.75" PointY="34.158196589543266" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.REVERSAL_CLM_HDR_CLM_HDR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="9.75" PointY="37.875449819711534" />
+          <ConnectorPoint PointX="10" PointY="37.875449819711534" />
+          <ConnectorPoint PointX="10" PointY="41.5927030498798" />
+          <ConnectorPoint PointX="9.75" PointY="41.5927030498798" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.CONF_PRE_CERT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="3.75" PointY="45.25" />
+          <ConnectorPoint PointX="3.75" PointY="36.230499674479169" />
+          <ConnectorPoint PointX="5.25" PointY="36.230499674479169" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.CONF_PTY_PATIENT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.5" PointY="26.92234375" />
+          <ConnectorPoint PointX="1.5" PointY="35.27149733723958" />
+          <ConnectorPoint PointX="1.6197929166666667" PointY="35.27149733723958" />
+          <ConnectorPoint PointX="1.7864595833333332" PointY="35.27149733723958" />
+          <ConnectorPoint PointX="1.8229191666666667" PointY="35.27149733723958" />
+          <ConnectorPoint PointX="1.9895858333333332" PointY="35.27149733723958" />
+          <ConnectorPoint PointX="2.0260454166666664" PointY="35.27149733723958" />
+          <ConnectorPoint PointX="2.1927120833333333" PointY="35.27149733723958" />
+          <ConnectorPoint PointX="5.25" PointY="35.27149733723958" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.IRSPAYPROV_IRS_PAYEE_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="12.884308268229166" />
+          <ConnectorPoint PointX="3.75" PointY="12.884308268229166" />
+          <ConnectorPoint PointX="3.75" PointY="20.25" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.IRSPAYPROV_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="21.817047526041666" />
+          <ConnectorPoint PointX="3" PointY="21.817047526041666" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.PFT_ORG_USR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.5" PointY="41.168682395833329" />
+          <ConnectorPoint PointX="8" PointY="41.168682395833329" />
+          <ConnectorPoint PointX="8" PointY="46.229716796874996" />
+          <ConnectorPoint PointX="8.5116666666666649" PointY="46.229716796874996" />
+          <ConnectorPoint PointX="8.6783333333333328" PointY="46.229716796874996" />
+          <ConnectorPoint PointX="8.77128205128205" PointY="46.229716796874996" />
+          <ConnectorPoint PointX="8.9379487179487178" PointY="46.229716796874996" />
+          <ConnectorPoint PointX="9.030897435897435" PointY="46.229716796874996" />
+          <ConnectorPoint PointX="9.1975641025641028" PointY="46.229716796874996" />
+          <ConnectorPoint PointX="9.29051282051282" PointY="46.229716796874996" />
+          <ConnectorPoint PointX="9.4571794871794879" PointY="46.229716796874996" />
+          <ConnectorPoint PointX="12" PointY="46.229716796874996" />
+          <ConnectorPoint PointX="12" PointY="38.826396484374996" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.PRE_CERT_PTY_FACILITY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.9062525" PointY="26.92234375" />
+          <ConnectorPoint PointX="1.9062525" PointY="50.806676040039065" />
+          <ConnectorPoint PointX="2.0260454166666664" PointY="50.806676040039065" />
+          <ConnectorPoint PointX="2.1927120833333333" PointY="50.806676040039065" />
+          <ConnectorPoint PointX="3" PointY="50.806676040039065" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.PRE_CERT_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.023436875" PointY="26.92234375" />
+          <ConnectorPoint PointX="1.023436875" PointY="47.684908795572923" />
+          <ConnectorPoint PointX="1.1783851041666666" PointY="47.684908795572923" />
+          <ConnectorPoint PointX="1.3450517708333332" PointY="47.684908795572923" />
+          <ConnectorPoint PointX="1.8229191666666667" PointY="47.684908795572923" />
+          <ConnectorPoint PointX="1.9895858333333332" PointY="47.684908795572923" />
+          <ConnectorPoint PointX="2.0260454166666664" PointY="47.684908795572923" />
+          <ConnectorPoint PointX="2.1927120833333333" PointY="47.684908795572923" />
+          <ConnectorPoint PointX="3" PointY="47.684908795572923" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.PRE_CERT_PTY_PROVIDER_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.10937875" PointY="26.92234375" />
+          <ConnectorPoint PointX="2.10937875" PointY="52.99191311116536" />
+          <ConnectorPoint PointX="3" PointY="52.99191311116536" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.PRE_CERT_PTY_REF_PROVIDER_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.70312625" PointY="26.92234375" />
+          <ConnectorPoint PointX="1.70312625" PointY="46.436201897786468" />
+          <ConnectorPoint PointX="1.8229191666666667" PointY="46.436201897786468" />
+          <ConnectorPoint PointX="1.9895858333333332" PointY="46.436201897786468" />
+          <ConnectorPoint PointX="2.0260454166666664" PointY="46.436201897786468" />
+          <ConnectorPoint PointX="2.1927120833333333" PointY="46.436201897786468" />
+          <ConnectorPoint PointX="3" PointY="46.436201897786468" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.PRE_CERT_PTY_SSO_PROVIDER_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.2617184375" PointY="26.92234375" />
+          <ConnectorPoint PointX="1.2617184375" PointY="49.245792417805994" />
+          <ConnectorPoint PointX="1.8229191666666667" PointY="49.245792417805994" />
+          <ConnectorPoint PointX="1.9895858333333332" PointY="49.245792417805994" />
+          <ConnectorPoint PointX="2.0260454166666664" PointY="49.245792417805994" />
+          <ConnectorPoint PointX="2.1927120833333333" PointY="49.245792417805994" />
+          <ConnectorPoint PointX="3" PointY="49.245792417805994" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="ClaimsPrelogModel.CUSTOMER_SERVICE_CALLS" Width="1.5" PointX="10.5" PointY="26.625" Height="7.941630859375" />
+        <AssociationConnector Association="ClaimsPrelogModel.CSC_CLM_HDR_FK" >
+          <ConnectorPoint PointX="9.75" PointY="28.4704716796875" />
+          <ConnectorPoint PointX="10.166666666666666" PointY="28.4704716796875" />
+          <ConnectorPoint PointX="10.458333333333334" PointY="28.4704716796875" />
+          <ConnectorPoint PointX="10.5" PointY="28.4704716796875" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.CS_ORG_USR_FK" >
+          <ConnectorPoint PointX="7.5" PointY="43.952042515624996" />
+          <ConnectorPoint PointX="8" PointY="43.952042515624996" />
+          <ConnectorPoint PointX="8" PointY="26.21875" />
+          <ConnectorPoint PointX="8.6627588541666665" PointY="26.21875" />
+          <ConnectorPoint PointX="8.8294255208333343" PointY="26.21875" />
+          <ConnectorPoint PointX="9.2213560416666649" PointY="26.21875" />
+          <ConnectorPoint PointX="9.3880227083333327" PointY="26.21875" />
+          <ConnectorPoint PointX="10.25" PointY="26.21875" />
+          <ConnectorPoint PointX="10.25" PointY="34.941630859374996" />
+          <ConnectorPoint PointX="10.291666666666666" PointY="34.941630859374996" />
+          <ConnectorPoint PointX="10.458333333333334" PointY="34.941630859374996" />
+          <ConnectorPoint PointX="10.760414666666666" PointY="34.941630859374996" />
+          <ConnectorPoint PointX="10.927081333333334" PointY="34.941630859374996" />
+          <ConnectorPoint PointX="11.25" PointY="34.941630859374996" />
+          <ConnectorPoint PointX="11.25" PointY="34.566630859374996" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.CSC_EMP_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="19.484377499999994" />
+          <ConnectorPoint PointX="3.6666666666666665" PointY="19.484377499999994" />
+          <ConnectorPoint PointX="3.8333333333333335" PointY="19.484377499999994" />
+          <ConnectorPoint PointX="9.2213560416666649" PointY="19.484377499999994" />
+          <ConnectorPoint PointX="9.3880227083333327" PointY="19.484377499999994" />
+          <ConnectorPoint PointX="10.760414166666665" PointY="19.484377499999994" />
+          <ConnectorPoint PointX="10.927080833333333" PointY="19.484377499999994" />
+          <ConnectorPoint PointX="11.25" PointY="19.484377499999994" />
+          <ConnectorPoint PointX="11.25" PointY="26.625" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.CSC_PATIENT_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="17.953122500000006" />
+          <ConnectorPoint PointX="3.6666666666666665" PointY="17.953122500000006" />
+          <ConnectorPoint PointX="3.8333333333333335" PointY="17.953122500000006" />
+          <ConnectorPoint PointX="10.8437475" PointY="17.953122500000006" />
+          <ConnectorPoint PointX="10.8437475" PointY="26.625" />
+        </AssociationConnector>
+        <AssociationConnector Association="ClaimsPrelogModel.RESOLV_ORG_USR_FK" >
+          <ConnectorPoint PointX="7.5" PointY="40.303089197916663" />
+          <ConnectorPoint PointX="8" PointY="40.303089197916663" />
+          <ConnectorPoint PointX="8" PointY="26.203125" />
+          <ConnectorPoint PointX="8.6627588541666665" PointY="26.203125" />
+          <ConnectorPoint PointX="8.8294255208333343" PointY="26.203125" />
+          <ConnectorPoint PointX="9.2213560416666649" PointY="26.203125" />
+          <ConnectorPoint PointX="9.3880227083333327" PointY="26.203125" />
+          <ConnectorPoint PointX="10.375" PointY="26.203125" />
+          <ConnectorPoint PointX="10.375" PointY="35.191630859374996" />
+          <ConnectorPoint PointX="10.843748" PointY="35.191630859374996" />
+          <ConnectorPoint PointX="10.843748" PointY="34.566630859374996" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

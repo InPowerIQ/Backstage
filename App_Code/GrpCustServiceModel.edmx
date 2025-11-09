@@ -1,0 +1,560 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="GrpCustServiceModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="GrpCustServiceModelStoreContainer">
+          <EntitySet Name="CUST_SERVICE_CALL_TYPES" EntityType="GrpCustServiceModel.Store.CUST_SERVICE_CALL_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CUSTOMER_SERVICE_CALLS" EntityType="GrpCustServiceModel.Store.CUSTOMER_SERVICE_CALLS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUPS" EntityType="GrpCustServiceModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ORGANIZATION_USERS" EntityType="GrpCustServiceModel.Store.ORGANIZATION_USERS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="CS_ORG_USR_FK" Association="GrpCustServiceModel.Store.CS_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="CSC_CSCT_FK" Association="GrpCustServiceModel.Store.CSC_CSCT_FK">
+            <End Role="CUST_SERVICE_CALL_TYPES" EntitySet="CUST_SERVICE_CALL_TYPES" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="CSC_GRP_FK" Association="GrpCustServiceModel.Store.CSC_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="CSCT_ORG_USR_FK" Association="GrpCustServiceModel.Store.CSCT_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CUST_SERVICE_CALL_TYPES" EntitySet="CUST_SERVICE_CALL_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="RESOLV_ORG_USR_FK" Association="GrpCustServiceModel.Store.RESOLV_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CUST_SERVICE_CALL_TYPES">
+          <Key>
+            <PropertyRef Name="CST_CALL_TYP_ID" />
+          </Key>
+          <Property Name="CST_CALL_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CST_CALL_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="NEEDS_RESOLUTION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="NEEDS_OUT_CORR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DEF_SUPR_USR_ID" Type="number" Precision="10" />
+          <Property Name="CS_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="CUSTOMER_SERVICE_CALLS">
+          <Key>
+            <PropertyRef Name="CST_CALL_ID" />
+          </Key>
+          <Property Name="CST_CALL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CST_SOURCE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="CALL_TIME" Type="date" Nullable="false" />
+          <Property Name="CST_STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NEEDS_RESOLUTION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="NEEDS_OUT_CORR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CALLED_BY" Type="varchar2" MaxLength="30" />
+          <Property Name="CS_REP_COMMENT" Type="varchar2" />
+          <Property Name="RESOLVED_DATE" Type="date" />
+          <Property Name="RESOLVER_COMMENT" Type="varchar2" />
+          <Property Name="EMP_PTY_ID" Type="number" Precision="10" />
+          <Property Name="PATIENT_PTY_ID" Type="number" Precision="10" />
+          <Property Name="CST_CALL_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLM_HDR_ID" Type="number" Precision="10" />
+          <Property Name="CS_ORG_USR_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PROVIDER_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="PROVIDER_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="PROVIDER_FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="PROVIDER_ADDRESS" Type="varchar2" MaxLength="60" />
+          <Property Name="PROVIDER_CITY" Type="varchar2" MaxLength="30" />
+          <Property Name="PROVIDER_STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="RESOLV_ORG_USR_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CS_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="CONTACT_INFO" Type="varchar2" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="ORGANIZATION_USERS">
+          <Key>
+            <PropertyRef Name="ORG_USR_ID" />
+          </Key>
+          <Property Name="ORG_USR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="USERNAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="FIRST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="LAST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="40" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="AUDIT_PERCENT" Type="number" Precision="3" />
+          <Property Name="AUDIT_DOLLAR_THRESHOLD" Type="number" Precision="8" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="COMMENTS" Type="varchar2" />
+          <Property Name="SSO_ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SSO_PORT_USER_ID" Type="number" Precision="10" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="CS_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="GrpCustServiceModel.Store.ORGANIZATION_USERS" Multiplicity="1" />
+          <End Role="CUSTOMER_SERVICE_CALLS" Type="GrpCustServiceModel.Store.CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="CS_ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSC_CSCT_FK">
+          <End Role="CUST_SERVICE_CALL_TYPES" Type="GrpCustServiceModel.Store.CUST_SERVICE_CALL_TYPES" Multiplicity="1" />
+          <End Role="CUSTOMER_SERVICE_CALLS" Type="GrpCustServiceModel.Store.CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CUST_SERVICE_CALL_TYPES">
+              <PropertyRef Name="CST_CALL_TYP_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="CST_CALL_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSC_GRP_FK">
+          <End Role="GROUPS" Type="GrpCustServiceModel.Store.GROUPS" Multiplicity="0..1" />
+          <End Role="CUSTOMER_SERVICE_CALLS" Type="GrpCustServiceModel.Store.CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSCT_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="GrpCustServiceModel.Store.ORGANIZATION_USERS" Multiplicity="0..1" />
+          <End Role="CUST_SERVICE_CALL_TYPES" Type="GrpCustServiceModel.Store.CUST_SERVICE_CALL_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CUST_SERVICE_CALL_TYPES">
+              <PropertyRef Name="DEF_SUPR_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RESOLV_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="GrpCustServiceModel.Store.ORGANIZATION_USERS" Multiplicity="0..1" />
+          <End Role="CUSTOMER_SERVICE_CALLS" Type="GrpCustServiceModel.Store.CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="RESOLV_ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GrpCustServiceModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="GrpCustServiceEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CUST_SERVICE_CALL_TYPES" EntityType="GrpCustServiceModel.CUST_SERVICE_CALL_TYPES" />
+          <EntitySet Name="CUSTOMER_SERVICE_CALLS" EntityType="GrpCustServiceModel.CUSTOMER_SERVICE_CALLS" />
+          <EntitySet Name="GROUPS" EntityType="GrpCustServiceModel.GROUPS" />
+          <EntitySet Name="ORGANIZATION_USERS" EntityType="GrpCustServiceModel.ORGANIZATION_USERS" />
+          <AssociationSet Name="CSC_CSCT_FK" Association="GrpCustServiceModel.CSC_CSCT_FK">
+            <End Role="CUST_SERVICE_CALL_TYPES" EntitySet="CUST_SERVICE_CALL_TYPES" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="CSCT_ORG_USR_FK" Association="GrpCustServiceModel.CSCT_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CUST_SERVICE_CALL_TYPES" EntitySet="CUST_SERVICE_CALL_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="CS_ORG_USR_FK" Association="GrpCustServiceModel.CS_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="CSC_GRP_FK" Association="GrpCustServiceModel.CSC_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+          <AssociationSet Name="RESOLV_ORG_USR_FK" Association="GrpCustServiceModel.RESOLV_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CUSTOMER_SERVICE_CALLS" EntitySet="CUSTOMER_SERVICE_CALLS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CUST_SERVICE_CALL_TYPES">
+          <Key>
+            <PropertyRef Name="CST_CALL_TYP_ID" />
+          </Key>
+          <Property Name="CST_CALL_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CST_CALL_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="NEEDS_RESOLUTION_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="NEEDS_OUT_CORR_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DEF_SUPR_USR_ID" Type="Int32" />
+          <Property Name="CS_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CUSTOMER_SERVICE_CALLS" Relationship="GrpCustServiceModel.CSC_CSCT_FK" FromRole="CUST_SERVICE_CALL_TYPES" ToRole="CUSTOMER_SERVICE_CALLS" />
+          <NavigationProperty Name="ORGANIZATION_USERS" Relationship="GrpCustServiceModel.CSCT_ORG_USR_FK" FromRole="CUST_SERVICE_CALL_TYPES" ToRole="ORGANIZATION_USERS" />
+        </EntityType>
+        <EntityType Name="CUSTOMER_SERVICE_CALLS">
+          <Key>
+            <PropertyRef Name="CST_CALL_ID" />
+          </Key>
+          <Property Name="CST_CALL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CST_SOURCE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CALL_TIME" Type="DateTime" Nullable="false" />
+          <Property Name="CST_STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NEEDS_RESOLUTION_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="NEEDS_OUT_CORR_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CALLED_BY" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CS_REP_COMMENT" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="RESOLVED_DATE" Type="DateTime" />
+          <Property Name="RESOLVER_COMMENT" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="EMP_PTY_ID" Type="Int32" />
+          <Property Name="PATIENT_PTY_ID" Type="Int32" />
+          <Property Name="CST_CALL_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CLM_HDR_ID" Type="Int32" />
+          <Property Name="CS_ORG_USR_ID" Type="Int32" Nullable="false" />
+          <Property Name="PROVIDER_SSN" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_FIRST_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_ADDRESS" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_CITY" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_STATE" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_ZIP" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RESOLV_ORG_USR_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CS_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="GRP_ID" Type="Int32" />
+          <Property Name="CONTACT_INFO" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CUST_SERVICE_CALL_TYPES" Relationship="GrpCustServiceModel.CSC_CSCT_FK" FromRole="CUSTOMER_SERVICE_CALLS" ToRole="CUST_SERVICE_CALL_TYPES" />
+          <NavigationProperty Name="ORGANIZATION_USERS" Relationship="GrpCustServiceModel.CS_ORG_USR_FK" FromRole="CUSTOMER_SERVICE_CALLS" ToRole="ORGANIZATION_USERS" />
+          <NavigationProperty Name="GROUPS" Relationship="GrpCustServiceModel.CSC_GRP_FK" FromRole="CUSTOMER_SERVICE_CALLS" ToRole="GROUPS" />
+          <NavigationProperty Name="ORGANIZATION_USERS1" Relationship="GrpCustServiceModel.RESOLV_ORG_USR_FK" FromRole="CUSTOMER_SERVICE_CALLS" ToRole="ORGANIZATION_USERS" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_ID" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_GRP_NUM" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="MPI_C_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_OFFICE_KEY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="K_12_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CORPORATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_REPORT_BASIS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CUSTOMER_SERVICE_CALLS" Relationship="GrpCustServiceModel.CSC_GRP_FK" FromRole="GROUPS" ToRole="CUSTOMER_SERVICE_CALLS" />
+        </EntityType>
+        <EntityType Name="ORGANIZATION_USERS">
+          <Key>
+            <PropertyRef Name="ORG_USR_ID" />
+          </Key>
+          <Property Name="ORG_USR_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="USERNAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_INITIAL" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="AUDIT_PERCENT" Type="Int16" />
+          <Property Name="AUDIT_DOLLAR_THRESHOLD" Type="Int32" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <Property Name="MEMO" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="COMMENTS" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="SSO_ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SSO_PORT_USER_ID" Type="Int32" />
+          <Property Name="ACTIVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CUST_SERVICE_CALL_TYPES" Relationship="GrpCustServiceModel.CSCT_ORG_USR_FK" FromRole="ORGANIZATION_USERS" ToRole="CUST_SERVICE_CALL_TYPES" />
+          <NavigationProperty Name="CUSTOMER_SERVICE_CALLS" Relationship="GrpCustServiceModel.CS_ORG_USR_FK" FromRole="ORGANIZATION_USERS" ToRole="CUSTOMER_SERVICE_CALLS" />
+          <NavigationProperty Name="CUSTOMER_SERVICE_CALLS1" Relationship="GrpCustServiceModel.RESOLV_ORG_USR_FK" FromRole="ORGANIZATION_USERS" ToRole="CUSTOMER_SERVICE_CALLS" />
+        </EntityType>
+        <Association Name="CSC_CSCT_FK">
+          <End Role="CUST_SERVICE_CALL_TYPES" Type="GrpCustServiceModel.CUST_SERVICE_CALL_TYPES" Multiplicity="1" />
+          <End Role="CUSTOMER_SERVICE_CALLS" Type="GrpCustServiceModel.CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CUST_SERVICE_CALL_TYPES">
+              <PropertyRef Name="CST_CALL_TYP_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="CST_CALL_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSCT_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="GrpCustServiceModel.ORGANIZATION_USERS" Multiplicity="0..1" />
+          <End Role="CUST_SERVICE_CALL_TYPES" Type="GrpCustServiceModel.CUST_SERVICE_CALL_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CUST_SERVICE_CALL_TYPES">
+              <PropertyRef Name="DEF_SUPR_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CS_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="GrpCustServiceModel.ORGANIZATION_USERS" Multiplicity="1" />
+          <End Role="CUSTOMER_SERVICE_CALLS" Type="GrpCustServiceModel.CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="CS_ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSC_GRP_FK">
+          <End Role="GROUPS" Type="GrpCustServiceModel.GROUPS" Multiplicity="0..1" />
+          <End Role="CUSTOMER_SERVICE_CALLS" Type="GrpCustServiceModel.CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="RESOLV_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="GrpCustServiceModel.ORGANIZATION_USERS" Multiplicity="0..1" />
+          <End Role="CUSTOMER_SERVICE_CALLS" Type="GrpCustServiceModel.CUSTOMER_SERVICE_CALLS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CUSTOMER_SERVICE_CALLS">
+              <PropertyRef Name="RESOLV_ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GrpCustServiceModelStoreContainer" CdmEntityContainer="GrpCustServiceEntities">
+          <EntitySetMapping Name="CUST_SERVICE_CALL_TYPES">
+            <EntityTypeMapping TypeName="GrpCustServiceModel.CUST_SERVICE_CALL_TYPES">
+              <MappingFragment StoreEntitySet="CUST_SERVICE_CALL_TYPES">
+                <ScalarProperty Name="CST_CALL_TYP_ID" ColumnName="CST_CALL_TYP_ID" />
+                <ScalarProperty Name="CST_CALL_TYP_CODE" ColumnName="CST_CALL_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="NEEDS_RESOLUTION_FLAG" ColumnName="NEEDS_RESOLUTION_FLAG" />
+                <ScalarProperty Name="NEEDS_OUT_CORR_FLAG" ColumnName="NEEDS_OUT_CORR_FLAG" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DEF_SUPR_USR_ID" ColumnName="DEF_SUPR_USR_ID" />
+                <ScalarProperty Name="CS_TYPE" ColumnName="CS_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CUSTOMER_SERVICE_CALLS">
+            <EntityTypeMapping TypeName="GrpCustServiceModel.CUSTOMER_SERVICE_CALLS">
+              <MappingFragment StoreEntitySet="CUSTOMER_SERVICE_CALLS">
+                <ScalarProperty Name="CST_CALL_ID" ColumnName="CST_CALL_ID" />
+                <ScalarProperty Name="CST_SOURCE" ColumnName="CST_SOURCE" />
+                <ScalarProperty Name="CALL_TIME" ColumnName="CALL_TIME" />
+                <ScalarProperty Name="CST_STATUS" ColumnName="CST_STATUS" />
+                <ScalarProperty Name="NEEDS_RESOLUTION_FLAG" ColumnName="NEEDS_RESOLUTION_FLAG" />
+                <ScalarProperty Name="NEEDS_OUT_CORR_FLAG" ColumnName="NEEDS_OUT_CORR_FLAG" />
+                <ScalarProperty Name="CALLED_BY" ColumnName="CALLED_BY" />
+                <ScalarProperty Name="CS_REP_COMMENT" ColumnName="CS_REP_COMMENT" />
+                <ScalarProperty Name="RESOLVED_DATE" ColumnName="RESOLVED_DATE" />
+                <ScalarProperty Name="RESOLVER_COMMENT" ColumnName="RESOLVER_COMMENT" />
+                <ScalarProperty Name="EMP_PTY_ID" ColumnName="EMP_PTY_ID" />
+                <ScalarProperty Name="PATIENT_PTY_ID" ColumnName="PATIENT_PTY_ID" />
+                <ScalarProperty Name="CST_CALL_TYP_ID" ColumnName="CST_CALL_TYP_ID" />
+                <ScalarProperty Name="CLM_HDR_ID" ColumnName="CLM_HDR_ID" />
+                <ScalarProperty Name="CS_ORG_USR_ID" ColumnName="CS_ORG_USR_ID" />
+                <ScalarProperty Name="PROVIDER_SSN" ColumnName="PROVIDER_SSN" />
+                <ScalarProperty Name="PROVIDER_NAME" ColumnName="PROVIDER_NAME" />
+                <ScalarProperty Name="PROVIDER_FIRST_NAME" ColumnName="PROVIDER_FIRST_NAME" />
+                <ScalarProperty Name="PROVIDER_ADDRESS" ColumnName="PROVIDER_ADDRESS" />
+                <ScalarProperty Name="PROVIDER_CITY" ColumnName="PROVIDER_CITY" />
+                <ScalarProperty Name="PROVIDER_STATE" ColumnName="PROVIDER_STATE" />
+                <ScalarProperty Name="PROVIDER_ZIP" ColumnName="PROVIDER_ZIP" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="RESOLV_ORG_USR_ID" ColumnName="RESOLV_ORG_USR_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CS_TYPE" ColumnName="CS_TYPE" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CONTACT_INFO" ColumnName="CONTACT_INFO" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="GrpCustServiceModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ORGANIZATION_USERS">
+            <EntityTypeMapping TypeName="GrpCustServiceModel.ORGANIZATION_USERS">
+              <MappingFragment StoreEntitySet="ORGANIZATION_USERS">
+                <ScalarProperty Name="ORG_USR_ID" ColumnName="ORG_USR_ID" />
+                <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="LAST_NAME" ColumnName="LAST_NAME" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="AUDIT_PERCENT" ColumnName="AUDIT_PERCENT" />
+                <ScalarProperty Name="AUDIT_DOLLAR_THRESHOLD" ColumnName="AUDIT_DOLLAR_THRESHOLD" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="COMMENTS" ColumnName="COMMENTS" />
+                <ScalarProperty Name="SSO_ACTIVE_FLAG" ColumnName="SSO_ACTIVE_FLAG" />
+                <ScalarProperty Name="SSO_PORT_USER_ID" ColumnName="SSO_PORT_USER_ID" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="GrpCustServiceModel">
+        <EntityTypeShape EntityType="GrpCustServiceModel.CUST_SERVICE_CALL_TYPES" Width="1.5" PointX="3" PointY="3.25" Height="3.7109993489583322" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrpCustServiceModel.CUSTOMER_SERVICE_CALLS" Width="1.5" PointX="5.25" PointY="1.25" Height="7.7493294270833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrpCustServiceModel.GROUPS" Width="1.5" PointX="3" PointY="9.5" Height="5.057109375" IsExpanded="true" />
+        <EntityTypeShape EntityType="GrpCustServiceModel.ORGANIZATION_USERS" Width="1.5" PointX="0.75" PointY="2.5" Height="5.2494108072916656" IsExpanded="true" />
+        <AssociationConnector Association="GrpCustServiceModel.CSC_CSCT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="5.1054996744791659" />
+          <ConnectorPoint PointX="5.25" PointY="5.1054996744791659" />
+        </AssociationConnector>
+        <AssociationConnector Association="GrpCustServiceModel.CSCT_ORG_USR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="5.1054996744791659" />
+          <ConnectorPoint PointX="3" PointY="5.1054996744791659" />
+        </AssociationConnector>
+        <AssociationConnector Association="GrpCustServiceModel.CS_ORG_USR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="7.3864550781249987" />
+          <ConnectorPoint PointX="5.25" PointY="7.3864550781249987" />
+        </AssociationConnector>
+        <AssociationConnector Association="GrpCustServiceModel.CSC_GRP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="12.0285546875" />
+          <ConnectorPoint PointX="6" PointY="12.0285546875" />
+          <ConnectorPoint PointX="6" PointY="8.9993294270833317" />
+        </AssociationConnector>
+        <AssociationConnector Association="GrpCustServiceModel.RESOLV_ORG_USR_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="2.84375" />
+          <ConnectorPoint PointX="5.25" PointY="2.84375" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

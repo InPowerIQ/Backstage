@@ -1,0 +1,300 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PMInvoiceReceiptsModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="PMInvoiceReceiptsModelStoreContainer">
+          <EntitySet Name="GROUPS" EntityType="PMInvoiceReceiptsModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_INV_REC_BATCHES" EntityType="PMInvoiceReceiptsModel.Store.PM_INV_REC_BATCHES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_INVOICE_RECEIPTS" EntityType="PMInvoiceReceiptsModel.Store.PM_INVOICE_RECEIPTS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="PIR_GRP_FK" Association="PMInvoiceReceiptsModel.Store.PIR_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="PM_INVOICE_RECEIPTS" EntitySet="PM_INVOICE_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="PIR_PIRB_FK" Association="PMInvoiceReceiptsModel.Store.PIR_PIRB_FK">
+            <End Role="PM_INV_REC_BATCHES" EntitySet="PM_INV_REC_BATCHES" />
+            <End Role="PM_INVOICE_RECEIPTS" EntitySet="PM_INVOICE_RECEIPTS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PM_INV_REC_BATCHES">
+          <Key>
+            <PropertyRef Name="PM_INV_REC_BCH_ID" />
+          </Key>
+          <Property Name="PM_INV_REC_BCH_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BATCH_DATE" Type="date" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="PM_INVOICE_RECEIPTS">
+          <Key>
+            <PropertyRef Name="PM_INV_REC_ID" />
+          </Key>
+          <Property Name="PM_INV_REC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DOCUMENT_NUMBER" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DOCUMENT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PM_INV_REC_BCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+        </EntityType>
+        <Association Name="PIR_GRP_FK">
+          <End Role="GROUPS" Type="PMInvoiceReceiptsModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="PM_INVOICE_RECEIPTS" Type="PMInvoiceReceiptsModel.Store.PM_INVOICE_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="PM_INVOICE_RECEIPTS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PIR_PIRB_FK">
+          <End Role="PM_INV_REC_BATCHES" Type="PMInvoiceReceiptsModel.Store.PM_INV_REC_BATCHES" Multiplicity="1" />
+          <End Role="PM_INVOICE_RECEIPTS" Type="PMInvoiceReceiptsModel.Store.PM_INVOICE_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_INV_REC_BATCHES">
+              <PropertyRef Name="PM_INV_REC_BCH_ID" />
+            </Principal>
+            <Dependent Role="PM_INVOICE_RECEIPTS">
+              <PropertyRef Name="PM_INV_REC_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PMInvoiceReceiptsModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="PMInvoiceReceipts" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="GROUPS" EntityType="PMInvoiceReceiptsModel.GROUPS" />
+          <EntitySet Name="PM_INV_REC_BATCHES" EntityType="PMInvoiceReceiptsModel.PM_INV_REC_BATCHES" />
+          <EntitySet Name="PM_INVOICE_RECEIPTS" EntityType="PMInvoiceReceiptsModel.PM_INVOICE_RECEIPTS" />
+          <AssociationSet Name="PIR_GRP_FK" Association="PMInvoiceReceiptsModel.PIR_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="PM_INVOICE_RECEIPTS" EntitySet="PM_INVOICE_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="PIR_PIRB_FK" Association="PMInvoiceReceiptsModel.PIR_PIRB_FK">
+            <End Role="PM_INV_REC_BATCHES" EntitySet="PM_INV_REC_BATCHES" />
+            <End Role="PM_INVOICE_RECEIPTS" EntitySet="PM_INVOICE_RECEIPTS" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_ID" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_GRP_NUM" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="MPI_C_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_OFFICE_KEY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="K_12_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CORPORATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_REPORT_BASIS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PM_INVOICE_RECEIPTS" Relationship="PMInvoiceReceiptsModel.PIR_GRP_FK" FromRole="GROUPS" ToRole="PM_INVOICE_RECEIPTS" />
+          </EntityType>
+        <EntityType Name="PM_INV_REC_BATCHES">
+          <Key>
+            <PropertyRef Name="PM_INV_REC_BCH_ID" />
+          </Key>
+          <Property Name="PM_INV_REC_BCH_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BATCH_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PM_INVOICE_RECEIPTS" Relationship="PMInvoiceReceiptsModel.PIR_PIRB_FK" FromRole="PM_INV_REC_BATCHES" ToRole="PM_INVOICE_RECEIPTS" />
+        </EntityType>
+        <EntityType Name="PM_INVOICE_RECEIPTS">
+          <Key>
+            <PropertyRef Name="PM_INV_REC_ID" />
+          </Key>
+          <Property Name="PM_INV_REC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DOCUMENT_NUMBER" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DOCUMENT_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AMOUNT" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="MEMO" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PM_INV_REC_BCH_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="GROUPS" Relationship="PMInvoiceReceiptsModel.PIR_GRP_FK" FromRole="PM_INVOICE_RECEIPTS" ToRole="GROUPS" />
+          <NavigationProperty Name="PM_INV_REC_BATCHES" Relationship="PMInvoiceReceiptsModel.PIR_PIRB_FK" FromRole="PM_INVOICE_RECEIPTS" ToRole="PM_INV_REC_BATCHES" />
+        </EntityType>
+        <Association Name="PIR_GRP_FK">
+          <End Role="GROUPS" Type="PMInvoiceReceiptsModel.GROUPS" Multiplicity="1" />
+          <End Role="PM_INVOICE_RECEIPTS" Type="PMInvoiceReceiptsModel.PM_INVOICE_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="PM_INVOICE_RECEIPTS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PIR_PIRB_FK">
+          <End Role="PM_INV_REC_BATCHES" Type="PMInvoiceReceiptsModel.PM_INV_REC_BATCHES" Multiplicity="1" />
+          <End Role="PM_INVOICE_RECEIPTS" Type="PMInvoiceReceiptsModel.PM_INVOICE_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_INV_REC_BATCHES">
+              <PropertyRef Name="PM_INV_REC_BCH_ID" />
+            </Principal>
+            <Dependent Role="PM_INVOICE_RECEIPTS">
+              <PropertyRef Name="PM_INV_REC_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PMInvoiceReceiptsModelStoreContainer" CdmEntityContainer="PMInvoiceReceipts">
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="PMInvoiceReceiptsModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_INV_REC_BATCHES">
+            <EntityTypeMapping TypeName="PMInvoiceReceiptsModel.PM_INV_REC_BATCHES">
+              <MappingFragment StoreEntitySet="PM_INV_REC_BATCHES">
+                <ScalarProperty Name="PM_INV_REC_BCH_ID" ColumnName="PM_INV_REC_BCH_ID" />
+                <ScalarProperty Name="BATCH_DATE" ColumnName="BATCH_DATE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_INVOICE_RECEIPTS">
+            <EntityTypeMapping TypeName="PMInvoiceReceiptsModel.PM_INVOICE_RECEIPTS">
+              <MappingFragment StoreEntitySet="PM_INVOICE_RECEIPTS">
+                <ScalarProperty Name="PM_INV_REC_ID" ColumnName="PM_INV_REC_ID" />
+                <ScalarProperty Name="DOCUMENT_NUMBER" ColumnName="DOCUMENT_NUMBER" />
+                <ScalarProperty Name="DOCUMENT_TYPE" ColumnName="DOCUMENT_TYPE" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PM_INV_REC_BCH_ID" ColumnName="PM_INV_REC_BCH_ID" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="PMInvoieReceipts">
+        <EntityTypeShape EntityType="PMInvoiceReceiptsModel.GROUPS" Width="1.5" PointX="0.75" PointY="7.5" Height="5.4417122395833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMInvoiceReceiptsModel.PM_INV_REC_BATCHES" Width="1.5" PointX="0.75" PointY="3.75" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMInvoiceReceiptsModel.PM_INVOICE_RECEIPTS" Width="1.5" PointX="3" PointY="8.25" Height="3.9033007812499996" IsExpanded="true" />
+        <AssociationConnector Association="PMInvoiceReceiptsModel.PIR_GRP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="10.201650390625" />
+          <ConnectorPoint PointX="3" PointY="10.201650390625" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMInvoiceReceiptsModel.PIR_PIRB_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="5.12474609375" />
+          <ConnectorPoint PointX="3.75" PointY="5.12474609375" />
+          <ConnectorPoint PointX="3.75" PointY="8.25" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

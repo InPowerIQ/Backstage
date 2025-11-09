@@ -1,0 +1,819 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="AccidentsModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="AccidentsModelStoreContainer">
+          <EntitySet Name="ACCIDENT_DIAGNOSIS" EntityType="AccidentsModel.Store.ACCIDENT_DIAGNOSIS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ACCIDENTS" EntityType="AccidentsModel.Store.ACCIDENTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ACCUMULATORS" EntityType="AccidentsModel.Store.ACCUMULATORS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="DIAGNOSIS_CODES" EntityType="AccidentsModel.Store.DIAGNOSIS_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUPS" EntityType="AccidentsModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="HDHP_ACCUMULATORS" EntityType="AccidentsModel.Store.HDHP_ACCUMULATORS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="AccidentsModel.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="ACC_DX_ACDT_FK" Association="AccidentsModel.Store.ACC_DX_ACDT_FK">
+            <End Role="ACCIDENTS" EntitySet="ACCIDENTS" />
+            <End Role="ACCIDENT_DIAGNOSIS" EntitySet="ACCIDENT_DIAGNOSIS" />
+          </AssociationSet>
+          <AssociationSet Name="ACC_DX_DX_FK" Association="AccidentsModel.Store.ACC_DX_DX_FK">
+            <End Role="DIAGNOSIS_CODES" EntitySet="DIAGNOSIS_CODES" />
+            <End Role="ACCIDENT_DIAGNOSIS" EntitySet="ACCIDENT_DIAGNOSIS" />
+          </AssociationSet>
+          <AssociationSet Name="ACDT_PTY_FK" Association="AccidentsModel.Store.ACDT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="ACCIDENTS" EntitySet="ACCIDENTS" />
+          </AssociationSet>
+          <AssociationSet Name="VA_ACC_DED_FK" Association="AccidentsModel.Store.VA_ACC_DED_FK">
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+            <End Role="HDHP_ACCUMULATORS" EntitySet="HDHP_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="VA_ACC_LMAX_FK" Association="AccidentsModel.Store.VA_ACC_LMAX_FK">
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+            <End Role="HDHP_ACCUMULATORS" EntitySet="HDHP_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="VA_ACC_OOP_FK" Association="AccidentsModel.Store.VA_ACC_OOP_FK">
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+            <End Role="HDHP_ACCUMULATORS" EntitySet="HDHP_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="VA_ACC_PSL_FK" Association="AccidentsModel.Store.VA_ACC_PSL_FK">
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+            <End Role="HDHP_ACCUMULATORS" EntitySet="HDHP_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="VA_GRP_FK" Association="AccidentsModel.Store.VA_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="HDHP_ACCUMULATORS" EntitySet="HDHP_ACCUMULATORS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACCIDENT_DIAGNOSIS">
+          <Key>
+            <PropertyRef Name="ACC_DX_ID" />
+          </Key>
+          <Property Name="ACC_DX_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACDT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="DX_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACCIDENTS">
+          <Key>
+            <PropertyRef Name="ACDT_ID" />
+          </Key>
+          <Property Name="ACDT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACDT_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ACDT_DATE" Type="date" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACCUMULATORS">
+          <Key>
+            <PropertyRef Name="ACC_ID" />
+          </Key>
+          <Property Name="ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="number" Precision="10" />
+          <Property Name="ACC_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="EOB_ID_FOR_FAMILY" Type="number" Precision="10" />
+          <Property Name="EOB_ID_FOR_INDIV" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CONSIDER_ALL_PAID_AMOUNTS" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="DIAGNOSIS_CODES">
+          <Key>
+            <PropertyRef Name="DX_ID" />
+          </Key>
+          <Property Name="DX_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DX_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CHECK_PRE_EX" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="LONG_DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="1024" />
+          <Property Name="DISPLAY_DX_CODE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="ICD_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="HDHP_ACCUMULATORS">
+          <Key>
+            <PropertyRef Name="HDHP_ACC_ID" />
+          </Key>
+          <Property Name="HDHP_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="VENDOR" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="APPLY_DED_FAM_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="APPLY_OOP_FAM_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="APPLY_PSL_FAM_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="NOTES" Type="varchar2" MaxLength="255" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACC_ID_DED" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACC_ID_OOP" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACC_ID_PSL" Type="number" Precision="10" />
+          <Property Name="ACC_ID_LMAX" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PLN_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <Association Name="ACC_DX_ACDT_FK">
+          <End Role="ACCIDENTS" Type="AccidentsModel.Store.ACCIDENTS" Multiplicity="1" />
+          <End Role="ACCIDENT_DIAGNOSIS" Type="AccidentsModel.Store.ACCIDENT_DIAGNOSIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCIDENTS">
+              <PropertyRef Name="ACDT_ID" />
+            </Principal>
+            <Dependent Role="ACCIDENT_DIAGNOSIS">
+              <PropertyRef Name="ACDT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACC_DX_DX_FK">
+          <End Role="DIAGNOSIS_CODES" Type="AccidentsModel.Store.DIAGNOSIS_CODES" Multiplicity="1" />
+          <End Role="ACCIDENT_DIAGNOSIS" Type="AccidentsModel.Store.ACCIDENT_DIAGNOSIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIAGNOSIS_CODES">
+              <PropertyRef Name="DX_ID" />
+            </Principal>
+            <Dependent Role="ACCIDENT_DIAGNOSIS">
+              <PropertyRef Name="DX_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACDT_PTY_FK">
+          <End Role="PARTIES" Type="AccidentsModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="ACCIDENTS" Type="AccidentsModel.Store.ACCIDENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="ACCIDENTS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="VA_ACC_DED_FK">
+          <End Role="ACCUMULATORS" Type="AccidentsModel.Store.ACCUMULATORS" Multiplicity="1" />
+          <End Role="HDHP_ACCUMULATORS" Type="AccidentsModel.Store.HDHP_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUMULATORS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="HDHP_ACCUMULATORS">
+              <PropertyRef Name="ACC_ID_DED" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="VA_ACC_LMAX_FK">
+          <End Role="ACCUMULATORS" Type="AccidentsModel.Store.ACCUMULATORS" Multiplicity="1" />
+          <End Role="HDHP_ACCUMULATORS" Type="AccidentsModel.Store.HDHP_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUMULATORS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="HDHP_ACCUMULATORS">
+              <PropertyRef Name="ACC_ID_LMAX" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="VA_ACC_OOP_FK">
+          <End Role="ACCUMULATORS" Type="AccidentsModel.Store.ACCUMULATORS" Multiplicity="1" />
+          <End Role="HDHP_ACCUMULATORS" Type="AccidentsModel.Store.HDHP_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUMULATORS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="HDHP_ACCUMULATORS">
+              <PropertyRef Name="ACC_ID_OOP" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="VA_ACC_PSL_FK">
+          <End Role="ACCUMULATORS" Type="AccidentsModel.Store.ACCUMULATORS" Multiplicity="0..1" />
+          <End Role="HDHP_ACCUMULATORS" Type="AccidentsModel.Store.HDHP_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUMULATORS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="HDHP_ACCUMULATORS">
+              <PropertyRef Name="ACC_ID_PSL" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="VA_GRP_FK">
+          <End Role="GROUPS" Type="AccidentsModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="HDHP_ACCUMULATORS" Type="AccidentsModel.Store.HDHP_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="HDHP_ACCUMULATORS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AccidentsModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="AccidentsEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ACCIDENT_DIAGNOSIS" EntityType="AccidentsModel.ACCIDENT_DIAGNOSIS" />
+          <EntitySet Name="ACCIDENTS" EntityType="AccidentsModel.ACCIDENTS" />
+          <EntitySet Name="ACCUMULATORS" EntityType="AccidentsModel.ACCUMULATORS" />
+          <EntitySet Name="DIAGNOSIS_CODES" EntityType="AccidentsModel.DIAGNOSIS_CODES" />
+          <EntitySet Name="GROUPS" EntityType="AccidentsModel.GROUPS" />
+          <EntitySet Name="HDHP_ACCUMULATORS" EntityType="AccidentsModel.HDHP_ACCUMULATORS" />
+          <EntitySet Name="PARTIES" EntityType="AccidentsModel.PARTIES" />
+          <AssociationSet Name="ACC_DX_ACDT_FK" Association="AccidentsModel.ACC_DX_ACDT_FK">
+            <End Role="ACCIDENTS" EntitySet="ACCIDENTS" />
+            <End Role="ACCIDENT_DIAGNOSIS" EntitySet="ACCIDENT_DIAGNOSIS" />
+          </AssociationSet>
+          <AssociationSet Name="ACC_DX_DX_FK" Association="AccidentsModel.ACC_DX_DX_FK">
+            <End Role="DIAGNOSIS_CODES" EntitySet="DIAGNOSIS_CODES" />
+            <End Role="ACCIDENT_DIAGNOSIS" EntitySet="ACCIDENT_DIAGNOSIS" />
+          </AssociationSet>
+          <AssociationSet Name="ACDT_PTY_FK" Association="AccidentsModel.ACDT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="ACCIDENTS" EntitySet="ACCIDENTS" />
+          </AssociationSet>
+          <AssociationSet Name="VA_ACC_DED_FK" Association="AccidentsModel.VA_ACC_DED_FK">
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+            <End Role="HDHP_ACCUMULATORS" EntitySet="HDHP_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="VA_ACC_LMAX_FK" Association="AccidentsModel.VA_ACC_LMAX_FK">
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+            <End Role="HDHP_ACCUMULATORS" EntitySet="HDHP_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="VA_ACC_OOP_FK" Association="AccidentsModel.VA_ACC_OOP_FK">
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+            <End Role="HDHP_ACCUMULATORS" EntitySet="HDHP_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="VA_ACC_PSL_FK" Association="AccidentsModel.VA_ACC_PSL_FK">
+            <End Role="ACCUMULATORS" EntitySet="ACCUMULATORS" />
+            <End Role="HDHP_ACCUMULATORS" EntitySet="HDHP_ACCUMULATORS" />
+          </AssociationSet>
+          <AssociationSet Name="VA_GRP_FK" Association="AccidentsModel.VA_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="HDHP_ACCUMULATORS" EntitySet="HDHP_ACCUMULATORS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACCIDENT_DIAGNOSIS">
+          <Key>
+            <PropertyRef Name="ACC_DX_ID" />
+          </Key>
+          <Property Name="ACC_DX_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACDT_ID" Type="Int32" Nullable="false" />
+          <Property Name="DX_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ACCIDENTS" Relationship="AccidentsModel.ACC_DX_ACDT_FK" FromRole="ACCIDENT_DIAGNOSIS" ToRole="ACCIDENTS" />
+          <NavigationProperty Name="DIAGNOSIS_CODES" Relationship="AccidentsModel.ACC_DX_DX_FK" FromRole="ACCIDENT_DIAGNOSIS" ToRole="DIAGNOSIS_CODES" />
+        </EntityType>
+        <EntityType Name="ACCIDENTS">
+          <Key>
+            <PropertyRef Name="ACDT_ID" />
+          </Key>
+          <Property Name="ACDT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACDT_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ACDT_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="ACCIDENT_DIAGNOSIS" Relationship="AccidentsModel.ACC_DX_ACDT_FK" FromRole="ACCIDENTS" ToRole="ACCIDENT_DIAGNOSIS" />
+          <NavigationProperty Name="PARTIES" Relationship="AccidentsModel.ACDT_PTY_FK" FromRole="ACCIDENTS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="ACCUMULATORS">
+          <Key>
+            <PropertyRef Name="ACC_ID" />
+          </Key>
+          <Property Name="ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="INE_ID" Type="Int32" />
+          <Property Name="ACC_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="EOB_ID_FOR_FAMILY" Type="Int32" />
+          <Property Name="EOB_ID_FOR_INDIV" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CONSIDER_ALL_PAID_AMOUNTS" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="HDHP_ACCUMULATORS" Relationship="AccidentsModel.VA_ACC_DED_FK" FromRole="ACCUMULATORS" ToRole="HDHP_ACCUMULATORS" />
+          <NavigationProperty Name="HDHP_ACCUMULATORS1" Relationship="AccidentsModel.VA_ACC_LMAX_FK" FromRole="ACCUMULATORS" ToRole="HDHP_ACCUMULATORS" />
+          <NavigationProperty Name="HDHP_ACCUMULATORS2" Relationship="AccidentsModel.VA_ACC_OOP_FK" FromRole="ACCUMULATORS" ToRole="HDHP_ACCUMULATORS" />
+          <NavigationProperty Name="HDHP_ACCUMULATORS3" Relationship="AccidentsModel.VA_ACC_PSL_FK" FromRole="ACCUMULATORS" ToRole="HDHP_ACCUMULATORS" />
+        </EntityType>
+        <EntityType Name="DIAGNOSIS_CODES">
+          <Key>
+            <PropertyRef Name="DX_ID" />
+          </Key>
+          <Property Name="DX_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DX_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CHECK_PRE_EX" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="LONG_DESCRIPTION" Type="String" Nullable="false" MaxLength="1024" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_DX_CODE" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ICD_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="ACCIDENT_DIAGNOSIS" Relationship="AccidentsModel.ACC_DX_DX_FK" FromRole="DIAGNOSIS_CODES" ToRole="ACCIDENT_DIAGNOSIS" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_ID" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_GRP_NUM" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="MPI_C_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_OFFICE_KEY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="K_12_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CORPORATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_REPORT_BASIS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="HDHP_ACCUMULATORS" Relationship="AccidentsModel.VA_GRP_FK" FromRole="GROUPS" ToRole="HDHP_ACCUMULATORS" />
+        </EntityType>
+        <EntityType Name="HDHP_ACCUMULATORS">
+          <Key>
+            <PropertyRef Name="HDHP_ACC_ID" />
+          </Key>
+          <Property Name="HDHP_ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="VENDOR" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="APPLY_DED_FAM_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="APPLY_OOP_FAM_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="APPLY_PSL_FAM_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="NOTES" Type="String" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ACC_ID_DED" Type="Int32" Nullable="false" />
+          <Property Name="ACC_ID_OOP" Type="Int32" Nullable="false" />
+          <Property Name="ACC_ID_PSL" Type="Int32" />
+          <Property Name="ACC_ID_LMAX" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PLN_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="ACCUMULATORS" Relationship="AccidentsModel.VA_ACC_DED_FK" FromRole="HDHP_ACCUMULATORS" ToRole="ACCUMULATORS" />
+          <NavigationProperty Name="ACCUMULATORS1" Relationship="AccidentsModel.VA_ACC_LMAX_FK" FromRole="HDHP_ACCUMULATORS" ToRole="ACCUMULATORS" />
+          <NavigationProperty Name="ACCUMULATORS2" Relationship="AccidentsModel.VA_ACC_OOP_FK" FromRole="HDHP_ACCUMULATORS" ToRole="ACCUMULATORS" />
+          <NavigationProperty Name="ACCUMULATORS3" Relationship="AccidentsModel.VA_ACC_PSL_FK" FromRole="HDHP_ACCUMULATORS" ToRole="ACCUMULATORS" />
+          <NavigationProperty Name="GROUPS" Relationship="AccidentsModel.VA_GRP_FK" FromRole="HDHP_ACCUMULATORS" ToRole="GROUPS" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="FID_SSN" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PAYMENT_METHOD" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ABA_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ROUTING_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_INITIAL" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BIRTH_DATE" Type="DateTime" />
+          <Property Name="GENDER" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MARITAL_STATUS" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATE_OF_DEATH" Type="DateTime" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="DateTime" />
+          <Property Name="INTERFACE_PTY_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="Decimal" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_CATEGORY" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="SUFFIX" Type="String" MaxLength="4" Unicode="false" FixedLength="false" />
+          <Property Name="DEPENDENT_SSN" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NPI" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="ACCIDENTS" Relationship="AccidentsModel.ACDT_PTY_FK" FromRole="PARTIES" ToRole="ACCIDENTS" />
+        </EntityType>
+        <Association Name="ACC_DX_ACDT_FK">
+          <End Role="ACCIDENTS" Type="AccidentsModel.ACCIDENTS" Multiplicity="1" />
+          <End Role="ACCIDENT_DIAGNOSIS" Type="AccidentsModel.ACCIDENT_DIAGNOSIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCIDENTS">
+              <PropertyRef Name="ACDT_ID" />
+            </Principal>
+            <Dependent Role="ACCIDENT_DIAGNOSIS">
+              <PropertyRef Name="ACDT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACC_DX_DX_FK">
+          <End Role="DIAGNOSIS_CODES" Type="AccidentsModel.DIAGNOSIS_CODES" Multiplicity="1" />
+          <End Role="ACCIDENT_DIAGNOSIS" Type="AccidentsModel.ACCIDENT_DIAGNOSIS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DIAGNOSIS_CODES">
+              <PropertyRef Name="DX_ID" />
+            </Principal>
+            <Dependent Role="ACCIDENT_DIAGNOSIS">
+              <PropertyRef Name="DX_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ACDT_PTY_FK">
+          <End Role="PARTIES" Type="AccidentsModel.PARTIES" Multiplicity="1" />
+          <End Role="ACCIDENTS" Type="AccidentsModel.ACCIDENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="ACCIDENTS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="VA_ACC_DED_FK">
+          <End Role="ACCUMULATORS" Type="AccidentsModel.ACCUMULATORS" Multiplicity="1" />
+          <End Role="HDHP_ACCUMULATORS" Type="AccidentsModel.HDHP_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUMULATORS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="HDHP_ACCUMULATORS">
+              <PropertyRef Name="ACC_ID_DED" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="VA_ACC_LMAX_FK">
+          <End Role="ACCUMULATORS" Type="AccidentsModel.ACCUMULATORS" Multiplicity="1" />
+          <End Role="HDHP_ACCUMULATORS" Type="AccidentsModel.HDHP_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUMULATORS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="HDHP_ACCUMULATORS">
+              <PropertyRef Name="ACC_ID_LMAX" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="VA_ACC_OOP_FK">
+          <End Role="ACCUMULATORS" Type="AccidentsModel.ACCUMULATORS" Multiplicity="1" />
+          <End Role="HDHP_ACCUMULATORS" Type="AccidentsModel.HDHP_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUMULATORS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="HDHP_ACCUMULATORS">
+              <PropertyRef Name="ACC_ID_OOP" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="VA_ACC_PSL_FK">
+          <End Role="ACCUMULATORS" Type="AccidentsModel.ACCUMULATORS" Multiplicity="0..1" />
+          <End Role="HDHP_ACCUMULATORS" Type="AccidentsModel.HDHP_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACCUMULATORS">
+              <PropertyRef Name="ACC_ID" />
+            </Principal>
+            <Dependent Role="HDHP_ACCUMULATORS">
+              <PropertyRef Name="ACC_ID_PSL" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="VA_GRP_FK">
+          <End Role="GROUPS" Type="AccidentsModel.GROUPS" Multiplicity="1" />
+          <End Role="HDHP_ACCUMULATORS" Type="AccidentsModel.HDHP_ACCUMULATORS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="HDHP_ACCUMULATORS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AccidentsModelStoreContainer" CdmEntityContainer="AccidentsEntities">
+          <EntitySetMapping Name="ACCIDENT_DIAGNOSIS">
+            <EntityTypeMapping TypeName="AccidentsModel.ACCIDENT_DIAGNOSIS">
+              <MappingFragment StoreEntitySet="ACCIDENT_DIAGNOSIS">
+                <ScalarProperty Name="ACC_DX_ID" ColumnName="ACC_DX_ID" />
+                <ScalarProperty Name="ACDT_ID" ColumnName="ACDT_ID" />
+                <ScalarProperty Name="DX_ID" ColumnName="DX_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACCIDENTS">
+            <EntityTypeMapping TypeName="AccidentsModel.ACCIDENTS">
+              <MappingFragment StoreEntitySet="ACCIDENTS">
+                <ScalarProperty Name="ACDT_ID" ColumnName="ACDT_ID" />
+                <ScalarProperty Name="ACDT_CODE" ColumnName="ACDT_CODE" />
+                <ScalarProperty Name="ACDT_DATE" ColumnName="ACDT_DATE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACCUMULATORS">
+            <EntityTypeMapping TypeName="AccidentsModel.ACCUMULATORS">
+              <MappingFragment StoreEntitySet="ACCUMULATORS">
+                <ScalarProperty Name="ACC_ID" ColumnName="ACC_ID" />
+                <ScalarProperty Name="ACC_CODE" ColumnName="ACC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="INE_ID" ColumnName="INE_ID" />
+                <ScalarProperty Name="ACC_TYP_ID" ColumnName="ACC_TYP_ID" />
+                <ScalarProperty Name="EOB_ID_FOR_FAMILY" ColumnName="EOB_ID_FOR_FAMILY" />
+                <ScalarProperty Name="EOB_ID_FOR_INDIV" ColumnName="EOB_ID_FOR_INDIV" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CONSIDER_ALL_PAID_AMOUNTS" ColumnName="CONSIDER_ALL_PAID_AMOUNTS" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DIAGNOSIS_CODES">
+            <EntityTypeMapping TypeName="AccidentsModel.DIAGNOSIS_CODES">
+              <MappingFragment StoreEntitySet="DIAGNOSIS_CODES">
+                <ScalarProperty Name="DX_ID" ColumnName="DX_ID" />
+                <ScalarProperty Name="DX_CODE" ColumnName="DX_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CHECK_PRE_EX" ColumnName="CHECK_PRE_EX" />
+                <ScalarProperty Name="LONG_DESCRIPTION" ColumnName="LONG_DESCRIPTION" />
+                <ScalarProperty Name="DISPLAY_DX_CODE" ColumnName="DISPLAY_DX_CODE" />
+                <ScalarProperty Name="ICD_TYPE" ColumnName="ICD_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="AccidentsModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HDHP_ACCUMULATORS">
+            <EntityTypeMapping TypeName="AccidentsModel.HDHP_ACCUMULATORS">
+              <MappingFragment StoreEntitySet="HDHP_ACCUMULATORS">
+                <ScalarProperty Name="HDHP_ACC_ID" ColumnName="HDHP_ACC_ID" />
+                <ScalarProperty Name="VENDOR" ColumnName="VENDOR" />
+                <ScalarProperty Name="APPLY_DED_FAM_FLAG" ColumnName="APPLY_DED_FAM_FLAG" />
+                <ScalarProperty Name="APPLY_OOP_FAM_FLAG" ColumnName="APPLY_OOP_FAM_FLAG" />
+                <ScalarProperty Name="APPLY_PSL_FAM_FLAG" ColumnName="APPLY_PSL_FAM_FLAG" />
+                <ScalarProperty Name="NOTES" ColumnName="NOTES" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ACC_ID_DED" ColumnName="ACC_ID_DED" />
+                <ScalarProperty Name="ACC_ID_OOP" ColumnName="ACC_ID_OOP" />
+                <ScalarProperty Name="ACC_ID_PSL" ColumnName="ACC_ID_PSL" />
+                <ScalarProperty Name="ACC_ID_LMAX" ColumnName="ACC_ID_LMAX" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="PLN_NUM" ColumnName="PLN_NUM" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="AccidentsModel.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="AccidentsModel" ZoomLevel="96">
+        <EntityTypeShape EntityType="AccidentsModel.ACCIDENT_DIAGNOSIS" Width="1.5" PointX="10.25" PointY="3.25" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="AccidentsModel.ACCIDENTS" Width="1.5" PointX="8" PointY="3.125" Height="3.3263964843749996" IsExpanded="true" />
+        <EntityTypeShape EntityType="AccidentsModel.ACCUMULATORS" Width="1.5" PointX="0.75" PointY="1.625" Height="4.2879036458333317" IsExpanded="true" />
+        <EntityTypeShape EntityType="AccidentsModel.DIAGNOSIS_CODES" Width="1.5" PointX="8" PointY="9" Height="3.5186979166666639" IsExpanded="true" />
+        <EntityTypeShape EntityType="AccidentsModel.GROUPS" Width="1.5" PointX="0.75" PointY="7.125" Height="5.0571093750000031" IsExpanded="true" />
+        <EntityTypeShape EntityType="AccidentsModel.HDHP_ACCUMULATORS" Width="1.5" PointX="3" PointY="1.125" Height="5.2494108072916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="AccidentsModel.PARTIES" Width="1.5" PointX="5.75" PointY="1.125" Height="7.1724251302083353" IsExpanded="true" />
+        <AssociationConnector Association="AccidentsModel.ACC_DX_ACDT_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="9.5" PointY="4.7208968098958328" />
+          <ConnectorPoint PointX="10.25" PointY="4.7208968098958328" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccidentsModel.ACC_DX_DX_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="9.5" PointY="10.759348958333332" />
+          <ConnectorPoint PointX="11" PointY="10.759348958333332" />
+          <ConnectorPoint PointX="11" PointY="6.1917936197916656" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccidentsModel.ACDT_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.25" PointY="4.7881982421875" />
+          <ConnectorPoint PointX="8" PointY="4.7881982421875" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccidentsModel.VA_ACC_DED_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="3.7689518229166659" />
+          <ConnectorPoint PointX="3" PointY="3.7689518229166659" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccidentsModel.VA_ACC_LMAX_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="2.6344759114583329" />
+          <ConnectorPoint PointX="3" PointY="2.6344759114583329" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccidentsModel.VA_ACC_OOP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="4.9034277343749988" />
+          <ConnectorPoint PointX="3" PointY="4.9034277343749988" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccidentsModel.VA_ACC_PSL_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="4.3361897786458323" />
+          <ConnectorPoint PointX="3" PointY="4.3361897786458323" />
+        </AssociationConnector>
+        <AssociationConnector Association="AccidentsModel.VA_GRP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="9.6535546875000016" />
+          <ConnectorPoint PointX="3.75" PointY="9.6535546875000016" />
+          <ConnectorPoint PointX="3.75" PointY="6.3744108072916674" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

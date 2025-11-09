@@ -1,0 +1,1012 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="ADSAnalysisModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="ADSAnalysisModelStoreContainer">
+          <EntitySet Name="ADS_ANALYSIS_GROUP_INFO" EntityType="ADSAnalysisModel.Store.ADS_ANALYSIS_GROUP_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ADS_ANALYSIS_REPORTS" EntityType="ADSAnalysisModel.Store.ADS_ANALYSIS_REPORTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ADS_CATEGORIES" EntityType="ADSAnalysisModel.Store.ADS_CATEGORIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ADS_COMMENTS" EntityType="ADSAnalysisModel.Store.ADS_COMMENTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ADS_GOAL_SIMILAR" EntityType="ADSAnalysisModel.Store.ADS_GOAL_SIMILAR" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ADS_PROC_CATEGORIES" EntityType="ADSAnalysisModel.Store.ADS_PROC_CATEGORIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ATTACHMENTS" EntityType="ADSAnalysisModel.Store.ATTACHMENTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUPS" EntityType="ADSAnalysisModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PROCEDURE_CODES" EntityType="ADSAnalysisModel.Store.PROCEDURE_CODES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="AAGI_GRP_FK" Association="ADSAnalysisModel.Store.AAGI_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ADS_ANALYSIS_GROUP_INFO" EntitySet="ADS_ANALYSIS_GROUP_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="AAR1_GRP_FK" Association="ADSAnalysisModel.Store.AAR1_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ADS_ANALYSIS_REPORTS" EntitySet="ADS_ANALYSIS_REPORTS" />
+          </AssociationSet>
+          <AssociationSet Name="AG_AC2_FK" Association="ADSAnalysisModel.Store.AG_AC2_FK">
+            <End Role="ADS_CATEGORIES" EntitySet="ADS_CATEGORIES" />
+            <End Role="ADS_GOAL_SIMILAR" EntitySet="ADS_GOAL_SIMILAR" />
+          </AssociationSet>
+          <AssociationSet Name="AG_GRP_FK" Association="ADSAnalysisModel.Store.AG_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ADS_GOAL_SIMILAR" EntitySet="ADS_GOAL_SIMILAR" />
+          </AssociationSet>
+          <AssociationSet Name="APC_AC2_FK" Association="ADSAnalysisModel.Store.APC_AC2_FK">
+            <End Role="ADS_CATEGORIES" EntitySet="ADS_CATEGORIES" />
+            <End Role="ADS_PROC_CATEGORIES" EntitySet="ADS_PROC_CATEGORIES" />
+          </AssociationSet>
+          <AssociationSet Name="APC_PRC_CODE_FK" Association="ADSAnalysisModel.Store.APC_PRC_CODE_FK">
+            <End Role="PROCEDURE_CODES" EntitySet="PROCEDURE_CODES" />
+            <End Role="ADS_PROC_CATEGORIES" EntitySet="ADS_PROC_CATEGORIES" />
+          </AssociationSet>
+          <AssociationSet Name="ATT_AAR1_FK" Association="ADSAnalysisModel.Store.ATT_AAR1_FK">
+            <End Role="ADS_ANALYSIS_REPORTS" EntitySet="ADS_ANALYSIS_REPORTS" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="ATT_GRP_FK" Association="ADSAnalysisModel.Store.ATT_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="ATT_GRP_REJECTED_FK" Association="ADSAnalysisModel.Store.ATT_GRP_REJECTED_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ADS_ANALYSIS_GROUP_INFO">
+          <Key>
+            <PropertyRef Name="ADS_GRP_ID" />
+          </Key>
+          <Property Name="ADS_GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLASS_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="RECIPIENT_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="RECIPIENT_EMAIL" Type="varchar2" MaxLength="255" />
+          <Property Name="MEMO" Type="varchar2" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ADS_ANALYSIS_REPORTS">
+          <Key>
+            <PropertyRef Name="ADS_REP_ID" />
+          </Key>
+          <Property Name="ADS_REP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REPORT_START_DATE" Type="date" Nullable="false" />
+          <Property Name="REPORT_END_DATE" Type="date" Nullable="false" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="COMMENTS" Type="varchar2" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ADS_CATEGORIES">
+          <Key>
+            <PropertyRef Name="ADS_CAT_ID" />
+          </Key>
+          <Property Name="ADS_CAT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CATEGORY_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ADS_COMMENTS">
+          <Key>
+            <PropertyRef Name="ADS_COMMENT_ID" />
+          </Key>
+          <Property Name="ADS_COMMENT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="AREA" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="RECORD_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ADS_GOAL_SIMILAR">
+          <Key>
+            <PropertyRef Name="ADS_GOAL_ID" />
+          </Key>
+          <Property Name="ADS_GOAL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="RECORD_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="UNITS" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ADS_CAT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ADS_PROC_CATEGORIES">
+          <Key>
+            <PropertyRef Name="ADS_PROC_CAT_ID" />
+          </Key>
+          <Property Name="ADS_PROC_CAT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ADS_CAT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ATTACHMENTS">
+          <Key>
+            <PropertyRef Name="ATT_ID" />
+          </Key>
+          <Property Name="ATT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="FILE_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CLM_HDR_ID" Type="number" Precision="10" />
+          <Property Name="PLN_ID" Type="number" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="ATT_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Precision="10" />
+          <Property Name="TRY_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="OUT_COR_ID" Type="number" Precision="10" />
+          <Property Name="LET_ID" Type="number" Precision="10" />
+          <Property Name="STAGE_ID" Type="number" Precision="10" />
+          <Property Name="DOC_TYPE" Type="varchar2" MaxLength="40" />
+          <Property Name="RECEIVED_DATE" Type="date" />
+          <Property Name="STAGE_BAT_ID" Type="number" Precision="10" />
+          <Property Name="STAGE_TYPE" Type="varchar2" MaxLength="40" />
+          <Property Name="STAGE_STATUS" Type="varchar2" MaxLength="10" />
+          <Property Name="ATT_REJ_ID" Type="number" Precision="10" />
+          <Property Name="REJECTED_GRP_ID" Type="number" Precision="10" />
+          <Property Name="ATT_COMMENT" Type="varchar2" MaxLength="80" />
+          <Property Name="GRP_ASO_TXN_ID" Type="number" Precision="10" />
+          <Property Name="COMM_REC_HDR_ID" Type="number" Precision="10" />
+          <Property Name="REF_REC_ID" Type="number" Precision="10" />
+          <Property Name="PORT_OTHER_LINK_ID" Type="number" Precision="10" />
+          <Property Name="EMP_PAY_INFO_ID" Type="number" Precision="10" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Precision="10" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COMM_GRP_ID" Type="number" Precision="10" />
+          <Property Name="STU_FILL_IN_DOC_HDR_ID" Type="number" Precision="10" />
+          <Property Name="STU_COMP_DOC_ID" Type="number" Precision="10" />
+          <Property Name="GRP_COMP_DOC_ID" Type="number" Precision="10" />
+          <Property Name="INJ_INC_ID" Type="number" Precision="10" />
+          <Property Name="GRP_ATT_TYP_ID" Type="number" Precision="10" />
+          <Property Name="STU_ID" Type="number" Precision="10" />
+          <Property Name="HIST_INJ_INC_ID" Type="number" Precision="10" />
+          <Property Name="STU_INS_INFO_ID" Type="number" Precision="10" />
+          <Property Name="FILE_PATH" Type="varchar2" Nullable="false" MaxLength="256" />
+          <Property Name="PM_REC_ID" Type="number" Precision="10" />
+          <Property Name="COUN_ATT_TYPE_ID" Type="number" Precision="10" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="COUN_VISIT_ID" Type="number" Precision="10" />
+          <Property Name="VISIT_ANC_ID" Type="number" Precision="10" />
+          <Property Name="COUN_VISIT_STU_ID" Type="number" Precision="10" />
+          <Property Name="GRP_COUN_ATT_FOR" Type="varchar2" MaxLength="10" />
+          <Property Name="PATIENT_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DRUG_LIST_ID" Type="number" Precision="10" />
+          <Property Name="RELEASE_NOTE_ID" Type="number" Precision="10" />
+          <Property Name="EDI_EXT_IMG_ID" Type="number" Precision="10" />
+          <Property Name="PM_INV_REC_ID" Type="number" Precision="10" />
+          <Property Name="BAC_MEN_ID" Type="number" Precision="10" />
+          <Property Name="PM_AR_QUEUE_TXN_ID" Type="number" Precision="10" />
+          <Property Name="ADS_REP_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PROCEDURE_CODES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Name="PRC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="PRC_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="AAGI_GRP_FK">
+          <End Role="GROUPS" Type="ADSAnalysisModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="ADS_ANALYSIS_GROUP_INFO" Type="ADSAnalysisModel.Store.ADS_ANALYSIS_GROUP_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ADS_ANALYSIS_GROUP_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AAR1_GRP_FK">
+          <End Role="GROUPS" Type="ADSAnalysisModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="ADS_ANALYSIS_REPORTS" Type="ADSAnalysisModel.Store.ADS_ANALYSIS_REPORTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ADS_ANALYSIS_REPORTS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AG_AC2_FK">
+          <End Role="ADS_CATEGORIES" Type="ADSAnalysisModel.Store.ADS_CATEGORIES" Multiplicity="1" />
+          <End Role="ADS_GOAL_SIMILAR" Type="ADSAnalysisModel.Store.ADS_GOAL_SIMILAR" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_CATEGORIES">
+              <PropertyRef Name="ADS_CAT_ID" />
+            </Principal>
+            <Dependent Role="ADS_GOAL_SIMILAR">
+              <PropertyRef Name="ADS_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AG_GRP_FK">
+          <End Role="GROUPS" Type="ADSAnalysisModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="ADS_GOAL_SIMILAR" Type="ADSAnalysisModel.Store.ADS_GOAL_SIMILAR" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ADS_GOAL_SIMILAR">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="APC_AC2_FK">
+          <End Role="ADS_CATEGORIES" Type="ADSAnalysisModel.Store.ADS_CATEGORIES" Multiplicity="1" />
+          <End Role="ADS_PROC_CATEGORIES" Type="ADSAnalysisModel.Store.ADS_PROC_CATEGORIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_CATEGORIES">
+              <PropertyRef Name="ADS_CAT_ID" />
+            </Principal>
+            <Dependent Role="ADS_PROC_CATEGORIES">
+              <PropertyRef Name="ADS_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="APC_PRC_CODE_FK">
+          <End Role="PROCEDURE_CODES" Type="ADSAnalysisModel.Store.PROCEDURE_CODES" Multiplicity="1" />
+          <End Role="ADS_PROC_CATEGORIES" Type="ADSAnalysisModel.Store.ADS_PROC_CATEGORIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROCEDURE_CODES">
+              <PropertyRef Name="PRC_ID" />
+            </Principal>
+            <Dependent Role="ADS_PROC_CATEGORIES">
+              <PropertyRef Name="PRC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ATT_AAR1_FK">
+          <End Role="ADS_ANALYSIS_REPORTS" Type="ADSAnalysisModel.Store.ADS_ANALYSIS_REPORTS" Multiplicity="0..1" />
+          <End Role="ATTACHMENTS" Type="ADSAnalysisModel.Store.ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_ANALYSIS_REPORTS">
+              <PropertyRef Name="ADS_REP_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="ADS_REP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ATT_GRP_FK">
+          <End Role="GROUPS" Type="ADSAnalysisModel.Store.GROUPS" Multiplicity="0..1" />
+          <End Role="ATTACHMENTS" Type="ADSAnalysisModel.Store.ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ATT_GRP_REJECTED_FK">
+          <End Role="GROUPS" Type="ADSAnalysisModel.Store.GROUPS" Multiplicity="0..1" />
+          <End Role="ATTACHMENTS" Type="ADSAnalysisModel.Store.ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="REJECTED_GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ADSAnalysisModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="ADSAnalysisEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ADS_ANALYSIS_REPORTS" EntityType="ADSAnalysisModel.ADS_ANALYSIS_REPORTS" />
+          <EntitySet Name="ADS_ANALYSIS_GROUP_INFO" EntityType="ADSAnalysisModel.ADS_ANALYSIS_GROUP_INFO" />
+          <EntitySet Name="ADS_CATEGORIES" EntityType="ADSAnalysisModel.ADS_CATEGORIES" />
+          <EntitySet Name="ADS_COMMENTS" EntityType="ADSAnalysisModel.ADS_COMMENTS" />
+          <EntitySet Name="ADS_GOAL_SIMILAR" EntityType="ADSAnalysisModel.ADS_GOAL_SIMILAR" />
+          <EntitySet Name="ADS_PROC_CATEGORIES" EntityType="ADSAnalysisModel.ADS_PROC_CATEGORIES" />
+          <EntitySet Name="ATTACHMENTS" EntityType="ADSAnalysisModel.ATTACHMENTS" />
+          <EntitySet Name="GROUPS" EntityType="ADSAnalysisModel.GROUPS" />
+          <EntitySet Name="PROCEDURE_CODES" EntityType="ADSAnalysisModel.PROCEDURE_CODES" />
+          <AssociationSet Name="AAGI_GRP_FK" Association="ADSAnalysisModel.AAGI_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ADS_ANALYSIS_GROUP_INFO" EntitySet="ADS_ANALYSIS_GROUP_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="AAR1_GRP_FK" Association="ADSAnalysisModel.AAR1_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ADS_ANALYSIS_REPORTS" EntitySet="ADS_ANALYSIS_REPORTS" />
+          </AssociationSet>
+          <AssociationSet Name="ATT_AAR1_FK" Association="ADSAnalysisModel.ATT_AAR1_FK">
+            <End Role="ADS_ANALYSIS_REPORTS" EntitySet="ADS_ANALYSIS_REPORTS" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="AG_AC2_FK" Association="ADSAnalysisModel.AG_AC2_FK">
+            <End Role="ADS_CATEGORIES" EntitySet="ADS_CATEGORIES" />
+            <End Role="ADS_GOAL_SIMILAR" EntitySet="ADS_GOAL_SIMILAR" />
+          </AssociationSet>
+          <AssociationSet Name="APC_AC2_FK" Association="ADSAnalysisModel.APC_AC2_FK">
+            <End Role="ADS_CATEGORIES" EntitySet="ADS_CATEGORIES" />
+            <End Role="ADS_PROC_CATEGORIES" EntitySet="ADS_PROC_CATEGORIES" />
+          </AssociationSet>
+          <AssociationSet Name="AG_GRP_FK" Association="ADSAnalysisModel.AG_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ADS_GOAL_SIMILAR" EntitySet="ADS_GOAL_SIMILAR" />
+          </AssociationSet>
+          <AssociationSet Name="APC_PRC_CODE_FK" Association="ADSAnalysisModel.APC_PRC_CODE_FK">
+            <End Role="PROCEDURE_CODES" EntitySet="PROCEDURE_CODES" />
+            <End Role="ADS_PROC_CATEGORIES" EntitySet="ADS_PROC_CATEGORIES" />
+          </AssociationSet>
+          <AssociationSet Name="ATT_GRP_FK" Association="ADSAnalysisModel.ATT_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="ATT_GRP_REJECTED_FK" Association="ADSAnalysisModel.ATT_GRP_REJECTED_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ADS_ANALYSIS_REPORTS">
+          <Key>
+            <PropertyRef Name="ADS_REP_ID" />
+          </Key>
+          <Property Name="ADS_REP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="REPORT_START_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="REPORT_END_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="COMMENTS" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="GROUPS" Relationship="ADSAnalysisModel.AAR1_GRP_FK" FromRole="ADS_ANALYSIS_REPORTS" ToRole="GROUPS" />
+          <NavigationProperty Name="ATTACHMENTS" Relationship="ADSAnalysisModel.ATT_AAR1_FK" FromRole="ADS_ANALYSIS_REPORTS" ToRole="ATTACHMENTS" />
+        </EntityType>
+        <EntityType Name="ADS_ANALYSIS_GROUP_INFO">
+          <Key>
+            <PropertyRef Name="ADS_GRP_ID" />
+          </Key>
+          <Property Type="Int32" Name="ADS_GRP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CLASS_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RECIPIENT_NAME" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RECIPIENT_EMAIL" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MEMO" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="GROUPS" Relationship="ADSAnalysisModel.AAGI_GRP_FK" FromRole="ADS_ANALYSIS_GROUP_INFO" ToRole="GROUPS" />
+        </EntityType>
+        <EntityType Name="ADS_CATEGORIES">
+          <Key>
+            <PropertyRef Name="ADS_CAT_ID" />
+          </Key>
+          <Property Type="Int32" Name="ADS_CAT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CATEGORY_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ADS_GOAL_SIMILAR" Relationship="ADSAnalysisModel.AG_AC2_FK" FromRole="ADS_CATEGORIES" ToRole="ADS_GOAL_SIMILAR" />
+          <NavigationProperty Name="ADS_PROC_CATEGORIES" Relationship="ADSAnalysisModel.APC_AC2_FK" FromRole="ADS_CATEGORIES" ToRole="ADS_PROC_CATEGORIES" />
+        </EntityType>
+        <EntityType Name="ADS_COMMENTS">
+          <Key>
+            <PropertyRef Name="ADS_COMMENT_ID" />
+          </Key>
+          <Property Type="Int32" Name="ADS_COMMENT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="AREA" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RECORD_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ADS_GOAL_SIMILAR">
+          <Key>
+            <PropertyRef Name="ADS_GOAL_ID" />
+          </Key>
+          <Property Type="Int32" Name="ADS_GOAL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="RECORD_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="UNITS" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="ADS_CAT_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ADS_CATEGORIES" Relationship="ADSAnalysisModel.AG_AC2_FK" FromRole="ADS_GOAL_SIMILAR" ToRole="ADS_CATEGORIES" />
+          <NavigationProperty Name="GROUPS" Relationship="ADSAnalysisModel.AG_GRP_FK" FromRole="ADS_GOAL_SIMILAR" ToRole="GROUPS" />
+        </EntityType>
+        <EntityType Name="ADS_PROC_CATEGORIES">
+          <Key>
+            <PropertyRef Name="ADS_PROC_CAT_ID" />
+          </Key>
+          <Property Type="Int32" Name="ADS_PROC_CAT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PRC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ADS_CAT_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ADS_CATEGORIES" Relationship="ADSAnalysisModel.APC_AC2_FK" FromRole="ADS_PROC_CATEGORIES" ToRole="ADS_CATEGORIES" />
+          <NavigationProperty Name="PROCEDURE_CODES" Relationship="ADSAnalysisModel.APC_PRC_CODE_FK" FromRole="ADS_PROC_CATEGORIES" ToRole="PROCEDURE_CODES" />
+        </EntityType>
+        <EntityType Name="ATTACHMENTS">
+          <Key>
+            <PropertyRef Name="ATT_ID" />
+          </Key>
+          <Property Type="Int32" Name="ATT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="FILE_NAME" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CLM_HDR_ID" />
+          <Property Type="Int32" Name="PLN_ID" />
+          <Property Type="Int32" Name="GRP_ID" />
+          <Property Type="Int32" Name="ATT_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="REP_LOC_ID" />
+          <Property Type="Int32" Name="PTY_ID" />
+          <Property Type="Int32" Name="TRY_ID" />
+          <Property Type="Int32" Name="ORG_ID" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="OUT_COR_ID" />
+          <Property Type="Int32" Name="LET_ID" />
+          <Property Type="Int32" Name="STAGE_ID" />
+          <Property Type="String" Name="DOC_TYPE" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="RECEIVED_DATE" />
+          <Property Type="Int32" Name="STAGE_BAT_ID" />
+          <Property Type="String" Name="STAGE_TYPE" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STAGE_STATUS" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ATT_REJ_ID" />
+          <Property Type="Int32" Name="REJECTED_GRP_ID" />
+          <Property Type="String" Name="ATT_COMMENT" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ASO_TXN_ID" />
+          <Property Type="Int32" Name="COMM_REC_HDR_ID" />
+          <Property Type="Int32" Name="REF_REC_ID" />
+          <Property Type="Int32" Name="PORT_OTHER_LINK_ID" />
+          <Property Type="Int32" Name="EMP_PAY_INFO_ID" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" />
+          <Property Type="String" Name="PORTAL_VIEW_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="COMM_GRP_ID" />
+          <Property Type="Int32" Name="STU_FILL_IN_DOC_HDR_ID" />
+          <Property Type="Int32" Name="STU_COMP_DOC_ID" />
+          <Property Type="Int32" Name="GRP_COMP_DOC_ID" />
+          <Property Type="Int32" Name="INJ_INC_ID" />
+          <Property Type="Int32" Name="GRP_ATT_TYP_ID" />
+          <Property Type="Int32" Name="STU_ID" />
+          <Property Type="Int32" Name="HIST_INJ_INC_ID" />
+          <Property Type="Int32" Name="STU_INS_INFO_ID" />
+          <Property Type="String" Name="FILE_PATH" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PM_REC_ID" />
+          <Property Type="Int32" Name="COUN_ATT_TYPE_ID" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="COUN_VISIT_ID" />
+          <Property Type="Int32" Name="VISIT_ANC_ID" />
+          <Property Type="Int32" Name="COUN_VISIT_STU_ID" />
+          <Property Type="String" Name="GRP_COUN_ATT_FOR" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PATIENT_VIEW_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="DRUG_LIST_ID" />
+          <Property Type="Int32" Name="RELEASE_NOTE_ID" />
+          <Property Type="Int32" Name="EDI_EXT_IMG_ID" />
+          <Property Type="Int32" Name="PM_INV_REC_ID" />
+          <Property Type="Int32" Name="BAC_MEN_ID" />
+          <Property Type="Int32" Name="PM_AR_QUEUE_TXN_ID" />
+          <Property Type="Int32" Name="ADS_REP_ID" />
+          <NavigationProperty Name="ADS_ANALYSIS_REPORTS" Relationship="ADSAnalysisModel.ATT_AAR1_FK" FromRole="ATTACHMENTS" ToRole="ADS_ANALYSIS_REPORTS" />
+          <NavigationProperty Name="GROUPS" Relationship="ADSAnalysisModel.ATT_GRP_FK" FromRole="ATTACHMENTS" ToRole="GROUPS" />
+          <NavigationProperty Name="GROUPS1" Relationship="ADSAnalysisModel.ATT_GRP_REJECTED_FK" FromRole="ATTACHMENTS" ToRole="GROUPS" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="GRP_NUM" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TAX_ID" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="COBRA_ADMIN" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MBI_GRP_NUM" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MPI_C_CODE" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AMD_OFFICE_KEY" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SCHOOL_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="K_12_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CORPORATE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACA_REPORT_BASIS" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AUTO_GEN_ACA_REP_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ADS_ANALYSIS_GROUP_INFO" Relationship="ADSAnalysisModel.AAGI_GRP_FK" FromRole="GROUPS" ToRole="ADS_ANALYSIS_GROUP_INFO" />
+          <NavigationProperty Name="ADS_ANALYSIS_REPORTS" Relationship="ADSAnalysisModel.AAR1_GRP_FK" FromRole="GROUPS" ToRole="ADS_ANALYSIS_REPORTS" />
+          <NavigationProperty Name="ADS_GOAL_SIMILAR" Relationship="ADSAnalysisModel.AG_GRP_FK" FromRole="GROUPS" ToRole="ADS_GOAL_SIMILAR" />
+          <NavigationProperty Name="ATTACHMENTS" Relationship="ADSAnalysisModel.ATT_GRP_FK" FromRole="GROUPS" ToRole="ATTACHMENTS" />
+          <NavigationProperty Name="ATTACHMENTS1" Relationship="ADSAnalysisModel.ATT_GRP_REJECTED_FK" FromRole="GROUPS" ToRole="ATTACHMENTS" />
+        </EntityType>
+        <EntityType Name="PROCEDURE_CODES">
+          <Key>
+            <PropertyRef Name="PRC_ID" />
+          </Key>
+          <Property Type="Int32" Name="PRC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PRC_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRC_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ADS_PROC_CATEGORIES" Relationship="ADSAnalysisModel.APC_PRC_CODE_FK" FromRole="PROCEDURE_CODES" ToRole="ADS_PROC_CATEGORIES" />
+        </EntityType>
+        <Association Name="AAGI_GRP_FK">
+          <End Type="ADSAnalysisModel.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="ADSAnalysisModel.ADS_ANALYSIS_GROUP_INFO" Role="ADS_ANALYSIS_GROUP_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ADS_ANALYSIS_GROUP_INFO">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AAR1_GRP_FK">
+          <End Type="ADSAnalysisModel.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="ADSAnalysisModel.ADS_ANALYSIS_REPORTS" Role="ADS_ANALYSIS_REPORTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ADS_ANALYSIS_REPORTS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ATT_AAR1_FK">
+          <End Type="ADSAnalysisModel.ADS_ANALYSIS_REPORTS" Role="ADS_ANALYSIS_REPORTS" Multiplicity="0..1" />
+          <End Type="ADSAnalysisModel.ATTACHMENTS" Role="ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_ANALYSIS_REPORTS">
+              <PropertyRef Name="ADS_REP_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="ADS_REP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AG_AC2_FK">
+          <End Type="ADSAnalysisModel.ADS_CATEGORIES" Role="ADS_CATEGORIES" Multiplicity="1" />
+          <End Type="ADSAnalysisModel.ADS_GOAL_SIMILAR" Role="ADS_GOAL_SIMILAR" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_CATEGORIES">
+              <PropertyRef Name="ADS_CAT_ID" />
+            </Principal>
+            <Dependent Role="ADS_GOAL_SIMILAR">
+              <PropertyRef Name="ADS_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="APC_AC2_FK">
+          <End Type="ADSAnalysisModel.ADS_CATEGORIES" Role="ADS_CATEGORIES" Multiplicity="1" />
+          <End Type="ADSAnalysisModel.ADS_PROC_CATEGORIES" Role="ADS_PROC_CATEGORIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ADS_CATEGORIES">
+              <PropertyRef Name="ADS_CAT_ID" />
+            </Principal>
+            <Dependent Role="ADS_PROC_CATEGORIES">
+              <PropertyRef Name="ADS_CAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AG_GRP_FK">
+          <End Type="ADSAnalysisModel.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="ADSAnalysisModel.ADS_GOAL_SIMILAR" Role="ADS_GOAL_SIMILAR" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ADS_GOAL_SIMILAR">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="APC_PRC_CODE_FK">
+          <End Type="ADSAnalysisModel.PROCEDURE_CODES" Role="PROCEDURE_CODES" Multiplicity="1" />
+          <End Type="ADSAnalysisModel.ADS_PROC_CATEGORIES" Role="ADS_PROC_CATEGORIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PROCEDURE_CODES">
+              <PropertyRef Name="PRC_ID" />
+            </Principal>
+            <Dependent Role="ADS_PROC_CATEGORIES">
+              <PropertyRef Name="PRC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ATT_GRP_FK">
+          <End Type="ADSAnalysisModel.GROUPS" Role="GROUPS" Multiplicity="0..1" />
+          <End Type="ADSAnalysisModel.ATTACHMENTS" Role="ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ATT_GRP_REJECTED_FK">
+          <End Type="ADSAnalysisModel.GROUPS" Role="GROUPS" Multiplicity="0..1" />
+          <End Type="ADSAnalysisModel.ATTACHMENTS" Role="ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="REJECTED_GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ADSAnalysisModelStoreContainer" CdmEntityContainer="ADSAnalysisEntities">
+          <EntitySetMapping Name="ADS_ANALYSIS_REPORTS">
+            <EntityTypeMapping TypeName="ADSAnalysisModel.ADS_ANALYSIS_REPORTS">
+              <MappingFragment StoreEntitySet="ADS_ANALYSIS_REPORTS">
+                <ScalarProperty Name="ADS_REP_ID" ColumnName="ADS_REP_ID" />
+                <ScalarProperty Name="REPORT_START_DATE" ColumnName="REPORT_START_DATE" />
+                <ScalarProperty Name="REPORT_END_DATE" ColumnName="REPORT_END_DATE" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="COMMENTS" ColumnName="COMMENTS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ADS_ANALYSIS_GROUP_INFO">
+            <EntityTypeMapping TypeName="ADSAnalysisModel.ADS_ANALYSIS_GROUP_INFO">
+              <MappingFragment StoreEntitySet="ADS_ANALYSIS_GROUP_INFO">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="RECIPIENT_EMAIL" ColumnName="RECIPIENT_EMAIL" />
+                <ScalarProperty Name="RECIPIENT_NAME" ColumnName="RECIPIENT_NAME" />
+                <ScalarProperty Name="CLASS_CODE" ColumnName="CLASS_CODE" />
+                <ScalarProperty Name="ADS_GRP_ID" ColumnName="ADS_GRP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ADS_CATEGORIES">
+            <EntityTypeMapping TypeName="ADSAnalysisModel.ADS_CATEGORIES">
+              <MappingFragment StoreEntitySet="ADS_CATEGORIES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CATEGORY_CODE" ColumnName="CATEGORY_CODE" />
+                <ScalarProperty Name="ADS_CAT_ID" ColumnName="ADS_CAT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ADS_COMMENTS">
+            <EntityTypeMapping TypeName="ADSAnalysisModel.ADS_COMMENTS">
+              <MappingFragment StoreEntitySet="ADS_COMMENTS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="RECORD_TYPE" ColumnName="RECORD_TYPE" />
+                <ScalarProperty Name="AREA" ColumnName="AREA" />
+                <ScalarProperty Name="ADS_COMMENT_ID" ColumnName="ADS_COMMENT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ADS_GOAL_SIMILAR">
+            <EntityTypeMapping TypeName="ADSAnalysisModel.ADS_GOAL_SIMILAR">
+              <MappingFragment StoreEntitySet="ADS_GOAL_SIMILAR">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ADS_CAT_ID" ColumnName="ADS_CAT_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="UNITS" ColumnName="UNITS" />
+                <ScalarProperty Name="RECORD_TYPE" ColumnName="RECORD_TYPE" />
+                <ScalarProperty Name="ADS_GOAL_ID" ColumnName="ADS_GOAL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ADS_PROC_CATEGORIES">
+            <EntityTypeMapping TypeName="ADSAnalysisModel.ADS_PROC_CATEGORIES">
+              <MappingFragment StoreEntitySet="ADS_PROC_CATEGORIES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ADS_CAT_ID" ColumnName="ADS_CAT_ID" />
+                <ScalarProperty Name="PRC_ID" ColumnName="PRC_ID" />
+                <ScalarProperty Name="ADS_PROC_CAT_ID" ColumnName="ADS_PROC_CAT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ATTACHMENTS">
+            <EntityTypeMapping TypeName="ADSAnalysisModel.ATTACHMENTS">
+              <MappingFragment StoreEntitySet="ATTACHMENTS">
+                <ScalarProperty Name="ADS_REP_ID" ColumnName="ADS_REP_ID" />
+                <ScalarProperty Name="PM_AR_QUEUE_TXN_ID" ColumnName="PM_AR_QUEUE_TXN_ID" />
+                <ScalarProperty Name="BAC_MEN_ID" ColumnName="BAC_MEN_ID" />
+                <ScalarProperty Name="PM_INV_REC_ID" ColumnName="PM_INV_REC_ID" />
+                <ScalarProperty Name="EDI_EXT_IMG_ID" ColumnName="EDI_EXT_IMG_ID" />
+                <ScalarProperty Name="RELEASE_NOTE_ID" ColumnName="RELEASE_NOTE_ID" />
+                <ScalarProperty Name="DRUG_LIST_ID" ColumnName="DRUG_LIST_ID" />
+                <ScalarProperty Name="PATIENT_VIEW_FLAG" ColumnName="PATIENT_VIEW_FLAG" />
+                <ScalarProperty Name="GRP_COUN_ATT_FOR" ColumnName="GRP_COUN_ATT_FOR" />
+                <ScalarProperty Name="COUN_VISIT_STU_ID" ColumnName="COUN_VISIT_STU_ID" />
+                <ScalarProperty Name="VISIT_ANC_ID" ColumnName="VISIT_ANC_ID" />
+                <ScalarProperty Name="COUN_VISIT_ID" ColumnName="COUN_VISIT_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="COUN_ATT_TYPE_ID" ColumnName="COUN_ATT_TYPE_ID" />
+                <ScalarProperty Name="PM_REC_ID" ColumnName="PM_REC_ID" />
+                <ScalarProperty Name="FILE_PATH" ColumnName="FILE_PATH" />
+                <ScalarProperty Name="STU_INS_INFO_ID" ColumnName="STU_INS_INFO_ID" />
+                <ScalarProperty Name="HIST_INJ_INC_ID" ColumnName="HIST_INJ_INC_ID" />
+                <ScalarProperty Name="STU_ID" ColumnName="STU_ID" />
+                <ScalarProperty Name="GRP_ATT_TYP_ID" ColumnName="GRP_ATT_TYP_ID" />
+                <ScalarProperty Name="INJ_INC_ID" ColumnName="INJ_INC_ID" />
+                <ScalarProperty Name="GRP_COMP_DOC_ID" ColumnName="GRP_COMP_DOC_ID" />
+                <ScalarProperty Name="STU_COMP_DOC_ID" ColumnName="STU_COMP_DOC_ID" />
+                <ScalarProperty Name="STU_FILL_IN_DOC_HDR_ID" ColumnName="STU_FILL_IN_DOC_HDR_ID" />
+                <ScalarProperty Name="COMM_GRP_ID" ColumnName="COMM_GRP_ID" />
+                <ScalarProperty Name="PORTAL_VIEW_FLAG" ColumnName="PORTAL_VIEW_FLAG" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="EMP_PAY_INFO_ID" ColumnName="EMP_PAY_INFO_ID" />
+                <ScalarProperty Name="PORT_OTHER_LINK_ID" ColumnName="PORT_OTHER_LINK_ID" />
+                <ScalarProperty Name="REF_REC_ID" ColumnName="REF_REC_ID" />
+                <ScalarProperty Name="COMM_REC_HDR_ID" ColumnName="COMM_REC_HDR_ID" />
+                <ScalarProperty Name="GRP_ASO_TXN_ID" ColumnName="GRP_ASO_TXN_ID" />
+                <ScalarProperty Name="ATT_COMMENT" ColumnName="ATT_COMMENT" />
+                <ScalarProperty Name="REJECTED_GRP_ID" ColumnName="REJECTED_GRP_ID" />
+                <ScalarProperty Name="ATT_REJ_ID" ColumnName="ATT_REJ_ID" />
+                <ScalarProperty Name="STAGE_STATUS" ColumnName="STAGE_STATUS" />
+                <ScalarProperty Name="STAGE_TYPE" ColumnName="STAGE_TYPE" />
+                <ScalarProperty Name="STAGE_BAT_ID" ColumnName="STAGE_BAT_ID" />
+                <ScalarProperty Name="RECEIVED_DATE" ColumnName="RECEIVED_DATE" />
+                <ScalarProperty Name="DOC_TYPE" ColumnName="DOC_TYPE" />
+                <ScalarProperty Name="STAGE_ID" ColumnName="STAGE_ID" />
+                <ScalarProperty Name="LET_ID" ColumnName="LET_ID" />
+                <ScalarProperty Name="OUT_COR_ID" ColumnName="OUT_COR_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="TRY_ID" ColumnName="TRY_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="ATT_TYP_ID" ColumnName="ATT_TYP_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="CLM_HDR_ID" ColumnName="CLM_HDR_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="FILE_NAME" ColumnName="FILE_NAME" />
+                <ScalarProperty Name="ATT_ID" ColumnName="ATT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="ADSAnalysisModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PROCEDURE_CODES">
+            <EntityTypeMapping TypeName="ADSAnalysisModel.PROCEDURE_CODES">
+              <MappingFragment StoreEntitySet="PROCEDURE_CODES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PRC_TYPE" ColumnName="PRC_TYPE" />
+                <ScalarProperty Name="PRC_CODE" ColumnName="PRC_CODE" />
+                <ScalarProperty Name="PRC_ID" ColumnName="PRC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="ADSAnalysisModel">
+        <EntityTypeShape EntityType="ADSAnalysisModel.ADS_ANALYSIS_REPORTS" Width="1.5" PointX="0.75" PointY="0.75" Height="3.1340950520833335" IsExpanded="true" />
+        <EntityTypeShape EntityType="ADSAnalysisModel.ADS_ANALYSIS_GROUP_INFO" Width="1.5" PointX="3" PointY="10.75" Height="3.3263964843749996" />
+        <EntityTypeShape EntityType="ADSAnalysisModel.ADS_CATEGORIES" Width="1.5" PointX="3" PointY="15.375" Height="2.9417936197916674" />
+        <EntityTypeShape EntityType="ADSAnalysisModel.ADS_COMMENTS" Width="1.5" PointX="7.625" PointY="5.625" Height="2.7494921875000005" />
+        <EntityTypeShape EntityType="ADSAnalysisModel.ADS_GOAL_SIMILAR" Width="1.5" PointX="3" PointY="0.75" Height="3.3263964843749996" />
+        <EntityTypeShape EntityType="ADSAnalysisModel.ADS_PROC_CATEGORIES" Width="1.5" PointX="5.25" PointY="15.375" Height="2.9417936197916674" />
+        <EntityTypeShape EntityType="ADSAnalysisModel.ATTACHMENTS" Width="1.5" PointX="5.25" PointY="1" Height="12.749166666666669" />
+        <EntityTypeShape EntityType="ADSAnalysisModel.GROUPS" Width="1.5" PointX="0.75" PointY="4.5" Height="5.8263151041666674" />
+        <EntityTypeShape EntityType="ADSAnalysisModel.PROCEDURE_CODES" Width="1.5" PointX="3" PointY="19.375" Height="2.9417936197916674" />
+        <AssociationConnector Association="ADSAnalysisModel.AAGI_GRP_FK" >
+          <ConnectorPoint PointX="2.25" PointY="7.4131575520833337" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="7.4131575520833328" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="7.4131575520833337" />
+          <ConnectorPoint PointX="3.75" PointY="7.4131575520833337" />
+          <ConnectorPoint PointX="3.75" PointY="10.75" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSAnalysisModel.AAR1_GRP_FK" >
+          <ConnectorPoint PointX="1.5" PointY="4.5" />
+          <ConnectorPoint PointX="1.5" PointY="4.2686979166666656" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSAnalysisModel.ATT_AAR1_FK" >
+          <ConnectorPoint PointX="2.25" PointY="4.2037972005208326" />
+          <ConnectorPoint PointX="2.7892659505208335" PointY="4.2037972005208317" />
+          <ConnectorPoint PointX="2.9559326171875004" PointY="4.2037972005208326" />
+          <ConnectorPoint PointX="4.041666666666667" PointY="4.2037972005208317" />
+          <ConnectorPoint PointX="4.208333333333333" PointY="4.2037972005208326" />
+          <ConnectorPoint PointX="5.25" PointY="4.2037972005208326" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSAnalysisModel.AG_AC2_FK" >
+          <ConnectorPoint PointX="3.0011528461538459" PointY="15.375" />
+          <ConnectorPoint PointX="2.625" PointY="14.998847153846153" />
+          <ConnectorPoint PointX="2.625" PointY="4.451396484375" />
+          <ConnectorPoint PointX="3" PointY="4.076396484375" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSAnalysisModel.APC_AC2_FK" >
+          <ConnectorPoint PointX="4.5" PointY="16.845896809895834" />
+          <ConnectorPoint PointX="5.25" PointY="16.845896809895834" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSAnalysisModel.AG_GRP_FK" >
+          <ConnectorPoint PointX="2.25" PointY="5.9253262760416732" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="5.9253262760416723" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="5.9253262760416732" />
+          <ConnectorPoint PointX="4.125" PointY="5.9253262760416732" />
+          <ConnectorPoint PointX="4.125" PointY="4.076396484375" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSAnalysisModel.APC_PRC_CODE_FK" >
+          <ConnectorPoint PointX="4.5" PointY="20.845896809895834" />
+          <ConnectorPoint PointX="6" PointY="20.845896809895834" />
+          <ConnectorPoint PointX="6" PointY="18.316793619791667" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSAnalysisModel.ATT_GRP_FK" >
+          <ConnectorPoint PointX="2.25" PointY="8.932236328125" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="8.932236328125" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="8.932236328125" />
+          <ConnectorPoint PointX="3.6666666666666665" PointY="8.932236328125" />
+          <ConnectorPoint PointX="3.8333333333333335" PointY="8.932236328125" />
+          <ConnectorPoint PointX="5.25" PointY="8.932236328125" />
+        </AssociationConnector>
+        <AssociationConnector Association="ADSAnalysisModel.ATT_GRP_REJECTED_FK" >
+          <ConnectorPoint PointX="2.25" PointY="5.1501631380208366" />
+          <ConnectorPoint PointX="2.5416666666666665" PointY="5.1501631380208357" />
+          <ConnectorPoint PointX="2.7083333333333335" PointY="5.1501631380208366" />
+          <ConnectorPoint PointX="4.041666666666667" PointY="5.1501631380208357" />
+          <ConnectorPoint PointX="4.208333333333333" PointY="5.1501631380208366" />
+          <ConnectorPoint PointX="5.25" PointY="5.1501631380208366" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,2865 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="CardsModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="CardsModelStoreContainer">
+          <EntitySet Name="CARD_BATCHES" EntityType="CardsModel.Store.CARD_BATCHES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CARD_COLUMN_NAMES" EntityType="CardsModel.Store.CARD_COLUMN_NAMES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CARD_PLACEHOLDERS" EntityType="CardsModel.Store.CARD_PLACEHOLDERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CARD_TEMPLATE_ATTRIBUTES" EntityType="CardsModel.Store.CARD_TEMPLATE_ATTRIBUTES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CARD_TEMPLATES" EntityType="CardsModel.Store.CARD_TEMPLATES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CARD_TXNS" EntityType="CardsModel.Store.CARD_TXNS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUP_INSURED" EntityType="CardsModel.Store.GROUP_INSURED" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUPS" EntityType="CardsModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="IMAGES" EntityType="CardsModel.Store.IMAGES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="NETWORK_CARD_DETAILS" EntityType="CardsModel.Store.NETWORK_CARD_DETAILS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="CardsModel.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_BILLING_INFO" EntityType="CardsModel.Store.PLAN_BILLING_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_CARD_INFO" EntityType="CardsModel.Store.PLAN_CARD_INFO" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_CARD_TEMPLATES" EntityType="CardsModel.Store.PLAN_CARD_TEMPLATES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_FUNDING_TYPES" EntityType="CardsModel.Store.PLAN_FUNDING_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_PARTICIPANTS" EntityType="CardsModel.Store.PLAN_PARTICIPANTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_TYPES" EntityType="CardsModel.Store.PLAN_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLANS" EntityType="CardsModel.Store.PLANS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="REPORTING_LOCATIONS" EntityType="CardsModel.Store.REPORTING_LOCATIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="UPS_TXNS" EntityType="CardsModel.Store.UPS_TXNS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="CRD_TEMP_BACK_FTR_IMG_FK" Association="CardsModel.Store.CRD_TEMP_BACK_FTR_IMG_FK">
+            <End Role="IMAGES" EntitySet="IMAGES" />
+            <End Role="CARD_TEMPLATES" EntitySet="CARD_TEMPLATES" />
+          </AssociationSet>
+          <AssociationSet Name="CRD_TEMP_FRONT_FTR_IMG_FK" Association="CardsModel.Store.CRD_TEMP_FRONT_FTR_IMG_FK">
+            <End Role="IMAGES" EntitySet="IMAGES" />
+            <End Role="CARD_TEMPLATES" EntitySet="CARD_TEMPLATES" />
+          </AssociationSet>
+          <AssociationSet Name="CRD_TEMP_FRONT_HDR_IMG_FK" Association="CardsModel.Store.CRD_TEMP_FRONT_HDR_IMG_FK">
+            <End Role="IMAGES" EntitySet="IMAGES" />
+            <End Role="CARD_TEMPLATES" EntitySet="CARD_TEMPLATES" />
+          </AssociationSet>
+          <AssociationSet Name="CRDTEMPATT_CRD_TEMP_FK" Association="CardsModel.Store.CRDTEMPATT_CRD_TEMP_FK">
+            <End Role="CARD_TEMPLATES" EntitySet="CARD_TEMPLATES" />
+            <End Role="CARD_TEMPLATE_ATTRIBUTES" EntitySet="CARD_TEMPLATE_ATTRIBUTES" />
+          </AssociationSet>
+          <AssociationSet Name="CRDTEMPATT_CRDCOLNAME_FK" Association="CardsModel.Store.CRDTEMPATT_CRDCOLNAME_FK">
+            <End Role="CARD_COLUMN_NAMES" EntitySet="CARD_COLUMN_NAMES" />
+            <End Role="CARD_TEMPLATE_ATTRIBUTES" EntitySet="CARD_TEMPLATE_ATTRIBUTES" />
+          </AssociationSet>
+          <AssociationSet Name="CRDTXN_CRDBAT_FK" Association="CardsModel.Store.CRDTXN_CRDBAT_FK">
+            <End Role="CARD_BATCHES" EntitySet="CARD_BATCHES" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="CRDTXN_GRP_FK" Association="CardsModel.Store.CRDTXN_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="CRDTXN_NET_PTY_FK" Association="CardsModel.Store.CRDTXN_NET_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="CRDTXN_PLN_FK" Association="CardsModel.Store.CRDTXN_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="CRDTXN_PRIN_PTY_FK" Association="CardsModel.Store.CRDTXN_PRIN_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="CRDTXN_REL_PTY_FK" Association="CardsModel.Store.CRDTXN_REL_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="CRDTXN_REP_LOC_FK" Association="CardsModel.Store.CRDTXN_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="GRP_INS_GRP_FK" Association="CardsModel.Store.GRP_INS_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+          </AssociationSet>
+          <AssociationSet Name="GRP_INS_PTY_FK" Association="CardsModel.Store.GRP_INS_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+          </AssociationSet>
+          <AssociationSet Name="GRP_INS_REP_LOC_FK" Association="CardsModel.Store.GRP_INS_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+          </AssociationSet>
+          <AssociationSet Name="NETCRDDET_IMG_FK" Association="CardsModel.Store.NETCRDDET_IMG_FK">
+            <End Role="IMAGES" EntitySet="IMAGES" />
+            <End Role="NETWORK_CARD_DETAILS" EntitySet="NETWORK_CARD_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="NETCRDDET_PTY_FK" Association="CardsModel.Store.NETCRDDET_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="NETWORK_CARD_DETAILS" EntitySet="NETWORK_CARD_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="PLAN_BILL_PLN_FK" Association="CardsModel.Store.PLAN_BILL_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_BILLING_INFO" EntitySet="PLAN_BILLING_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_GRP_FK" Association="CardsModel.Store.PLN_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PLN_FND_FK" Association="CardsModel.Store.PLN_PLN_FND_FK">
+            <End Role="PLAN_FUNDING_TYPES" EntitySet="PLAN_FUNDING_TYPES" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PLN_TYP_FK" Association="CardsModel.Store.PLN_PLN_TYP_FK">
+            <End Role="PLAN_TYPES" EntitySet="PLAN_TYPES" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_GRP_INS_FK" Association="CardsModel.Store.PLN_PRT_GRP_INS_FK">
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_PLN_FK" Association="CardsModel.Store.PLN_PRT_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_PTY_FK" Association="CardsModel.Store.PLN_PRT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <AssociationSet Name="PLNCRDINFO_PLN_FK" Association="CardsModel.Store.PLNCRDINFO_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_CARD_INFO" EntitySet="PLAN_CARD_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="PLNCRDTEMP_CRD_TEMP_FK" Association="CardsModel.Store.PLNCRDTEMP_CRD_TEMP_FK">
+            <End Role="CARD_TEMPLATES" EntitySet="CARD_TEMPLATES" />
+            <End Role="PLAN_CARD_TEMPLATES" EntitySet="PLAN_CARD_TEMPLATES" />
+          </AssociationSet>
+          <AssociationSet Name="PLNCRDTEMP_PLN_FK" Association="CardsModel.Store.PLNCRDTEMP_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_CARD_TEMPLATES" EntitySet="PLAN_CARD_TEMPLATES" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_GRP_FK" Association="CardsModel.Store.REP_LOC_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_COBRA_FK" Association="CardsModel.Store.REP_LOC_REP_LOC_COBRA_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_FK" Association="CardsModel.Store.REP_LOC_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="UPSTXN_CRDBAT_FK" Association="CardsModel.Store.UPSTXN_CRDBAT_FK">
+            <End Role="CARD_BATCHES" EntitySet="CARD_BATCHES" />
+            <End Role="UPS_TXNS" EntitySet="UPS_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="UPSTXN_GRP_FK" Association="CardsModel.Store.UPSTXN_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="UPS_TXNS" EntitySet="UPS_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="UPSTXN_PLN_TYP_FK" Association="CardsModel.Store.UPSTXN_PLN_TYP_FK">
+            <End Role="PLAN_TYPES" EntitySet="PLAN_TYPES" />
+            <End Role="UPS_TXNS" EntitySet="UPS_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="UPSTXN_PTY_FK" Association="CardsModel.Store.UPSTXN_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="UPS_TXNS" EntitySet="UPS_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="UPSTXN_REP_LOC_FK" Association="CardsModel.Store.UPSTXN_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="UPS_TXNS" EntitySet="UPS_TXNS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CARD_BATCHES">
+          <Key>
+            <PropertyRef Name="CRD_BAT_ID" />
+          </Key>
+          <Property Name="CRD_BAT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CRD_BAT_TYPE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ACTION_TIME" Type="date" Nullable="false" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FILENAME" Type="varchar2" MaxLength="200" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CARD_COLUMN_NAMES">
+          <Key>
+            <PropertyRef Name="CRD_COL_ID" />
+          </Key>
+          <Property Name="CRD_COL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="COLUMN_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+        </EntityType>
+        <EntityType Name="CARD_PLACEHOLDERS">
+          <Key>
+            <PropertyRef Name="CRD_PLC_HOLD_ID" />
+          </Key>
+          <Property Name="CRD_PLC_HOLD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLACEHOLDER_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+        </EntityType>
+        <EntityType Name="CARD_TEMPLATE_ATTRIBUTES">
+          <Key>
+            <PropertyRef Name="CRD_TEMP_ATT_ID" />
+          </Key>
+          <Property Name="CRD_TEMP_ATT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CRD_TEMP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CRD_COL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="FONT_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="FONT_STYLE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="JUSTIFICATION" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FONT_COLOR" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="FONT_SIZE" Type="number" Nullable="false" Precision="3" />
+          <Property Name="FONT_WEIGHT" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BORDER" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CARD_TEMPLATES">
+          <Key>
+            <PropertyRef Name="CRD_TEMP_ID" />
+          </Key>
+          <Property Name="CRD_TEMP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="TEMPLATE_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="FRONT_HDR_LINE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BACK_HDR_LINE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FRONT_HDR_INFO_1" Type="varchar2" MaxLength="4000" />
+          <Property Name="FRONT_HDR_INFO_2" Type="varchar2" MaxLength="4000" />
+          <Property Name="FRONT_HDR_INFO_3" Type="varchar2" MaxLength="4000" />
+          <Property Name="FRONT_BODY_INFO_1" Type="varchar2" MaxLength="4000" />
+          <Property Name="FRONT_BODY_INFO_2" Type="varchar2" MaxLength="4000" />
+          <Property Name="FRONT_BODY_INFO_3" Type="varchar2" MaxLength="4000" />
+          <Property Name="FRONT_BODY_INFO_4" Type="varchar2" MaxLength="4000" />
+          <Property Name="BACK_HDR_INFO_1" Type="varchar2" MaxLength="4000" />
+          <Property Name="BACK_HDR_INFO_2" Type="varchar2" MaxLength="4000" />
+          <Property Name="BACK_BODY_INFO_1" Type="varchar2" MaxLength="4000" />
+          <Property Name="BACK_BODY_INFO_2" Type="varchar2" MaxLength="4000" />
+          <Property Name="BACK_BODY_INFO_3" Type="varchar2" MaxLength="4000" />
+          <Property Name="BACK_BODY_INFO_4" Type="varchar2" MaxLength="4000" />
+          <Property Name="BACK_BODY_INFO_5" Type="varchar2" MaxLength="4000" />
+          <Property Name="FRONT_HDR_IMG_ID" Type="number" Precision="10" />
+          <Property Name="FRONT_FOOTER_IMG_ID" Type="number" Precision="10" />
+          <Property Name="BACK_FOOTER_IMG_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="CARD_TXNS">
+          <Key>
+            <PropertyRef Name="CRD_TXN_ID" />
+          </Key>
+          <Property Name="CRD_TXN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="COBRA_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PLAN_TYPES" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="NO_OF_CARDS" Type="number" Nullable="false" />
+          <Property Name="MAILTO_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MAILTO_FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MAILTO_ADDRESS1" Type="varchar2" MaxLength="60" />
+          <Property Name="MAILTO_ADDRESS2" Type="varchar2" MaxLength="60" />
+          <Property Name="MAILTO_ADDRESS3" Type="varchar2" MaxLength="60" />
+          <Property Name="MAILTO_CITY" Type="varchar2" MaxLength="30" />
+          <Property Name="MAILTO_STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="MAILTO_ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="RELATED_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PRINCIPAL_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CRD_BAT_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="TXN_SOURCE_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="GRP_EMP_ADDRESS" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="CRD_TEMP_ID" Type="number" Precision="10" />
+          <Property Name="SOURCE_TXN_ID" Type="number" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="COMMENTS" Type="varchar2" MaxLength="80" />
+          <Property Name="CARD_EFF_DATE" Type="date" />
+          <Property Name="NETWORK_PTY_ID" Type="number" Precision="10" />
+          <Property Name="PORT_TXN_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="GROUP_INSURED">
+          <Key>
+            <PropertyRef Name="GRP_INS_ID" />
+          </Key>
+          <Property Name="GRP_INS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="HIRE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="ANNUAL_SALARY" Type="number" Precision="12" Scale="2" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ENR_TRM_EVT_ID" Type="number" Precision="10" />
+          <Property Name="CLS_DES_ID" Type="number" Precision="10" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="COBRA_SUBSIDY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SUBSIDY_EFFECTIVE_DATE" Type="date" />
+          <Property Name="SUBSIDY_TERMINATION_DATE" Type="date" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="BEN_CLS_ID" Type="number" Precision="10" />
+          <Property Name="BENEFIT_ANNUAL_SALARY" Type="number" Precision="12" Scale="2" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="IMAGES">
+          <Key>
+            <PropertyRef Name="IMG_ID" />
+          </Key>
+          <Property Name="IMG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="IMG_FILE_NAME" Type="varchar2" Nullable="false" MaxLength="200" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NETWORK_CARD_DETAILS">
+          <Key>
+            <PropertyRef Name="NET_CRD_DET_ID" />
+          </Key>
+          <Property Name="NET_CRD_DET_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="IMG_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="NET_INFO_1" Type="varchar2" MaxLength="4000" />
+          <Property Name="NET_INFO_2" Type="varchar2" MaxLength="4000" />
+          <Property Name="NET_INFO_3" Type="varchar2" MaxLength="4000" />
+          <Property Name="NET_INFO_4" Type="varchar2" MaxLength="4000" />
+          <Property Name="NET_INFO_5" Type="varchar2" MaxLength="4000" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="PLAN_BILLING_INFO">
+          <Key>
+            <PropertyRef Name="PLN_BIL_ID" />
+          </Key>
+          <Property Name="PLN_BIL_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DAY_OF_BILLING" Type="number" Nullable="false" Precision="2" />
+          <Property Name="INVOCE_DAY" Type="number" Nullable="false" Precision="2" />
+          <Property Name="AGE_DET_DATE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PRORATE_NEW_EMP" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PAY_TRM_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="BIL_CYL_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ORIG_EFFECTIVE_DATE" Type="date" />
+        </EntityType>
+        <EntityType Name="PLAN_CARD_INFO">
+          <Key>
+            <PropertyRef Name="PLN_CRD_INFO_ID" />
+          </Key>
+          <Property Name="PLN_CRD_INFO_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLAN_CARD_INFO_1" Type="varchar2" MaxLength="4000" />
+          <Property Name="PLAN_CARD_INFO_2" Type="varchar2" MaxLength="4000" />
+          <Property Name="PLAN_CARD_INFO_3" Type="varchar2" MaxLength="4000" />
+          <Property Name="PLAN_CARD_INFO_4" Type="varchar2" MaxLength="4000" />
+          <Property Name="PLAN_CARD_INFO_5" Type="varchar2" MaxLength="4000" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_CARD_TEMPLATES">
+          <Key>
+            <PropertyRef Name="PLN_CRD_TEMP_ID" />
+          </Key>
+          <Property Name="PLN_CRD_TEMP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CRD_TEMP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_FUNDING_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_FND_ID" />
+          </Key>
+          <Property Name="PLN_FND_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_FND_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_PARTICIPANTS">
+          <Key>
+            <PropertyRef Name="PLN_PRT_ID" />
+          </Key>
+          <Property Name="PLN_PRT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="EMPLOYEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_INS_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ENR_TRM_EVT_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_TYP_ID" />
+          </Key>
+          <Property Name="PLN_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EDI_PLAN_TYPE" Type="varchar2" MaxLength="240" />
+        </EntityType>
+        <EntityType Name="PLANS">
+          <Key>
+            <PropertyRef Name="PLN_ID" />
+          </Key>
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="AGE_DETERMINATION_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_FND_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="NON_BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ID_CARD_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="RATE_SCHEDULE_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="POLICY_NUMBER" Type="varchar2" MaxLength="30" />
+          <Property Name="SALARY_REQUIRED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORTAL_DESCRIPTION" Type="varchar2" MaxLength="512" />
+          <Property Name="PORTAL_ENROLL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXTERNAL_PLN_NUM" Type="varchar2" MaxLength="10" />
+          <Property Name="GRAND_FATHERED_PLAN_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="HDHP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORTING_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="REP_LOC_ID" />
+          </Key>
+          <Property Name="REP_LOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="REP_LOC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PARENT_REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="BIL_RATE_BREAK" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BIL_CENSUS_BREAK" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COBRA_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="BILL_REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="BALANCE_FORWARD_DATE" Type="date" />
+          <Property Name="BALANCE_FORWARD_ADJ_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="BAL_FWD_CURR_MONTH_DAY" Type="number" />
+          <Property Name="REP_LOC_SUMMARY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_ADJ_DETAILS_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="UPS_TXNS">
+          <Key>
+            <PropertyRef Name="UPS_TXN_ID" />
+          </Key>
+          <Property Name="UPS_TXN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CRD_BAT_ID" Type="number" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="UPS_ID" Type="varchar2" Nullable="false" MaxLength="5" />
+          <Property Name="CARDID" Type="varchar2" Nullable="false" MaxLength="9" />
+          <Property Name="PLNID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="LNAME" Type="varchar2" MaxLength="20" />
+          <Property Name="FNAME" Type="varchar2" MaxLength="20" />
+          <Property Name="MNAME" Type="varchar2" MaxLength="1" />
+          <Property Name="DOB" Type="date" />
+          <Property Name="SEX" Type="varchar2" MaxLength="1" />
+          <Property Name="REL" Type="varchar2" MaxLength="1" />
+          <Property Name="EFFDT" Type="date" />
+          <Property Name="TRMDT" Type="date" />
+          <Property Name="COBRA" Type="varchar2" MaxLength="1" />
+          <Property Name="ADD_CHANGE" Type="varchar2" MaxLength="1" />
+          <Property Name="FLEX1" Type="varchar2" MaxLength="10" />
+          <Property Name="FLEX2" Type="varchar2" MaxLength="10" />
+          <Property Name="ADDRESS" Type="varchar2" MaxLength="35" />
+          <Property Name="CITY" Type="varchar2" MaxLength="20" />
+          <Property Name="ST" Type="varchar2" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="5" />
+          <Property Name="ZIP4" Type="varchar2" MaxLength="4" />
+          <Property Name="CARDREQ" Type="number" Precision="1" />
+          <Property Name="PERSON" Type="varchar2" MaxLength="3" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PLN_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+        </EntityType>
+        <Association Name="CRD_TEMP_BACK_FTR_IMG_FK">
+          <End Role="IMAGES" Type="CardsModel.Store.IMAGES" Multiplicity="0..1" />
+          <End Role="CARD_TEMPLATES" Type="CardsModel.Store.CARD_TEMPLATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IMAGES">
+              <PropertyRef Name="IMG_ID" />
+            </Principal>
+            <Dependent Role="CARD_TEMPLATES">
+              <PropertyRef Name="BACK_FOOTER_IMG_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRD_TEMP_FRONT_FTR_IMG_FK">
+          <End Role="IMAGES" Type="CardsModel.Store.IMAGES" Multiplicity="0..1" />
+          <End Role="CARD_TEMPLATES" Type="CardsModel.Store.CARD_TEMPLATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IMAGES">
+              <PropertyRef Name="IMG_ID" />
+            </Principal>
+            <Dependent Role="CARD_TEMPLATES">
+              <PropertyRef Name="FRONT_FOOTER_IMG_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRD_TEMP_FRONT_HDR_IMG_FK">
+          <End Role="IMAGES" Type="CardsModel.Store.IMAGES" Multiplicity="0..1" />
+          <End Role="CARD_TEMPLATES" Type="CardsModel.Store.CARD_TEMPLATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IMAGES">
+              <PropertyRef Name="IMG_ID" />
+            </Principal>
+            <Dependent Role="CARD_TEMPLATES">
+              <PropertyRef Name="FRONT_HDR_IMG_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRDTEMPATT_CRD_TEMP_FK">
+          <End Role="CARD_TEMPLATES" Type="CardsModel.Store.CARD_TEMPLATES" Multiplicity="1" />
+          <End Role="CARD_TEMPLATE_ATTRIBUTES" Type="CardsModel.Store.CARD_TEMPLATE_ATTRIBUTES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CARD_TEMPLATES">
+              <PropertyRef Name="CRD_TEMP_ID" />
+            </Principal>
+            <Dependent Role="CARD_TEMPLATE_ATTRIBUTES">
+              <PropertyRef Name="CRD_TEMP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRDTEMPATT_CRDCOLNAME_FK">
+          <End Role="CARD_COLUMN_NAMES" Type="CardsModel.Store.CARD_COLUMN_NAMES" Multiplicity="1" />
+          <End Role="CARD_TEMPLATE_ATTRIBUTES" Type="CardsModel.Store.CARD_TEMPLATE_ATTRIBUTES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CARD_COLUMN_NAMES">
+              <PropertyRef Name="CRD_COL_ID" />
+            </Principal>
+            <Dependent Role="CARD_TEMPLATE_ATTRIBUTES">
+              <PropertyRef Name="CRD_COL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRDTXN_CRDBAT_FK">
+          <End Role="CARD_BATCHES" Type="CardsModel.Store.CARD_BATCHES" Multiplicity="0..1" />
+          <End Role="CARD_TXNS" Type="CardsModel.Store.CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CARD_BATCHES">
+              <PropertyRef Name="CRD_BAT_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="CRD_BAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRDTXN_GRP_FK">
+          <End Role="GROUPS" Type="CardsModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="CARD_TXNS" Type="CardsModel.Store.CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRDTXN_NET_PTY_FK">
+          <End Role="PARTIES" Type="CardsModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="CARD_TXNS" Type="CardsModel.Store.CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="NETWORK_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRDTXN_PLN_FK">
+          <End Role="PLANS" Type="CardsModel.Store.PLANS" Multiplicity="1" />
+          <End Role="CARD_TXNS" Type="CardsModel.Store.CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRDTXN_PRIN_PTY_FK">
+          <End Role="PARTIES" Type="CardsModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="CARD_TXNS" Type="CardsModel.Store.CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="PRINCIPAL_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRDTXN_REL_PTY_FK">
+          <End Role="PARTIES" Type="CardsModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="CARD_TXNS" Type="CardsModel.Store.CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="RELATED_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRDTXN_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="CardsModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="CARD_TXNS" Type="CardsModel.Store.CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GRP_INS_GRP_FK">
+          <End Role="GROUPS" Type="CardsModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="GROUP_INSURED" Type="CardsModel.Store.GROUP_INSURED" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="GROUP_INSURED">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GRP_INS_PTY_FK">
+          <End Role="PARTIES" Type="CardsModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="GROUP_INSURED" Type="CardsModel.Store.GROUP_INSURED" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="GROUP_INSURED">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GRP_INS_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="CardsModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="GROUP_INSURED" Type="CardsModel.Store.GROUP_INSURED" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="GROUP_INSURED">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NETCRDDET_IMG_FK">
+          <End Role="IMAGES" Type="CardsModel.Store.IMAGES" Multiplicity="1" />
+          <End Role="NETWORK_CARD_DETAILS" Type="CardsModel.Store.NETWORK_CARD_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IMAGES">
+              <PropertyRef Name="IMG_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_CARD_DETAILS">
+              <PropertyRef Name="IMG_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NETCRDDET_PTY_FK">
+          <End Role="PARTIES" Type="CardsModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="NETWORK_CARD_DETAILS" Type="CardsModel.Store.NETWORK_CARD_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_CARD_DETAILS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLAN_BILL_PLN_FK">
+          <End Role="PLANS" Type="CardsModel.Store.PLANS" Multiplicity="1" />
+          <End Role="PLAN_BILLING_INFO" Type="CardsModel.Store.PLAN_BILLING_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BILLING_INFO">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_GRP_FK">
+          <End Role="GROUPS" Type="CardsModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="PLANS" Type="CardsModel.Store.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PLN_FND_FK">
+          <End Role="PLAN_FUNDING_TYPES" Type="CardsModel.Store.PLAN_FUNDING_TYPES" Multiplicity="1" />
+          <End Role="PLANS" Type="CardsModel.Store.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FUNDING_TYPES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PLN_TYP_FK">
+          <End Role="PLAN_TYPES" Type="CardsModel.Store.PLAN_TYPES" Multiplicity="1" />
+          <End Role="PLANS" Type="CardsModel.Store.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_GRP_INS_FK">
+          <End Role="GROUP_INSURED" Type="CardsModel.Store.GROUP_INSURED" Multiplicity="1" />
+          <End Role="PLAN_PARTICIPANTS" Type="CardsModel.Store.PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUP_INSURED">
+              <PropertyRef Name="GRP_INS_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="GRP_INS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_PLN_FK">
+          <End Role="PLANS" Type="CardsModel.Store.PLANS" Multiplicity="1" />
+          <End Role="PLAN_PARTICIPANTS" Type="CardsModel.Store.PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_PTY_FK">
+          <End Role="PARTIES" Type="CardsModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="PLAN_PARTICIPANTS" Type="CardsModel.Store.PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLNCRDINFO_PLN_FK">
+          <End Role="PLANS" Type="CardsModel.Store.PLANS" Multiplicity="1" />
+          <End Role="PLAN_CARD_INFO" Type="CardsModel.Store.PLAN_CARD_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CARD_INFO">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLNCRDTEMP_CRD_TEMP_FK">
+          <End Role="CARD_TEMPLATES" Type="CardsModel.Store.CARD_TEMPLATES" Multiplicity="1" />
+          <End Role="PLAN_CARD_TEMPLATES" Type="CardsModel.Store.PLAN_CARD_TEMPLATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CARD_TEMPLATES">
+              <PropertyRef Name="CRD_TEMP_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CARD_TEMPLATES">
+              <PropertyRef Name="CRD_TEMP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLNCRDTEMP_PLN_FK">
+          <End Role="PLANS" Type="CardsModel.Store.PLANS" Multiplicity="1" />
+          <End Role="PLAN_CARD_TEMPLATES" Type="CardsModel.Store.PLAN_CARD_TEMPLATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CARD_TEMPLATES">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_GRP_FK">
+          <End Role="GROUPS" Type="CardsModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="REPORTING_LOCATIONS" Type="CardsModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_COBRA_FK">
+          <End Role="REPORTING_LOCATIONS" Type="CardsModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="CardsModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="BILL_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="CardsModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="REPORTING_LOCATIONS1" Type="CardsModel.Store.REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="PARENT_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UPSTXN_CRDBAT_FK">
+          <End Role="CARD_BATCHES" Type="CardsModel.Store.CARD_BATCHES" Multiplicity="0..1" />
+          <End Role="UPS_TXNS" Type="CardsModel.Store.UPS_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CARD_BATCHES">
+              <PropertyRef Name="CRD_BAT_ID" />
+            </Principal>
+            <Dependent Role="UPS_TXNS">
+              <PropertyRef Name="CRD_BAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UPSTXN_GRP_FK">
+          <End Role="GROUPS" Type="CardsModel.Store.GROUPS" Multiplicity="1" />
+          <End Role="UPS_TXNS" Type="CardsModel.Store.UPS_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="UPS_TXNS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UPSTXN_PLN_TYP_FK">
+          <End Role="PLAN_TYPES" Type="CardsModel.Store.PLAN_TYPES" Multiplicity="1" />
+          <End Role="UPS_TXNS" Type="CardsModel.Store.UPS_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="UPS_TXNS">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UPSTXN_PTY_FK">
+          <End Role="PARTIES" Type="CardsModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="UPS_TXNS" Type="CardsModel.Store.UPS_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="UPS_TXNS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UPSTXN_REP_LOC_FK">
+          <End Role="REPORTING_LOCATIONS" Type="CardsModel.Store.REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Role="UPS_TXNS" Type="CardsModel.Store.UPS_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="UPS_TXNS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="CardsModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="CardEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CARD_TXNS" EntityType="CardsModel.CARD_TXNS" />
+          <EntitySet Name="GROUPS" EntityType="CardsModel.GROUPS" />
+          <EntitySet Name="IMAGES" EntityType="CardsModel.IMAGES" />
+          <EntitySet Name="NETWORK_CARD_DETAILS" EntityType="CardsModel.NETWORK_CARD_DETAILS" />
+          <EntitySet Name="PARTIES" EntityType="CardsModel.PARTIES" />
+          <EntitySet Name="PLAN_BILLING_INFO" EntityType="CardsModel.PLAN_BILLING_INFO" />
+          <EntitySet Name="PLAN_FUNDING_TYPES" EntityType="CardsModel.PLAN_FUNDING_TYPES" />
+          <EntitySet Name="PLAN_TYPES" EntityType="CardsModel.PLAN_TYPES" />
+          <EntitySet Name="PLANS" EntityType="CardsModel.PLANS" />
+          <AssociationSet Name="CRDTXN_GRP_FK" Association="CardsModel.CRDTXN_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="CRDTXN_NET_PTY_FK" Association="CardsModel.CRDTXN_NET_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="CRDTXN_PLN_FK" Association="CardsModel.CRDTXN_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="CRDTXN_PRIN_PTY_FK" Association="CardsModel.CRDTXN_PRIN_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="CRDTXN_REL_PTY_FK" Association="CardsModel.CRDTXN_REL_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_GRP_FK" Association="CardsModel.PLN_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="NETCRDDET_IMG_FK" Association="CardsModel.NETCRDDET_IMG_FK">
+            <End Role="IMAGES" EntitySet="IMAGES" />
+            <End Role="NETWORK_CARD_DETAILS" EntitySet="NETWORK_CARD_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="NETCRDDET_PTY_FK" Association="CardsModel.NETCRDDET_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="NETWORK_CARD_DETAILS" EntitySet="NETWORK_CARD_DETAILS" />
+          </AssociationSet>
+          <AssociationSet Name="PLAN_BILL_PLN_FK" Association="CardsModel.PLAN_BILL_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_BILLING_INFO" EntitySet="PLAN_BILLING_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PLN_FND_FK" Association="CardsModel.PLN_PLN_FND_FK">
+            <End Role="PLAN_FUNDING_TYPES" EntitySet="PLAN_FUNDING_TYPES" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PLN_TYP_FK" Association="CardsModel.PLN_PLN_TYP_FK">
+            <End Role="PLAN_TYPES" EntitySet="PLAN_TYPES" />
+            <End Role="PLANS" EntitySet="PLANS" />
+          </AssociationSet>
+          <EntitySet Name="PLAN_CARD_INFO" EntityType="CardsModel.PLAN_CARD_INFO" />
+          <AssociationSet Name="PLNCRDINFO_PLN_FK" Association="CardsModel.PLNCRDINFO_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_CARD_INFO" EntitySet="PLAN_CARD_INFO" />
+          </AssociationSet>
+          <EntitySet Name="REPORTING_LOCATIONS" EntityType="CardsModel.REPORTING_LOCATIONS" />
+          <AssociationSet Name="CRDTXN_REP_LOC_FK" Association="CardsModel.CRDTXN_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_GRP_FK" Association="CardsModel.REP_LOC_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_COBRA_FK" Association="CardsModel.REP_LOC_REP_LOC_COBRA_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="REP_LOC_REP_LOC_FK" Association="CardsModel.REP_LOC_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="REPORTING_LOCATIONS1" EntitySet="REPORTING_LOCATIONS" />
+          </AssociationSet>
+          <EntitySet Name="CARD_COLUMN_NAMES" EntityType="CardsModel.CARD_COLUMN_NAMES" />
+          <EntitySet Name="CARD_PLACEHOLDERS" EntityType="CardsModel.CARD_PLACEHOLDERS" />
+          <EntitySet Name="CARD_TEMPLATE_ATTRIBUTES" EntityType="CardsModel.CARD_TEMPLATE_ATTRIBUTES" />
+          <EntitySet Name="PLAN_CARD_TEMPLATES" EntityType="CardsModel.PLAN_CARD_TEMPLATES" />
+          <AssociationSet Name="CRDTEMPATT_CRDCOLNAME_FK" Association="CardsModel.CRDTEMPATT_CRDCOLNAME_FK">
+            <End Role="CARD_COLUMN_NAMES" EntitySet="CARD_COLUMN_NAMES" />
+            <End Role="CARD_TEMPLATE_ATTRIBUTES" EntitySet="CARD_TEMPLATE_ATTRIBUTES" />
+          </AssociationSet>
+          <AssociationSet Name="PLNCRDTEMP_PLN_FK" Association="CardsModel.PLNCRDTEMP_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_CARD_TEMPLATES" EntitySet="PLAN_CARD_TEMPLATES" />
+          </AssociationSet>
+          <EntitySet Name="CARD_BATCHES" EntityType="CardsModel.CARD_BATCHES" />
+          <AssociationSet Name="CRDTXN_CRDBAT_FK" Association="CardsModel.CRDTXN_CRDBAT_FK">
+            <End Role="CARD_BATCHES" EntitySet="CARD_BATCHES" />
+            <End Role="CARD_TXNS" EntitySet="CARD_TXNS" />
+          </AssociationSet>
+          <EntitySet Name="GROUP_INSURED" EntityType="CardsModel.GROUP_INSURED" />
+          <EntitySet Name="PLAN_PARTICIPANTS" EntityType="CardsModel.PLAN_PARTICIPANTS" />
+          <AssociationSet Name="GRP_INS_GRP_FK" Association="CardsModel.GRP_INS_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+          </AssociationSet>
+          <AssociationSet Name="GRP_INS_PTY_FK" Association="CardsModel.GRP_INS_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+          </AssociationSet>
+          <AssociationSet Name="GRP_INS_REP_LOC_FK" Association="CardsModel.GRP_INS_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_GRP_INS_FK" Association="CardsModel.PLN_PRT_GRP_INS_FK">
+            <End Role="GROUP_INSURED" EntitySet="GROUP_INSURED" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_PTY_FK" Association="CardsModel.PLN_PRT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <AssociationSet Name="PLN_PRT_PLN_FK" Association="CardsModel.PLN_PRT_PLN_FK">
+            <End Role="PLANS" EntitySet="PLANS" />
+            <End Role="PLAN_PARTICIPANTS" EntitySet="PLAN_PARTICIPANTS" />
+          </AssociationSet>
+          <EntitySet Name="UPS_TXNS" EntityType="CardsModel.UPS_TXNS" />
+          <AssociationSet Name="UPSTXN_CRDBAT_FK" Association="CardsModel.UPSTXN_CRDBAT_FK">
+            <End Role="CARD_BATCHES" EntitySet="CARD_BATCHES" />
+            <End Role="UPS_TXNS" EntitySet="UPS_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="UPSTXN_GRP_FK" Association="CardsModel.UPSTXN_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="UPS_TXNS" EntitySet="UPS_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="UPSTXN_PTY_FK" Association="CardsModel.UPSTXN_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="UPS_TXNS" EntitySet="UPS_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="UPSTXN_PLN_TYP_FK" Association="CardsModel.UPSTXN_PLN_TYP_FK">
+            <End Role="PLAN_TYPES" EntitySet="PLAN_TYPES" />
+            <End Role="UPS_TXNS" EntitySet="UPS_TXNS" />
+          </AssociationSet>
+          <AssociationSet Name="UPSTXN_REP_LOC_FK" Association="CardsModel.UPSTXN_REP_LOC_FK">
+            <End Role="REPORTING_LOCATIONS" EntitySet="REPORTING_LOCATIONS" />
+            <End Role="UPS_TXNS" EntitySet="UPS_TXNS" />
+          </AssociationSet>
+          <EntitySet Name="CARD_TEMPLATES" EntityType="CardsModel.CARD_TEMPLATES" />
+          <AssociationSet Name="CRDTEMPATT_CRD_TEMP_FK" Association="CardsModel.CRDTEMPATT_CRD_TEMP_FK">
+            <End Role="CARD_TEMPLATES" EntitySet="CARD_TEMPLATES" />
+            <End Role="CARD_TEMPLATE_ATTRIBUTES" EntitySet="CARD_TEMPLATE_ATTRIBUTES" />
+          </AssociationSet>
+          <AssociationSet Name="CRD_TEMP_BACK_FTR_IMG_FK" Association="CardsModel.CRD_TEMP_BACK_FTR_IMG_FK">
+            <End Role="IMAGES" EntitySet="IMAGES" />
+            <End Role="CARD_TEMPLATES" EntitySet="CARD_TEMPLATES" />
+          </AssociationSet>
+          <AssociationSet Name="CRD_TEMP_FRONT_FTR_IMG_FK" Association="CardsModel.CRD_TEMP_FRONT_FTR_IMG_FK">
+            <End Role="IMAGES" EntitySet="IMAGES" />
+            <End Role="CARD_TEMPLATES" EntitySet="CARD_TEMPLATES" />
+          </AssociationSet>
+          <AssociationSet Name="CRD_TEMP_FRONT_HDR_IMG_FK" Association="CardsModel.CRD_TEMP_FRONT_HDR_IMG_FK">
+            <End Role="IMAGES" EntitySet="IMAGES" />
+            <End Role="CARD_TEMPLATES" EntitySet="CARD_TEMPLATES" />
+          </AssociationSet>
+          <AssociationSet Name="PLNCRDTEMP_CRD_TEMP_FK" Association="CardsModel.PLNCRDTEMP_CRD_TEMP_FK">
+            <End Role="CARD_TEMPLATES" EntitySet="CARD_TEMPLATES" />
+            <End Role="PLAN_CARD_TEMPLATES" EntitySet="PLAN_CARD_TEMPLATES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="CARD_TXNS">
+          <Key>
+            <PropertyRef Name="CRD_TXN_ID" />
+          </Key>
+          <Property Name="CRD_TXN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" />
+          <Property Name="COBRA_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PLAN_TYPES" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="NO_OF_CARDS" Type="Decimal" Nullable="false" Precision="38" Scale="0" />
+          <Property Name="MAILTO_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MAILTO_FIRST_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MAILTO_ADDRESS1" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="MAILTO_ADDRESS2" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="MAILTO_ADDRESS3" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="MAILTO_CITY" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="MAILTO_STATE" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="MAILTO_ZIP" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="RELATED_PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="PRINCIPAL_PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CRD_BAT_ID" Type="Int32" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TXN_SOURCE_TYPE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="GRP_EMP_ADDRESS" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="REP_LOC_ID" Type="Int32" />
+          <Property Name="CRD_TEMP_ID" Type="Int32" />
+          <Property Name="SOURCE_TXN_ID" Type="Int32" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="COMMENTS" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="CARD_EFF_DATE" Type="DateTime" />
+          <Property Name="NETWORK_PTY_ID" Type="Int32" />
+          <Property Name="PORT_TXN_ID" Type="Int32" />
+          <NavigationProperty Name="GROUPS" Relationship="CardsModel.CRDTXN_GRP_FK" FromRole="CARD_TXNS" ToRole="GROUPS" />
+          <NavigationProperty Name="PARTIES" Relationship="CardsModel.CRDTXN_NET_PTY_FK" FromRole="CARD_TXNS" ToRole="PARTIES" />
+          <NavigationProperty Name="PLANS" Relationship="CardsModel.CRDTXN_PLN_FK" FromRole="CARD_TXNS" ToRole="PLANS" />
+          <NavigationProperty Name="PARTIES1" Relationship="CardsModel.CRDTXN_PRIN_PTY_FK" FromRole="CARD_TXNS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES2" Relationship="CardsModel.CRDTXN_REL_PTY_FK" FromRole="CARD_TXNS" ToRole="PARTIES" />
+          <NavigationProperty Name="REPORTING_LOCATIONS" Relationship="CardsModel.CRDTXN_REP_LOC_FK" FromRole="CARD_TXNS" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="CARD_BATCHES" Relationship="CardsModel.CRDTXN_CRDBAT_FK" FromRole="CARD_TXNS" ToRole="CARD_BATCHES" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_ID" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_GRP_NUM" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="MPI_C_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_OFFICE_KEY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="K_12_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CORPORATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_REPORT_BASIS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CARD_TXNS" Relationship="CardsModel.CRDTXN_GRP_FK" FromRole="GROUPS" ToRole="CARD_TXNS" />
+          <NavigationProperty Name="PLANS" Relationship="CardsModel.PLN_GRP_FK" FromRole="GROUPS" ToRole="PLANS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS" Relationship="CardsModel.REP_LOC_GRP_FK" FromRole="GROUPS" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="GROUP_INSURED" Relationship="CardsModel.GRP_INS_GRP_FK" FromRole="GROUPS" ToRole="GROUP_INSURED" />
+          <NavigationProperty Name="UPS_TXNS" Relationship="CardsModel.UPSTXN_GRP_FK" FromRole="GROUPS" ToRole="UPS_TXNS" />
+        </EntityType>
+        <EntityType Name="IMAGES">
+          <Key>
+            <PropertyRef Name="IMG_ID" />
+          </Key>
+          <Property Name="IMG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IMG_FILE_NAME" Type="String" Nullable="false" MaxLength="200" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="NETWORK_CARD_DETAILS" Relationship="CardsModel.NETCRDDET_IMG_FK" FromRole="IMAGES" ToRole="NETWORK_CARD_DETAILS" />
+          <NavigationProperty Name="CARD_TEMPLATES" Relationship="CardsModel.CRD_TEMP_BACK_FTR_IMG_FK" FromRole="IMAGES" ToRole="CARD_TEMPLATES" />
+          <NavigationProperty Name="CARD_TEMPLATES1" Relationship="CardsModel.CRD_TEMP_FRONT_FTR_IMG_FK" FromRole="IMAGES" ToRole="CARD_TEMPLATES" />
+          <NavigationProperty Name="CARD_TEMPLATES2" Relationship="CardsModel.CRD_TEMP_FRONT_HDR_IMG_FK" FromRole="IMAGES" ToRole="CARD_TEMPLATES" />
+          </EntityType>
+        <EntityType Name="NETWORK_CARD_DETAILS">
+          <Key>
+            <PropertyRef Name="NET_CRD_DET_ID" />
+          </Key>
+          <Property Name="NET_CRD_DET_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" />
+          <Property Name="IMG_ID" Type="Int32" Nullable="false" />
+          <Property Name="NET_INFO_1" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="NET_INFO_2" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="NET_INFO_3" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="NET_INFO_4" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="NET_INFO_5" Type="String" MaxLength="4000" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="IMAGES" Relationship="CardsModel.NETCRDDET_IMG_FK" FromRole="NETWORK_CARD_DETAILS" ToRole="IMAGES" />
+          <NavigationProperty Name="PARTIES" Relationship="CardsModel.NETCRDDET_PTY_FK" FromRole="NETWORK_CARD_DETAILS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="FID_SSN" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PAYMENT_METHOD" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ABA_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="ROUTING_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="FIRST_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="MIDDLE_INITIAL" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BIRTH_DATE" Type="DateTime" />
+          <Property Name="GENDER" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MARITAL_STATUS" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DATE_OF_DEATH" Type="DateTime" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="DateTime" />
+          <Property Name="INTERFACE_PTY_NUM" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="PTY_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="Decimal" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="PROVIDER_CATEGORY" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="String" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORT_SESSION_ID" Type="Int32" />
+          <Property Name="SUFFIX" Type="String" MaxLength="4" Unicode="false" FixedLength="false" />
+          <Property Name="DEPENDENT_SSN" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="NPI" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CARD_TXNS" Relationship="CardsModel.CRDTXN_NET_PTY_FK" FromRole="PARTIES" ToRole="CARD_TXNS" />
+          <NavigationProperty Name="CARD_TXNS1" Relationship="CardsModel.CRDTXN_PRIN_PTY_FK" FromRole="PARTIES" ToRole="CARD_TXNS" />
+          <NavigationProperty Name="CARD_TXNS2" Relationship="CardsModel.CRDTXN_REL_PTY_FK" FromRole="PARTIES" ToRole="CARD_TXNS" />
+          <NavigationProperty Name="NETWORK_CARD_DETAILS" Relationship="CardsModel.NETCRDDET_PTY_FK" FromRole="PARTIES" ToRole="NETWORK_CARD_DETAILS" />
+          <NavigationProperty Name="GROUP_INSURED" Relationship="CardsModel.GRP_INS_PTY_FK" FromRole="PARTIES" ToRole="GROUP_INSURED" />
+          <NavigationProperty Name="PLAN_PARTICIPANTS" Relationship="CardsModel.PLN_PRT_PTY_FK" FromRole="PARTIES" ToRole="PLAN_PARTICIPANTS" />
+          <NavigationProperty Name="UPS_TXNS" Relationship="CardsModel.UPSTXN_PTY_FK" FromRole="PARTIES" ToRole="UPS_TXNS" />
+        </EntityType>
+        <EntityType Name="PLAN_BILLING_INFO">
+          <Key>
+            <PropertyRef Name="PLN_BIL_ID" />
+          </Key>
+          <Property Name="PLN_BIL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DAY_OF_BILLING" Type="Int16" Nullable="false" />
+          <Property Name="INVOCE_DAY" Type="Int16" Nullable="false" />
+          <Property Name="AGE_DET_DATE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PRORATE_NEW_EMP" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" />
+          <Property Name="PAY_TRM_ID" Type="Int32" Nullable="false" />
+          <Property Name="BIL_CYL_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORIG_EFFECTIVE_DATE" Type="DateTime" />
+          <NavigationProperty Name="PLANS" Relationship="CardsModel.PLAN_BILL_PLN_FK" FromRole="PLAN_BILLING_INFO" ToRole="PLANS" />
+        </EntityType>
+        <EntityType Name="PLAN_FUNDING_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_FND_ID" />
+          </Key>
+          <Property Name="PLN_FND_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_FND_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="PLANS" Relationship="CardsModel.PLN_PLN_FND_FK" FromRole="PLAN_FUNDING_TYPES" ToRole="PLANS" />
+        </EntityType>
+        <EntityType Name="PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_TYP_ID" />
+          </Key>
+          <Property Name="PLN_TYP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="EDI_PLAN_TYPE" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PLANS" Relationship="CardsModel.PLN_PLN_TYP_FK" FromRole="PLAN_TYPES" ToRole="PLANS" />
+          <NavigationProperty Name="UPS_TXNS" Relationship="CardsModel.UPSTXN_PLN_TYP_FK" FromRole="PLAN_TYPES" ToRole="UPS_TXNS" />
+        </EntityType>
+        <EntityType Name="PLANS">
+          <Key>
+            <PropertyRef Name="PLN_ID" />
+          </Key>
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="AGE_DETERMINATION_TYPE" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_TYP_ID" Type="Int32" Nullable="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_FND_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="NON_BILLABLE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ID_CARD_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="RATE_SCHEDULE_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="POLICY_NUMBER" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="SALARY_REQUIRED_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PORTAL_DESCRIPTION" Type="String" MaxLength="512" Unicode="false" FixedLength="false" />
+          <Property Name="PORTAL_ENROLL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXTERNAL_PLN_NUM" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="GRAND_FATHERED_PLAN_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="HDHP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="CARD_TXNS" Relationship="CardsModel.CRDTXN_PLN_FK" FromRole="PLANS" ToRole="CARD_TXNS" />
+          <NavigationProperty Name="GROUPS" Relationship="CardsModel.PLN_GRP_FK" FromRole="PLANS" ToRole="GROUPS" />
+          <NavigationProperty Name="PLAN_BILLING_INFO" Relationship="CardsModel.PLAN_BILL_PLN_FK" FromRole="PLANS" ToRole="PLAN_BILLING_INFO" />
+          <NavigationProperty Name="PLAN_FUNDING_TYPES" Relationship="CardsModel.PLN_PLN_FND_FK" FromRole="PLANS" ToRole="PLAN_FUNDING_TYPES" />
+          <NavigationProperty Name="PLAN_TYPES" Relationship="CardsModel.PLN_PLN_TYP_FK" FromRole="PLANS" ToRole="PLAN_TYPES" />
+          <NavigationProperty Name="PLAN_CARD_INFO" Relationship="CardsModel.PLNCRDINFO_PLN_FK" FromRole="PLANS" ToRole="PLAN_CARD_INFO" />
+          <NavigationProperty Name="PLAN_CARD_TEMPLATES" Relationship="CardsModel.PLNCRDTEMP_PLN_FK" FromRole="PLANS" ToRole="PLAN_CARD_TEMPLATES" />
+          <NavigationProperty Name="PLAN_PARTICIPANTS" Relationship="CardsModel.PLN_PRT_PLN_FK" FromRole="PLANS" ToRole="PLAN_PARTICIPANTS" />
+          <Property Type="String" Name="ACA_REPORTING_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="CRDTXN_GRP_FK">
+          <End Role="GROUPS" Type="CardsModel.GROUPS" Multiplicity="1" />
+          <End Role="CARD_TXNS" Type="CardsModel.CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRDTXN_NET_PTY_FK">
+          <End Role="PARTIES" Type="CardsModel.PARTIES" Multiplicity="0..1" />
+          <End Role="CARD_TXNS" Type="CardsModel.CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="NETWORK_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRDTXN_PLN_FK">
+          <End Role="PLANS" Type="CardsModel.PLANS" Multiplicity="1" />
+          <End Role="CARD_TXNS" Type="CardsModel.CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRDTXN_PRIN_PTY_FK">
+          <End Role="PARTIES" Type="CardsModel.PARTIES" Multiplicity="1" />
+          <End Role="CARD_TXNS" Type="CardsModel.CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="PRINCIPAL_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRDTXN_REL_PTY_FK">
+          <End Role="PARTIES" Type="CardsModel.PARTIES" Multiplicity="1" />
+          <End Role="CARD_TXNS" Type="CardsModel.CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="RELATED_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_GRP_FK">
+          <End Role="GROUPS" Type="CardsModel.GROUPS" Multiplicity="1" />
+          <End Role="PLANS" Type="CardsModel.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NETCRDDET_IMG_FK">
+          <End Role="IMAGES" Type="CardsModel.IMAGES" Multiplicity="1" />
+          <End Role="NETWORK_CARD_DETAILS" Type="CardsModel.NETWORK_CARD_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IMAGES">
+              <PropertyRef Name="IMG_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_CARD_DETAILS">
+              <PropertyRef Name="IMG_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="NETCRDDET_PTY_FK">
+          <End Role="PARTIES" Type="CardsModel.PARTIES" Multiplicity="1" />
+          <End Role="NETWORK_CARD_DETAILS" Type="CardsModel.NETWORK_CARD_DETAILS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="NETWORK_CARD_DETAILS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLAN_BILL_PLN_FK">
+          <End Role="PLANS" Type="CardsModel.PLANS" Multiplicity="1" />
+          <End Role="PLAN_BILLING_INFO" Type="CardsModel.PLAN_BILLING_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_BILLING_INFO">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PLN_FND_FK">
+          <End Role="PLAN_FUNDING_TYPES" Type="CardsModel.PLAN_FUNDING_TYPES" Multiplicity="1" />
+          <End Role="PLANS" Type="CardsModel.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FUNDING_TYPES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PLN_TYP_FK">
+          <End Role="PLAN_TYPES" Type="CardsModel.PLAN_TYPES" Multiplicity="1" />
+          <End Role="PLANS" Type="CardsModel.PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="PLANS">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PLAN_CARD_INFO">
+          <Key>
+            <PropertyRef Name="PLN_CRD_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="PLN_CRD_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PLN_ID" Nullable="false" />
+          <Property Type="String" Name="PLAN_CARD_INFO_1" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PLAN_CARD_INFO_2" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PLAN_CARD_INFO_3" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PLAN_CARD_INFO_4" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PLAN_CARD_INFO_5" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="PLANS" Relationship="CardsModel.PLNCRDINFO_PLN_FK" FromRole="PLAN_CARD_INFO" ToRole="PLANS" />
+        </EntityType>
+        <Association Name="PLNCRDINFO_PLN_FK">
+          <End Type="CardsModel.PLANS" Role="PLANS" Multiplicity="1" />
+          <End Type="CardsModel.PLAN_CARD_INFO" Role="PLAN_CARD_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CARD_INFO">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="REPORTING_LOCATIONS">
+          <Key>
+            <PropertyRef Name="REP_LOC_ID" />
+          </Key>
+          <Property Type="Int32" Name="REP_LOC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="REP_LOC_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BILLABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="INTERFACE_PTY_NUM" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PARENT_REP_LOC_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="BIL_RATE_BREAK" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BIL_CENSUS_BREAK" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="COBRA_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="BILL_REP_LOC_ID" />
+          <Property Type="DateTime" Name="BALANCE_FORWARD_DATE" />
+          <Property Type="Decimal" Name="BALANCE_FORWARD_ADJ_AMT" Precision="12" Scale="2" />
+          <Property Type="Decimal" Name="BAL_FWD_CURR_MONTH_DAY" Precision="38" Scale="0" />
+          <Property Type="String" Name="REP_LOC_SUMMARY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PORTAL_VIEW_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHOW_ADJ_DETAILS_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CARD_TXNS" Relationship="CardsModel.CRDTXN_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="CARD_TXNS" />
+          <NavigationProperty Name="GROUPS" Relationship="CardsModel.REP_LOC_GRP_FK" FromRole="REPORTING_LOCATIONS" ToRole="GROUPS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS1" Relationship="CardsModel.REP_LOC_REP_LOC_COBRA_FK" FromRole="REPORTING_LOCATIONS" ToRole="REPORTING_LOCATIONS1" />
+          <NavigationProperty Name="REPORTING_LOCATIONS2" Relationship="CardsModel.REP_LOC_REP_LOC_COBRA_FK" FromRole="REPORTING_LOCATIONS1" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="REPORTING_LOCATIONS11" Relationship="CardsModel.REP_LOC_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="REPORTING_LOCATIONS1" />
+          <NavigationProperty Name="REPORTING_LOCATIONS3" Relationship="CardsModel.REP_LOC_REP_LOC_FK" FromRole="REPORTING_LOCATIONS1" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="GROUP_INSURED" Relationship="CardsModel.GRP_INS_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="GROUP_INSURED" />
+          <NavigationProperty Name="UPS_TXNS" Relationship="CardsModel.UPSTXN_REP_LOC_FK" FromRole="REPORTING_LOCATIONS" ToRole="UPS_TXNS" />
+        </EntityType>
+        <Association Name="CRDTXN_REP_LOC_FK">
+          <End Type="CardsModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Type="CardsModel.CARD_TXNS" Role="CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_GRP_FK">
+          <End Type="CardsModel.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="CardsModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_COBRA_FK">
+          <End Type="CardsModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Type="CardsModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="BILL_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="REP_LOC_REP_LOC_FK">
+          <End Type="CardsModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Type="CardsModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="REPORTING_LOCATIONS1">
+              <PropertyRef Name="PARENT_REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CARD_COLUMN_NAMES">
+          <Key>
+            <PropertyRef Name="CRD_COL_ID" />
+          </Key>
+          <Property Type="Int32" Name="CRD_COL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="COLUMN_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CARD_TEMPLATE_ATTRIBUTES" Relationship="CardsModel.CRDTEMPATT_CRDCOLNAME_FK" FromRole="CARD_COLUMN_NAMES" ToRole="CARD_TEMPLATE_ATTRIBUTES" />
+        </EntityType>
+        <EntityType Name="CARD_PLACEHOLDERS">
+          <Key>
+            <PropertyRef Name="CRD_PLC_HOLD_ID" />
+          </Key>
+          <Property Type="Int32" Name="CRD_PLC_HOLD_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PLACEHOLDER_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="CARD_TEMPLATE_ATTRIBUTES">
+          <Key>
+            <PropertyRef Name="CRD_TEMP_ATT_ID" />
+          </Key>
+          <Property Type="Int32" Name="CRD_TEMP_ATT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="CRD_TEMP_ID" Nullable="false" />
+          <Property Type="Int32" Name="CRD_COL_ID" Nullable="false" />
+          <Property Type="String" Name="FONT_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FONT_STYLE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="JUSTIFICATION" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FONT_COLOR" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="FONT_SIZE" Nullable="false" />
+          <Property Type="String" Name="FONT_WEIGHT" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BORDER" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="CARD_COLUMN_NAMES" Relationship="CardsModel.CRDTEMPATT_CRDCOLNAME_FK" FromRole="CARD_TEMPLATE_ATTRIBUTES" ToRole="CARD_COLUMN_NAMES" />
+          <NavigationProperty Name="CARD_TEMPLATES" Relationship="CardsModel.CRDTEMPATT_CRD_TEMP_FK" FromRole="CARD_TEMPLATE_ATTRIBUTES" ToRole="CARD_TEMPLATES" />
+        </EntityType>
+        <EntityType Name="PLAN_CARD_TEMPLATES">
+          <Key>
+            <PropertyRef Name="PLN_CRD_TEMP_ID" />
+          </Key>
+          <Property Type="Int32" Name="PLN_CRD_TEMP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="CRD_TEMP_ID" Nullable="false" />
+          <Property Type="Int32" Name="PLN_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="PLANS" Relationship="CardsModel.PLNCRDTEMP_PLN_FK" FromRole="PLAN_CARD_TEMPLATES" ToRole="PLANS" />
+          <NavigationProperty Name="CARD_TEMPLATES" Relationship="CardsModel.PLNCRDTEMP_CRD_TEMP_FK" FromRole="PLAN_CARD_TEMPLATES" ToRole="CARD_TEMPLATES" />
+        </EntityType>
+        <Association Name="CRDTEMPATT_CRDCOLNAME_FK">
+          <End Type="CardsModel.CARD_COLUMN_NAMES" Role="CARD_COLUMN_NAMES" Multiplicity="1" />
+          <End Type="CardsModel.CARD_TEMPLATE_ATTRIBUTES" Role="CARD_TEMPLATE_ATTRIBUTES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CARD_COLUMN_NAMES">
+              <PropertyRef Name="CRD_COL_ID" />
+            </Principal>
+            <Dependent Role="CARD_TEMPLATE_ATTRIBUTES">
+              <PropertyRef Name="CRD_COL_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLNCRDTEMP_PLN_FK">
+          <End Type="CardsModel.PLANS" Role="PLANS" Multiplicity="1" />
+          <End Type="CardsModel.PLAN_CARD_TEMPLATES" Role="PLAN_CARD_TEMPLATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CARD_TEMPLATES">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CARD_BATCHES">
+          <Key>
+            <PropertyRef Name="CRD_BAT_ID" />
+          </Key>
+          <Property Type="Int32" Name="CRD_BAT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CRD_BAT_TYPE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="ACTION_TIME" Nullable="false" />
+          <Property Type="String" Name="STATUS" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FILENAME" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="CARD_TXNS" Relationship="CardsModel.CRDTXN_CRDBAT_FK" FromRole="CARD_BATCHES" ToRole="CARD_TXNS" />
+          <NavigationProperty Name="UPS_TXNS" Relationship="CardsModel.UPSTXN_CRDBAT_FK" FromRole="CARD_BATCHES" ToRole="UPS_TXNS" />
+        </EntityType>
+        <Association Name="CRDTXN_CRDBAT_FK">
+          <End Type="CardsModel.CARD_BATCHES" Role="CARD_BATCHES" Multiplicity="0..1" />
+          <End Type="CardsModel.CARD_TXNS" Role="CARD_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CARD_BATCHES">
+              <PropertyRef Name="CRD_BAT_ID" />
+            </Principal>
+            <Dependent Role="CARD_TXNS">
+              <PropertyRef Name="CRD_BAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="GROUP_INSURED">
+          <Key>
+            <PropertyRef Name="GRP_INS_ID" />
+          </Key>
+          <Property Type="Int32" Name="GRP_INS_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" />
+          <Property Type="DateTime" Name="HIRE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" />
+          <Property Type="Decimal" Name="ANNUAL_SALARY" Precision="12" Scale="2" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="COBRA_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ENR_TRM_EVT_ID" />
+          <Property Type="Int32" Name="CLS_DES_ID" />
+          <Property Type="String" Name="PORTAL_VIEW_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="COBRA_SUBSIDY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="SUBSIDY_EFFECTIVE_DATE" />
+          <Property Type="DateTime" Name="SUBSIDY_TERMINATION_DATE" />
+          <Property Type="Int32" Name="REP_LOC_ID" />
+          <Property Type="Int32" Name="BEN_CLS_ID" />
+          <Property Type="Decimal" Name="BENEFIT_ANNUAL_SALARY" Precision="12" Scale="2" />
+          <NavigationProperty Name="GROUPS" Relationship="CardsModel.GRP_INS_GRP_FK" FromRole="GROUP_INSURED" ToRole="GROUPS" />
+          <NavigationProperty Name="PARTIES" Relationship="CardsModel.GRP_INS_PTY_FK" FromRole="GROUP_INSURED" ToRole="PARTIES" />
+          <NavigationProperty Name="REPORTING_LOCATIONS" Relationship="CardsModel.GRP_INS_REP_LOC_FK" FromRole="GROUP_INSURED" ToRole="REPORTING_LOCATIONS" />
+          <NavigationProperty Name="PLAN_PARTICIPANTS" Relationship="CardsModel.PLN_PRT_GRP_INS_FK" FromRole="GROUP_INSURED" ToRole="PLAN_PARTICIPANTS" />
+        </EntityType>
+        <EntityType Name="PLAN_PARTICIPANTS">
+          <Key>
+            <PropertyRef Name="PLN_PRT_ID" />
+          </Key>
+          <Property Type="Int32" Name="PLN_PRT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" />
+          <Property Type="String" Name="EMPLOYEE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BILLABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="PLN_ID" Nullable="false" />
+          <Property Type="Int32" Name="GRP_INS_ID" Nullable="false" />
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="ENR_TRM_EVT_ID" />
+          <NavigationProperty Name="GROUP_INSURED" Relationship="CardsModel.PLN_PRT_GRP_INS_FK" FromRole="PLAN_PARTICIPANTS" ToRole="GROUP_INSURED" />
+          <NavigationProperty Name="PARTIES" Relationship="CardsModel.PLN_PRT_PTY_FK" FromRole="PLAN_PARTICIPANTS" ToRole="PARTIES" />
+          <NavigationProperty Name="PLANS" Relationship="CardsModel.PLN_PRT_PLN_FK" FromRole="PLAN_PARTICIPANTS" ToRole="PLANS" />
+        </EntityType>
+        <Association Name="GRP_INS_GRP_FK">
+          <End Type="CardsModel.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="CardsModel.GROUP_INSURED" Role="GROUP_INSURED" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="GROUP_INSURED">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GRP_INS_PTY_FK">
+          <End Type="CardsModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="CardsModel.GROUP_INSURED" Role="GROUP_INSURED" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="GROUP_INSURED">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="GRP_INS_REP_LOC_FK">
+          <End Type="CardsModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Type="CardsModel.GROUP_INSURED" Role="GROUP_INSURED" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="GROUP_INSURED">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_GRP_INS_FK">
+          <End Type="CardsModel.GROUP_INSURED" Role="GROUP_INSURED" Multiplicity="1" />
+          <End Type="CardsModel.PLAN_PARTICIPANTS" Role="PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUP_INSURED">
+              <PropertyRef Name="GRP_INS_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="GRP_INS_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_PTY_FK">
+          <End Type="CardsModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="CardsModel.PLAN_PARTICIPANTS" Role="PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLN_PRT_PLN_FK">
+          <End Type="CardsModel.PLANS" Role="PLANS" Multiplicity="1" />
+          <End Type="CardsModel.PLAN_PARTICIPANTS" Role="PLAN_PARTICIPANTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLANS">
+              <PropertyRef Name="PLN_ID" />
+            </Principal>
+            <Dependent Role="PLAN_PARTICIPANTS">
+              <PropertyRef Name="PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="UPS_TXNS">
+          <Key>
+            <PropertyRef Name="UPS_TXN_ID" />
+          </Key>
+          <Property Type="Int32" Name="UPS_TXN_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="CRD_BAT_ID" />
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" />
+          <Property Type="String" Name="UPS_ID" Nullable="false" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CARDID" Nullable="false" MaxLength="9" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PLNID" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LNAME" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FNAME" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MNAME" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="DOB" />
+          <Property Type="String" Name="SEX" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="REL" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="EFFDT" />
+          <Property Type="DateTime" Name="TRMDT" />
+          <Property Type="String" Name="COBRA" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADD_CHANGE" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FLEX1" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FLEX2" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS" MaxLength="35" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CITY" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ST" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ZIP" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ZIP4" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="CARDREQ" />
+          <Property Type="String" Name="PERSON" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PLN_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="REP_LOC_ID" />
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" />
+          <NavigationProperty Name="CARD_BATCHES" Relationship="CardsModel.UPSTXN_CRDBAT_FK" FromRole="UPS_TXNS" ToRole="CARD_BATCHES" />
+          <NavigationProperty Name="GROUPS" Relationship="CardsModel.UPSTXN_GRP_FK" FromRole="UPS_TXNS" ToRole="GROUPS" />
+          <NavigationProperty Name="PARTIES" Relationship="CardsModel.UPSTXN_PTY_FK" FromRole="UPS_TXNS" ToRole="PARTIES" />
+          <NavigationProperty Name="PLAN_TYPES" Relationship="CardsModel.UPSTXN_PLN_TYP_FK" FromRole="UPS_TXNS" ToRole="PLAN_TYPES" />
+          <NavigationProperty Name="REPORTING_LOCATIONS" Relationship="CardsModel.UPSTXN_REP_LOC_FK" FromRole="UPS_TXNS" ToRole="REPORTING_LOCATIONS" />
+        </EntityType>
+        <Association Name="UPSTXN_CRDBAT_FK">
+          <End Type="CardsModel.CARD_BATCHES" Role="CARD_BATCHES" Multiplicity="0..1" />
+          <End Type="CardsModel.UPS_TXNS" Role="UPS_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CARD_BATCHES">
+              <PropertyRef Name="CRD_BAT_ID" />
+            </Principal>
+            <Dependent Role="UPS_TXNS">
+              <PropertyRef Name="CRD_BAT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UPSTXN_GRP_FK">
+          <End Type="CardsModel.GROUPS" Role="GROUPS" Multiplicity="1" />
+          <End Type="CardsModel.UPS_TXNS" Role="UPS_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="UPS_TXNS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UPSTXN_PTY_FK">
+          <End Type="CardsModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="CardsModel.UPS_TXNS" Role="UPS_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="UPS_TXNS">
+              <PropertyRef Name="PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UPSTXN_PLN_TYP_FK">
+          <End Type="CardsModel.PLAN_TYPES" Role="PLAN_TYPES" Multiplicity="1" />
+          <End Type="CardsModel.UPS_TXNS" Role="UPS_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="UPS_TXNS">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="UPSTXN_REP_LOC_FK">
+          <End Type="CardsModel.REPORTING_LOCATIONS" Role="REPORTING_LOCATIONS" Multiplicity="0..1" />
+          <End Type="CardsModel.UPS_TXNS" Role="UPS_TXNS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="REPORTING_LOCATIONS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Principal>
+            <Dependent Role="UPS_TXNS">
+              <PropertyRef Name="REP_LOC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CARD_TEMPLATES">
+          <Key>
+            <PropertyRef Name="CRD_TEMP_ID" />
+          </Key>
+          <Property Type="Int32" Name="CRD_TEMP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="TEMPLATE_TYPE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FRONT_HDR_LINE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BACK_HDR_LINE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FRONT_HDR_INFO_1" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FRONT_HDR_INFO_2" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FRONT_HDR_INFO_3" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FRONT_BODY_INFO_1" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FRONT_BODY_INFO_2" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FRONT_BODY_INFO_3" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FRONT_BODY_INFO_4" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BACK_HDR_INFO_1" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BACK_HDR_INFO_2" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BACK_BODY_INFO_1" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BACK_BODY_INFO_2" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BACK_BODY_INFO_3" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BACK_BODY_INFO_4" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BACK_BODY_INFO_5" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="FRONT_HDR_IMG_ID" />
+          <Property Type="Int32" Name="FRONT_FOOTER_IMG_ID" />
+          <Property Type="Int32" Name="BACK_FOOTER_IMG_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CARD_TEMPLATE_ATTRIBUTES" Relationship="CardsModel.CRDTEMPATT_CRD_TEMP_FK" FromRole="CARD_TEMPLATES" ToRole="CARD_TEMPLATE_ATTRIBUTES" />
+          <NavigationProperty Name="IMAGES" Relationship="CardsModel.CRD_TEMP_BACK_FTR_IMG_FK" FromRole="CARD_TEMPLATES" ToRole="IMAGES" />
+          <NavigationProperty Name="IMAGES1" Relationship="CardsModel.CRD_TEMP_FRONT_FTR_IMG_FK" FromRole="CARD_TEMPLATES" ToRole="IMAGES" />
+          <NavigationProperty Name="IMAGES2" Relationship="CardsModel.CRD_TEMP_FRONT_HDR_IMG_FK" FromRole="CARD_TEMPLATES" ToRole="IMAGES" />
+          <NavigationProperty Name="PLAN_CARD_TEMPLATES" Relationship="CardsModel.PLNCRDTEMP_CRD_TEMP_FK" FromRole="CARD_TEMPLATES" ToRole="PLAN_CARD_TEMPLATES" />
+        </EntityType>
+        <Association Name="CRDTEMPATT_CRD_TEMP_FK">
+          <End Type="CardsModel.CARD_TEMPLATES" Role="CARD_TEMPLATES" Multiplicity="1" />
+          <End Type="CardsModel.CARD_TEMPLATE_ATTRIBUTES" Role="CARD_TEMPLATE_ATTRIBUTES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CARD_TEMPLATES">
+              <PropertyRef Name="CRD_TEMP_ID" />
+            </Principal>
+            <Dependent Role="CARD_TEMPLATE_ATTRIBUTES">
+              <PropertyRef Name="CRD_TEMP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRD_TEMP_BACK_FTR_IMG_FK">
+          <End Type="CardsModel.IMAGES" Role="IMAGES" Multiplicity="0..1" />
+          <End Type="CardsModel.CARD_TEMPLATES" Role="CARD_TEMPLATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IMAGES">
+              <PropertyRef Name="IMG_ID" />
+            </Principal>
+            <Dependent Role="CARD_TEMPLATES">
+              <PropertyRef Name="BACK_FOOTER_IMG_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRD_TEMP_FRONT_FTR_IMG_FK">
+          <End Type="CardsModel.IMAGES" Role="IMAGES" Multiplicity="0..1" />
+          <End Type="CardsModel.CARD_TEMPLATES" Role="CARD_TEMPLATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IMAGES">
+              <PropertyRef Name="IMG_ID" />
+            </Principal>
+            <Dependent Role="CARD_TEMPLATES">
+              <PropertyRef Name="FRONT_FOOTER_IMG_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRD_TEMP_FRONT_HDR_IMG_FK">
+          <End Type="CardsModel.IMAGES" Role="IMAGES" Multiplicity="0..1" />
+          <End Type="CardsModel.CARD_TEMPLATES" Role="CARD_TEMPLATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IMAGES">
+              <PropertyRef Name="IMG_ID" />
+            </Principal>
+            <Dependent Role="CARD_TEMPLATES">
+              <PropertyRef Name="FRONT_HDR_IMG_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PLNCRDTEMP_CRD_TEMP_FK">
+          <End Type="CardsModel.CARD_TEMPLATES" Role="CARD_TEMPLATES" Multiplicity="1" />
+          <End Type="CardsModel.PLAN_CARD_TEMPLATES" Role="PLAN_CARD_TEMPLATES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CARD_TEMPLATES">
+              <PropertyRef Name="CRD_TEMP_ID" />
+            </Principal>
+            <Dependent Role="PLAN_CARD_TEMPLATES">
+              <PropertyRef Name="CRD_TEMP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="CardsModelStoreContainer" CdmEntityContainer="CardEntities">
+          <EntitySetMapping Name="CARD_TXNS">
+            <EntityTypeMapping TypeName="CardsModel.CARD_TXNS">
+              <MappingFragment StoreEntitySet="CARD_TXNS">
+                <ScalarProperty Name="CRD_TXN_ID" ColumnName="CRD_TXN_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="COBRA_FLAG" ColumnName="COBRA_FLAG" />
+                <ScalarProperty Name="PLAN_TYPES" ColumnName="PLAN_TYPES" />
+                <ScalarProperty Name="NO_OF_CARDS" ColumnName="NO_OF_CARDS" />
+                <ScalarProperty Name="MAILTO_NAME" ColumnName="MAILTO_NAME" />
+                <ScalarProperty Name="MAILTO_FIRST_NAME" ColumnName="MAILTO_FIRST_NAME" />
+                <ScalarProperty Name="MAILTO_ADDRESS1" ColumnName="MAILTO_ADDRESS1" />
+                <ScalarProperty Name="MAILTO_ADDRESS2" ColumnName="MAILTO_ADDRESS2" />
+                <ScalarProperty Name="MAILTO_ADDRESS3" ColumnName="MAILTO_ADDRESS3" />
+                <ScalarProperty Name="MAILTO_CITY" ColumnName="MAILTO_CITY" />
+                <ScalarProperty Name="MAILTO_STATE" ColumnName="MAILTO_STATE" />
+                <ScalarProperty Name="MAILTO_ZIP" ColumnName="MAILTO_ZIP" />
+                <ScalarProperty Name="RELATED_PTY_ID" ColumnName="RELATED_PTY_ID" />
+                <ScalarProperty Name="PRINCIPAL_PTY_ID" ColumnName="PRINCIPAL_PTY_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CRD_BAT_ID" ColumnName="CRD_BAT_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="TXN_SOURCE_TYPE" ColumnName="TXN_SOURCE_TYPE" />
+                <ScalarProperty Name="GRP_EMP_ADDRESS" ColumnName="GRP_EMP_ADDRESS" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="CRD_TEMP_ID" ColumnName="CRD_TEMP_ID" />
+                <ScalarProperty Name="SOURCE_TXN_ID" ColumnName="SOURCE_TXN_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="COMMENTS" ColumnName="COMMENTS" />
+                <ScalarProperty Name="CARD_EFF_DATE" ColumnName="CARD_EFF_DATE" />
+                <ScalarProperty Name="NETWORK_PTY_ID" ColumnName="NETWORK_PTY_ID" />
+                <ScalarProperty Name="PORT_TXN_ID" ColumnName="PORT_TXN_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="CardsModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IMAGES">
+            <EntityTypeMapping TypeName="CardsModel.IMAGES">
+              <MappingFragment StoreEntitySet="IMAGES">
+                <ScalarProperty Name="IMG_ID" ColumnName="IMG_ID" />
+                <ScalarProperty Name="IMG_FILE_NAME" ColumnName="IMG_FILE_NAME" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NETWORK_CARD_DETAILS">
+            <EntityTypeMapping TypeName="CardsModel.NETWORK_CARD_DETAILS">
+              <MappingFragment StoreEntitySet="NETWORK_CARD_DETAILS">
+                <ScalarProperty Name="NET_CRD_DET_ID" ColumnName="NET_CRD_DET_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="IMG_ID" ColumnName="IMG_ID" />
+                <ScalarProperty Name="NET_INFO_1" ColumnName="NET_INFO_1" />
+                <ScalarProperty Name="NET_INFO_2" ColumnName="NET_INFO_2" />
+                <ScalarProperty Name="NET_INFO_3" ColumnName="NET_INFO_3" />
+                <ScalarProperty Name="NET_INFO_4" ColumnName="NET_INFO_4" />
+                <ScalarProperty Name="NET_INFO_5" ColumnName="NET_INFO_5" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="CardsModel.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_BILLING_INFO">
+            <EntityTypeMapping TypeName="CardsModel.PLAN_BILLING_INFO">
+              <MappingFragment StoreEntitySet="PLAN_BILLING_INFO">
+                <ScalarProperty Name="PLN_BIL_ID" ColumnName="PLN_BIL_ID" />
+                <ScalarProperty Name="DAY_OF_BILLING" ColumnName="DAY_OF_BILLING" />
+                <ScalarProperty Name="INVOCE_DAY" ColumnName="INVOCE_DAY" />
+                <ScalarProperty Name="AGE_DET_DATE" ColumnName="AGE_DET_DATE" />
+                <ScalarProperty Name="PRORATE_NEW_EMP" ColumnName="PRORATE_NEW_EMP" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="PAY_TRM_ID" ColumnName="PAY_TRM_ID" />
+                <ScalarProperty Name="BIL_CYL_ID" ColumnName="BIL_CYL_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ORIG_EFFECTIVE_DATE" ColumnName="ORIG_EFFECTIVE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_FUNDING_TYPES">
+            <EntityTypeMapping TypeName="CardsModel.PLAN_FUNDING_TYPES">
+              <MappingFragment StoreEntitySet="PLAN_FUNDING_TYPES">
+                <ScalarProperty Name="PLN_FND_ID" ColumnName="PLN_FND_ID" />
+                <ScalarProperty Name="PLN_FND_TYP_CODE" ColumnName="PLN_FND_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_TYPES">
+            <EntityTypeMapping TypeName="CardsModel.PLAN_TYPES">
+              <MappingFragment StoreEntitySet="PLAN_TYPES">
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="PLN_TYP_CODE" ColumnName="PLN_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="EDI_PLAN_TYPE" ColumnName="EDI_PLAN_TYPE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLANS">
+            <EntityTypeMapping TypeName="CardsModel.PLANS">
+              <MappingFragment StoreEntitySet="PLANS">
+                <ScalarProperty Name="ACA_REPORTING_FLAG" ColumnName="ACA_REPORTING_FLAG" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="PLN_NUM" ColumnName="PLN_NUM" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="AGE_DETERMINATION_TYPE" ColumnName="AGE_DETERMINATION_TYPE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PLN_FND_ID" ColumnName="PLN_FND_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="NON_BILLABLE_FLAG" ColumnName="NON_BILLABLE_FLAG" />
+                <ScalarProperty Name="ID_CARD_FLAG" ColumnName="ID_CARD_FLAG" />
+                <ScalarProperty Name="RATE_SCHEDULE_TYPE" ColumnName="RATE_SCHEDULE_TYPE" />
+                <ScalarProperty Name="POLICY_NUMBER" ColumnName="POLICY_NUMBER" />
+                <ScalarProperty Name="SALARY_REQUIRED_FLAG" ColumnName="SALARY_REQUIRED_FLAG" />
+                <ScalarProperty Name="PORTAL_DESCRIPTION" ColumnName="PORTAL_DESCRIPTION" />
+                <ScalarProperty Name="PORTAL_ENROLL_FLAG" ColumnName="PORTAL_ENROLL_FLAG" />
+                <ScalarProperty Name="EXTERNAL_PLN_NUM" ColumnName="EXTERNAL_PLN_NUM" />
+                <ScalarProperty Name="GRAND_FATHERED_PLAN_FLAG" ColumnName="GRAND_FATHERED_PLAN_FLAG" />
+                <ScalarProperty Name="HDHP_FLAG" ColumnName="HDHP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_CARD_INFO">
+            <EntityTypeMapping TypeName="CardsModel.PLAN_CARD_INFO">
+              <MappingFragment StoreEntitySet="PLAN_CARD_INFO">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLAN_CARD_INFO_5" ColumnName="PLAN_CARD_INFO_5" />
+                <ScalarProperty Name="PLAN_CARD_INFO_4" ColumnName="PLAN_CARD_INFO_4" />
+                <ScalarProperty Name="PLAN_CARD_INFO_3" ColumnName="PLAN_CARD_INFO_3" />
+                <ScalarProperty Name="PLAN_CARD_INFO_2" ColumnName="PLAN_CARD_INFO_2" />
+                <ScalarProperty Name="PLAN_CARD_INFO_1" ColumnName="PLAN_CARD_INFO_1" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="PLN_CRD_INFO_ID" ColumnName="PLN_CRD_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="REPORTING_LOCATIONS">
+            <EntityTypeMapping TypeName="CardsModel.REPORTING_LOCATIONS">
+              <MappingFragment StoreEntitySet="REPORTING_LOCATIONS">
+                <ScalarProperty Name="SHOW_ADJ_DETAILS_FLAG" ColumnName="SHOW_ADJ_DETAILS_FLAG" />
+                <ScalarProperty Name="PORTAL_VIEW_FLAG" ColumnName="PORTAL_VIEW_FLAG" />
+                <ScalarProperty Name="REP_LOC_SUMMARY_FLAG" ColumnName="REP_LOC_SUMMARY_FLAG" />
+                <ScalarProperty Name="BAL_FWD_CURR_MONTH_DAY" ColumnName="BAL_FWD_CURR_MONTH_DAY" />
+                <ScalarProperty Name="BALANCE_FORWARD_ADJ_AMT" ColumnName="BALANCE_FORWARD_ADJ_AMT" />
+                <ScalarProperty Name="BALANCE_FORWARD_DATE" ColumnName="BALANCE_FORWARD_DATE" />
+                <ScalarProperty Name="BILL_REP_LOC_ID" ColumnName="BILL_REP_LOC_ID" />
+                <ScalarProperty Name="COBRA_FLAG" ColumnName="COBRA_FLAG" />
+                <ScalarProperty Name="BIL_CENSUS_BREAK" ColumnName="BIL_CENSUS_BREAK" />
+                <ScalarProperty Name="BIL_RATE_BREAK" ColumnName="BIL_RATE_BREAK" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PARENT_REP_LOC_ID" ColumnName="PARENT_REP_LOC_ID" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="REP_LOC_CODE" ColumnName="REP_LOC_CODE" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CARD_COLUMN_NAMES">
+            <EntityTypeMapping TypeName="CardsModel.CARD_COLUMN_NAMES">
+              <MappingFragment StoreEntitySet="CARD_COLUMN_NAMES">
+                <ScalarProperty Name="COLUMN_NAME" ColumnName="COLUMN_NAME" />
+                <ScalarProperty Name="CRD_COL_ID" ColumnName="CRD_COL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CARD_PLACEHOLDERS">
+            <EntityTypeMapping TypeName="CardsModel.CARD_PLACEHOLDERS">
+              <MappingFragment StoreEntitySet="CARD_PLACEHOLDERS">
+                <ScalarProperty Name="PLACEHOLDER_NAME" ColumnName="PLACEHOLDER_NAME" />
+                <ScalarProperty Name="CRD_PLC_HOLD_ID" ColumnName="CRD_PLC_HOLD_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CARD_TEMPLATE_ATTRIBUTES">
+            <EntityTypeMapping TypeName="CardsModel.CARD_TEMPLATE_ATTRIBUTES">
+              <MappingFragment StoreEntitySet="CARD_TEMPLATE_ATTRIBUTES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="BORDER" ColumnName="BORDER" />
+                <ScalarProperty Name="FONT_WEIGHT" ColumnName="FONT_WEIGHT" />
+                <ScalarProperty Name="FONT_SIZE" ColumnName="FONT_SIZE" />
+                <ScalarProperty Name="FONT_COLOR" ColumnName="FONT_COLOR" />
+                <ScalarProperty Name="JUSTIFICATION" ColumnName="JUSTIFICATION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="FONT_STYLE" ColumnName="FONT_STYLE" />
+                <ScalarProperty Name="FONT_NAME" ColumnName="FONT_NAME" />
+                <ScalarProperty Name="CRD_COL_ID" ColumnName="CRD_COL_ID" />
+                <ScalarProperty Name="CRD_TEMP_ID" ColumnName="CRD_TEMP_ID" />
+                <ScalarProperty Name="CRD_TEMP_ATT_ID" ColumnName="CRD_TEMP_ATT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_CARD_TEMPLATES">
+            <EntityTypeMapping TypeName="CardsModel.PLAN_CARD_TEMPLATES">
+              <MappingFragment StoreEntitySet="PLAN_CARD_TEMPLATES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="CRD_TEMP_ID" ColumnName="CRD_TEMP_ID" />
+                <ScalarProperty Name="PLN_CRD_TEMP_ID" ColumnName="PLN_CRD_TEMP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CARD_BATCHES">
+            <EntityTypeMapping TypeName="CardsModel.CARD_BATCHES">
+              <MappingFragment StoreEntitySet="CARD_BATCHES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="FILENAME" ColumnName="FILENAME" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ACTION_TIME" ColumnName="ACTION_TIME" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CRD_BAT_TYPE" ColumnName="CRD_BAT_TYPE" />
+                <ScalarProperty Name="CRD_BAT_ID" ColumnName="CRD_BAT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUP_INSURED">
+            <EntityTypeMapping TypeName="CardsModel.GROUP_INSURED">
+              <MappingFragment StoreEntitySet="GROUP_INSURED">
+                <ScalarProperty Name="BENEFIT_ANNUAL_SALARY" ColumnName="BENEFIT_ANNUAL_SALARY" />
+                <ScalarProperty Name="BEN_CLS_ID" ColumnName="BEN_CLS_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="SUBSIDY_TERMINATION_DATE" ColumnName="SUBSIDY_TERMINATION_DATE" />
+                <ScalarProperty Name="SUBSIDY_EFFECTIVE_DATE" ColumnName="SUBSIDY_EFFECTIVE_DATE" />
+                <ScalarProperty Name="COBRA_SUBSIDY_FLAG" ColumnName="COBRA_SUBSIDY_FLAG" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="PORTAL_VIEW_FLAG" ColumnName="PORTAL_VIEW_FLAG" />
+                <ScalarProperty Name="CLS_DES_ID" ColumnName="CLS_DES_ID" />
+                <ScalarProperty Name="ENR_TRM_EVT_ID" ColumnName="ENR_TRM_EVT_ID" />
+                <ScalarProperty Name="COBRA_FLAG" ColumnName="COBRA_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ANNUAL_SALARY" ColumnName="ANNUAL_SALARY" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="HIRE_DATE" ColumnName="HIRE_DATE" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="GRP_INS_ID" ColumnName="GRP_INS_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_PARTICIPANTS">
+            <EntityTypeMapping TypeName="CardsModel.PLAN_PARTICIPANTS">
+              <MappingFragment StoreEntitySet="PLAN_PARTICIPANTS">
+                <ScalarProperty Name="ENR_TRM_EVT_ID" ColumnName="ENR_TRM_EVT_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="GRP_INS_ID" ColumnName="GRP_INS_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="EMPLOYEE_FLAG" ColumnName="EMPLOYEE_FLAG" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="PLN_PRT_ID" ColumnName="PLN_PRT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UPS_TXNS">
+            <EntityTypeMapping TypeName="CardsModel.UPS_TXNS">
+              <MappingFragment StoreEntitySet="UPS_TXNS">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PERSON" ColumnName="PERSON" />
+                <ScalarProperty Name="CARDREQ" ColumnName="CARDREQ" />
+                <ScalarProperty Name="ZIP4" ColumnName="ZIP4" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="ST" ColumnName="ST" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="ADDRESS" ColumnName="ADDRESS" />
+                <ScalarProperty Name="FLEX2" ColumnName="FLEX2" />
+                <ScalarProperty Name="FLEX1" ColumnName="FLEX1" />
+                <ScalarProperty Name="ADD_CHANGE" ColumnName="ADD_CHANGE" />
+                <ScalarProperty Name="COBRA" ColumnName="COBRA" />
+                <ScalarProperty Name="TRMDT" ColumnName="TRMDT" />
+                <ScalarProperty Name="EFFDT" ColumnName="EFFDT" />
+                <ScalarProperty Name="REL" ColumnName="REL" />
+                <ScalarProperty Name="SEX" ColumnName="SEX" />
+                <ScalarProperty Name="DOB" ColumnName="DOB" />
+                <ScalarProperty Name="MNAME" ColumnName="MNAME" />
+                <ScalarProperty Name="FNAME" ColumnName="FNAME" />
+                <ScalarProperty Name="LNAME" ColumnName="LNAME" />
+                <ScalarProperty Name="PLNID" ColumnName="PLNID" />
+                <ScalarProperty Name="CARDID" ColumnName="CARDID" />
+                <ScalarProperty Name="UPS_ID" ColumnName="UPS_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="CRD_BAT_ID" ColumnName="CRD_BAT_ID" />
+                <ScalarProperty Name="UPS_TXN_ID" ColumnName="UPS_TXN_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CARD_TEMPLATES">
+            <EntityTypeMapping TypeName="CardsModel.CARD_TEMPLATES">
+              <MappingFragment StoreEntitySet="CARD_TEMPLATES">
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="BACK_FOOTER_IMG_ID" ColumnName="BACK_FOOTER_IMG_ID" />
+                <ScalarProperty Name="FRONT_FOOTER_IMG_ID" ColumnName="FRONT_FOOTER_IMG_ID" />
+                <ScalarProperty Name="FRONT_HDR_IMG_ID" ColumnName="FRONT_HDR_IMG_ID" />
+                <ScalarProperty Name="BACK_BODY_INFO_5" ColumnName="BACK_BODY_INFO_5" />
+                <ScalarProperty Name="BACK_BODY_INFO_4" ColumnName="BACK_BODY_INFO_4" />
+                <ScalarProperty Name="BACK_BODY_INFO_3" ColumnName="BACK_BODY_INFO_3" />
+                <ScalarProperty Name="BACK_BODY_INFO_2" ColumnName="BACK_BODY_INFO_2" />
+                <ScalarProperty Name="BACK_BODY_INFO_1" ColumnName="BACK_BODY_INFO_1" />
+                <ScalarProperty Name="BACK_HDR_INFO_2" ColumnName="BACK_HDR_INFO_2" />
+                <ScalarProperty Name="BACK_HDR_INFO_1" ColumnName="BACK_HDR_INFO_1" />
+                <ScalarProperty Name="FRONT_BODY_INFO_4" ColumnName="FRONT_BODY_INFO_4" />
+                <ScalarProperty Name="FRONT_BODY_INFO_3" ColumnName="FRONT_BODY_INFO_3" />
+                <ScalarProperty Name="FRONT_BODY_INFO_2" ColumnName="FRONT_BODY_INFO_2" />
+                <ScalarProperty Name="FRONT_BODY_INFO_1" ColumnName="FRONT_BODY_INFO_1" />
+                <ScalarProperty Name="FRONT_HDR_INFO_3" ColumnName="FRONT_HDR_INFO_3" />
+                <ScalarProperty Name="FRONT_HDR_INFO_2" ColumnName="FRONT_HDR_INFO_2" />
+                <ScalarProperty Name="FRONT_HDR_INFO_1" ColumnName="FRONT_HDR_INFO_1" />
+                <ScalarProperty Name="BACK_HDR_LINE" ColumnName="BACK_HDR_LINE" />
+                <ScalarProperty Name="FRONT_HDR_LINE" ColumnName="FRONT_HDR_LINE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="TEMPLATE_TYPE" ColumnName="TEMPLATE_TYPE" />
+                <ScalarProperty Name="CRD_TEMP_ID" ColumnName="CRD_TEMP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="CardsModel" ZoomLevel="69">
+        <EntityTypeShape EntityType="CardsModel.CARD_TXNS" Width="1.5" PointX="3" PointY="8.25" Height="7.941630859375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CardsModel.GROUPS" Width="1.5" PointX="0.75" PointY="9.625" Height="5.2494108072916639" IsExpanded="true" />
+        <EntityTypeShape EntityType="CardsModel.IMAGES" Width="1.5" PointX="3.75" PointY="22.125" Height="2.749492187499996" IsExpanded="true" />
+        <EntityTypeShape EntityType="CardsModel.NETWORK_CARD_DETAILS" Width="1.5" PointX="6" PointY="2.625" Height="3.9033007812499996" IsExpanded="true" />
+        <EntityTypeShape EntityType="CardsModel.PARTIES" Width="1.5" PointX="0.75" PointY="0.75" Height="7.7493294270833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="CardsModel.PLAN_BILLING_INFO" Width="1.5" PointX="8.25" PointY="10.25" Height="3.9033007812499996" IsExpanded="true" />
+        <EntityTypeShape EntityType="CardsModel.PLAN_FUNDING_TYPES" Width="1.5" PointX="3.75" PointY="4" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="CardsModel.PLAN_TYPES" Width="1.5" PointX="3.75" PointY="17.5" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="CardsModel.PLANS" Width="1.5" PointX="6" PointY="8.875" Height="6.787822265625" IsExpanded="true" />
+        <AssociationConnector Association="CardsModel.CRDTXN_GRP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="13.522341430675736" />
+          <ConnectorPoint PointX="3" PointY="13.522341430675736" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.CRDTXN_NET_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="8.3906406271299936" />
+          <ConnectorPoint PointX="2.6666666666666665" PointY="8.3906406271299936" />
+          <ConnectorPoint PointX="2.8333333333333335" PointY="8.3906406271299936" />
+          <ConnectorPoint PointX="3" PointY="8.3906406271299936" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.CRDTXN_PLN_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="6" PointY="12.589819179443996" />
+          <ConnectorPoint PointX="5.708333333333333" PointY="12.589819179443996" />
+          <ConnectorPoint PointX="5.541666666666667" PointY="12.589819179443996" />
+          <ConnectorPoint PointX="4.5" PointY="12.589819179443996" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.CRDTXN_PRIN_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="8.9465506792559957" />
+          <ConnectorPoint PointX="2.6666666666666665" PointY="8.9465506792559957" />
+          <ConnectorPoint PointX="2.8333333333333335" PointY="8.9465506792559957" />
+          <ConnectorPoint PointX="3" PointY="8.9465506792559957" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.CRDTXN_REL_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="8.6685956531929946" />
+          <ConnectorPoint PointX="2.6666666666666665" PointY="8.6685956531929946" />
+          <ConnectorPoint PointX="2.8333333333333335" PointY="8.6685956531929946" />
+          <ConnectorPoint PointX="3" PointY="8.6685956531929946" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.PLN_GRP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="11.525875203563768" />
+          <ConnectorPoint PointX="2.75" PointY="11.525875203563768" />
+          <ConnectorPoint PointX="2.75" PointY="8" />
+          <ConnectorPoint PointX="5.541666666666667" PointY="7.9999999999999991" />
+          <ConnectorPoint PointX="5.770833333333333" PointY="8" />
+          <ConnectorPoint PointX="6.75" PointY="8" />
+          <ConnectorPoint PointX="6.75" PointY="8.875" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.NETCRDDET_IMG_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="5.25" PointY="22.126152846153843" />
+          <ConnectorPoint PointX="5.625" PointY="21.751152846153843" />
+          <ConnectorPoint PointX="5.625" PointY="4.936027390625" />
+          <ConnectorPoint PointX="6" PointY="4.936027390625" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.NETCRDDET_PTY_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="3.28125" />
+          <ConnectorPoint PointX="6" PointY="3.28125" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.PLAN_BILL_PLN_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="7.5" PointY="12.476860809326173" />
+          <ConnectorPoint PointX="7.916666666666667" PointY="12.476860809326173" />
+          <ConnectorPoint PointX="8.0833333333333339" PointY="12.476860809326173" />
+          <ConnectorPoint PointX="8.25" PointY="12.476860809326173" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.PLN_PLN_FND_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="5.25" PointY="6.6871834951923068" />
+          <ConnectorPoint PointX="5.5660744349011217" PointY="7.0032579300934277" />
+          <ConnectorPoint PointX="5.6839255650988791" PointY="7.121109060291186" />
+          <ConnectorPoint PointX="5.6875" PointY="7.1246834951923068" />
+          <ConnectorPoint PointX="5.6875" PointY="10.701157589722005" />
+          <ConnectorPoint PointX="6" PointY="10.701157589722005" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.PLN_PLN_TYP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="5.25" PointY="17.563460538461534" />
+          <ConnectorPoint PointX="5.5660744349011209" PointY="17.247386103560412" />
+          <ConnectorPoint PointX="5.6839255650988791" PointY="17.129534973362656" />
+          <ConnectorPoint PointX="5.6875" PointY="17.125960538461534" />
+          <ConnectorPoint PointX="5.6875" PointY="14.542175587117825" />
+          <ConnectorPoint PointX="6" PointY="14.542175587117825" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="CardsModel.PLAN_CARD_INFO" Width="1.5" PointX="8.25" PointY="15.625" Height="3.5186979166666692" />
+        <AssociationConnector Association="CardsModel.PLNCRDINFO_PLN_FK" >
+          <ConnectorPoint PointX="7.5" PointY="16.028513997395834" />
+          <ConnectorPoint PointX="7.854166666666667" PointY="16.028513997395834" />
+          <ConnectorPoint PointX="8.0833333333333339" PointY="16.028513997395834" />
+          <ConnectorPoint PointX="8.25" PointY="16.028513997395834" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="CardsModel.REPORTING_LOCATIONS" Width="1.5" PointX="3" PointY="26.125" Height="6.4032194010416639" />
+        <AssociationConnector Association="CardsModel.CRDTXN_REP_LOC_FK" >
+          <ConnectorPoint PointX="3.2034615384615384" PointY="26.125" />
+          <ConnectorPoint PointX="3.2034615384615384" PointY="16.576233723958332" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.REP_LOC_GRP_FK" >
+          <ConnectorPoint PointX="1.5" PointY="15.451315104166666" />
+          <ConnectorPoint PointX="1.5" PointY="29.5189111328125" />
+          <ConnectorPoint PointX="3" PointY="29.5189111328125" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.REP_LOC_REP_LOC_COBRA_FK" >
+          <ConnectorPoint PointX="3.5319230769230767" PointY="32.912822265625" />
+          <ConnectorPoint PointX="3.5319230769230767" PointY="33.162822265625" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="33.162822265625" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="32.912822265625" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.REP_LOC_REP_LOC_FK" >
+          <ConnectorPoint PointX="3.5319230769230767" PointY="26.125" />
+          <ConnectorPoint PointX="3.5319230769230767" PointY="25.875" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="25.875" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="26.125" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="CardsModel.CARD_COLUMN_NAMES" Width="1.5" PointX="6" PointY="17" Height="1.5956835937500031" />
+        <EntityTypeShape EntityType="CardsModel.CARD_PLACEHOLDERS" Width="1.5" PointX="8.375" PointY="0.75" Height="1.4033821614583388" />
+        <EntityTypeShape EntityType="CardsModel.CARD_TEMPLATE_ATTRIBUTES" Width="1.5" PointX="8.25" PointY="21.625" Height="4.2879036458333388" />
+        <EntityTypeShape EntityType="CardsModel.PLAN_CARD_TEMPLATES" Width="1.5" PointX="11.25" PointY="16.625" Height="2.9417936197916674" />
+        <AssociationConnector Association="CardsModel.CRDTEMPATT_CRDCOLNAME_FK" >
+          <ConnectorPoint PointX="7.5" PointY="18.595683593750003" />
+          <ConnectorPoint PointX="7.875" PointY="18.970683593750003" />
+          <ConnectorPoint PointX="7.875" PointY="23.768951822916669" />
+          <ConnectorPoint PointX="8.25" PointY="23.768951822916669" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.PLNCRDTEMP_PLN_FK" >
+          <ConnectorPoint PointX="7.5" PointY="10.847802904663093" />
+          <ConnectorPoint PointX="8" PointY="10.847802904663093" />
+          <ConnectorPoint PointX="8" PointY="14.40330078125" />
+          <ConnectorPoint PointX="9.7760416666666661" PointY="14.40330078125" />
+          <ConnectorPoint PointX="9.9427083333333339" PointY="14.40330078125" />
+          <ConnectorPoint PointX="10.791666666666666" PointY="14.40330078125" />
+          <ConnectorPoint PointX="10.958333333333334" PointY="14.40330078125" />
+          <ConnectorPoint PointX="11" PointY="14.40330078125" />
+          <ConnectorPoint PointX="11" PointY="16.018616536458332" />
+          <ConnectorPoint PointX="11.541667166666665" PointY="16.018616536458332" />
+          <ConnectorPoint PointX="11.708333833333333" PointY="16.018616536458332" />
+          <ConnectorPoint PointX="12.18749975" PointY="16.018616536458332" />
+          <ConnectorPoint PointX="12.18749975" PointY="16.625" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="CardsModel.CARD_BATCHES" Width="1.5" PointX="8.375" PointY="4" Height="3.3263964843750031" />
+        <AssociationConnector Association="CardsModel.CRDTXN_CRDBAT_FK" >
+          <ConnectorPoint PointX="9.84375" PointY="7.5186979166666656" />
+          <ConnectorPoint PointX="9.84375" PointY="8.53125" />
+          <ConnectorPoint PointX="6.833333333333333" PointY="8.53125" />
+          <ConnectorPoint PointX="6.666666666666667" PointY="8.53125" />
+          <ConnectorPoint PointX="5.770833333333333" PointY="8.53125" />
+          <ConnectorPoint PointX="5.541666666666667" PointY="8.53125" />
+          <ConnectorPoint PointX="4.5" PointY="8.53125" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="CardsModel.GROUP_INSURED" Width="1.5" PointX="11.25" PointY="9.75" Height="6.0186165364583317" />
+        <EntityTypeShape EntityType="CardsModel.PLAN_PARTICIPANTS" Width="1.5" PointX="13.5" PointY="6.375" Height="4.2879036458333388" />
+        <AssociationConnector Association="CardsModel.GRP_INS_GRP_FK" >
+          <ConnectorPoint PointX="1.9062519999999998" PointY="15.451315104166666" />
+          <ConnectorPoint PointX="1.9062519999999998" PointY="16.75" />
+          <ConnectorPoint PointX="3.1201282051282049" PointY="16.75" />
+          <ConnectorPoint PointX="3.1201282051282049" PointY="16.75" />
+          <ConnectorPoint PointX="3.2867948717948718" PointY="16.75" />
+          <ConnectorPoint PointX="3.2867948717948718" PointY="16.75" />
+          <ConnectorPoint PointX="5.541666666666667" PointY="16.75" />
+          <ConnectorPoint PointX="5.770833333333333" PointY="16.75" />
+          <ConnectorPoint PointX="7.9375" PointY="16.75" />
+          <ConnectorPoint PointX="7.9375" PointY="14.65330078125" />
+          <ConnectorPoint PointX="9.7760416666666661" PointY="14.65330078125" />
+          <ConnectorPoint PointX="9.7760416666666661" PointY="14.65330078125" />
+          <ConnectorPoint PointX="9.9427083333333339" PointY="14.65330078125" />
+          <ConnectorPoint PointX="9.9427083333333339" PointY="14.65330078125" />
+          <ConnectorPoint PointX="10.875" PointY="14.65330078125" />
+          <ConnectorPoint PointX="10.875" PointY="12.076650890625" />
+          <ConnectorPoint PointX="11.25" PointY="12.076650890625" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.GRP_INS_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="2.3891910807291694" />
+          <ConnectorPoint PointX="12" PointY="2.3891910807291694" />
+          <ConnectorPoint PointX="12" PointY="9.75" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.GRP_INS_REP_LOC_FK" >
+          <ConnectorPoint PointX="4.5" PointY="31.058701656575522" />
+          <ConnectorPoint PointX="10.75" PointY="31.058701656575522" />
+          <ConnectorPoint PointX="10.75" PointY="16.143616536458332" />
+          <ConnectorPoint PointX="11.625000499999999" PointY="16.143616536458332" />
+          <ConnectorPoint PointX="11.625000499999999" PointY="15.768616536458332" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.PLN_PRT_GRP_INS_FK" >
+          <ConnectorPoint PointX="12.75" PointY="10.206451822916669" />
+          <ConnectorPoint PointX="13.5" PointY="10.206451822916669" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.PLN_PRT_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="7.7280989583333328" />
+          <ConnectorPoint PointX="5.541666666666667" PointY="7.7280989583333319" />
+          <ConnectorPoint PointX="5.770833333333333" PointY="7.7280989583333328" />
+          <ConnectorPoint PointX="9.7604166666666661" PointY="7.7280989583333319" />
+          <ConnectorPoint PointX="9.9427083333333339" PointY="7.7280989583333328" />
+          <ConnectorPoint PointX="11.916666666666666" PointY="7.7280989583333319" />
+          <ConnectorPoint PointX="12.083333333333334" PointY="7.7280989583333328" />
+          <ConnectorPoint PointX="13.5" PointY="7.7280989583333328" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.PLN_PRT_PLN_FK" >
+          <ConnectorPoint PointX="7.5" PointY="9.28125" />
+          <ConnectorPoint PointX="9.7760416666666661" PointY="9.28125" />
+          <ConnectorPoint PointX="9.9427083333333339" PointY="9.28125" />
+          <ConnectorPoint PointX="11.916666666666666" PointY="9.28125" />
+          <ConnectorPoint PointX="12.083333333333334" PointY="9.28125" />
+          <ConnectorPoint PointX="13.5" PointY="9.28125" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="CardsModel.UPS_TXNS" Width="1.5" PointX="13.625" PointY="11.625" Height="8.3262337239583388" />
+        <AssociationConnector Association="CardsModel.UPSTXN_CRDBAT_FK" >
+          <ConnectorPoint PointX="9.859375" PointY="7.5186979166666656" />
+          <ConnectorPoint PointX="9.859375" PointY="19.694112955729171" />
+          <ConnectorPoint PointX="10.666666666666666" PointY="19.694112955729171" />
+          <ConnectorPoint PointX="10.833333333333334" PointY="19.694112955729171" />
+          <ConnectorPoint PointX="11.916666666666666" PointY="19.694112955729171" />
+          <ConnectorPoint PointX="12.083333333333334" PointY="19.694112955729171" />
+          <ConnectorPoint PointX="13.625" PointY="19.694112955729171" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.UPSTXN_GRP_FK" >
+          <ConnectorPoint PointX="1.093748" PointY="15.451315104166666" />
+          <ConnectorPoint PointX="1.093748" PointY="16.75" />
+          <ConnectorPoint PointX="1.4166666666666667" PointY="16.75" />
+          <ConnectorPoint PointX="1.5833333333333333" PointY="16.75" />
+          <ConnectorPoint PointX="3.1201282051282049" PointY="16.75" />
+          <ConnectorPoint PointX="3.2867948717948718" PointY="16.75" />
+          <ConnectorPoint PointX="5.541666666666667" PointY="16.75" />
+          <ConnectorPoint PointX="5.770833333333333" PointY="16.75" />
+          <ConnectorPoint PointX="8" PointY="16.75" />
+          <ConnectorPoint PointX="8" PointY="15.375" />
+          <ConnectorPoint PointX="9.7760416666666661" PointY="15.375" />
+          <ConnectorPoint PointX="9.9427083333333339" PointY="15.375" />
+          <ConnectorPoint PointX="10.916666666666666" PointY="15.375" />
+          <ConnectorPoint PointX="11.083333333333334" PointY="15.375" />
+          <ConnectorPoint PointX="11.125" PointY="15.375" />
+          <ConnectorPoint PointX="11.125" PointY="16.034241536458332" />
+          <ConnectorPoint PointX="11.541667166666665" PointY="16.034241536458332" />
+          <ConnectorPoint PointX="11.708333833333333" PointY="16.034241536458332" />
+          <ConnectorPoint PointX="13.25" PointY="16.034241536458332" />
+          <ConnectorPoint PointX="13.25" PointY="15.628304477864592" />
+          <ConnectorPoint PointX="13.625" PointY="15.628304477864592" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.UPSTXN_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="2.5070980403645784" />
+          <ConnectorPoint PointX="11.916666666666666" PointY="2.507098040364578" />
+          <ConnectorPoint PointX="12.083333333333334" PointY="2.5070980403645784" />
+          <ConnectorPoint PointX="15.09375" PointY="2.5070980403645784" />
+          <ConnectorPoint PointX="15.09375" PointY="11.625" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.UPSTXN_PLN_TYP_FK" >
+          <ConnectorPoint PointX="5.25" PointY="19.885173339843753" />
+          <ConnectorPoint PointX="5.541666666666667" PointY="19.885173339843753" />
+          <ConnectorPoint PointX="5.708333333333333" PointY="19.885173339843753" />
+          <ConnectorPoint PointX="7.791666666666667" PointY="19.885173339843753" />
+          <ConnectorPoint PointX="7.958333333333333" PointY="19.885173339843753" />
+          <ConnectorPoint PointX="10.666666666666666" PointY="19.885173339843753" />
+          <ConnectorPoint PointX="10.833333333333334" PointY="19.885173339843753" />
+          <ConnectorPoint PointX="11.916666666666666" PointY="19.885173339843753" />
+          <ConnectorPoint PointX="12.083333333333334" PointY="19.885173339843753" />
+          <ConnectorPoint PointX="13.625" PointY="19.885173339843753" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.UPSTXN_REP_LOC_FK" >
+          <ConnectorPoint PointX="4.5" PointY="28.81064666406251" />
+          <ConnectorPoint PointX="10.666666666666666" PointY="28.81064666406251" />
+          <ConnectorPoint PointX="10.833333333333334" PointY="28.81064666406251" />
+          <ConnectorPoint PointX="14.375" PointY="28.81064666406251" />
+          <ConnectorPoint PointX="14.375" PointY="19.951233723958339" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="CardsModel.CARD_TEMPLATES" Width="1.5" PointX="6" PointY="20.125" Height="7.36472656250001" />
+        <AssociationConnector Association="CardsModel.CRDTEMPATT_CRD_TEMP_FK" >
+          <ConnectorPoint PointX="7.5" PointY="22.634475911458335" />
+          <ConnectorPoint PointX="7.791666666666667" PointY="22.634475911458335" />
+          <ConnectorPoint PointX="7.958333333333333" PointY="22.634475911458335" />
+          <ConnectorPoint PointX="8.25" PointY="22.634475911458335" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.CRD_TEMP_BACK_FTR_IMG_FK" >
+          <ConnectorPoint PointX="5.25" PointY="23.820027165264424" />
+          <ConnectorPoint PointX="6" PointY="23.820027165264424" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.CRD_TEMP_FRONT_FTR_IMG_FK" >
+          <ConnectorPoint PointX="5.25" PointY="22.941842505709133" />
+          <ConnectorPoint PointX="6" PointY="22.941842505709133" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.CRD_TEMP_FRONT_HDR_IMG_FK" >
+          <ConnectorPoint PointX="5.25" PointY="24.698211824819715" />
+          <ConnectorPoint PointX="6" PointY="24.698211824819715" />
+        </AssociationConnector>
+        <AssociationConnector Association="CardsModel.PLNCRDTEMP_CRD_TEMP_FK" >
+          <ConnectorPoint PointX="7.5" PointY="26.732565104166675" />
+          <ConnectorPoint PointX="10.666666666666666" PointY="26.732565104166675" />
+          <ConnectorPoint PointX="10.833333333333334" PointY="26.732565104166675" />
+          <ConnectorPoint PointX="12" PointY="26.732565104166675" />
+          <ConnectorPoint PointX="12" PointY="19.566793619791667" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

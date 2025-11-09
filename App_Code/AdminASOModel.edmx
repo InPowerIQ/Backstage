@@ -1,0 +1,289 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="AdminASOModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="AdminASOModelStoreContainer">
+          <EntitySet Name="ASO_SERVICE_STATUS" EntityType="AdminASOModel.Store.ASO_SERVICE_STATUS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ASO_SERVICE_TYPES" EntityType="AdminASOModel.Store.ASO_SERVICE_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="INTERFACE_ACCOUNTS" EntityType="AdminASOModel.Store.INTERFACE_ACCOUNTS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="AST_INT_ACC_FK" Association="AdminASOModel.Store.AST_INT_ACC_FK">
+            <End Role="INTERFACE_ACCOUNTS" EntitySet="INTERFACE_ACCOUNTS" />
+            <End Role="ASO_SERVICE_TYPES" EntitySet="ASO_SERVICE_TYPES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ASO_SERVICE_STATUS">
+          <Key>
+            <PropertyRef Name="ASO_SRV_STA_ID" />
+          </Key>
+          <Property Name="ASO_SRV_STA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ASO_STATUS_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ASO_SERVICE_TYPES">
+          <Key>
+            <PropertyRef Name="AST_ID" />
+          </Key>
+          <Property Name="AST_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ASO_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="INT_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="DEF_SEQ_NUM" Type="number" Nullable="false" Precision="30" />
+          <Property Name="DEF_DRAFT_BY_EDAS" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DEF_DRAFT_BY_PAYROLL_PROVIDER" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DEF_PAID_OUT" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DEF_PAYMENT_METHOD" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DEF_DOCUMENT_REQUIRED" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DEF_ADVANCE_DRAFT_DAYS" Type="number" Nullable="false" Precision="3" />
+          <Property Name="DEF_INCLUDE_FOR_FEE_CALC" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SYSTEM_DEFINED" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="INTERFACE_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="INT_ACC_ID" />
+          </Key>
+          <Property Name="INT_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GL_ACCOUNT" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ADJUST_PENNY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="IRS_5500_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="IRS_5500_AGG_SPEC" Type="varchar2" MaxLength="10" />
+          <Property Name="IRS_5500_COMMISSION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EDH_ALLOWANCE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CARRIER_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="AMC_ALLOWANCE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MGU_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="RESERVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COBRA_ADMIN_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="TAX_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PPO_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="TECH_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="IAC_FEE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ESCROW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="AST_INT_ACC_FK">
+          <End Role="INTERFACE_ACCOUNTS" Type="AdminASOModel.Store.INTERFACE_ACCOUNTS" Multiplicity="1" />
+          <End Role="ASO_SERVICE_TYPES" Type="AdminASOModel.Store.ASO_SERVICE_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INTERFACE_ACCOUNTS">
+              <PropertyRef Name="INT_ACC_ID" />
+            </Principal>
+            <Dependent Role="ASO_SERVICE_TYPES">
+              <PropertyRef Name="INT_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AdminASOModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="AdminASOEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ASO_SERVICE_STATUS" EntityType="AdminASOModel.ASO_SERVICE_STATUS" />
+          <EntitySet Name="ASO_SERVICE_TYPES" EntityType="AdminASOModel.ASO_SERVICE_TYPES" />
+          <EntitySet Name="INTERFACE_ACCOUNTS" EntityType="AdminASOModel.INTERFACE_ACCOUNTS" />
+          <AssociationSet Name="AST_INT_ACC_FK" Association="AdminASOModel.AST_INT_ACC_FK">
+            <End Role="INTERFACE_ACCOUNTS" EntitySet="INTERFACE_ACCOUNTS" />
+            <End Role="ASO_SERVICE_TYPES" EntitySet="ASO_SERVICE_TYPES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ASO_SERVICE_STATUS">
+          <Key>
+            <PropertyRef Name="ASO_SRV_STA_ID" />
+          </Key>
+          <Property Name="ASO_SRV_STA_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ASO_STATUS_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ASO_SERVICE_TYPES">
+          <Key>
+            <PropertyRef Name="AST_ID" />
+          </Key>
+          <Property Name="AST_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ASO_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="INT_ACC_ID" Type="Int32" Nullable="false" />
+          <Property Name="DEF_SEQ_NUM" Type="Decimal" Nullable="false" Precision="30" Scale="0" />
+          <Property Name="DEF_DRAFT_BY_EDAS" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DEF_DRAFT_BY_PAYROLL_PROVIDER" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DEF_PAID_OUT" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DEF_PAYMENT_METHOD" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DEF_DOCUMENT_REQUIRED" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DEF_ADVANCE_DRAFT_DAYS" Type="Int16" Nullable="false" />
+          <Property Name="DEF_INCLUDE_FOR_FEE_CALC" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="SYSTEM_DEFINED" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="INTERFACE_ACCOUNTS" Relationship="AdminASOModel.AST_INT_ACC_FK" FromRole="ASO_SERVICE_TYPES" ToRole="INTERFACE_ACCOUNTS" />
+        </EntityType>
+        <EntityType Name="INTERFACE_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="INT_ACC_ID" />
+          </Key>
+          <Property Name="INT_ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GL_ACCOUNT" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ADJUST_PENNY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="IRS_5500_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="IRS_5500_AGG_SPEC" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="IRS_5500_COMMISSION_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EDH_ALLOWANCE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CARRIER_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="AMC_ALLOWANCE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MGU_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="RESERVE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="COBRA_ADMIN_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="PPO_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="TECH_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="IAC_FEE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ESCROW_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="ASO_SERVICE_TYPES" Relationship="AdminASOModel.AST_INT_ACC_FK" FromRole="INTERFACE_ACCOUNTS" ToRole="ASO_SERVICE_TYPES" />
+        </EntityType>
+        <Association Name="AST_INT_ACC_FK">
+          <End Role="INTERFACE_ACCOUNTS" Type="AdminASOModel.INTERFACE_ACCOUNTS" Multiplicity="1" />
+          <End Role="ASO_SERVICE_TYPES" Type="AdminASOModel.ASO_SERVICE_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INTERFACE_ACCOUNTS">
+              <PropertyRef Name="INT_ACC_ID" />
+            </Principal>
+            <Dependent Role="ASO_SERVICE_TYPES">
+              <PropertyRef Name="INT_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AdminASOModelStoreContainer" CdmEntityContainer="AdminASOEntities">
+          <EntitySetMapping Name="ASO_SERVICE_STATUS">
+            <EntityTypeMapping TypeName="AdminASOModel.ASO_SERVICE_STATUS">
+              <MappingFragment StoreEntitySet="ASO_SERVICE_STATUS">
+                <ScalarProperty Name="ASO_SRV_STA_ID" ColumnName="ASO_SRV_STA_ID" />
+                <ScalarProperty Name="ASO_STATUS_CODE" ColumnName="ASO_STATUS_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ASO_SERVICE_TYPES">
+            <EntityTypeMapping TypeName="AdminASOModel.ASO_SERVICE_TYPES">
+              <MappingFragment StoreEntitySet="ASO_SERVICE_TYPES">
+                <ScalarProperty Name="AST_ID" ColumnName="AST_ID" />
+                <ScalarProperty Name="ASO_CODE" ColumnName="ASO_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="INT_ACC_ID" ColumnName="INT_ACC_ID" />
+                <ScalarProperty Name="DEF_SEQ_NUM" ColumnName="DEF_SEQ_NUM" />
+                <ScalarProperty Name="DEF_DRAFT_BY_EDAS" ColumnName="DEF_DRAFT_BY_EDAS" />
+                <ScalarProperty Name="DEF_DRAFT_BY_PAYROLL_PROVIDER" ColumnName="DEF_DRAFT_BY_PAYROLL_PROVIDER" />
+                <ScalarProperty Name="DEF_PAID_OUT" ColumnName="DEF_PAID_OUT" />
+                <ScalarProperty Name="DEF_PAYMENT_METHOD" ColumnName="DEF_PAYMENT_METHOD" />
+                <ScalarProperty Name="DEF_DOCUMENT_REQUIRED" ColumnName="DEF_DOCUMENT_REQUIRED" />
+                <ScalarProperty Name="DEF_ADVANCE_DRAFT_DAYS" ColumnName="DEF_ADVANCE_DRAFT_DAYS" />
+                <ScalarProperty Name="DEF_INCLUDE_FOR_FEE_CALC" ColumnName="DEF_INCLUDE_FOR_FEE_CALC" />
+                <ScalarProperty Name="SYSTEM_DEFINED" ColumnName="SYSTEM_DEFINED" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="INTERFACE_ACCOUNTS">
+            <EntityTypeMapping TypeName="AdminASOModel.INTERFACE_ACCOUNTS">
+              <MappingFragment StoreEntitySet="INTERFACE_ACCOUNTS">
+                <ScalarProperty Name="INT_ACC_ID" ColumnName="INT_ACC_ID" />
+                <ScalarProperty Name="GL_ACCOUNT" ColumnName="GL_ACCOUNT" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ADJUST_PENNY_FLAG" ColumnName="ADJUST_PENNY_FLAG" />
+                <ScalarProperty Name="IRS_5500_FEE_FLAG" ColumnName="IRS_5500_FEE_FLAG" />
+                <ScalarProperty Name="IRS_5500_AGG_SPEC" ColumnName="IRS_5500_AGG_SPEC" />
+                <ScalarProperty Name="IRS_5500_COMMISSION_FLAG" ColumnName="IRS_5500_COMMISSION_FLAG" />
+                <ScalarProperty Name="EDH_ALLOWANCE_FLAG" ColumnName="EDH_ALLOWANCE_FLAG" />
+                <ScalarProperty Name="CARRIER_FEE_FLAG" ColumnName="CARRIER_FEE_FLAG" />
+                <ScalarProperty Name="AMC_ALLOWANCE_FLAG" ColumnName="AMC_ALLOWANCE_FLAG" />
+                <ScalarProperty Name="MGU_FEE_FLAG" ColumnName="MGU_FEE_FLAG" />
+                <ScalarProperty Name="RESERVE_FLAG" ColumnName="RESERVE_FLAG" />
+                <ScalarProperty Name="COBRA_ADMIN_FEE_FLAG" ColumnName="COBRA_ADMIN_FEE_FLAG" />
+                <ScalarProperty Name="TAX_FLAG" ColumnName="TAX_FLAG" />
+                <ScalarProperty Name="PPO_FEE_FLAG" ColumnName="PPO_FEE_FLAG" />
+                <ScalarProperty Name="TECH_FEE_FLAG" ColumnName="TECH_FEE_FLAG" />
+                <ScalarProperty Name="IAC_FEE_FLAG" ColumnName="IAC_FEE_FLAG" />
+                <ScalarProperty Name="ESCROW_FLAG" ColumnName="ESCROW_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="AdminASOModel">
+        <EntityTypeShape EntityType="AdminASOModel.ASO_SERVICE_STATUS" Width="1.5" PointX="5.75" PointY="0.75" Height="2.5571907552083335" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminASOModel.ASO_SERVICE_TYPES" Width="1.5" PointX="3" PointY="1.625" Height="4.6725065104166656" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminASOModel.INTERFACE_ACCOUNTS" Width="1.5" PointX="0.75" PointY="1.125" Height="5.6340136718750014" IsExpanded="true" />
+        <AssociationConnector Association="AdminASOModel.AST_INT_ACC_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="3.9612532552083328" />
+          <ConnectorPoint PointX="3" PointY="3.9612532552083328" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,1111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="CommissionModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="CommissionModelStoreContainer">
+          <EntitySet Name="COMM_FUND_ALLOCATIONS" EntityType="CommissionModel.Store.COMM_FUND_ALLOCATIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="COMM_GROUPS" EntityType="CommissionModel.Store.COMM_GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="COMM_INTERFACE_ACCOUNTS" EntityType="CommissionModel.Store.COMM_INTERFACE_ACCOUNTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="COMM_PLAN_TYPES" EntityType="CommissionModel.Store.COMM_PLAN_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="COMM_PLANS" EntityType="CommissionModel.Store.COMM_PLANS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="COMM_RECEIPT_HDRS" EntityType="CommissionModel.Store.COMM_RECEIPT_HDRS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="COMM_RECEIVABLES" EntityType="CommissionModel.Store.COMM_RECEIVABLES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PARTIES" EntityType="CommissionModel.Store.PARTIES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="CFA_CIA_FK" Association="CommissionModel.Store.CFA_CIA_FK">
+            <End Role="COMM_INTERFACE_ACCOUNTS" EntitySet="COMM_INTERFACE_ACCOUNTS" />
+            <End Role="COMM_FUND_ALLOCATIONS" EntitySet="COMM_FUND_ALLOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="CFA_CP1_FK" Association="CommissionModel.Store.CFA_CP1_FK">
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+            <End Role="COMM_FUND_ALLOCATIONS" EntitySet="COMM_FUND_ALLOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="CFA_RECIPIENT_PTY_FK" Association="CommissionModel.Store.CFA_RECIPIENT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_FUND_ALLOCATIONS" EntitySet="COMM_FUND_ALLOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="CP1_AGENCY_PTY_FK" Association="CommissionModel.Store.CP1_AGENCY_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="CP1_CG_FK" Association="CommissionModel.Store.CP1_CG_FK">
+            <End Role="COMM_GROUPS" EntitySet="COMM_GROUPS" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="CP1_CP_FK" Association="CommissionModel.Store.CP1_CP_FK">
+            <End Role="COMM_PLAN_TYPES" EntitySet="COMM_PLAN_TYPES" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="CP1_PTY_AGENT_FK" Association="CommissionModel.Store.CP1_PTY_AGENT_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="CP1_PTY_CARRIER_FK" Association="CommissionModel.Store.CP1_PTY_CARRIER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="CP1_PTY_REFERRED_BY_FK" Association="CommissionModel.Store.CP1_PTY_REFERRED_BY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="CP1_PTY_REGISTERED_AGENT_FK" Association="CommissionModel.Store.CP1_PTY_REGISTERED_AGENT_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="CR_CP1_FK" Association="CommissionModel.Store.CR_CP1_FK">
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+            <End Role="COMM_RECEIVABLES" EntitySet="COMM_RECEIVABLES" />
+          </AssociationSet>
+          <AssociationSet Name="CR_CRH_FK" Association="CommissionModel.Store.CR_CRH_FK">
+            <End Role="COMM_RECEIPT_HDRS" EntitySet="COMM_RECEIPT_HDRS" />
+            <End Role="COMM_RECEIVABLES" EntitySet="COMM_RECEIVABLES" />
+          </AssociationSet>
+          <AssociationSet Name="CRH_CARR_PTY_FK" Association="CommissionModel.Store.CRH_CARR_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_RECEIPT_HDRS" EntitySet="COMM_RECEIPT_HDRS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="COMM_FUND_ALLOCATIONS">
+          <Key>
+            <PropertyRef Name="COMM_FND_ID" />
+          </Key>
+          <Property Name="COMM_FND_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PERCENTAGE" Type="number" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="ALLOC_ADJUST_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="RECIPIENT_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="COMM_PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="COMM_ACC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="AGENT_REP_COMM_PERCENT" Type="number" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="AGENT_REP_RECD_PERCENT" Type="number" Nullable="false" Precision="6" Scale="3" />
+        </EntityType>
+        <EntityType Name="COMM_GROUPS">
+          <Key>
+            <PropertyRef Name="COMM_GRP_ID" />
+          </Key>
+          <Property Name="COMM_GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="RECEIVABLE_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="STATE" Type="varchar2" Nullable="false" MaxLength="2" />
+        </EntityType>
+        <EntityType Name="COMM_INTERFACE_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="COMM_ACC_ID" />
+          </Key>
+          <Property Name="COMM_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="COMM_GL_NUMBER" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="COMM_PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="COMM_PLN_TYP_ID" />
+          </Key>
+          <Property Name="COMM_PLN_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="COMM_PLN_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="COMM_PLN_TYP_DESC" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="AUTO_GEN_RECEIVABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="COMM_PLANS">
+          <Key>
+            <PropertyRef Name="COMM_PLN_ID" />
+          </Key>
+          <Property Name="COMM_PLN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRODUCT_TYPE" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="COMM_CALC_METHOD" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="RENEWAL_DATE" Type="date" Nullable="false" />
+          <Property Name="GROUP_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="POLICY_NUMBER" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="PROJ_PREMIUM_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="PROJ_HEADCOUNT" Type="number" Nullable="false" Precision="5" />
+          <Property Name="PROJ_COMM_PERCENT" Type="number" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="PROJ_COMM_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="REGISTERED_AGENT_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="REFERRED_BY_PTY_ID" Type="number" Precision="10" />
+          <Property Name="COMM_GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="COMM_PLN_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CARRIER_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="AGENT_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="AGENCY_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="REMARKS" Type="varchar2" MaxLength="512" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="COMM_RECEIPT_HDRS">
+          <Key>
+            <PropertyRef Name="COMM_REC_HDR_ID" />
+          </Key>
+          <Property Name="COMM_REC_HDR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PAYMENT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DOC_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="DOCUMENT_DATE" Type="date" Nullable="false" />
+          <Property Name="STATEMENT_DATE" Type="date" Nullable="false" />
+          <Property Name="RECEIVED_DATE" Type="date" Nullable="false" />
+          <Property Name="UNAPPLIED_AMT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="EXP_BCH_ID" Type="number" Precision="10" />
+          <Property Name="COMM_REC_BCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CARRIER_PTY_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="COMM_RECEIVABLES">
+          <Key>
+            <PropertyRef Name="COMM_RCV_ID" />
+          </Key>
+          <Property Name="COMM_RCV_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="START_DATE" Type="date" Nullable="false" />
+          <Property Name="END_DATE" Type="date" Nullable="false" />
+          <Property Name="RECEIVABLE_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="PROJ_PREMIUM_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="PROJ_HEADCOUNT" Type="number" Nullable="false" Precision="5" />
+          <Property Name="PROJ_COMM_PERCENT" Type="number" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="PROJ_COMM_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="GL_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="COMM_PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="AUTO_GENERATED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="REMARKS" Type="varchar2" MaxLength="512" />
+          <Property Name="ACTUAL_COMM_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="ACTUAL_PREMIUM_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="ACTUAL_HEADCOUNT" Type="number" Nullable="false" Precision="5" />
+          <Property Name="COMM_REC_HDR_ID" Type="number" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ACTUAL_COMM_PERCENT" Type="number" Nullable="false" Precision="6" Scale="3" />
+        </EntityType>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Name="PTY_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PTY_NUM" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="FID_SSN" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="PAYMENT_METHOD" Type="varchar2" MaxLength="1" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="FIRST_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="10" />
+          <Property Name="BIRTH_DATE" Type="date" />
+          <Property Name="GENDER" Type="varchar2" MaxLength="1" />
+          <Property Name="MARITAL_STATUS" Type="varchar2" MaxLength="12" />
+          <Property Name="RISK_POOL_CANDIDATE" Type="varchar2" MaxLength="1" />
+          <Property Name="DATE_OF_DEATH" Type="date" />
+          <Property Name="SCHOOL_ENROLLMENT_DATE" Type="date" />
+          <Property Name="INTERFACE_PTY_NUM" Type="varchar2" MaxLength="40" />
+          <Property Name="PTY_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="HOLDBACK_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="DEP_ID" Type="varchar2" MaxLength="2" />
+          <Property Name="PROVIDER_CATEGORY" Type="varchar2" MaxLength="10" />
+          <Property Name="WEB_NETWORK_SEARCH" Type="varchar2" MaxLength="1" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="SUFFIX" Type="varchar2" MaxLength="4" />
+          <Property Name="DEPENDENT_SSN" Type="varchar2" MaxLength="12" />
+          <Property Name="NPI" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <Association Name="CFA_CIA_FK">
+          <End Role="COMM_INTERFACE_ACCOUNTS" Type="CommissionModel.Store.COMM_INTERFACE_ACCOUNTS" Multiplicity="1" />
+          <End Role="COMM_FUND_ALLOCATIONS" Type="CommissionModel.Store.COMM_FUND_ALLOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMM_INTERFACE_ACCOUNTS">
+              <PropertyRef Name="COMM_ACC_ID" />
+            </Principal>
+            <Dependent Role="COMM_FUND_ALLOCATIONS">
+              <PropertyRef Name="COMM_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CFA_CP1_FK">
+          <End Role="COMM_PLANS" Type="CommissionModel.Store.COMM_PLANS" Multiplicity="1" />
+          <End Role="COMM_FUND_ALLOCATIONS" Type="CommissionModel.Store.COMM_FUND_ALLOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMM_PLANS">
+              <PropertyRef Name="COMM_PLN_ID" />
+            </Principal>
+            <Dependent Role="COMM_FUND_ALLOCATIONS">
+              <PropertyRef Name="COMM_PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CFA_RECIPIENT_PTY_FK">
+          <End Role="PARTIES" Type="CommissionModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="COMM_FUND_ALLOCATIONS" Type="CommissionModel.Store.COMM_FUND_ALLOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_FUND_ALLOCATIONS">
+              <PropertyRef Name="RECIPIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP1_AGENCY_PTY_FK">
+          <End Role="PARTIES" Type="CommissionModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="COMM_PLANS" Type="CommissionModel.Store.COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="AGENCY_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP1_CG_FK">
+          <End Role="COMM_GROUPS" Type="CommissionModel.Store.COMM_GROUPS" Multiplicity="1" />
+          <End Role="COMM_PLANS" Type="CommissionModel.Store.COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMM_GROUPS">
+              <PropertyRef Name="COMM_GRP_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="COMM_GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP1_CP_FK">
+          <End Role="COMM_PLAN_TYPES" Type="CommissionModel.Store.COMM_PLAN_TYPES" Multiplicity="1" />
+          <End Role="COMM_PLANS" Type="CommissionModel.Store.COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMM_PLAN_TYPES">
+              <PropertyRef Name="COMM_PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="COMM_PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP1_PTY_AGENT_FK">
+          <End Role="PARTIES" Type="CommissionModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="COMM_PLANS" Type="CommissionModel.Store.COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="AGENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP1_PTY_CARRIER_FK">
+          <End Role="PARTIES" Type="CommissionModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="COMM_PLANS" Type="CommissionModel.Store.COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="CARRIER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP1_PTY_REFERRED_BY_FK">
+          <End Role="PARTIES" Type="CommissionModel.Store.PARTIES" Multiplicity="0..1" />
+          <End Role="COMM_PLANS" Type="CommissionModel.Store.COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="REFERRED_BY_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP1_PTY_REGISTERED_AGENT_FK">
+          <End Role="PARTIES" Type="CommissionModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="COMM_PLANS" Type="CommissionModel.Store.COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="REGISTERED_AGENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CR_CP1_FK">
+          <End Role="COMM_PLANS" Type="CommissionModel.Store.COMM_PLANS" Multiplicity="1" />
+          <End Role="COMM_RECEIVABLES" Type="CommissionModel.Store.COMM_RECEIVABLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMM_PLANS">
+              <PropertyRef Name="COMM_PLN_ID" />
+            </Principal>
+            <Dependent Role="COMM_RECEIVABLES">
+              <PropertyRef Name="COMM_PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CR_CRH_FK">
+          <End Role="COMM_RECEIPT_HDRS" Type="CommissionModel.Store.COMM_RECEIPT_HDRS" Multiplicity="0..1" />
+          <End Role="COMM_RECEIVABLES" Type="CommissionModel.Store.COMM_RECEIVABLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMM_RECEIPT_HDRS">
+              <PropertyRef Name="COMM_REC_HDR_ID" />
+            </Principal>
+            <Dependent Role="COMM_RECEIVABLES">
+              <PropertyRef Name="COMM_REC_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRH_CARR_PTY_FK">
+          <End Role="PARTIES" Type="CommissionModel.Store.PARTIES" Multiplicity="1" />
+          <End Role="COMM_RECEIPT_HDRS" Type="CommissionModel.Store.COMM_RECEIPT_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_RECEIPT_HDRS">
+              <PropertyRef Name="CARRIER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="CommissionModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="CommissionEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="COMM_GROUPS" EntityType="CommissionModel.COMM_GROUPS" />
+          <EntitySet Name="COMM_PLANS" EntityType="CommissionModel.COMM_PLANS" />
+          <AssociationSet Name="CP1_CG_FK" Association="CommissionModel.CP1_CG_FK">
+            <End Role="COMM_GROUPS" EntitySet="COMM_GROUPS" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <EntitySet Name="COMM_FUND_ALLOCATIONS" EntityType="CommissionModel.COMM_FUND_ALLOCATIONS" />
+          <EntitySet Name="COMM_INTERFACE_ACCOUNTS" EntityType="CommissionModel.COMM_INTERFACE_ACCOUNTS" />
+          <EntitySet Name="COMM_PLAN_TYPES" EntityType="CommissionModel.COMM_PLAN_TYPES" />
+          <AssociationSet Name="CFA_CIA_FK" Association="CommissionModel.CFA_CIA_FK">
+            <End Role="COMM_INTERFACE_ACCOUNTS" EntitySet="COMM_INTERFACE_ACCOUNTS" />
+            <End Role="COMM_FUND_ALLOCATIONS" EntitySet="COMM_FUND_ALLOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="CFA_CP1_FK" Association="CommissionModel.CFA_CP1_FK">
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+            <End Role="COMM_FUND_ALLOCATIONS" EntitySet="COMM_FUND_ALLOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="CP1_CP_FK" Association="CommissionModel.CP1_CP_FK">
+            <End Role="COMM_PLAN_TYPES" EntitySet="COMM_PLAN_TYPES" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <EntitySet Name="PARTIES" EntityType="CommissionModel.PARTIES" />
+          <AssociationSet Name="CFA_RECIPIENT_PTY_FK" Association="CommissionModel.CFA_RECIPIENT_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_FUND_ALLOCATIONS" EntitySet="COMM_FUND_ALLOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="CP1_AGENCY_PTY_FK" Association="CommissionModel.CP1_AGENCY_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="CP1_PTY_AGENT_FK" Association="CommissionModel.CP1_PTY_AGENT_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="CP1_PTY_CARRIER_FK" Association="CommissionModel.CP1_PTY_CARRIER_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="CP1_PTY_REFERRED_BY_FK" Association="CommissionModel.CP1_PTY_REFERRED_BY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <AssociationSet Name="CP1_PTY_REGISTERED_AGENT_FK" Association="CommissionModel.CP1_PTY_REGISTERED_AGENT_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+          </AssociationSet>
+          <EntitySet Name="COMM_RECEIVABLES" EntityType="CommissionModel.COMM_RECEIVABLES" />
+          <AssociationSet Name="CR_CP1_FK" Association="CommissionModel.CR_CP1_FK">
+            <End Role="COMM_PLANS" EntitySet="COMM_PLANS" />
+            <End Role="COMM_RECEIVABLES" EntitySet="COMM_RECEIVABLES" />
+          </AssociationSet>
+          <EntitySet Name="COMM_RECEIPT_HDRS" EntityType="CommissionModel.COMM_RECEIPT_HDRS" />
+          <AssociationSet Name="CR_CRH_FK" Association="CommissionModel.CR_CRH_FK">
+            <End Role="COMM_RECEIPT_HDRS" EntitySet="COMM_RECEIPT_HDRS" />
+            <End Role="COMM_RECEIVABLES" EntitySet="COMM_RECEIVABLES" />
+          </AssociationSet>
+          <AssociationSet Name="CRH_CARR_PTY_FK" Association="CommissionModel.CRH_CARR_PTY_FK">
+            <End Role="PARTIES" EntitySet="PARTIES" />
+            <End Role="COMM_RECEIPT_HDRS" EntitySet="COMM_RECEIPT_HDRS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="COMM_GROUPS">
+          <Key>
+            <PropertyRef Name="COMM_GRP_ID" />
+          </Key>
+          <Property Type="Int32" Name="COMM_GRP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RECEIVABLE_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="GRP_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="STATE" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="COMM_PLANS" Relationship="CommissionModel.CP1_CG_FK" FromRole="COMM_GROUPS" ToRole="COMM_PLANS" />
+        </EntityType>
+        <EntityType Name="COMM_PLANS">
+          <Key>
+            <PropertyRef Name="COMM_PLN_ID" />
+          </Key>
+          <Property Type="Int32" Name="COMM_PLN_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PRODUCT_TYPE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="COMM_CALC_METHOD" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="RENEWAL_DATE" Nullable="false" />
+          <Property Type="String" Name="GROUP_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="POLICY_NUMBER" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="PROJ_PREMIUM_AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Int16" Name="PROJ_HEADCOUNT" Nullable="false" />
+          <Property Type="Decimal" Name="PROJ_COMM_PERCENT" Nullable="false" Precision="6" Scale="3" />
+          <Property Type="Decimal" Name="PROJ_COMM_AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" />
+          <Property Type="Int32" Name="REGISTERED_AGENT_PTY_ID" Nullable="false" />
+          <Property Type="Int32" Name="REFERRED_BY_PTY_ID" />
+          <Property Type="Int32" Name="COMM_GRP_ID" Nullable="false" />
+          <Property Type="Int32" Name="COMM_PLN_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="CARRIER_PTY_ID" Nullable="false" />
+          <Property Type="Int32" Name="AGENT_PTY_ID" Nullable="false" />
+          <Property Type="Int32" Name="AGENCY_PTY_ID" Nullable="false" />
+          <Property Type="String" Name="REMARKS" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="COMM_GROUPS" Relationship="CommissionModel.CP1_CG_FK" FromRole="COMM_PLANS" ToRole="COMM_GROUPS" />
+          <NavigationProperty Name="COMM_FUND_ALLOCATIONS" Relationship="CommissionModel.CFA_CP1_FK" FromRole="COMM_PLANS" ToRole="COMM_FUND_ALLOCATIONS" />
+          <NavigationProperty Name="COMM_PLAN_TYPES" Relationship="CommissionModel.CP1_CP_FK" FromRole="COMM_PLANS" ToRole="COMM_PLAN_TYPES" />
+          <NavigationProperty Name="PARTIES" Relationship="CommissionModel.CP1_AGENCY_PTY_FK" FromRole="COMM_PLANS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES1" Relationship="CommissionModel.CP1_PTY_AGENT_FK" FromRole="COMM_PLANS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES2" Relationship="CommissionModel.CP1_PTY_CARRIER_FK" FromRole="COMM_PLANS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES3" Relationship="CommissionModel.CP1_PTY_REFERRED_BY_FK" FromRole="COMM_PLANS" ToRole="PARTIES" />
+          <NavigationProperty Name="PARTIES4" Relationship="CommissionModel.CP1_PTY_REGISTERED_AGENT_FK" FromRole="COMM_PLANS" ToRole="PARTIES" />
+          <NavigationProperty Name="COMM_RECEIVABLES" Relationship="CommissionModel.CR_CP1_FK" FromRole="COMM_PLANS" ToRole="COMM_RECEIVABLES" />
+        </EntityType>
+        <Association Name="CP1_CG_FK">
+          <End Type="CommissionModel.COMM_GROUPS" Role="COMM_GROUPS" Multiplicity="1" />
+          <End Type="CommissionModel.COMM_PLANS" Role="COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMM_GROUPS">
+              <PropertyRef Name="COMM_GRP_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="COMM_GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="COMM_FUND_ALLOCATIONS">
+          <Key>
+            <PropertyRef Name="COMM_FND_ID" />
+          </Key>
+          <Property Type="Int32" Name="COMM_FND_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Decimal" Name="PERCENTAGE" Nullable="false" Precision="6" Scale="3" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" />
+          <Property Type="String" Name="ALLOC_ADJUST_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="RECIPIENT_PTY_ID" Nullable="false" />
+          <Property Type="Int32" Name="COMM_PLN_ID" Nullable="false" />
+          <Property Type="Int32" Name="COMM_ACC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="AGENT_REP_COMM_PERCENT" Nullable="false" Precision="6" Scale="3" />
+          <Property Type="Decimal" Name="AGENT_REP_RECD_PERCENT" Nullable="false" Precision="6" Scale="3" />
+          <NavigationProperty Name="COMM_INTERFACE_ACCOUNTS" Relationship="CommissionModel.CFA_CIA_FK" FromRole="COMM_FUND_ALLOCATIONS" ToRole="COMM_INTERFACE_ACCOUNTS" />
+          <NavigationProperty Name="COMM_PLANS" Relationship="CommissionModel.CFA_CP1_FK" FromRole="COMM_FUND_ALLOCATIONS" ToRole="COMM_PLANS" />
+          <NavigationProperty Name="PARTIES" Relationship="CommissionModel.CFA_RECIPIENT_PTY_FK" FromRole="COMM_FUND_ALLOCATIONS" ToRole="PARTIES" />
+        </EntityType>
+        <EntityType Name="COMM_INTERFACE_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="COMM_ACC_ID" />
+          </Key>
+          <Property Type="Int32" Name="COMM_ACC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="COMM_GL_NUMBER" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="COMM_FUND_ALLOCATIONS" Relationship="CommissionModel.CFA_CIA_FK" FromRole="COMM_INTERFACE_ACCOUNTS" ToRole="COMM_FUND_ALLOCATIONS" />
+        </EntityType>
+        <EntityType Name="COMM_PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="COMM_PLN_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="COMM_PLN_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="COMM_PLN_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="COMM_PLN_TYP_DESC" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="AUTO_GEN_RECEIVABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="COMM_PLANS" Relationship="CommissionModel.CP1_CP_FK" FromRole="COMM_PLAN_TYPES" ToRole="COMM_PLANS" />
+        </EntityType>
+        <Association Name="CFA_CIA_FK">
+          <End Type="CommissionModel.COMM_INTERFACE_ACCOUNTS" Role="COMM_INTERFACE_ACCOUNTS" Multiplicity="1" />
+          <End Type="CommissionModel.COMM_FUND_ALLOCATIONS" Role="COMM_FUND_ALLOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMM_INTERFACE_ACCOUNTS">
+              <PropertyRef Name="COMM_ACC_ID" />
+            </Principal>
+            <Dependent Role="COMM_FUND_ALLOCATIONS">
+              <PropertyRef Name="COMM_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CFA_CP1_FK">
+          <End Type="CommissionModel.COMM_PLANS" Role="COMM_PLANS" Multiplicity="1" />
+          <End Type="CommissionModel.COMM_FUND_ALLOCATIONS" Role="COMM_FUND_ALLOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMM_PLANS">
+              <PropertyRef Name="COMM_PLN_ID" />
+            </Principal>
+            <Dependent Role="COMM_FUND_ALLOCATIONS">
+              <PropertyRef Name="COMM_PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP1_CP_FK">
+          <End Type="CommissionModel.COMM_PLAN_TYPES" Role="COMM_PLAN_TYPES" Multiplicity="1" />
+          <End Type="CommissionModel.COMM_PLANS" Role="COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMM_PLAN_TYPES">
+              <PropertyRef Name="COMM_PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="COMM_PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PARTIES">
+          <Key>
+            <PropertyRef Name="PTY_ID" />
+          </Key>
+          <Property Type="Int32" Name="PTY_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PTY_NUM" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FID_SSN" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYMENT_METHOD" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ABA_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACCOUNT_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ROUTING_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FIRST_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MIDDLE_INITIAL" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="BIRTH_DATE" />
+          <Property Type="String" Name="GENDER" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MARITAL_STATUS" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="RISK_POOL_CANDIDATE" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="DATE_OF_DEATH" />
+          <Property Type="DateTime" Name="SCHOOL_ENROLLMENT_DATE" />
+          <Property Type="String" Name="INTERFACE_PTY_NUM" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PTY_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="HOLDBACK_PERCENT" Precision="6" Scale="3" />
+          <Property Type="String" Name="DEP_ID" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROVIDER_CATEGORY" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WEB_NETWORK_SEARCH" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="SUFFIX" MaxLength="4" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEPENDENT_SSN" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NPI" MaxLength="80" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="COMM_FUND_ALLOCATIONS" Relationship="CommissionModel.CFA_RECIPIENT_PTY_FK" FromRole="PARTIES" ToRole="COMM_FUND_ALLOCATIONS" />
+          <NavigationProperty Name="COMM_PLANS" Relationship="CommissionModel.CP1_AGENCY_PTY_FK" FromRole="PARTIES" ToRole="COMM_PLANS" />
+          <NavigationProperty Name="COMM_PLANS1" Relationship="CommissionModel.CP1_PTY_AGENT_FK" FromRole="PARTIES" ToRole="COMM_PLANS" />
+          <NavigationProperty Name="COMM_PLANS2" Relationship="CommissionModel.CP1_PTY_CARRIER_FK" FromRole="PARTIES" ToRole="COMM_PLANS" />
+          <NavigationProperty Name="COMM_PLANS3" Relationship="CommissionModel.CP1_PTY_REFERRED_BY_FK" FromRole="PARTIES" ToRole="COMM_PLANS" />
+          <NavigationProperty Name="COMM_PLANS4" Relationship="CommissionModel.CP1_PTY_REGISTERED_AGENT_FK" FromRole="PARTIES" ToRole="COMM_PLANS" />
+          <NavigationProperty Name="COMM_RECEIPT_HDRS" Relationship="CommissionModel.CRH_CARR_PTY_FK" FromRole="PARTIES" ToRole="COMM_RECEIPT_HDRS" />
+        </EntityType>
+        <Association Name="CFA_RECIPIENT_PTY_FK">
+          <End Type="CommissionModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="CommissionModel.COMM_FUND_ALLOCATIONS" Role="COMM_FUND_ALLOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_FUND_ALLOCATIONS">
+              <PropertyRef Name="RECIPIENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP1_AGENCY_PTY_FK">
+          <End Type="CommissionModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="CommissionModel.COMM_PLANS" Role="COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="AGENCY_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP1_PTY_AGENT_FK">
+          <End Type="CommissionModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="CommissionModel.COMM_PLANS" Role="COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="AGENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP1_PTY_CARRIER_FK">
+          <End Type="CommissionModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="CommissionModel.COMM_PLANS" Role="COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="CARRIER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP1_PTY_REFERRED_BY_FK">
+          <End Type="CommissionModel.PARTIES" Role="PARTIES" Multiplicity="0..1" />
+          <End Type="CommissionModel.COMM_PLANS" Role="COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="REFERRED_BY_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP1_PTY_REGISTERED_AGENT_FK">
+          <End Type="CommissionModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="CommissionModel.COMM_PLANS" Role="COMM_PLANS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_PLANS">
+              <PropertyRef Name="REGISTERED_AGENT_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="COMM_RECEIVABLES">
+          <Key>
+            <PropertyRef Name="COMM_RCV_ID" />
+          </Key>
+          <Property Type="Int32" Name="COMM_RCV_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="START_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="END_DATE" Nullable="false" />
+          <Property Type="String" Name="RECEIVABLE_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="PROJ_PREMIUM_AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Int16" Name="PROJ_HEADCOUNT" Nullable="false" />
+          <Property Type="Decimal" Name="PROJ_COMM_PERCENT" Nullable="false" Precision="6" Scale="3" />
+          <Property Type="Decimal" Name="PROJ_COMM_AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="DateTime" Name="GL_DATE" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="COMM_PLN_ID" Nullable="false" />
+          <Property Type="String" Name="AUTO_GENERATED_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="REMARKS" MaxLength="512" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="ACTUAL_COMM_AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Decimal" Name="ACTUAL_PREMIUM_AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Int16" Name="ACTUAL_HEADCOUNT" Nullable="false" />
+          <Property Type="Int32" Name="COMM_REC_HDR_ID" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="ACTUAL_COMM_PERCENT" Nullable="false" Precision="6" Scale="3" />
+          <NavigationProperty Name="COMM_PLANS" Relationship="CommissionModel.CR_CP1_FK" FromRole="COMM_RECEIVABLES" ToRole="COMM_PLANS" />
+          <NavigationProperty Name="COMM_RECEIPT_HDRS" Relationship="CommissionModel.CR_CRH_FK" FromRole="COMM_RECEIVABLES" ToRole="COMM_RECEIPT_HDRS" />
+        </EntityType>
+        <Association Name="CR_CP1_FK">
+          <End Type="CommissionModel.COMM_PLANS" Role="COMM_PLANS" Multiplicity="1" />
+          <End Type="CommissionModel.COMM_RECEIVABLES" Role="COMM_RECEIVABLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMM_PLANS">
+              <PropertyRef Name="COMM_PLN_ID" />
+            </Principal>
+            <Dependent Role="COMM_RECEIVABLES">
+              <PropertyRef Name="COMM_PLN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="COMM_RECEIPT_HDRS">
+          <Key>
+            <PropertyRef Name="COMM_REC_HDR_ID" />
+          </Key>
+          <Property Type="Int32" Name="COMM_REC_HDR_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PAYMENT_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DOC_NUM" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="DateTime" Name="DOCUMENT_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="STATEMENT_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="RECEIVED_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="UNAPPLIED_AMT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="Int32" Name="EXP_BCH_ID" />
+          <Property Type="Int32" Name="COMM_REC_BCH_ID" Nullable="false" />
+          <Property Type="Int32" Name="CARRIER_PTY_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="COMM_RECEIVABLES" Relationship="CommissionModel.CR_CRH_FK" FromRole="COMM_RECEIPT_HDRS" ToRole="COMM_RECEIVABLES" />
+          <NavigationProperty Name="PARTIES" Relationship="CommissionModel.CRH_CARR_PTY_FK" FromRole="COMM_RECEIPT_HDRS" ToRole="PARTIES" />
+        </EntityType>
+        <Association Name="CR_CRH_FK">
+          <End Type="CommissionModel.COMM_RECEIPT_HDRS" Role="COMM_RECEIPT_HDRS" Multiplicity="0..1" />
+          <End Type="CommissionModel.COMM_RECEIVABLES" Role="COMM_RECEIVABLES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="COMM_RECEIPT_HDRS">
+              <PropertyRef Name="COMM_REC_HDR_ID" />
+            </Principal>
+            <Dependent Role="COMM_RECEIVABLES">
+              <PropertyRef Name="COMM_REC_HDR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CRH_CARR_PTY_FK">
+          <End Type="CommissionModel.PARTIES" Role="PARTIES" Multiplicity="1" />
+          <End Type="CommissionModel.COMM_RECEIPT_HDRS" Role="COMM_RECEIPT_HDRS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PARTIES">
+              <PropertyRef Name="PTY_ID" />
+            </Principal>
+            <Dependent Role="COMM_RECEIPT_HDRS">
+              <PropertyRef Name="CARRIER_PTY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="CommissionModelStoreContainer" CdmEntityContainer="CommissionEntities">
+          <EntitySetMapping Name="COMM_GROUPS">
+            <EntityTypeMapping TypeName="CommissionModel.COMM_GROUPS">
+              <MappingFragment StoreEntitySet="COMM_GROUPS">
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="RECEIVABLE_TYPE" ColumnName="RECEIVABLE_TYPE" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="COMM_GRP_ID" ColumnName="COMM_GRP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COMM_PLANS">
+            <EntityTypeMapping TypeName="CommissionModel.COMM_PLANS">
+              <MappingFragment StoreEntitySet="COMM_PLANS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="REMARKS" ColumnName="REMARKS" />
+                <ScalarProperty Name="AGENCY_PTY_ID" ColumnName="AGENCY_PTY_ID" />
+                <ScalarProperty Name="AGENT_PTY_ID" ColumnName="AGENT_PTY_ID" />
+                <ScalarProperty Name="CARRIER_PTY_ID" ColumnName="CARRIER_PTY_ID" />
+                <ScalarProperty Name="COMM_PLN_TYP_ID" ColumnName="COMM_PLN_TYP_ID" />
+                <ScalarProperty Name="COMM_GRP_ID" ColumnName="COMM_GRP_ID" />
+                <ScalarProperty Name="REFERRED_BY_PTY_ID" ColumnName="REFERRED_BY_PTY_ID" />
+                <ScalarProperty Name="REGISTERED_AGENT_PTY_ID" ColumnName="REGISTERED_AGENT_PTY_ID" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="PROJ_COMM_AMOUNT" ColumnName="PROJ_COMM_AMOUNT" />
+                <ScalarProperty Name="PROJ_COMM_PERCENT" ColumnName="PROJ_COMM_PERCENT" />
+                <ScalarProperty Name="PROJ_HEADCOUNT" ColumnName="PROJ_HEADCOUNT" />
+                <ScalarProperty Name="PROJ_PREMIUM_AMOUNT" ColumnName="PROJ_PREMIUM_AMOUNT" />
+                <ScalarProperty Name="POLICY_NUMBER" ColumnName="POLICY_NUMBER" />
+                <ScalarProperty Name="GROUP_TYPE" ColumnName="GROUP_TYPE" />
+                <ScalarProperty Name="RENEWAL_DATE" ColumnName="RENEWAL_DATE" />
+                <ScalarProperty Name="COMM_CALC_METHOD" ColumnName="COMM_CALC_METHOD" />
+                <ScalarProperty Name="PRODUCT_TYPE" ColumnName="PRODUCT_TYPE" />
+                <ScalarProperty Name="COMM_PLN_ID" ColumnName="COMM_PLN_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COMM_FUND_ALLOCATIONS">
+            <EntityTypeMapping TypeName="CommissionModel.COMM_FUND_ALLOCATIONS">
+              <MappingFragment StoreEntitySet="COMM_FUND_ALLOCATIONS">
+                <ScalarProperty Name="AGENT_REP_RECD_PERCENT" ColumnName="AGENT_REP_RECD_PERCENT" />
+                <ScalarProperty Name="AGENT_REP_COMM_PERCENT" ColumnName="AGENT_REP_COMM_PERCENT" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="COMM_ACC_ID" ColumnName="COMM_ACC_ID" />
+                <ScalarProperty Name="COMM_PLN_ID" ColumnName="COMM_PLN_ID" />
+                <ScalarProperty Name="RECIPIENT_PTY_ID" ColumnName="RECIPIENT_PTY_ID" />
+                <ScalarProperty Name="ALLOC_ADJUST_FLAG" ColumnName="ALLOC_ADJUST_FLAG" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="PERCENTAGE" ColumnName="PERCENTAGE" />
+                <ScalarProperty Name="COMM_FND_ID" ColumnName="COMM_FND_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COMM_INTERFACE_ACCOUNTS">
+            <EntityTypeMapping TypeName="CommissionModel.COMM_INTERFACE_ACCOUNTS">
+              <MappingFragment StoreEntitySet="COMM_INTERFACE_ACCOUNTS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="COMM_GL_NUMBER" ColumnName="COMM_GL_NUMBER" />
+                <ScalarProperty Name="COMM_ACC_ID" ColumnName="COMM_ACC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COMM_PLAN_TYPES">
+            <EntityTypeMapping TypeName="CommissionModel.COMM_PLAN_TYPES">
+              <MappingFragment StoreEntitySet="COMM_PLAN_TYPES">
+                <ScalarProperty Name="AUTO_GEN_RECEIVABLE_FLAG" ColumnName="AUTO_GEN_RECEIVABLE_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="COMM_PLN_TYP_DESC" ColumnName="COMM_PLN_TYP_DESC" />
+                <ScalarProperty Name="COMM_PLN_TYP_CODE" ColumnName="COMM_PLN_TYP_CODE" />
+                <ScalarProperty Name="COMM_PLN_TYP_ID" ColumnName="COMM_PLN_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PARTIES">
+            <EntityTypeMapping TypeName="CommissionModel.PARTIES">
+              <MappingFragment StoreEntitySet="PARTIES">
+                <ScalarProperty Name="NPI" ColumnName="NPI" />
+                <ScalarProperty Name="DEPENDENT_SSN" ColumnName="DEPENDENT_SSN" />
+                <ScalarProperty Name="SUFFIX" ColumnName="SUFFIX" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="WEB_NETWORK_SEARCH" ColumnName="WEB_NETWORK_SEARCH" />
+                <ScalarProperty Name="PROVIDER_CATEGORY" ColumnName="PROVIDER_CATEGORY" />
+                <ScalarProperty Name="DEP_ID" ColumnName="DEP_ID" />
+                <ScalarProperty Name="HOLDBACK_PERCENT" ColumnName="HOLDBACK_PERCENT" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_TYPE" ColumnName="PTY_TYPE" />
+                <ScalarProperty Name="INTERFACE_PTY_NUM" ColumnName="INTERFACE_PTY_NUM" />
+                <ScalarProperty Name="SCHOOL_ENROLLMENT_DATE" ColumnName="SCHOOL_ENROLLMENT_DATE" />
+                <ScalarProperty Name="DATE_OF_DEATH" ColumnName="DATE_OF_DEATH" />
+                <ScalarProperty Name="RISK_POOL_CANDIDATE" ColumnName="RISK_POOL_CANDIDATE" />
+                <ScalarProperty Name="MARITAL_STATUS" ColumnName="MARITAL_STATUS" />
+                <ScalarProperty Name="GENDER" ColumnName="GENDER" />
+                <ScalarProperty Name="BIRTH_DATE" ColumnName="BIRTH_DATE" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="PAYMENT_METHOD" ColumnName="PAYMENT_METHOD" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="FID_SSN" ColumnName="FID_SSN" />
+                <ScalarProperty Name="PTY_NUM" ColumnName="PTY_NUM" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COMM_RECEIVABLES">
+            <EntityTypeMapping TypeName="CommissionModel.COMM_RECEIVABLES">
+              <MappingFragment StoreEntitySet="COMM_RECEIVABLES">
+                <ScalarProperty Name="ACTUAL_COMM_PERCENT" ColumnName="ACTUAL_COMM_PERCENT" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="COMM_REC_HDR_ID" ColumnName="COMM_REC_HDR_ID" />
+                <ScalarProperty Name="ACTUAL_HEADCOUNT" ColumnName="ACTUAL_HEADCOUNT" />
+                <ScalarProperty Name="ACTUAL_PREMIUM_AMOUNT" ColumnName="ACTUAL_PREMIUM_AMOUNT" />
+                <ScalarProperty Name="ACTUAL_COMM_AMOUNT" ColumnName="ACTUAL_COMM_AMOUNT" />
+                <ScalarProperty Name="REMARKS" ColumnName="REMARKS" />
+                <ScalarProperty Name="AUTO_GENERATED_FLAG" ColumnName="AUTO_GENERATED_FLAG" />
+                <ScalarProperty Name="COMM_PLN_ID" ColumnName="COMM_PLN_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GL_DATE" ColumnName="GL_DATE" />
+                <ScalarProperty Name="PROJ_COMM_AMOUNT" ColumnName="PROJ_COMM_AMOUNT" />
+                <ScalarProperty Name="PROJ_COMM_PERCENT" ColumnName="PROJ_COMM_PERCENT" />
+                <ScalarProperty Name="PROJ_HEADCOUNT" ColumnName="PROJ_HEADCOUNT" />
+                <ScalarProperty Name="PROJ_PREMIUM_AMOUNT" ColumnName="PROJ_PREMIUM_AMOUNT" />
+                <ScalarProperty Name="RECEIVABLE_TYPE" ColumnName="RECEIVABLE_TYPE" />
+                <ScalarProperty Name="END_DATE" ColumnName="END_DATE" />
+                <ScalarProperty Name="START_DATE" ColumnName="START_DATE" />
+                <ScalarProperty Name="COMM_RCV_ID" ColumnName="COMM_RCV_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="COMM_RECEIPT_HDRS">
+            <EntityTypeMapping TypeName="CommissionModel.COMM_RECEIPT_HDRS">
+              <MappingFragment StoreEntitySet="COMM_RECEIPT_HDRS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CARRIER_PTY_ID" ColumnName="CARRIER_PTY_ID" />
+                <ScalarProperty Name="COMM_REC_BCH_ID" ColumnName="COMM_REC_BCH_ID" />
+                <ScalarProperty Name="EXP_BCH_ID" ColumnName="EXP_BCH_ID" />
+                <ScalarProperty Name="UNAPPLIED_AMT" ColumnName="UNAPPLIED_AMT" />
+                <ScalarProperty Name="RECEIVED_DATE" ColumnName="RECEIVED_DATE" />
+                <ScalarProperty Name="STATEMENT_DATE" ColumnName="STATEMENT_DATE" />
+                <ScalarProperty Name="DOCUMENT_DATE" ColumnName="DOCUMENT_DATE" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="DOC_NUM" ColumnName="DOC_NUM" />
+                <ScalarProperty Name="PAYMENT_TYPE" ColumnName="PAYMENT_TYPE" />
+                <ScalarProperty Name="COMM_REC_HDR_ID" ColumnName="COMM_REC_HDR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="CommissionModel">
+        <EntityTypeShape EntityType="CommissionModel.COMM_GROUPS" Width="1.5" PointX="3.375" PointY="2.625" Height="3.1340950520833317" />
+        <EntityTypeShape EntityType="CommissionModel.COMM_PLANS" Width="1.5" PointX="5.625" PointY="1.125" Height="6.0186165364583335" />
+        <AssociationConnector Association="CommissionModel.CP1_CG_FK" >
+          <ConnectorPoint PointX="4.875" PointY="4.1920475260416659" />
+          <ConnectorPoint PointX="5.625" PointY="4.1920475260416659" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="CommissionModel.COMM_FUND_ALLOCATIONS" Width="1.5" PointX="10.125" PointY="4.625" Height="4.4802050781249987" />
+        <EntityTypeShape EntityType="CommissionModel.COMM_INTERFACE_ACCOUNTS" Width="1.5" PointX="0.625" PointY="1.75" Height="2.9417936197916656" />
+        <EntityTypeShape EntityType="CommissionModel.COMM_PLAN_TYPES" Width="1.5" PointX="5.625" PointY="7.375" Height="2.9417936197916674" />
+        <AssociationConnector Association="CommissionModel.CFA_CIA_FK" >
+          <ConnectorPoint PointX="2.125" PointY="3.12474609375" />
+          <ConnectorPoint PointX="3.125" PointY="3.12474609375" />
+          <ConnectorPoint PointX="3.125" PointY="0.875" />
+          <ConnectorPoint PointX="10.875" PointY="0.875" />
+          <ConnectorPoint PointX="10.875" PointY="4.625" />
+        </AssociationConnector>
+        <AssociationConnector Association="CommissionModel.CFA_CP1_FK" >
+          <ConnectorPoint PointX="7.125" PointY="8.1556201171875" />
+          <ConnectorPoint PointX="7.291666666666667" PointY="8.1556201171875" />
+          <ConnectorPoint PointX="7.458333333333333" PointY="8.1556201171875" />
+          <ConnectorPoint PointX="8.5416666666666661" PointY="8.1556201171875" />
+          <ConnectorPoint PointX="8.7083333333333339" PointY="8.1556201171875" />
+          <ConnectorPoint PointX="10.125" PointY="8.1556201171875" />
+        </AssociationConnector>
+        <AssociationConnector Association="CommissionModel.CP1_CP_FK" >
+          <ConnectorPoint PointX="6.375" PointY="10.316793619791667" />
+          <ConnectorPoint PointX="6.375" PointY="10.566793619791667" />
+          <ConnectorPoint PointX="6.375" PointY="10.566793619791667" />
+          <ConnectorPoint PointX="6.375" PointY="8.6820279947916656" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="CommissionModel.PARTIES" Width="1.5" PointX="0.75" PointY="6.25" Height="8.1339322916666674" />
+        <AssociationConnector Association="CommissionModel.CFA_RECIPIENT_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="13.621969401041664" />
+          <ConnectorPoint PointX="10.875" PointY="13.621969401041664" />
+          <ConnectorPoint PointX="10.875" PointY="9.105205078125" />
+        </AssociationConnector>
+        <AssociationConnector Association="CommissionModel.CP1_AGENCY_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="7.5925536126898558" />
+          <ConnectorPoint PointX="5.625" PointY="7.5925536126898558" />
+        </AssociationConnector>
+        <AssociationConnector Association="CommissionModel.CP1_PTY_AGENT_FK" >
+          <ConnectorPoint PointX="2.25" PointY="7.8900268063449275" />
+          <ConnectorPoint PointX="5.625" PointY="7.8900268063449275" />
+        </AssociationConnector>
+        <AssociationConnector Association="CommissionModel.CP1_PTY_CARRIER_FK" >
+          <ConnectorPoint PointX="2.25" PointY="6.5163937422300231" />
+          <ConnectorPoint PointX="5.625" PointY="6.5163937422300231" />
+        </AssociationConnector>
+        <AssociationConnector Association="CommissionModel.CP1_PTY_REFERRED_BY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="7.2501705485749515" />
+          <ConnectorPoint PointX="5.625" PointY="7.2501705485749515" />
+        </AssociationConnector>
+        <AssociationConnector Association="CommissionModel.CP1_PTY_REGISTERED_AGENT_FK" >
+          <ConnectorPoint PointX="2.25" PointY="6.8832821454024877" />
+          <ConnectorPoint PointX="5.625" PointY="6.8832821454024877" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="CommissionModel.COMM_RECEIVABLES" Width="1.5" PointX="7.875" PointY="2.125" Height="5.4417122395833317" />
+        <AssociationConnector Association="CommissionModel.CR_CP1_FK" >
+          <ConnectorPoint PointX="7.125" PointY="3.5657112755408651" />
+          <ConnectorPoint PointX="7.875" PointY="3.5657112755408651" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="CommissionModel.COMM_RECEIPT_HDRS" Width="1.5" PointX="3" PointY="8.125" Height="4.480205078124996" />
+        <AssociationConnector Association="CommissionModel.CR_CRH_FK" >
+          <ConnectorPoint PointX="4.5" PointY="11.492249348958332" />
+          <ConnectorPoint PointX="8.625" PointY="11.492249348958332" />
+          <ConnectorPoint PointX="8.625" PointY="7.7590136718749987" />
+        </AssociationConnector>
+        <AssociationConnector Association="CommissionModel.CRH_CARR_PTY_FK" >
+          <ConnectorPoint PointX="2.25" PointY="10.365102539062498" />
+          <ConnectorPoint PointX="3" PointY="10.365102539062498" />
+        </AssociationConnector>
+        </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

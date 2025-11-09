@@ -1,0 +1,2329 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="AdminPayrollModel.Store" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityType Name="ACH_ENTITIES">
+          <Key>
+            <PropertyRef Name="ACH_ENTITY_ID" />
+          </Key>
+          <Property Name="ACH_ENTITY_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="DESTINATION_NAME" Type="varchar2" MaxLength="23" Nullable="false" />
+          <Property Name="DESTINATION_ROUTING_NUM" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="OFFSET_REQUIRED_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ACH_ENTITY_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="ACH_ORIGIN_NAME" Type="varchar2" MaxLength="23" Nullable="false" />
+          <Property Name="ACH_ORIGIN_ID" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="STRIP_CRLF_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACH_METHODS">
+          <Key>
+            <PropertyRef Name="ACH_METHOD_ID" />
+          </Key>
+          <Property Name="ACH_METHOD_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="255" Nullable="false" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="INVOICE_ACH_ENTITY_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="INVOICE_BNK_ACC_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="EE_DD_ACH_ENTITY_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="EE_DD_BNK_ACC_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="INVOL_ACH_ENTITY_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="INVOL_BNK_ACC_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="OTHER_ACH_ENTITY_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="OTHER_BNK_ACC_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="VENDOR_ACH_ENTITY_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="VENDOR_BNK_ACC_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACH_ORIGIN_INFO">
+          <Key>
+            <PropertyRef Name="ACH_ORIG_INFO_ID" />
+          </Key>
+          <Property Name="ACH_ORIG_INFO_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="ACH_ORIGIN_NAME" Type="varchar2" MaxLength="23" Nullable="false" />
+          <Property Name="ACH_ORIGIN_ID" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="BNK_ACC_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ACH_ENTITY_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="BNK_ACC_NUM" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="INTERFACE_BNK_ACC_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_CHK_NUM" Type="number" Precision="20" Scale="0" Nullable="false" />
+          <Property Name="CHK_HANDLER_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="40" />
+          <Property Name="BNK_ACC_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="BNK_ACC_DESC" Type="varchar2" MaxLength="40" />
+          <Property Name="THRESHOLD_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="SIG_ID_1" Type="number" Precision="10" Scale="0" />
+          <Property Name="SIG_ID_2" Type="number" Precision="10" Scale="0" />
+          <Property Name="PAYMENT_GROUPING_OPTION" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="CHECK_NUM_FORMAT_WIDTH" Type="number" Precision="2" Scale="0" Nullable="false" />
+          <Property Name="RECONCILIATION_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ACCOUNT_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="CC_TYPE" Type="varchar2" MaxLength="240" />
+          <Property Name="CC_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="CC_NAME_ON_CARD" Type="varchar2" MaxLength="80" />
+          <Property Name="CC_EXPIRY_DATE" Type="date" />
+          <Property Name="CC_ZIP" Type="varchar2" MaxLength="5" />
+          <Property Name="CC_SECURITY_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="CC_BILLING_ADDRESS" Type="varchar2" MaxLength="80" />
+          <Property Name="POSITIVE_PAY_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="DEFAULT_MAIL_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CHECK_BATCHES">
+          <Key>
+            <PropertyRef Name="CHK_BAT_ID" />
+          </Key>
+          <Property Name="CHK_BAT_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CHK_BAT_STATUS_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="BATCH_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="BATCH_DATE" Type="date" Nullable="false" />
+          <Property Name="PROCESS_THROUGH_DATE" Type="date" Nullable="false" />
+          <Property Name="RECIPIENT_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="CHK_BAT_TYP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CHK_BAT_TMP_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="MAILED_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CHECK_PROFILES">
+          <Key>
+            <PropertyRef Name="CHK_PRO_ID" />
+          </Key>
+          <Property Name="CHK_PRO_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PAYROLL_SERVICE" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="USE_CLIENT_BANK_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="VOL_DED_BNK_ACC_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="VENDOR_BNK_ACC_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="PAYROLL_BNK_ACC_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="OTHER_BNK_ACC_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLIENT_PAY_TIME_CODES">
+          <Key>
+            <PropertyRef Name="CLI_PAY_TIME_ID" />
+          </Key>
+          <Property Name="CLI_PAY_TIME_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CLIENT_PAY_TIME_DESC" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="CLIENT_RATE_FACTOR" Type="number" Precision="6" Scale="4" Nullable="false" />
+          <Property Name="ACCRUE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PAY_TIME_CODE_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PAY_GL_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="TAXABLE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EMPLOYEE_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="EMPLOYER_CONTRIB_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="W2_TARGET_BOX" Type="varchar2" MaxLength="10" />
+          <Property Name="CLI_RATE_SCH_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="WC_REDUCTION_FACTOR" Type="number" Precision="8" Scale="4" Nullable="false" />
+          <Property Name="SAVINGS_EXCLUDE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="TIME_CLOCK_PAY_TIME_CODE" Type="varchar2" MaxLength="20" />
+          <Property Name="ADDITIONAL_AMOUNT" Type="number" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="DEFAULT_HOUR_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="DEFAULT_SALARY_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="INCLUDE_IN_AVG_HOURS_REPORT" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="WORKED_HOURS_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EMP_PAYROLL_INFO">
+          <Key>
+            <PropertyRef Name="EMP_PAY_INFO_ID" />
+          </Key>
+          <Property Name="EMP_PAY_INFO_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="EMPLOYEE_STATUS" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="FILING_STATUS_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="JOB_TITLE" Type="varchar2" MaxLength="40" />
+          <Property Name="PAY_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="HOURLY_RATE" Type="number" Precision="12" Scale="2" />
+          <Property Name="PAY_PERIOD_SALARY" Type="number" Precision="12" Scale="2" />
+          <Property Name="EMERGENCY_CONTACT_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="MAX_GARNISHMENT_PERCENT" Type="number" Precision="6" Scale="3" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CLIENT_PRC_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CLI_WRK_COMP_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="MIN_CODE_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="GRP_INS_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="TAX_LOCATION_ID" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="COUNTY_NAME" Type="varchar2" MaxLength="128" Nullable="false" />
+          <Property Name="MUNICIPALITY_NAME" Type="varchar2" MaxLength="128" />
+          <Property Name="SCHOOL_DISTRICT_NAME" Type="varchar2" MaxLength="128" />
+          <Property Name="FEDERAL_CALC_METHOD" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="STATE_CALC_METHOD" Type="varchar2" MaxLength="20" />
+          <Property Name="SUTA_STATE" Type="varchar2" MaxLength="2" Nullable="false" />
+          <Property Name="CLIENT_WORK_SITE_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CLIENT_COST_CENTER_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="MUNI_LOCATION_ID" Type="varchar2" MaxLength="30" />
+          <Property Name="SCHOOL_LOCATION_ID" Type="varchar2" MaxLength="30" />
+          <Property Name="CLI_MCH_HDR_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="EEOC_ETH_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="WORK_HOURS_PER_YEAR" Type="number" Precision="4" Scale="0" Nullable="false" />
+          <Property Name="CLI_TRN_CAT_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="LEAVE_ACCR_CLS_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="SENIORITY_DATE" Type="date" />
+          <Property Name="TIME_CLOCK_ID" Type="varchar2" MaxLength="30" />
+          <Property Name="IP_ADDRESS" Type="varchar2" MaxLength="30" />
+          <Property Name="IP_CHECK_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="CITIZENSHIP" Type="varchar2" MaxLength="1" />
+          <Property Name="CORPORATE_OFFICER_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="SEASONAL_EMPLOYEE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="MT_COVERAGE_TYPE" Type="varchar2" MaxLength="1" />
+          <Property Name="MT_WAGE_PLAN_CODE" Type="varchar2" MaxLength="240" />
+          <Property Name="MT_FAMILY_MEMBER_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="MT_PRIVATE_PLAN_IND_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="MT_OCC_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="PA_PSD_CODE" Type="varchar2" MaxLength="6" />
+        </EntityType>
+        <EntityType Name="EMP_STATE_LOCAL_PARAMS">
+          <Key>
+            <PropertyRef Name="EMP_STATE_LOC_PRM_ID" />
+          </Key>
+          <Property Name="EMP_STATE_LOC_PRM_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PARAM_NAME" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="PARAM_VALUE" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="EMP_PAY_INFO_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="STATE_PARAM_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="STATE_PARAM_VALUE_ID" Type="number" Precision="10" Scale="0" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" Scale="0" />
+        </EntityType>
+        <EntityType Name="HOLIDAYS">
+          <Key>
+            <PropertyRef Name="HOL_ID" />
+          </Key>
+          <Property Name="HOL_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="HOL_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+        </EntityType>
+        <EntityType Name="LEAVE_ACCRUALS">
+          <Key>
+            <PropertyRef Name="LEAVE_ACCRUAL_ID" />
+          </Key>
+          <Property Name="LEAVE_ACCRUAL_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="OPENING_BALANCE" Type="number" Precision="12" Scale="6" Nullable="false" />
+          <Property Name="ACCRUED_BALANCE" Type="number" Precision="12" Scale="6" Nullable="false" />
+          <Property Name="AWARDED_BALANCE" Type="number" Precision="12" Scale="6" Nullable="false" />
+          <Property Name="AVAILABLE_BALANCE" Type="number" Precision="12" Scale="6" Nullable="false" />
+          <Property Name="EMP_PAY_INFO_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LIABILITY_AMOUNT" Type="number" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="AVAILABLE_DATE" Type="date" Nullable="false" />
+          <Property Name="CLI_PAY_TIME_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CARRIED_OVER_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PAYROLL_GLOBAL_VALUES">
+          <Key>
+            <PropertyRef Name="PAY_GLOBAL_VAL_ID" />
+          </Key>
+          <Property Name="PAY_GLOBAL_VAL_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="YEAR" Type="number" Precision="4" Scale="0" Nullable="false" />
+          <Property Name="FUTA_WAGE_BASE" Type="number" Precision="12" Scale="2" />
+          <Property Name="ANNUAL_LIMIT_401K" Type="number" Precision="12" Scale="2" />
+          <Property Name="CATCHUP_LIMIT_401K" Type="number" Precision="12" Scale="2" />
+          <Property Name="DEPENDENT_CARE_LIMIT" Type="number" Precision="12" Scale="2" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SSA_EE_ER_TAX_RATE" Type="number" Precision="6" Scale="3" Nullable="false" />
+          <Property Name="SSA_MAX_TAXED_EARNINGS" Type="number" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="SSA_EE_MAX_ANNUAL_TAX" Type="number" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="SSA_MIN_HOUSEHOLD_WAGES" Type="number" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="MEDICARE_EE_ER_TAX_RATE" Type="number" Precision="6" Scale="3" Nullable="false" />
+          <Property Name="W2_FREEZE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PAYROLL_STATES">
+          <Key>
+            <PropertyRef Name="PAYROLL_STATE_ID" />
+          </Key>
+          <Property Name="PAYROLL_STATE_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="STATE_CODE" Type="varchar2" MaxLength="2" Nullable="false" />
+          <Property Name="SCHOOL_TAX_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="STATE_NAME" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="INCOME_TAX_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="UNEMPLOYMENT_TAX_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="MUNICIPAL_TAX_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="STATE_NUMBER" Type="varchar2" MaxLength="2" Nullable="false" />
+          <Property Name="DISABILITY_TAX_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="WORKERS_COMP_TAX" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PRE_TAX_125_SIT" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PRE_TAX_125_SUI" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PRE_TAX_125_SDI" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PRE_TAX_125_LOCAL" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PRE_TAX_SAV_SIT" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PRE_TAX_SAV_SUI" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PRE_TAX_SAV_SDI" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="PRE_TAX_SAV_LOCAL" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="SUTA_TAX_LIMIT" Type="number" Precision="12" Scale="2" Nullable="false" />
+          <Property Name="SUPP_CALC_METHOD" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="ACA_REP_REQ_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="STATE_LOCAL_PARAMETERS">
+          <Key>
+            <PropertyRef Name="STATE_PARAM_ID" />
+          </Key>
+          <Property Name="STATE_PARAM_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="PARAM_NAME" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="PAYROLL_STATE_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="TAX_AUTH_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_ORDER" Type="number" Precision="3" Scale="0" Nullable="false" />
+          <Property Name="ALLOW_VALUE_EDIT" Type="varchar2" MaxLength="1" Nullable="false" />
+          <Property Name="VALUE_DATA_TYPE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="SHOW_IN_CHECKSTUB" Type="varchar2" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="STATE_PARAM_VALUES">
+          <Key>
+            <PropertyRef Name="STATE_PARAM_VALUE_ID" />
+          </Key>
+          <Property Name="STATE_PARAM_VALUE_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="STATE_PARAM_VALUE" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="STATE_PARAM_ID" Type="number" Precision="10" Scale="0" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DEFAULT_VALUE_FLAG" Type="varchar2" MaxLength="1" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SYSTEM_PAY_RECIPIENTS">
+          <Key>
+            <PropertyRef Name="SYS_PAY_REC_ID" />
+          </Key>
+          <Property Name="SYS_PAY_REC_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="RECIPIENT_TYPE" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="PAYEE_SHORT_NAME" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="PAYEE_FULL_NAME" Type="varchar2" MaxLength="40" Nullable="false" />
+          <Property Name="DISBURSE_METHOD" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="ADDRESS1" Type="varchar2" MaxLength="60" />
+          <Property Name="ADDRESS2" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="ACCOUNT_TYPE" Type="varchar2" MaxLength="10" />
+          <Property Name="BANK_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ACCOUNT_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ADDITIONAL_INSTRUCTIONS" Type="varchar2" MaxLength="4000" />
+        </EntityType>
+        <EntityType Name="TAX_AUTHORITIES">
+          <Key>
+            <PropertyRef Name="TAX_AUTH_ID" />
+          </Key>
+          <Property Name="TAX_AUTH_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="TAX_AUTH_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TAX_PAYMENT_FREQUENCIES">
+          <Key>
+            <PropertyRef Name="TAX_PAY_FREQ_ID" />
+          </Key>
+          <Property Name="TAX_PAY_FREQ_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="TAX_PAY_FREQ_CODE" Type="varchar2" MaxLength="20" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="WORKSITE_TIMEZONES">
+          <Key>
+            <PropertyRef Name="WRK_TIME_ZONE_ID" />
+          </Key>
+          <Property Name="WRK_TIME_ZONE_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="WRK_TIME_ZONE_CODE" Type="varchar2" MaxLength="10" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" MaxLength="60" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Precision="10" Scale="0" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" MaxLength="30" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DB_RELATIVE_HOURS" Type="number" Precision="2" Scale="0" Nullable="false" />
+        </EntityType>
+        <Association Name="AM1_AE2_EE_DD_FK">
+          <End Role="ACH_ENTITIES" Type="Self.ACH_ENTITIES" Multiplicity="1" />
+          <End Role="ACH_METHODS" Type="Self.ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_ENTITIES">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="EE_DD_ACH_ENTITY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_AE2_INVOICE_FK">
+          <End Role="ACH_ENTITIES" Type="Self.ACH_ENTITIES" Multiplicity="1" />
+          <End Role="ACH_METHODS" Type="Self.ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_ENTITIES">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="INVOICE_ACH_ENTITY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_AE2_INVOL_FK">
+          <End Role="ACH_ENTITIES" Type="Self.ACH_ENTITIES" Multiplicity="1" />
+          <End Role="ACH_METHODS" Type="Self.ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_ENTITIES">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="INVOL_ACH_ENTITY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_AE2_OTHER_FK">
+          <End Role="ACH_ENTITIES" Type="Self.ACH_ENTITIES" Multiplicity="1" />
+          <End Role="ACH_METHODS" Type="Self.ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_ENTITIES">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="OTHER_ACH_ENTITY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_AE2_VENDOR_FK">
+          <End Role="ACH_ENTITIES" Type="Self.ACH_ENTITIES" Multiplicity="1" />
+          <End Role="ACH_METHODS" Type="Self.ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_ENTITIES">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="VENDOR_ACH_ENTITY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_BNK_ACC_EE_DD_FK">
+          <End Role="BANK_ACCOUNTS" Type="Self.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="ACH_METHODS" Type="Self.ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="EE_DD_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_BNK_ACC_INVOICE_FK">
+          <End Role="BANK_ACCOUNTS" Type="Self.BANK_ACCOUNTS" Multiplicity="1" />
+          <End Role="ACH_METHODS" Type="Self.ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="INVOICE_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_BNK_ACC_INVOL_FK">
+          <End Role="BANK_ACCOUNTS" Type="Self.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="ACH_METHODS" Type="Self.ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="INVOL_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_BNK_ACC_OTHER_FK">
+          <End Role="BANK_ACCOUNTS" Type="Self.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="ACH_METHODS" Type="Self.ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="OTHER_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_BNK_ACC_VENDOR_FK">
+          <End Role="BANK_ACCOUNTS" Type="Self.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="ACH_METHODS" Type="Self.ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="VENDOR_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AOI_AE2_FK">
+          <End Role="ACH_ENTITIES" Type="Self.ACH_ENTITIES" Multiplicity="1" />
+          <End Role="ACH_ORIGIN_INFO" Type="Self.ACH_ORIGIN_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_ENTITIES">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Principal>
+            <Dependent Role="ACH_ORIGIN_INFO">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AOI_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="Self.BANK_ACCOUNTS" Multiplicity="1" />
+          <End Role="ACH_ORIGIN_INFO" Type="Self.ACH_ORIGIN_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ACH_ORIGIN_INFO">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP2_BNK_ACC_OTH_FK">
+          <End Role="BANK_ACCOUNTS" Type="Self.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="CHECK_PROFILES" Type="Self.CHECK_PROFILES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="CHECK_PROFILES">
+              <PropertyRef Name="OTHER_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP2_BNK_ACC_PAYROLL_FK">
+          <End Role="BANK_ACCOUNTS" Type="Self.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="CHECK_PROFILES" Type="Self.CHECK_PROFILES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="CHECK_PROFILES">
+              <PropertyRef Name="PAYROLL_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP2_BNK_ACC_VENDOR_FK">
+          <End Role="BANK_ACCOUNTS" Type="Self.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="CHECK_PROFILES" Type="Self.CHECK_PROFILES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="CHECK_PROFILES">
+              <PropertyRef Name="VENDOR_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP2_BNK_ACC_VOL_DED_FK">
+          <End Role="BANK_ACCOUNTS" Type="Self.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="CHECK_PROFILES" Type="Self.CHECK_PROFILES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="CHECK_PROFILES">
+              <PropertyRef Name="VOL_DED_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ESLP_EPI_FK">
+          <End Role="EMP_PAYROLL_INFO" Type="Self.EMP_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="EMP_STATE_LOCAL_PARAMS" Type="Self.EMP_STATE_LOCAL_PARAMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EMP_PAYROLL_INFO">
+              <PropertyRef Name="EMP_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="EMP_STATE_LOCAL_PARAMS">
+              <PropertyRef Name="EMP_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ESLP_SLP_FK">
+          <End Role="STATE_LOCAL_PARAMETERS" Type="Self.STATE_LOCAL_PARAMETERS" Multiplicity="1" />
+          <End Role="EMP_STATE_LOCAL_PARAMS" Type="Self.EMP_STATE_LOCAL_PARAMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STATE_LOCAL_PARAMETERS">
+              <PropertyRef Name="STATE_PARAM_ID" />
+            </Principal>
+            <Dependent Role="EMP_STATE_LOCAL_PARAMS">
+              <PropertyRef Name="STATE_PARAM_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ESLP_SPV_FK">
+          <End Role="STATE_PARAM_VALUES" Type="Self.STATE_PARAM_VALUES" Multiplicity="0..1" />
+          <End Role="EMP_STATE_LOCAL_PARAMS" Type="Self.EMP_STATE_LOCAL_PARAMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STATE_PARAM_VALUES">
+              <PropertyRef Name="STATE_PARAM_VALUE_ID" />
+            </Principal>
+            <Dependent Role="EMP_STATE_LOCAL_PARAMS">
+              <PropertyRef Name="STATE_PARAM_VALUE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="LA_CPTC_FK">
+          <End Role="CLIENT_PAY_TIME_CODES" Type="Self.CLIENT_PAY_TIME_CODES" Multiplicity="1" />
+          <End Role="LEAVE_ACCRUALS" Type="Self.LEAVE_ACCRUALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="LEAVE_ACCRUALS">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="LA_EPI_FK">
+          <End Role="EMP_PAYROLL_INFO" Type="Self.EMP_PAYROLL_INFO" Multiplicity="1" />
+          <End Role="LEAVE_ACCRUALS" Type="Self.LEAVE_ACCRUALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EMP_PAYROLL_INFO">
+              <PropertyRef Name="EMP_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="LEAVE_ACCRUALS">
+              <PropertyRef Name="EMP_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SLP_PS_FK">
+          <End Role="PAYROLL_STATES" Type="Self.PAYROLL_STATES" Multiplicity="1" />
+          <End Role="STATE_LOCAL_PARAMETERS" Type="Self.STATE_LOCAL_PARAMETERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_STATES">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Principal>
+            <Dependent Role="STATE_LOCAL_PARAMETERS">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SLP_TA_FK">
+          <End Role="TAX_AUTHORITIES" Type="Self.TAX_AUTHORITIES" Multiplicity="1" />
+          <End Role="STATE_LOCAL_PARAMETERS" Type="Self.STATE_LOCAL_PARAMETERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAX_AUTHORITIES">
+              <PropertyRef Name="TAX_AUTH_ID" />
+            </Principal>
+            <Dependent Role="STATE_LOCAL_PARAMETERS">
+              <PropertyRef Name="TAX_AUTH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SPV_SLP_FK">
+          <End Role="STATE_LOCAL_PARAMETERS" Type="Self.STATE_LOCAL_PARAMETERS" Multiplicity="1" />
+          <End Role="STATE_PARAM_VALUES" Type="Self.STATE_PARAM_VALUES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STATE_LOCAL_PARAMETERS">
+              <PropertyRef Name="STATE_PARAM_ID" />
+            </Principal>
+            <Dependent Role="STATE_PARAM_VALUES">
+              <PropertyRef Name="STATE_PARAM_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="AdminPayrollModelStoreContainer">
+          <EntitySet Name="ACH_ENTITIES" EntityType="Self.ACH_ENTITIES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="ACH_METHODS" EntityType="Self.ACH_METHODS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="ACH_ORIGIN_INFO" EntityType="Self.ACH_ORIGIN_INFO" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="Self.BANK_ACCOUNTS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="CHECK_BATCHES" EntityType="Self.CHECK_BATCHES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="CHECK_PROFILES" EntityType="Self.CHECK_PROFILES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="CLIENT_PAY_TIME_CODES" EntityType="Self.CLIENT_PAY_TIME_CODES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="EMP_PAYROLL_INFO" EntityType="Self.EMP_PAYROLL_INFO" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="EMP_STATE_LOCAL_PARAMS" EntityType="Self.EMP_STATE_LOCAL_PARAMS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="HOLIDAYS" EntityType="Self.HOLIDAYS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="LEAVE_ACCRUALS" EntityType="Self.LEAVE_ACCRUALS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PAYROLL_GLOBAL_VALUES" EntityType="Self.PAYROLL_GLOBAL_VALUES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="PAYROLL_STATES" EntityType="Self.PAYROLL_STATES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="STATE_LOCAL_PARAMETERS" EntityType="Self.STATE_LOCAL_PARAMETERS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="STATE_PARAM_VALUES" EntityType="Self.STATE_PARAM_VALUES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="SYSTEM_PAY_RECIPIENTS" EntityType="Self.SYSTEM_PAY_RECIPIENTS" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="TAX_AUTHORITIES" EntityType="Self.TAX_AUTHORITIES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="TAX_PAYMENT_FREQUENCIES" EntityType="Self.TAX_PAYMENT_FREQUENCIES" Schema="ECS" store:Type="Tables" />
+          <EntitySet Name="WORKSITE_TIMEZONES" EntityType="Self.WORKSITE_TIMEZONES" Schema="ECS" store:Type="Tables" />
+          <AssociationSet Name="AM1_AE2_EE_DD_FK" Association="Self.AM1_AE2_EE_DD_FK">
+            <End Role="ACH_ENTITIES" EntitySet="ACH_ENTITIES" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_AE2_INVOICE_FK" Association="Self.AM1_AE2_INVOICE_FK">
+            <End Role="ACH_ENTITIES" EntitySet="ACH_ENTITIES" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_AE2_INVOL_FK" Association="Self.AM1_AE2_INVOL_FK">
+            <End Role="ACH_ENTITIES" EntitySet="ACH_ENTITIES" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_AE2_OTHER_FK" Association="Self.AM1_AE2_OTHER_FK">
+            <End Role="ACH_ENTITIES" EntitySet="ACH_ENTITIES" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_AE2_VENDOR_FK" Association="Self.AM1_AE2_VENDOR_FK">
+            <End Role="ACH_ENTITIES" EntitySet="ACH_ENTITIES" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_BNK_ACC_EE_DD_FK" Association="Self.AM1_BNK_ACC_EE_DD_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_BNK_ACC_INVOICE_FK" Association="Self.AM1_BNK_ACC_INVOICE_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_BNK_ACC_INVOL_FK" Association="Self.AM1_BNK_ACC_INVOL_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_BNK_ACC_OTHER_FK" Association="Self.AM1_BNK_ACC_OTHER_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_BNK_ACC_VENDOR_FK" Association="Self.AM1_BNK_ACC_VENDOR_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AOI_AE2_FK" Association="Self.AOI_AE2_FK">
+            <End Role="ACH_ENTITIES" EntitySet="ACH_ENTITIES" />
+            <End Role="ACH_ORIGIN_INFO" EntitySet="ACH_ORIGIN_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="AOI_BNK_ACC_FK" Association="Self.AOI_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ACH_ORIGIN_INFO" EntitySet="ACH_ORIGIN_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="CP2_BNK_ACC_OTH_FK" Association="Self.CP2_BNK_ACC_OTH_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="CHECK_PROFILES" EntitySet="CHECK_PROFILES" />
+          </AssociationSet>
+          <AssociationSet Name="CP2_BNK_ACC_PAYROLL_FK" Association="Self.CP2_BNK_ACC_PAYROLL_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="CHECK_PROFILES" EntitySet="CHECK_PROFILES" />
+          </AssociationSet>
+          <AssociationSet Name="CP2_BNK_ACC_VENDOR_FK" Association="Self.CP2_BNK_ACC_VENDOR_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="CHECK_PROFILES" EntitySet="CHECK_PROFILES" />
+          </AssociationSet>
+          <AssociationSet Name="CP2_BNK_ACC_VOL_DED_FK" Association="Self.CP2_BNK_ACC_VOL_DED_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="CHECK_PROFILES" EntitySet="CHECK_PROFILES" />
+          </AssociationSet>
+          <AssociationSet Name="ESLP_EPI_FK" Association="Self.ESLP_EPI_FK">
+            <End Role="EMP_PAYROLL_INFO" EntitySet="EMP_PAYROLL_INFO" />
+            <End Role="EMP_STATE_LOCAL_PARAMS" EntitySet="EMP_STATE_LOCAL_PARAMS" />
+          </AssociationSet>
+          <AssociationSet Name="ESLP_SLP_FK" Association="Self.ESLP_SLP_FK">
+            <End Role="STATE_LOCAL_PARAMETERS" EntitySet="STATE_LOCAL_PARAMETERS" />
+            <End Role="EMP_STATE_LOCAL_PARAMS" EntitySet="EMP_STATE_LOCAL_PARAMS" />
+          </AssociationSet>
+          <AssociationSet Name="ESLP_SPV_FK" Association="Self.ESLP_SPV_FK">
+            <End Role="STATE_PARAM_VALUES" EntitySet="STATE_PARAM_VALUES" />
+            <End Role="EMP_STATE_LOCAL_PARAMS" EntitySet="EMP_STATE_LOCAL_PARAMS" />
+          </AssociationSet>
+          <AssociationSet Name="LA_CPTC_FK" Association="Self.LA_CPTC_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="LEAVE_ACCRUALS" EntitySet="LEAVE_ACCRUALS" />
+          </AssociationSet>
+          <AssociationSet Name="LA_EPI_FK" Association="Self.LA_EPI_FK">
+            <End Role="EMP_PAYROLL_INFO" EntitySet="EMP_PAYROLL_INFO" />
+            <End Role="LEAVE_ACCRUALS" EntitySet="LEAVE_ACCRUALS" />
+          </AssociationSet>
+          <AssociationSet Name="SLP_PS_FK" Association="Self.SLP_PS_FK">
+            <End Role="PAYROLL_STATES" EntitySet="PAYROLL_STATES" />
+            <End Role="STATE_LOCAL_PARAMETERS" EntitySet="STATE_LOCAL_PARAMETERS" />
+          </AssociationSet>
+          <AssociationSet Name="SLP_TA_FK" Association="Self.SLP_TA_FK">
+            <End Role="TAX_AUTHORITIES" EntitySet="TAX_AUTHORITIES" />
+            <End Role="STATE_LOCAL_PARAMETERS" EntitySet="STATE_LOCAL_PARAMETERS" />
+          </AssociationSet>
+          <AssociationSet Name="SPV_SLP_FK" Association="Self.SPV_SLP_FK">
+            <End Role="STATE_LOCAL_PARAMETERS" EntitySet="STATE_LOCAL_PARAMETERS" />
+            <End Role="STATE_PARAM_VALUES" EntitySet="STATE_PARAM_VALUES" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AdminPayrollModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="AdminPayrollEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="PAYROLL_GLOBAL_VALUES" EntityType="AdminPayrollModel.PAYROLL_GLOBAL_VALUES" />
+          <EntitySet Name="ACH_ENTITIES" EntityType="AdminPayrollModel.ACH_ENTITIES" />
+          <EntitySet Name="ACH_METHODS" EntityType="AdminPayrollModel.ACH_METHODS" />
+          <EntitySet Name="ACH_ORIGIN_INFO" EntityType="AdminPayrollModel.ACH_ORIGIN_INFO" />
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="AdminPayrollModel.BANK_ACCOUNTS" />
+          <EntitySet Name="CHECK_BATCHES" EntityType="AdminPayrollModel.CHECK_BATCHES" />
+          <EntitySet Name="HOLIDAYS" EntityType="AdminPayrollModel.HOLIDAYS" />
+          <EntitySet Name="PAYROLL_STATES" EntityType="AdminPayrollModel.PAYROLL_STATES" />
+          <EntitySet Name="STATE_LOCAL_PARAMETERS" EntityType="AdminPayrollModel.STATE_LOCAL_PARAMETERS" />
+          <EntitySet Name="STATE_PARAM_VALUES" EntityType="AdminPayrollModel.STATE_PARAM_VALUES" />
+          <EntitySet Name="TAX_AUTHORITIES" EntityType="AdminPayrollModel.TAX_AUTHORITIES" />
+          <EntitySet Name="TAX_PAYMENT_FREQUENCIES" EntityType="AdminPayrollModel.TAX_PAYMENT_FREQUENCIES" />
+          <EntitySet Name="WORKSITE_TIMEZONES" EntityType="AdminPayrollModel.WORKSITE_TIMEZONES" />
+          <AssociationSet Name="AM1_AE2_EE_DD_FK" Association="AdminPayrollModel.AM1_AE2_EE_DD_FK">
+            <End Role="ACH_ENTITIES" EntitySet="ACH_ENTITIES" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_AE2_INVOICE_FK" Association="AdminPayrollModel.AM1_AE2_INVOICE_FK">
+            <End Role="ACH_ENTITIES" EntitySet="ACH_ENTITIES" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_AE2_INVOL_FK" Association="AdminPayrollModel.AM1_AE2_INVOL_FK">
+            <End Role="ACH_ENTITIES" EntitySet="ACH_ENTITIES" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_AE2_OTHER_FK" Association="AdminPayrollModel.AM1_AE2_OTHER_FK">
+            <End Role="ACH_ENTITIES" EntitySet="ACH_ENTITIES" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_AE2_VENDOR_FK" Association="AdminPayrollModel.AM1_AE2_VENDOR_FK">
+            <End Role="ACH_ENTITIES" EntitySet="ACH_ENTITIES" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AOI_AE2_FK" Association="AdminPayrollModel.AOI_AE2_FK">
+            <End Role="ACH_ENTITIES" EntitySet="ACH_ENTITIES" />
+            <End Role="ACH_ORIGIN_INFO" EntitySet="ACH_ORIGIN_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_BNK_ACC_EE_DD_FK" Association="AdminPayrollModel.AM1_BNK_ACC_EE_DD_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_BNK_ACC_INVOICE_FK" Association="AdminPayrollModel.AM1_BNK_ACC_INVOICE_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_BNK_ACC_INVOL_FK" Association="AdminPayrollModel.AM1_BNK_ACC_INVOL_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_BNK_ACC_OTHER_FK" Association="AdminPayrollModel.AM1_BNK_ACC_OTHER_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AM1_BNK_ACC_VENDOR_FK" Association="AdminPayrollModel.AM1_BNK_ACC_VENDOR_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ACH_METHODS" EntitySet="ACH_METHODS" />
+          </AssociationSet>
+          <AssociationSet Name="AOI_BNK_ACC_FK" Association="AdminPayrollModel.AOI_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ACH_ORIGIN_INFO" EntitySet="ACH_ORIGIN_INFO" />
+          </AssociationSet>
+          <AssociationSet Name="SLP_PS_FK" Association="AdminPayrollModel.SLP_PS_FK">
+            <End Role="PAYROLL_STATES" EntitySet="PAYROLL_STATES" />
+            <End Role="STATE_LOCAL_PARAMETERS" EntitySet="STATE_LOCAL_PARAMETERS" />
+          </AssociationSet>
+          <AssociationSet Name="SLP_TA_FK" Association="AdminPayrollModel.SLP_TA_FK">
+            <End Role="TAX_AUTHORITIES" EntitySet="TAX_AUTHORITIES" />
+            <End Role="STATE_LOCAL_PARAMETERS" EntitySet="STATE_LOCAL_PARAMETERS" />
+          </AssociationSet>
+          <AssociationSet Name="SPV_SLP_FK" Association="AdminPayrollModel.SPV_SLP_FK">
+            <End Role="STATE_LOCAL_PARAMETERS" EntitySet="STATE_LOCAL_PARAMETERS" />
+            <End Role="STATE_PARAM_VALUES" EntitySet="STATE_PARAM_VALUES" />
+          </AssociationSet>
+          <EntitySet Name="CHECK_PROFILES" EntityType="AdminPayrollModel.CHECK_PROFILES" />
+          <AssociationSet Name="CP2_BNK_ACC_OTH_FK" Association="AdminPayrollModel.CP2_BNK_ACC_OTH_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="CHECK_PROFILES" EntitySet="CHECK_PROFILES" />
+          </AssociationSet>
+          <AssociationSet Name="CP2_BNK_ACC_PAYROLL_FK" Association="AdminPayrollModel.CP2_BNK_ACC_PAYROLL_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="CHECK_PROFILES" EntitySet="CHECK_PROFILES" />
+          </AssociationSet>
+          <AssociationSet Name="CP2_BNK_ACC_VENDOR_FK" Association="AdminPayrollModel.CP2_BNK_ACC_VENDOR_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="CHECK_PROFILES" EntitySet="CHECK_PROFILES" />
+          </AssociationSet>
+          <AssociationSet Name="CP2_BNK_ACC_VOL_DED_FK" Association="AdminPayrollModel.CP2_BNK_ACC_VOL_DED_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="CHECK_PROFILES" EntitySet="CHECK_PROFILES" />
+          </AssociationSet>
+          <EntitySet Name="SYSTEM_PAY_RECIPIENTS" EntityType="AdminPayrollModel.SYSTEM_PAY_RECIPIENTS" />
+          <EntitySet Name="EMP_STATE_LOCAL_PARAMS" EntityType="AdminPayrollModel.EMP_STATE_LOCAL_PARAMS" />
+          <AssociationSet Name="ESLP_SLP_FK" Association="AdminPayrollModel.ESLP_SLP_FK">
+            <End Role="STATE_LOCAL_PARAMETERS" EntitySet="STATE_LOCAL_PARAMETERS" />
+            <End Role="EMP_STATE_LOCAL_PARAMS" EntitySet="EMP_STATE_LOCAL_PARAMS" />
+          </AssociationSet>
+          <AssociationSet Name="ESLP_SPV_FK" Association="AdminPayrollModel.ESLP_SPV_FK">
+            <End Role="STATE_PARAM_VALUES" EntitySet="STATE_PARAM_VALUES" />
+            <End Role="EMP_STATE_LOCAL_PARAMS" EntitySet="EMP_STATE_LOCAL_PARAMS" />
+          </AssociationSet>
+          <EntitySet Name="EMP_PAYROLL_INFO" EntityType="AdminPayrollModel.EMP_PAYROLL_INFO" />
+          <AssociationSet Name="ESLP_EPI_FK" Association="AdminPayrollModel.ESLP_EPI_FK">
+            <End Role="EMP_PAYROLL_INFO" EntitySet="EMP_PAYROLL_INFO" />
+            <End Role="EMP_STATE_LOCAL_PARAMS" EntitySet="EMP_STATE_LOCAL_PARAMS" />
+          </AssociationSet>
+          <EntitySet Name="LEAVE_ACCRUALS" EntityType="AdminPayrollModel.LEAVE_ACCRUALS" />
+          <AssociationSet Name="LA_EPI_FK" Association="AdminPayrollModel.LA_EPI_FK">
+            <End Role="EMP_PAYROLL_INFO" EntitySet="EMP_PAYROLL_INFO" />
+            <End Role="LEAVE_ACCRUALS" EntitySet="LEAVE_ACCRUALS" />
+          </AssociationSet>
+          <EntitySet Name="CLIENT_PAY_TIME_CODES" EntityType="AdminPayrollModel.CLIENT_PAY_TIME_CODES" />
+          <AssociationSet Name="LA_CPTC_FK" Association="AdminPayrollModel.LA_CPTC_FK">
+            <End Role="CLIENT_PAY_TIME_CODES" EntitySet="CLIENT_PAY_TIME_CODES" />
+            <End Role="LEAVE_ACCRUALS" EntitySet="LEAVE_ACCRUALS" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="PAYROLL_GLOBAL_VALUES">
+          <Key>
+            <PropertyRef Name="PAY_GLOBAL_VAL_ID" />
+          </Key>
+          <Property Name="PAY_GLOBAL_VAL_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="YEAR" Type="Int16" Nullable="false" />
+          <Property Name="FUTA_WAGE_BASE" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="ANNUAL_LIMIT_401K" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="CATCHUP_LIMIT_401K" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="DEPENDENT_CARE_LIMIT" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="SSA_EE_ER_TAX_RATE" Type="Decimal" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="SSA_MAX_TAXED_EARNINGS" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="SSA_EE_MAX_ANNUAL_TAX" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="SSA_MIN_HOUSEHOLD_WAGES" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="MEDICARE_EE_ER_TAX_RATE" Type="Decimal" Nullable="false" Precision="6" Scale="3" />
+          <Property Name="W2_FREEZE_DATE" Type="DateTime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ACH_ENTITIES">
+          <Key>
+            <PropertyRef Name="ACH_ENTITY_ID" />
+          </Key>
+          <Property Type="Int32" Name="ACH_ENTITY_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="DESTINATION_NAME" Nullable="false" MaxLength="23" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESTINATION_ROUTING_NUM" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="OFFSET_REQUIRED_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="ACH_ENTITY_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACH_ORIGIN_NAME" Nullable="false" MaxLength="23" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACH_ORIGIN_ID" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STRIP_CRLF_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ACH_METHODS" Relationship="AdminPayrollModel.AM1_AE2_EE_DD_FK" FromRole="ACH_ENTITIES" ToRole="ACH_METHODS" />
+          <NavigationProperty Name="ACH_METHODS1" Relationship="AdminPayrollModel.AM1_AE2_INVOICE_FK" FromRole="ACH_ENTITIES" ToRole="ACH_METHODS" />
+          <NavigationProperty Name="ACH_METHODS2" Relationship="AdminPayrollModel.AM1_AE2_INVOL_FK" FromRole="ACH_ENTITIES" ToRole="ACH_METHODS" />
+          <NavigationProperty Name="ACH_METHODS3" Relationship="AdminPayrollModel.AM1_AE2_OTHER_FK" FromRole="ACH_ENTITIES" ToRole="ACH_METHODS" />
+          <NavigationProperty Name="ACH_METHODS4" Relationship="AdminPayrollModel.AM1_AE2_VENDOR_FK" FromRole="ACH_ENTITIES" ToRole="ACH_METHODS" />
+          <NavigationProperty Name="ACH_ORIGIN_INFO" Relationship="AdminPayrollModel.AOI_AE2_FK" FromRole="ACH_ENTITIES" ToRole="ACH_ORIGIN_INFO" />
+        </EntityType>
+        <EntityType Name="ACH_METHODS">
+          <Key>
+            <PropertyRef Name="ACH_METHOD_ID" />
+          </Key>
+          <Property Type="Int32" Name="ACH_METHOD_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="INVOICE_ACH_ENTITY_ID" Nullable="false" />
+          <Property Type="Int32" Name="INVOICE_BNK_ACC_ID" Nullable="false" />
+          <Property Type="Int32" Name="EE_DD_ACH_ENTITY_ID" Nullable="false" />
+          <Property Type="Int32" Name="EE_DD_BNK_ACC_ID" />
+          <Property Type="Int32" Name="INVOL_ACH_ENTITY_ID" Nullable="false" />
+          <Property Type="Int32" Name="INVOL_BNK_ACC_ID" />
+          <Property Type="Int32" Name="OTHER_ACH_ENTITY_ID" Nullable="false" />
+          <Property Type="Int32" Name="OTHER_BNK_ACC_ID" />
+          <Property Type="Int32" Name="VENDOR_ACH_ENTITY_ID" Nullable="false" />
+          <Property Type="Int32" Name="VENDOR_BNK_ACC_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ACH_ENTITIES" Relationship="AdminPayrollModel.AM1_AE2_EE_DD_FK" FromRole="ACH_METHODS" ToRole="ACH_ENTITIES" />
+          <NavigationProperty Name="ACH_ENTITIES1" Relationship="AdminPayrollModel.AM1_AE2_INVOICE_FK" FromRole="ACH_METHODS" ToRole="ACH_ENTITIES" />
+          <NavigationProperty Name="ACH_ENTITIES2" Relationship="AdminPayrollModel.AM1_AE2_INVOL_FK" FromRole="ACH_METHODS" ToRole="ACH_ENTITIES" />
+          <NavigationProperty Name="ACH_ENTITIES3" Relationship="AdminPayrollModel.AM1_AE2_OTHER_FK" FromRole="ACH_METHODS" ToRole="ACH_ENTITIES" />
+          <NavigationProperty Name="ACH_ENTITIES4" Relationship="AdminPayrollModel.AM1_AE2_VENDOR_FK" FromRole="ACH_METHODS" ToRole="ACH_ENTITIES" />
+          <NavigationProperty Name="BANK_ACCOUNTS" Relationship="AdminPayrollModel.AM1_BNK_ACC_EE_DD_FK" FromRole="ACH_METHODS" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="BANK_ACCOUNTS1" Relationship="AdminPayrollModel.AM1_BNK_ACC_INVOICE_FK" FromRole="ACH_METHODS" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="BANK_ACCOUNTS2" Relationship="AdminPayrollModel.AM1_BNK_ACC_INVOL_FK" FromRole="ACH_METHODS" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="BANK_ACCOUNTS3" Relationship="AdminPayrollModel.AM1_BNK_ACC_OTHER_FK" FromRole="ACH_METHODS" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="BANK_ACCOUNTS4" Relationship="AdminPayrollModel.AM1_BNK_ACC_VENDOR_FK" FromRole="ACH_METHODS" ToRole="BANK_ACCOUNTS" />
+        </EntityType>
+        <EntityType Name="ACH_ORIGIN_INFO">
+          <Key>
+            <PropertyRef Name="ACH_ORIG_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="ACH_ORIG_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="ACH_ORIGIN_NAME" Nullable="false" MaxLength="23" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACH_ORIGIN_ID" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="BNK_ACC_ID" Nullable="false" />
+          <Property Type="Int32" Name="ACH_ENTITY_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="ACH_ENTITIES" Relationship="AdminPayrollModel.AOI_AE2_FK" FromRole="ACH_ORIGIN_INFO" ToRole="ACH_ENTITIES" />
+          <NavigationProperty Name="BANK_ACCOUNTS" Relationship="AdminPayrollModel.AOI_BNK_ACC_FK" FromRole="ACH_ORIGIN_INFO" ToRole="BANK_ACCOUNTS" />
+        </EntityType>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Type="Int32" Name="BNK_ACC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="BNK_ACC_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BNK_ACC_NUM" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="INTERFACE_BNK_ACC_CODE" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="LAST_CHK_NUM" Nullable="false" Precision="20" Scale="0" />
+          <Property Type="Int32" Name="CHK_HANDLER_ID" />
+          <Property Type="String" Name="ROUTING_NUMBER" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ABA_NUMBER" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BNK_ACC_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BNK_ACC_DESC" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="THRESHOLD_AMT" Precision="12" Scale="2" />
+          <Property Type="Int32" Name="SIG_ID_1" />
+          <Property Type="Int32" Name="SIG_ID_2" />
+          <Property Type="String" Name="PAYMENT_GROUPING_OPTION" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="CHECK_NUM_FORMAT_WIDTH" Nullable="false" />
+          <Property Type="String" Name="RECONCILIATION_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACCOUNT_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CC_TYPE" MaxLength="240" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CC_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CC_NAME_ON_CARD" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CC_EXPIRY_DATE" />
+          <Property Type="String" Name="CC_ZIP" MaxLength="5" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CC_SECURITY_CODE" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CC_BILLING_ADDRESS" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="POSITIVE_PAY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEFAULT_MAIL_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ACH_METHODS" Relationship="AdminPayrollModel.AM1_BNK_ACC_EE_DD_FK" FromRole="BANK_ACCOUNTS" ToRole="ACH_METHODS" />
+          <NavigationProperty Name="ACH_METHODS1" Relationship="AdminPayrollModel.AM1_BNK_ACC_INVOICE_FK" FromRole="BANK_ACCOUNTS" ToRole="ACH_METHODS" />
+          <NavigationProperty Name="ACH_METHODS2" Relationship="AdminPayrollModel.AM1_BNK_ACC_INVOL_FK" FromRole="BANK_ACCOUNTS" ToRole="ACH_METHODS" />
+          <NavigationProperty Name="ACH_METHODS3" Relationship="AdminPayrollModel.AM1_BNK_ACC_OTHER_FK" FromRole="BANK_ACCOUNTS" ToRole="ACH_METHODS" />
+          <NavigationProperty Name="ACH_METHODS4" Relationship="AdminPayrollModel.AM1_BNK_ACC_VENDOR_FK" FromRole="BANK_ACCOUNTS" ToRole="ACH_METHODS" />
+          <NavigationProperty Name="ACH_ORIGIN_INFO" Relationship="AdminPayrollModel.AOI_BNK_ACC_FK" FromRole="BANK_ACCOUNTS" ToRole="ACH_ORIGIN_INFO" />
+          <NavigationProperty Name="CHECK_PROFILES" Relationship="AdminPayrollModel.CP2_BNK_ACC_OTH_FK" FromRole="BANK_ACCOUNTS" ToRole="CHECK_PROFILES" />
+          <NavigationProperty Name="CHECK_PROFILES1" Relationship="AdminPayrollModel.CP2_BNK_ACC_PAYROLL_FK" FromRole="BANK_ACCOUNTS" ToRole="CHECK_PROFILES" />
+          <NavigationProperty Name="CHECK_PROFILES2" Relationship="AdminPayrollModel.CP2_BNK_ACC_VENDOR_FK" FromRole="BANK_ACCOUNTS" ToRole="CHECK_PROFILES" />
+          <NavigationProperty Name="CHECK_PROFILES3" Relationship="AdminPayrollModel.CP2_BNK_ACC_VOL_DED_FK" FromRole="BANK_ACCOUNTS" ToRole="CHECK_PROFILES" />
+        </EntityType>
+        <EntityType Name="CHECK_BATCHES">
+          <Key>
+            <PropertyRef Name="CHK_BAT_ID" />
+          </Key>
+          <Property Type="Int32" Name="CHK_BAT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="CHK_BAT_STATUS_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="BATCH_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="BATCH_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="PROCESS_THROUGH_DATE" Nullable="false" />
+          <Property Type="String" Name="RECIPIENT_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CHK_BAT_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="CHK_BAT_TMP_ID" />
+          <Property Type="String" Name="MAILED_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="HOLIDAYS">
+          <Key>
+            <PropertyRef Name="HOL_ID" />
+          </Key>
+          <Property Type="Int32" Name="HOL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="HOL_DATE" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="PAYROLL_STATES">
+          <Key>
+            <PropertyRef Name="PAYROLL_STATE_ID" />
+          </Key>
+          <Property Type="Int32" Name="PAYROLL_STATE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="STATE_CODE" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SCHOOL_TAX_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="INCOME_TAX_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="UNEMPLOYMENT_TAX_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MUNICIPAL_TAX_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE_NUMBER" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DISABILITY_TAX_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="WORKERS_COMP_TAX" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_125_SIT" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_125_SUI" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_125_SDI" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_125_LOCAL" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_SAV_SIT" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_SAV_SUI" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_SAV_SDI" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_TAX_SAV_LOCAL" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="SUTA_TAX_LIMIT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="String" Name="SUPP_CALC_METHOD" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="STATE_LOCAL_PARAMETERS" Relationship="AdminPayrollModel.SLP_PS_FK" FromRole="PAYROLL_STATES" ToRole="STATE_LOCAL_PARAMETERS" />
+          <Property Name="ACA_REP_REQ_FLAG" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="STATE_LOCAL_PARAMETERS">
+          <Key>
+            <PropertyRef Name="STATE_PARAM_ID" />
+          </Key>
+          <Property Type="Int32" Name="STATE_PARAM_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PARAM_NAME" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PAYROLL_STATE_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="TAX_AUTH_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="DISPLAY_ORDER" Nullable="false" />
+          <Property Type="String" Name="ALLOW_VALUE_EDIT" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="VALUE_DATA_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHOW_IN_CHECKSTUB" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PAYROLL_STATES" Relationship="AdminPayrollModel.SLP_PS_FK" FromRole="STATE_LOCAL_PARAMETERS" ToRole="PAYROLL_STATES" />
+          <NavigationProperty Name="TAX_AUTHORITIES" Relationship="AdminPayrollModel.SLP_TA_FK" FromRole="STATE_LOCAL_PARAMETERS" ToRole="TAX_AUTHORITIES" />
+          <NavigationProperty Name="STATE_PARAM_VALUES" Relationship="AdminPayrollModel.SPV_SLP_FK" FromRole="STATE_LOCAL_PARAMETERS" ToRole="STATE_PARAM_VALUES" />
+          <NavigationProperty Name="EMP_STATE_LOCAL_PARAMS" Relationship="AdminPayrollModel.ESLP_SLP_FK" FromRole="STATE_LOCAL_PARAMETERS" ToRole="EMP_STATE_LOCAL_PARAMS" />
+        </EntityType>
+        <EntityType Name="STATE_PARAM_VALUES">
+          <Key>
+            <PropertyRef Name="STATE_PARAM_VALUE_ID" />
+          </Key>
+          <Property Type="Int32" Name="STATE_PARAM_VALUE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="STATE_PARAM_VALUE" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="STATE_PARAM_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="DEFAULT_VALUE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="STATE_LOCAL_PARAMETERS" Relationship="AdminPayrollModel.SPV_SLP_FK" FromRole="STATE_PARAM_VALUES" ToRole="STATE_LOCAL_PARAMETERS" />
+          <NavigationProperty Name="EMP_STATE_LOCAL_PARAMS" Relationship="AdminPayrollModel.ESLP_SPV_FK" FromRole="STATE_PARAM_VALUES" ToRole="EMP_STATE_LOCAL_PARAMS" />
+        </EntityType>
+        <EntityType Name="TAX_AUTHORITIES">
+          <Key>
+            <PropertyRef Name="TAX_AUTH_ID" />
+          </Key>
+          <Property Type="Int32" Name="TAX_AUTH_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="TAX_AUTH_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="STATE_LOCAL_PARAMETERS" Relationship="AdminPayrollModel.SLP_TA_FK" FromRole="TAX_AUTHORITIES" ToRole="STATE_LOCAL_PARAMETERS" />
+        </EntityType>
+        <EntityType Name="TAX_PAYMENT_FREQUENCIES">
+          <Key>
+            <PropertyRef Name="TAX_PAY_FREQ_ID" />
+          </Key>
+          <Property Type="Int32" Name="TAX_PAY_FREQ_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="TAX_PAY_FREQ_CODE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="WORKSITE_TIMEZONES">
+          <Key>
+            <PropertyRef Name="WRK_TIME_ZONE_ID" />
+          </Key>
+          <Property Type="Int32" Name="WRK_TIME_ZONE_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="WRK_TIME_ZONE_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="DB_RELATIVE_HOURS" Nullable="false" />
+        </EntityType>
+        <Association Name="AM1_AE2_EE_DD_FK">
+          <End Type="AdminPayrollModel.ACH_ENTITIES" Role="ACH_ENTITIES" Multiplicity="1" />
+          <End Type="AdminPayrollModel.ACH_METHODS" Role="ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_ENTITIES">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="EE_DD_ACH_ENTITY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_AE2_INVOICE_FK">
+          <End Type="AdminPayrollModel.ACH_ENTITIES" Role="ACH_ENTITIES" Multiplicity="1" />
+          <End Type="AdminPayrollModel.ACH_METHODS" Role="ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_ENTITIES">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="INVOICE_ACH_ENTITY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_AE2_INVOL_FK">
+          <End Type="AdminPayrollModel.ACH_ENTITIES" Role="ACH_ENTITIES" Multiplicity="1" />
+          <End Type="AdminPayrollModel.ACH_METHODS" Role="ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_ENTITIES">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="INVOL_ACH_ENTITY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_AE2_OTHER_FK">
+          <End Type="AdminPayrollModel.ACH_ENTITIES" Role="ACH_ENTITIES" Multiplicity="1" />
+          <End Type="AdminPayrollModel.ACH_METHODS" Role="ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_ENTITIES">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="OTHER_ACH_ENTITY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_AE2_VENDOR_FK">
+          <End Type="AdminPayrollModel.ACH_ENTITIES" Role="ACH_ENTITIES" Multiplicity="1" />
+          <End Type="AdminPayrollModel.ACH_METHODS" Role="ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_ENTITIES">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="VENDOR_ACH_ENTITY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AOI_AE2_FK">
+          <End Type="AdminPayrollModel.ACH_ENTITIES" Role="ACH_ENTITIES" Multiplicity="1" />
+          <End Type="AdminPayrollModel.ACH_ORIGIN_INFO" Role="ACH_ORIGIN_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACH_ENTITIES">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Principal>
+            <Dependent Role="ACH_ORIGIN_INFO">
+              <PropertyRef Name="ACH_ENTITY_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_BNK_ACC_EE_DD_FK">
+          <End Type="AdminPayrollModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Type="AdminPayrollModel.ACH_METHODS" Role="ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="EE_DD_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_BNK_ACC_INVOICE_FK">
+          <End Type="AdminPayrollModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="1" />
+          <End Type="AdminPayrollModel.ACH_METHODS" Role="ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="INVOICE_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_BNK_ACC_INVOL_FK">
+          <End Type="AdminPayrollModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Type="AdminPayrollModel.ACH_METHODS" Role="ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="INVOL_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_BNK_ACC_OTHER_FK">
+          <End Type="AdminPayrollModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Type="AdminPayrollModel.ACH_METHODS" Role="ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="OTHER_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AM1_BNK_ACC_VENDOR_FK">
+          <End Type="AdminPayrollModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Type="AdminPayrollModel.ACH_METHODS" Role="ACH_METHODS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ACH_METHODS">
+              <PropertyRef Name="VENDOR_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AOI_BNK_ACC_FK">
+          <End Type="AdminPayrollModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="1" />
+          <End Type="AdminPayrollModel.ACH_ORIGIN_INFO" Role="ACH_ORIGIN_INFO" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ACH_ORIGIN_INFO">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SLP_PS_FK">
+          <End Type="AdminPayrollModel.PAYROLL_STATES" Role="PAYROLL_STATES" Multiplicity="1" />
+          <End Type="AdminPayrollModel.STATE_LOCAL_PARAMETERS" Role="STATE_LOCAL_PARAMETERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PAYROLL_STATES">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Principal>
+            <Dependent Role="STATE_LOCAL_PARAMETERS">
+              <PropertyRef Name="PAYROLL_STATE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SLP_TA_FK">
+          <End Type="AdminPayrollModel.TAX_AUTHORITIES" Role="TAX_AUTHORITIES" Multiplicity="1" />
+          <End Type="AdminPayrollModel.STATE_LOCAL_PARAMETERS" Role="STATE_LOCAL_PARAMETERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TAX_AUTHORITIES">
+              <PropertyRef Name="TAX_AUTH_ID" />
+            </Principal>
+            <Dependent Role="STATE_LOCAL_PARAMETERS">
+              <PropertyRef Name="TAX_AUTH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="SPV_SLP_FK">
+          <End Type="AdminPayrollModel.STATE_LOCAL_PARAMETERS" Role="STATE_LOCAL_PARAMETERS" Multiplicity="1" />
+          <End Type="AdminPayrollModel.STATE_PARAM_VALUES" Role="STATE_PARAM_VALUES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STATE_LOCAL_PARAMETERS">
+              <PropertyRef Name="STATE_PARAM_ID" />
+            </Principal>
+            <Dependent Role="STATE_PARAM_VALUES">
+              <PropertyRef Name="STATE_PARAM_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CHECK_PROFILES">
+          <Key>
+            <PropertyRef Name="CHK_PRO_ID" />
+          </Key>
+          <Property Type="Int32" Name="CHK_PRO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PAYROLL_SERVICE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="USE_CLIENT_BANK_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="VOL_DED_BNK_ACC_ID" />
+          <Property Type="Int32" Name="VENDOR_BNK_ACC_ID" />
+          <Property Type="Int32" Name="PAYROLL_BNK_ACC_ID" />
+          <Property Type="Int32" Name="OTHER_BNK_ACC_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="BANK_ACCOUNTS" Relationship="AdminPayrollModel.CP2_BNK_ACC_OTH_FK" FromRole="CHECK_PROFILES" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="BANK_ACCOUNTS1" Relationship="AdminPayrollModel.CP2_BNK_ACC_PAYROLL_FK" FromRole="CHECK_PROFILES" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="BANK_ACCOUNTS2" Relationship="AdminPayrollModel.CP2_BNK_ACC_VENDOR_FK" FromRole="CHECK_PROFILES" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="BANK_ACCOUNTS3" Relationship="AdminPayrollModel.CP2_BNK_ACC_VOL_DED_FK" FromRole="CHECK_PROFILES" ToRole="BANK_ACCOUNTS" />
+        </EntityType>
+        <Association Name="CP2_BNK_ACC_OTH_FK">
+          <End Type="AdminPayrollModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Type="AdminPayrollModel.CHECK_PROFILES" Role="CHECK_PROFILES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="CHECK_PROFILES">
+              <PropertyRef Name="OTHER_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP2_BNK_ACC_PAYROLL_FK">
+          <End Type="AdminPayrollModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Type="AdminPayrollModel.CHECK_PROFILES" Role="CHECK_PROFILES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="CHECK_PROFILES">
+              <PropertyRef Name="PAYROLL_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP2_BNK_ACC_VENDOR_FK">
+          <End Type="AdminPayrollModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Type="AdminPayrollModel.CHECK_PROFILES" Role="CHECK_PROFILES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="CHECK_PROFILES">
+              <PropertyRef Name="VENDOR_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CP2_BNK_ACC_VOL_DED_FK">
+          <End Type="AdminPayrollModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Type="AdminPayrollModel.CHECK_PROFILES" Role="CHECK_PROFILES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="CHECK_PROFILES">
+              <PropertyRef Name="VOL_DED_BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="SYSTEM_PAY_RECIPIENTS">
+          <Key>
+            <PropertyRef Name="SYS_PAY_REC_ID" />
+          </Key>
+          <Property Type="Int32" Name="SYS_PAY_REC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="RECIPIENT_TYPE" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYEE_SHORT_NAME" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYEE_FULL_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DISBURSE_METHOD" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" />
+          <Property Type="String" Name="ADDRESS1" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CITY" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ZIP" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACCOUNT_TYPE" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BANK_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ROUTING_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACCOUNT_NUMBER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="ADDITIONAL_INSTRUCTIONS" MaxLength="4000" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="EMP_STATE_LOCAL_PARAMS">
+          <Key>
+            <PropertyRef Name="EMP_STATE_LOC_PRM_ID" />
+          </Key>
+          <Property Type="Int32" Name="EMP_STATE_LOC_PRM_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PARAM_NAME" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PARAM_VALUE" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="EMP_PAY_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="STATE_PARAM_ID" Nullable="false" />
+          <Property Type="Int32" Name="STATE_PARAM_VALUE_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <NavigationProperty Name="STATE_LOCAL_PARAMETERS" Relationship="AdminPayrollModel.ESLP_SLP_FK" FromRole="EMP_STATE_LOCAL_PARAMS" ToRole="STATE_LOCAL_PARAMETERS" />
+          <NavigationProperty Name="STATE_PARAM_VALUES" Relationship="AdminPayrollModel.ESLP_SPV_FK" FromRole="EMP_STATE_LOCAL_PARAMS" ToRole="STATE_PARAM_VALUES" />
+          <NavigationProperty Name="EMP_PAYROLL_INFO" Relationship="AdminPayrollModel.ESLP_EPI_FK" FromRole="EMP_STATE_LOCAL_PARAMS" ToRole="EMP_PAYROLL_INFO" />
+        </EntityType>
+        <Association Name="ESLP_SLP_FK">
+          <End Type="AdminPayrollModel.STATE_LOCAL_PARAMETERS" Role="STATE_LOCAL_PARAMETERS" Multiplicity="1" />
+          <End Type="AdminPayrollModel.EMP_STATE_LOCAL_PARAMS" Role="EMP_STATE_LOCAL_PARAMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STATE_LOCAL_PARAMETERS">
+              <PropertyRef Name="STATE_PARAM_ID" />
+            </Principal>
+            <Dependent Role="EMP_STATE_LOCAL_PARAMS">
+              <PropertyRef Name="STATE_PARAM_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ESLP_SPV_FK">
+          <End Type="AdminPayrollModel.STATE_PARAM_VALUES" Role="STATE_PARAM_VALUES" Multiplicity="0..1" />
+          <End Type="AdminPayrollModel.EMP_STATE_LOCAL_PARAMS" Role="EMP_STATE_LOCAL_PARAMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STATE_PARAM_VALUES">
+              <PropertyRef Name="STATE_PARAM_VALUE_ID" />
+            </Principal>
+            <Dependent Role="EMP_STATE_LOCAL_PARAMS">
+              <PropertyRef Name="STATE_PARAM_VALUE_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="EMP_PAYROLL_INFO">
+          <Key>
+            <PropertyRef Name="EMP_PAY_INFO_ID" />
+          </Key>
+          <Property Type="Int32" Name="EMP_PAY_INFO_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="EMPLOYEE_STATUS" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FILING_STATUS_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="JOB_TITLE" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAY_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="HOURLY_RATE" Precision="12" Scale="2" />
+          <Property Type="Decimal" Name="PAY_PERIOD_SALARY" Precision="12" Scale="2" />
+          <Property Type="String" Name="EMERGENCY_CONTACT_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="MAX_GARNISHMENT_PERCENT" Precision="6" Scale="3" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="CLIENT_PRC_ID" Nullable="false" />
+          <Property Type="Int32" Name="CLI_WRK_COMP_ID" Nullable="false" />
+          <Property Type="Int32" Name="REP_LOC_ID" Nullable="false" />
+          <Property Type="Int32" Name="MIN_CODE_ID" />
+          <Property Type="Int32" Name="GRP_INS_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="TAX_LOCATION_ID" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="COUNTY_NAME" Nullable="false" MaxLength="128" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MUNICIPALITY_NAME" MaxLength="128" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SCHOOL_DISTRICT_NAME" MaxLength="128" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FEDERAL_CALC_METHOD" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE_CALC_METHOD" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SUTA_STATE" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CLIENT_WORK_SITE_ID" Nullable="false" />
+          <Property Type="Int32" Name="CLIENT_COST_CENTER_ID" Nullable="false" />
+          <Property Type="String" Name="MUNI_LOCATION_ID" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SCHOOL_LOCATION_ID" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CLI_MCH_HDR_ID" />
+          <Property Type="Int32" Name="EEOC_ETH_ID" />
+          <Property Type="Int16" Name="WORK_HOURS_PER_YEAR" Nullable="false" />
+          <Property Type="Int32" Name="CLI_TRN_CAT_ID" />
+          <Property Type="Int32" Name="LEAVE_ACCR_CLS_ID" />
+          <Property Type="DateTime" Name="SENIORITY_DATE" />
+          <Property Type="String" Name="TIME_CLOCK_ID" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="IP_ADDRESS" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="IP_CHECK_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CITIZENSHIP" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CORPORATE_OFFICER_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SEASONAL_EMPLOYEE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="String" Name="MT_COVERAGE_TYPE" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MT_WAGE_PLAN_CODE" MaxLength="240" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MT_FAMILY_MEMBER_FLAG" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MT_PRIVATE_PLAN_IND_FLAG" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="MT_OCC_ID" />
+          <NavigationProperty Name="EMP_STATE_LOCAL_PARAMS" Relationship="AdminPayrollModel.ESLP_EPI_FK" FromRole="EMP_PAYROLL_INFO" ToRole="EMP_STATE_LOCAL_PARAMS" />
+          <NavigationProperty Name="LEAVE_ACCRUALS" Relationship="AdminPayrollModel.LA_EPI_FK" FromRole="EMP_PAYROLL_INFO" ToRole="LEAVE_ACCRUALS" />
+          <Property Name="PA_PSD_CODE" Type="String" MaxLength="6" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="ESLP_EPI_FK">
+          <End Type="AdminPayrollModel.EMP_PAYROLL_INFO" Role="EMP_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="AdminPayrollModel.EMP_STATE_LOCAL_PARAMS" Role="EMP_STATE_LOCAL_PARAMS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EMP_PAYROLL_INFO">
+              <PropertyRef Name="EMP_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="EMP_STATE_LOCAL_PARAMS">
+              <PropertyRef Name="EMP_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="LEAVE_ACCRUALS">
+          <Key>
+            <PropertyRef Name="LEAVE_ACCRUAL_ID" />
+          </Key>
+          <Property Type="Int32" Name="LEAVE_ACCRUAL_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="OPENING_BALANCE" Nullable="false" Precision="12" Scale="6" />
+          <Property Type="Decimal" Name="ACCRUED_BALANCE" Nullable="false" Precision="12" Scale="6" />
+          <Property Type="Decimal" Name="AWARDED_BALANCE" Nullable="false" Precision="12" Scale="6" />
+          <Property Type="Decimal" Name="AVAILABLE_BALANCE" Nullable="false" Precision="12" Scale="6" />
+          <Property Type="Int32" Name="EMP_PAY_INFO_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="LIABILITY_AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="DateTime" Name="AVAILABLE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="CLI_PAY_TIME_ID" Nullable="false" />
+          <Property Type="String" Name="CARRIED_OVER_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="EMP_PAYROLL_INFO" Relationship="AdminPayrollModel.LA_EPI_FK" FromRole="LEAVE_ACCRUALS" ToRole="EMP_PAYROLL_INFO" />
+          <NavigationProperty Name="CLIENT_PAY_TIME_CODES" Relationship="AdminPayrollModel.LA_CPTC_FK" FromRole="LEAVE_ACCRUALS" ToRole="CLIENT_PAY_TIME_CODES" />
+        </EntityType>
+        <Association Name="LA_EPI_FK">
+          <End Type="AdminPayrollModel.EMP_PAYROLL_INFO" Role="EMP_PAYROLL_INFO" Multiplicity="1" />
+          <End Type="AdminPayrollModel.LEAVE_ACCRUALS" Role="LEAVE_ACCRUALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EMP_PAYROLL_INFO">
+              <PropertyRef Name="EMP_PAY_INFO_ID" />
+            </Principal>
+            <Dependent Role="LEAVE_ACCRUALS">
+              <PropertyRef Name="EMP_PAY_INFO_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CLIENT_PAY_TIME_CODES">
+          <Key>
+            <PropertyRef Name="CLI_PAY_TIME_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLI_PAY_TIME_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" Nullable="false" />
+          <Property Type="String" Name="CLIENT_PAY_TIME_DESC" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="CLIENT_RATE_FACTOR" Nullable="false" Precision="6" Scale="4" />
+          <Property Type="String" Name="ACCRUE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PAY_TIME_CODE_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="PAY_GL_ID" Nullable="false" />
+          <Property Type="String" Name="TAXABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYEE_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMPLOYER_CONTRIB_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="W2_TARGET_BOX" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CLI_RATE_SCH_ID" Nullable="false" />
+          <Property Type="Decimal" Name="WC_REDUCTION_FACTOR" Nullable="false" Precision="8" Scale="4" />
+          <Property Type="String" Name="SAVINGS_EXCLUDE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TIME_CLOCK_PAY_TIME_CODE" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="ADDITIONAL_AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="String" Name="DEFAULT_HOUR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEFAULT_SALARY_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="INCLUDE_IN_AVG_HOURS_REPORT" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="LEAVE_ACCRUALS" Relationship="AdminPayrollModel.LA_CPTC_FK" FromRole="CLIENT_PAY_TIME_CODES" ToRole="LEAVE_ACCRUALS" />
+          <Property Name="WORKED_HOURS_FLAG" Type="String" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="LA_CPTC_FK">
+          <End Type="AdminPayrollModel.CLIENT_PAY_TIME_CODES" Role="CLIENT_PAY_TIME_CODES" Multiplicity="1" />
+          <End Type="AdminPayrollModel.LEAVE_ACCRUALS" Role="LEAVE_ACCRUALS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLIENT_PAY_TIME_CODES">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Principal>
+            <Dependent Role="LEAVE_ACCRUALS">
+              <PropertyRef Name="CLI_PAY_TIME_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AdminPayrollModelStoreContainer" CdmEntityContainer="AdminPayrollEntities">
+          <EntitySetMapping Name="PAYROLL_GLOBAL_VALUES">
+            <EntityTypeMapping TypeName="AdminPayrollModel.PAYROLL_GLOBAL_VALUES">
+              <MappingFragment StoreEntitySet="PAYROLL_GLOBAL_VALUES">
+                <ScalarProperty Name="PAY_GLOBAL_VAL_ID" ColumnName="PAY_GLOBAL_VAL_ID" />
+                <ScalarProperty Name="YEAR" ColumnName="YEAR" />
+                <ScalarProperty Name="FUTA_WAGE_BASE" ColumnName="FUTA_WAGE_BASE" />
+                <ScalarProperty Name="ANNUAL_LIMIT_401K" ColumnName="ANNUAL_LIMIT_401K" />
+                <ScalarProperty Name="CATCHUP_LIMIT_401K" ColumnName="CATCHUP_LIMIT_401K" />
+                <ScalarProperty Name="DEPENDENT_CARE_LIMIT" ColumnName="DEPENDENT_CARE_LIMIT" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="SSA_EE_ER_TAX_RATE" ColumnName="SSA_EE_ER_TAX_RATE" />
+                <ScalarProperty Name="SSA_MAX_TAXED_EARNINGS" ColumnName="SSA_MAX_TAXED_EARNINGS" />
+                <ScalarProperty Name="SSA_EE_MAX_ANNUAL_TAX" ColumnName="SSA_EE_MAX_ANNUAL_TAX" />
+                <ScalarProperty Name="SSA_MIN_HOUSEHOLD_WAGES" ColumnName="SSA_MIN_HOUSEHOLD_WAGES" />
+                <ScalarProperty Name="MEDICARE_EE_ER_TAX_RATE" ColumnName="MEDICARE_EE_ER_TAX_RATE" />
+                <ScalarProperty Name="W2_FREEZE_DATE" ColumnName="W2_FREEZE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACH_ENTITIES">
+            <EntityTypeMapping TypeName="AdminPayrollModel.ACH_ENTITIES">
+              <MappingFragment StoreEntitySet="ACH_ENTITIES">
+                <ScalarProperty Name="STRIP_CRLF_FLAG" ColumnName="STRIP_CRLF_FLAG" />
+                <ScalarProperty Name="ACH_ORIGIN_ID" ColumnName="ACH_ORIGIN_ID" />
+                <ScalarProperty Name="ACH_ORIGIN_NAME" ColumnName="ACH_ORIGIN_NAME" />
+                <ScalarProperty Name="ACH_ENTITY_CODE" ColumnName="ACH_ENTITY_CODE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="OFFSET_REQUIRED_FLAG" ColumnName="OFFSET_REQUIRED_FLAG" />
+                <ScalarProperty Name="DESTINATION_ROUTING_NUM" ColumnName="DESTINATION_ROUTING_NUM" />
+                <ScalarProperty Name="DESTINATION_NAME" ColumnName="DESTINATION_NAME" />
+                <ScalarProperty Name="ACH_ENTITY_ID" ColumnName="ACH_ENTITY_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACH_METHODS">
+            <EntityTypeMapping TypeName="AdminPayrollModel.ACH_METHODS">
+              <MappingFragment StoreEntitySet="ACH_METHODS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="VENDOR_BNK_ACC_ID" ColumnName="VENDOR_BNK_ACC_ID" />
+                <ScalarProperty Name="VENDOR_ACH_ENTITY_ID" ColumnName="VENDOR_ACH_ENTITY_ID" />
+                <ScalarProperty Name="OTHER_BNK_ACC_ID" ColumnName="OTHER_BNK_ACC_ID" />
+                <ScalarProperty Name="OTHER_ACH_ENTITY_ID" ColumnName="OTHER_ACH_ENTITY_ID" />
+                <ScalarProperty Name="INVOL_BNK_ACC_ID" ColumnName="INVOL_BNK_ACC_ID" />
+                <ScalarProperty Name="INVOL_ACH_ENTITY_ID" ColumnName="INVOL_ACH_ENTITY_ID" />
+                <ScalarProperty Name="EE_DD_BNK_ACC_ID" ColumnName="EE_DD_BNK_ACC_ID" />
+                <ScalarProperty Name="EE_DD_ACH_ENTITY_ID" ColumnName="EE_DD_ACH_ENTITY_ID" />
+                <ScalarProperty Name="INVOICE_BNK_ACC_ID" ColumnName="INVOICE_BNK_ACC_ID" />
+                <ScalarProperty Name="INVOICE_ACH_ENTITY_ID" ColumnName="INVOICE_ACH_ENTITY_ID" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ACH_METHOD_ID" ColumnName="ACH_METHOD_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ACH_ORIGIN_INFO">
+            <EntityTypeMapping TypeName="AdminPayrollModel.ACH_ORIGIN_INFO">
+              <MappingFragment StoreEntitySet="ACH_ORIGIN_INFO">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ACH_ENTITY_ID" ColumnName="ACH_ENTITY_ID" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="ACH_ORIGIN_ID" ColumnName="ACH_ORIGIN_ID" />
+                <ScalarProperty Name="ACH_ORIGIN_NAME" ColumnName="ACH_ORIGIN_NAME" />
+                <ScalarProperty Name="ACH_ORIG_INFO_ID" ColumnName="ACH_ORIG_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BANK_ACCOUNTS">
+            <EntityTypeMapping TypeName="AdminPayrollModel.BANK_ACCOUNTS">
+              <MappingFragment StoreEntitySet="BANK_ACCOUNTS">
+                <ScalarProperty Name="DEFAULT_MAIL_FLAG" ColumnName="DEFAULT_MAIL_FLAG" />
+                <ScalarProperty Name="POSITIVE_PAY_FLAG" ColumnName="POSITIVE_PAY_FLAG" />
+                <ScalarProperty Name="CC_BILLING_ADDRESS" ColumnName="CC_BILLING_ADDRESS" />
+                <ScalarProperty Name="CC_SECURITY_CODE" ColumnName="CC_SECURITY_CODE" />
+                <ScalarProperty Name="CC_ZIP" ColumnName="CC_ZIP" />
+                <ScalarProperty Name="CC_EXPIRY_DATE" ColumnName="CC_EXPIRY_DATE" />
+                <ScalarProperty Name="CC_NAME_ON_CARD" ColumnName="CC_NAME_ON_CARD" />
+                <ScalarProperty Name="CC_NUMBER" ColumnName="CC_NUMBER" />
+                <ScalarProperty Name="CC_TYPE" ColumnName="CC_TYPE" />
+                <ScalarProperty Name="ACCOUNT_TYPE" ColumnName="ACCOUNT_TYPE" />
+                <ScalarProperty Name="RECONCILIATION_FLAG" ColumnName="RECONCILIATION_FLAG" />
+                <ScalarProperty Name="CHECK_NUM_FORMAT_WIDTH" ColumnName="CHECK_NUM_FORMAT_WIDTH" />
+                <ScalarProperty Name="PAYMENT_GROUPING_OPTION" ColumnName="PAYMENT_GROUPING_OPTION" />
+                <ScalarProperty Name="SIG_ID_2" ColumnName="SIG_ID_2" />
+                <ScalarProperty Name="SIG_ID_1" ColumnName="SIG_ID_1" />
+                <ScalarProperty Name="THRESHOLD_AMT" ColumnName="THRESHOLD_AMT" />
+                <ScalarProperty Name="BNK_ACC_DESC" ColumnName="BNK_ACC_DESC" />
+                <ScalarProperty Name="BNK_ACC_NAME" ColumnName="BNK_ACC_NAME" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="CHK_HANDLER_ID" ColumnName="CHK_HANDLER_ID" />
+                <ScalarProperty Name="LAST_CHK_NUM" ColumnName="LAST_CHK_NUM" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="INTERFACE_BNK_ACC_CODE" ColumnName="INTERFACE_BNK_ACC_CODE" />
+                <ScalarProperty Name="BNK_ACC_NUM" ColumnName="BNK_ACC_NUM" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BNK_ACC_CODE" ColumnName="BNK_ACC_CODE" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CHECK_BATCHES">
+            <EntityTypeMapping TypeName="AdminPayrollModel.CHECK_BATCHES">
+              <MappingFragment StoreEntitySet="CHECK_BATCHES">
+                <ScalarProperty Name="MAILED_FLAG" ColumnName="MAILED_FLAG" />
+                <ScalarProperty Name="CHK_BAT_TMP_ID" ColumnName="CHK_BAT_TMP_ID" />
+                <ScalarProperty Name="CHK_BAT_TYP_ID" ColumnName="CHK_BAT_TYP_ID" />
+                <ScalarProperty Name="RECIPIENT_TYPE" ColumnName="RECIPIENT_TYPE" />
+                <ScalarProperty Name="PROCESS_THROUGH_DATE" ColumnName="PROCESS_THROUGH_DATE" />
+                <ScalarProperty Name="BATCH_DATE" ColumnName="BATCH_DATE" />
+                <ScalarProperty Name="BATCH_NAME" ColumnName="BATCH_NAME" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CHK_BAT_STATUS_ID" ColumnName="CHK_BAT_STATUS_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CHK_BAT_ID" ColumnName="CHK_BAT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HOLIDAYS">
+            <EntityTypeMapping TypeName="AdminPayrollModel.HOLIDAYS">
+              <MappingFragment StoreEntitySet="HOLIDAYS">
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="HOL_DATE" ColumnName="HOL_DATE" />
+                <ScalarProperty Name="HOL_ID" ColumnName="HOL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PAYROLL_STATES">
+            <EntityTypeMapping TypeName="AdminPayrollModel.PAYROLL_STATES">
+              <MappingFragment StoreEntitySet="PAYROLL_STATES">
+                <ScalarProperty Name="ACA_REP_REQ_FLAG" ColumnName="ACA_REP_REQ_FLAG" />
+                <ScalarProperty Name="SUPP_CALC_METHOD" ColumnName="SUPP_CALC_METHOD" />
+                <ScalarProperty Name="SUTA_TAX_LIMIT" ColumnName="SUTA_TAX_LIMIT" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PRE_TAX_SAV_LOCAL" ColumnName="PRE_TAX_SAV_LOCAL" />
+                <ScalarProperty Name="PRE_TAX_SAV_SDI" ColumnName="PRE_TAX_SAV_SDI" />
+                <ScalarProperty Name="PRE_TAX_SAV_SUI" ColumnName="PRE_TAX_SAV_SUI" />
+                <ScalarProperty Name="PRE_TAX_SAV_SIT" ColumnName="PRE_TAX_SAV_SIT" />
+                <ScalarProperty Name="PRE_TAX_125_LOCAL" ColumnName="PRE_TAX_125_LOCAL" />
+                <ScalarProperty Name="PRE_TAX_125_SDI" ColumnName="PRE_TAX_125_SDI" />
+                <ScalarProperty Name="PRE_TAX_125_SUI" ColumnName="PRE_TAX_125_SUI" />
+                <ScalarProperty Name="PRE_TAX_125_SIT" ColumnName="PRE_TAX_125_SIT" />
+                <ScalarProperty Name="WORKERS_COMP_TAX" ColumnName="WORKERS_COMP_TAX" />
+                <ScalarProperty Name="DISABILITY_TAX_FLAG" ColumnName="DISABILITY_TAX_FLAG" />
+                <ScalarProperty Name="STATE_NUMBER" ColumnName="STATE_NUMBER" />
+                <ScalarProperty Name="MUNICIPAL_TAX_FLAG" ColumnName="MUNICIPAL_TAX_FLAG" />
+                <ScalarProperty Name="UNEMPLOYMENT_TAX_FLAG" ColumnName="UNEMPLOYMENT_TAX_FLAG" />
+                <ScalarProperty Name="INCOME_TAX_FLAG" ColumnName="INCOME_TAX_FLAG" />
+                <ScalarProperty Name="STATE_NAME" ColumnName="STATE_NAME" />
+                <ScalarProperty Name="SCHOOL_TAX_FLAG" ColumnName="SCHOOL_TAX_FLAG" />
+                <ScalarProperty Name="STATE_CODE" ColumnName="STATE_CODE" />
+                <ScalarProperty Name="PAYROLL_STATE_ID" ColumnName="PAYROLL_STATE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STATE_LOCAL_PARAMETERS">
+            <EntityTypeMapping TypeName="AdminPayrollModel.STATE_LOCAL_PARAMETERS">
+              <MappingFragment StoreEntitySet="STATE_LOCAL_PARAMETERS">
+                <ScalarProperty Name="SHOW_IN_CHECKSTUB" ColumnName="SHOW_IN_CHECKSTUB" />
+                <ScalarProperty Name="VALUE_DATA_TYPE" ColumnName="VALUE_DATA_TYPE" />
+                <ScalarProperty Name="ALLOW_VALUE_EDIT" ColumnName="ALLOW_VALUE_EDIT" />
+                <ScalarProperty Name="DISPLAY_ORDER" ColumnName="DISPLAY_ORDER" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="TAX_AUTH_ID" ColumnName="TAX_AUTH_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PAYROLL_STATE_ID" ColumnName="PAYROLL_STATE_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PARAM_NAME" ColumnName="PARAM_NAME" />
+                <ScalarProperty Name="STATE_PARAM_ID" ColumnName="STATE_PARAM_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STATE_PARAM_VALUES">
+            <EntityTypeMapping TypeName="AdminPayrollModel.STATE_PARAM_VALUES">
+              <MappingFragment StoreEntitySet="STATE_PARAM_VALUES">
+                <ScalarProperty Name="DEFAULT_VALUE_FLAG" ColumnName="DEFAULT_VALUE_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="STATE_PARAM_ID" ColumnName="STATE_PARAM_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="STATE_PARAM_VALUE" ColumnName="STATE_PARAM_VALUE" />
+                <ScalarProperty Name="STATE_PARAM_VALUE_ID" ColumnName="STATE_PARAM_VALUE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TAX_AUTHORITIES">
+            <EntityTypeMapping TypeName="AdminPayrollModel.TAX_AUTHORITIES">
+              <MappingFragment StoreEntitySet="TAX_AUTHORITIES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="TAX_AUTH_CODE" ColumnName="TAX_AUTH_CODE" />
+                <ScalarProperty Name="TAX_AUTH_ID" ColumnName="TAX_AUTH_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TAX_PAYMENT_FREQUENCIES">
+            <EntityTypeMapping TypeName="AdminPayrollModel.TAX_PAYMENT_FREQUENCIES">
+              <MappingFragment StoreEntitySet="TAX_PAYMENT_FREQUENCIES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="TAX_PAY_FREQ_CODE" ColumnName="TAX_PAY_FREQ_CODE" />
+                <ScalarProperty Name="TAX_PAY_FREQ_ID" ColumnName="TAX_PAY_FREQ_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WORKSITE_TIMEZONES">
+            <EntityTypeMapping TypeName="AdminPayrollModel.WORKSITE_TIMEZONES">
+              <MappingFragment StoreEntitySet="WORKSITE_TIMEZONES">
+                <ScalarProperty Name="DB_RELATIVE_HOURS" ColumnName="DB_RELATIVE_HOURS" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="WRK_TIME_ZONE_CODE" ColumnName="WRK_TIME_ZONE_CODE" />
+                <ScalarProperty Name="WRK_TIME_ZONE_ID" ColumnName="WRK_TIME_ZONE_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CHECK_PROFILES">
+            <EntityTypeMapping TypeName="AdminPayrollModel.CHECK_PROFILES">
+              <MappingFragment StoreEntitySet="CHECK_PROFILES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="OTHER_BNK_ACC_ID" ColumnName="OTHER_BNK_ACC_ID" />
+                <ScalarProperty Name="PAYROLL_BNK_ACC_ID" ColumnName="PAYROLL_BNK_ACC_ID" />
+                <ScalarProperty Name="VENDOR_BNK_ACC_ID" ColumnName="VENDOR_BNK_ACC_ID" />
+                <ScalarProperty Name="VOL_DED_BNK_ACC_ID" ColumnName="VOL_DED_BNK_ACC_ID" />
+                <ScalarProperty Name="USE_CLIENT_BANK_FLAG" ColumnName="USE_CLIENT_BANK_FLAG" />
+                <ScalarProperty Name="PAYROLL_SERVICE" ColumnName="PAYROLL_SERVICE" />
+                <ScalarProperty Name="CHK_PRO_ID" ColumnName="CHK_PRO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SYSTEM_PAY_RECIPIENTS">
+            <EntityTypeMapping TypeName="AdminPayrollModel.SYSTEM_PAY_RECIPIENTS">
+              <MappingFragment StoreEntitySet="SYSTEM_PAY_RECIPIENTS">
+                <ScalarProperty Name="ADDITIONAL_INSTRUCTIONS" ColumnName="ADDITIONAL_INSTRUCTIONS" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="ACCOUNT_NUMBER" ColumnName="ACCOUNT_NUMBER" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="BANK_NAME" ColumnName="BANK_NAME" />
+                <ScalarProperty Name="ACCOUNT_TYPE" ColumnName="ACCOUNT_TYPE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="ADDRESS2" ColumnName="ADDRESS2" />
+                <ScalarProperty Name="ADDRESS1" ColumnName="ADDRESS1" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="DISBURSE_METHOD" ColumnName="DISBURSE_METHOD" />
+                <ScalarProperty Name="PAYEE_FULL_NAME" ColumnName="PAYEE_FULL_NAME" />
+                <ScalarProperty Name="PAYEE_SHORT_NAME" ColumnName="PAYEE_SHORT_NAME" />
+                <ScalarProperty Name="RECIPIENT_TYPE" ColumnName="RECIPIENT_TYPE" />
+                <ScalarProperty Name="SYS_PAY_REC_ID" ColumnName="SYS_PAY_REC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EMP_STATE_LOCAL_PARAMS">
+            <EntityTypeMapping TypeName="AdminPayrollModel.EMP_STATE_LOCAL_PARAMS">
+              <MappingFragment StoreEntitySet="EMP_STATE_LOCAL_PARAMS">
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="STATE_PARAM_VALUE_ID" ColumnName="STATE_PARAM_VALUE_ID" />
+                <ScalarProperty Name="STATE_PARAM_ID" ColumnName="STATE_PARAM_ID" />
+                <ScalarProperty Name="EMP_PAY_INFO_ID" ColumnName="EMP_PAY_INFO_ID" />
+                <ScalarProperty Name="PARAM_VALUE" ColumnName="PARAM_VALUE" />
+                <ScalarProperty Name="PARAM_NAME" ColumnName="PARAM_NAME" />
+                <ScalarProperty Name="EMP_STATE_LOC_PRM_ID" ColumnName="EMP_STATE_LOC_PRM_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EMP_PAYROLL_INFO">
+            <EntityTypeMapping TypeName="AdminPayrollModel.EMP_PAYROLL_INFO">
+              <MappingFragment StoreEntitySet="EMP_PAYROLL_INFO">
+                <ScalarProperty Name="PA_PSD_CODE" ColumnName="PA_PSD_CODE" />
+                <ScalarProperty Name="MT_OCC_ID" ColumnName="MT_OCC_ID" />
+                <ScalarProperty Name="MT_PRIVATE_PLAN_IND_FLAG" ColumnName="MT_PRIVATE_PLAN_IND_FLAG" />
+                <ScalarProperty Name="MT_FAMILY_MEMBER_FLAG" ColumnName="MT_FAMILY_MEMBER_FLAG" />
+                <ScalarProperty Name="MT_WAGE_PLAN_CODE" ColumnName="MT_WAGE_PLAN_CODE" />
+                <ScalarProperty Name="MT_COVERAGE_TYPE" ColumnName="MT_COVERAGE_TYPE" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="SEASONAL_EMPLOYEE_FLAG" ColumnName="SEASONAL_EMPLOYEE_FLAG" />
+                <ScalarProperty Name="CORPORATE_OFFICER_FLAG" ColumnName="CORPORATE_OFFICER_FLAG" />
+                <ScalarProperty Name="CITIZENSHIP" ColumnName="CITIZENSHIP" />
+                <ScalarProperty Name="IP_CHECK_FLAG" ColumnName="IP_CHECK_FLAG" />
+                <ScalarProperty Name="IP_ADDRESS" ColumnName="IP_ADDRESS" />
+                <ScalarProperty Name="TIME_CLOCK_ID" ColumnName="TIME_CLOCK_ID" />
+                <ScalarProperty Name="SENIORITY_DATE" ColumnName="SENIORITY_DATE" />
+                <ScalarProperty Name="LEAVE_ACCR_CLS_ID" ColumnName="LEAVE_ACCR_CLS_ID" />
+                <ScalarProperty Name="CLI_TRN_CAT_ID" ColumnName="CLI_TRN_CAT_ID" />
+                <ScalarProperty Name="WORK_HOURS_PER_YEAR" ColumnName="WORK_HOURS_PER_YEAR" />
+                <ScalarProperty Name="EEOC_ETH_ID" ColumnName="EEOC_ETH_ID" />
+                <ScalarProperty Name="CLI_MCH_HDR_ID" ColumnName="CLI_MCH_HDR_ID" />
+                <ScalarProperty Name="SCHOOL_LOCATION_ID" ColumnName="SCHOOL_LOCATION_ID" />
+                <ScalarProperty Name="MUNI_LOCATION_ID" ColumnName="MUNI_LOCATION_ID" />
+                <ScalarProperty Name="CLIENT_COST_CENTER_ID" ColumnName="CLIENT_COST_CENTER_ID" />
+                <ScalarProperty Name="CLIENT_WORK_SITE_ID" ColumnName="CLIENT_WORK_SITE_ID" />
+                <ScalarProperty Name="SUTA_STATE" ColumnName="SUTA_STATE" />
+                <ScalarProperty Name="STATE_CALC_METHOD" ColumnName="STATE_CALC_METHOD" />
+                <ScalarProperty Name="FEDERAL_CALC_METHOD" ColumnName="FEDERAL_CALC_METHOD" />
+                <ScalarProperty Name="SCHOOL_DISTRICT_NAME" ColumnName="SCHOOL_DISTRICT_NAME" />
+                <ScalarProperty Name="MUNICIPALITY_NAME" ColumnName="MUNICIPALITY_NAME" />
+                <ScalarProperty Name="COUNTY_NAME" ColumnName="COUNTY_NAME" />
+                <ScalarProperty Name="TAX_LOCATION_ID" ColumnName="TAX_LOCATION_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_INS_ID" ColumnName="GRP_INS_ID" />
+                <ScalarProperty Name="MIN_CODE_ID" ColumnName="MIN_CODE_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="CLI_WRK_COMP_ID" ColumnName="CLI_WRK_COMP_ID" />
+                <ScalarProperty Name="CLIENT_PRC_ID" ColumnName="CLIENT_PRC_ID" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="MAX_GARNISHMENT_PERCENT" ColumnName="MAX_GARNISHMENT_PERCENT" />
+                <ScalarProperty Name="EMERGENCY_CONTACT_NAME" ColumnName="EMERGENCY_CONTACT_NAME" />
+                <ScalarProperty Name="PAY_PERIOD_SALARY" ColumnName="PAY_PERIOD_SALARY" />
+                <ScalarProperty Name="HOURLY_RATE" ColumnName="HOURLY_RATE" />
+                <ScalarProperty Name="PAY_TYPE" ColumnName="PAY_TYPE" />
+                <ScalarProperty Name="JOB_TITLE" ColumnName="JOB_TITLE" />
+                <ScalarProperty Name="FILING_STATUS_TYPE" ColumnName="FILING_STATUS_TYPE" />
+                <ScalarProperty Name="EMPLOYEE_STATUS" ColumnName="EMPLOYEE_STATUS" />
+                <ScalarProperty Name="EMP_PAY_INFO_ID" ColumnName="EMP_PAY_INFO_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LEAVE_ACCRUALS">
+            <EntityTypeMapping TypeName="AdminPayrollModel.LEAVE_ACCRUALS">
+              <MappingFragment StoreEntitySet="LEAVE_ACCRUALS">
+                <ScalarProperty Name="CARRIED_OVER_FLAG" ColumnName="CARRIED_OVER_FLAG" />
+                <ScalarProperty Name="CLI_PAY_TIME_ID" ColumnName="CLI_PAY_TIME_ID" />
+                <ScalarProperty Name="AVAILABLE_DATE" ColumnName="AVAILABLE_DATE" />
+                <ScalarProperty Name="LIABILITY_AMOUNT" ColumnName="LIABILITY_AMOUNT" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="EMP_PAY_INFO_ID" ColumnName="EMP_PAY_INFO_ID" />
+                <ScalarProperty Name="AVAILABLE_BALANCE" ColumnName="AVAILABLE_BALANCE" />
+                <ScalarProperty Name="AWARDED_BALANCE" ColumnName="AWARDED_BALANCE" />
+                <ScalarProperty Name="ACCRUED_BALANCE" ColumnName="ACCRUED_BALANCE" />
+                <ScalarProperty Name="OPENING_BALANCE" ColumnName="OPENING_BALANCE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="LEAVE_ACCRUAL_ID" ColumnName="LEAVE_ACCRUAL_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLIENT_PAY_TIME_CODES">
+            <EntityTypeMapping TypeName="AdminPayrollModel.CLIENT_PAY_TIME_CODES">
+              <MappingFragment StoreEntitySet="CLIENT_PAY_TIME_CODES">
+                <ScalarProperty Name="WORKED_HOURS_FLAG" ColumnName="WORKED_HOURS_FLAG" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="INCLUDE_IN_AVG_HOURS_REPORT" ColumnName="INCLUDE_IN_AVG_HOURS_REPORT" />
+                <ScalarProperty Name="DEFAULT_SALARY_FLAG" ColumnName="DEFAULT_SALARY_FLAG" />
+                <ScalarProperty Name="DEFAULT_HOUR_FLAG" ColumnName="DEFAULT_HOUR_FLAG" />
+                <ScalarProperty Name="ADDITIONAL_AMOUNT" ColumnName="ADDITIONAL_AMOUNT" />
+                <ScalarProperty Name="TIME_CLOCK_PAY_TIME_CODE" ColumnName="TIME_CLOCK_PAY_TIME_CODE" />
+                <ScalarProperty Name="SAVINGS_EXCLUDE_FLAG" ColumnName="SAVINGS_EXCLUDE_FLAG" />
+                <ScalarProperty Name="WC_REDUCTION_FACTOR" ColumnName="WC_REDUCTION_FACTOR" />
+                <ScalarProperty Name="CLI_RATE_SCH_ID" ColumnName="CLI_RATE_SCH_ID" />
+                <ScalarProperty Name="W2_TARGET_BOX" ColumnName="W2_TARGET_BOX" />
+                <ScalarProperty Name="EMPLOYER_CONTRIB_FLAG" ColumnName="EMPLOYER_CONTRIB_FLAG" />
+                <ScalarProperty Name="EMPLOYEE_CONTRIB_FLAG" ColumnName="EMPLOYEE_CONTRIB_FLAG" />
+                <ScalarProperty Name="TAXABLE_FLAG" ColumnName="TAXABLE_FLAG" />
+                <ScalarProperty Name="PAY_GL_ID" ColumnName="PAY_GL_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PAY_TIME_CODE_ID" ColumnName="PAY_TIME_CODE_ID" />
+                <ScalarProperty Name="ACCRUE_FLAG" ColumnName="ACCRUE_FLAG" />
+                <ScalarProperty Name="CLIENT_RATE_FACTOR" ColumnName="CLIENT_RATE_FACTOR" />
+                <ScalarProperty Name="CLIENT_PAY_TIME_DESC" ColumnName="CLIENT_PAY_TIME_DESC" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="CLI_PAY_TIME_ID" ColumnName="CLI_PAY_TIME_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="UseLegacyProvider" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="AdminPayrollModel">
+        <EntityTypeShape EntityType="AdminPayrollModel.PAYROLL_GLOBAL_VALUES" Width="1.5" PointX="0.75" PointY="0.75" Height="4.2879036458333326" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdminPayrollModel.ACH_ENTITIES" Width="1.5" PointX="3.75" PointY="4.25" Height="4.6725065104166648" />
+        <EntityTypeShape EntityType="AdminPayrollModel.ACH_METHODS" Width="1.5" PointX="9" PointY="3.375" Height="6.4032194010416648" />
+        <EntityTypeShape EntityType="AdminPayrollModel.ACH_ORIGIN_INFO" Width="1.5" PointX="6" PointY="4.875" Height="3.3263964843749996" />
+        <EntityTypeShape EntityType="AdminPayrollModel.BANK_ACCOUNTS" Width="1.5" PointX="6.75" PointY="10.375" Height="8.32623372395833" />
+        <EntityTypeShape EntityType="AdminPayrollModel.CHECK_BATCHES" Width="1.5" PointX="11.75" PointY="0.75" Height="3.7109993489583322" />
+        <EntityTypeShape EntityType="AdminPayrollModel.HOLIDAYS" Width="1.5" PointX="3.75" PointY="0.75" Height="2.5571907552083317" />
+        <EntityTypeShape EntityType="AdminPayrollModel.PAYROLL_STATES" Width="1.5" PointX="8.75" PointY="11.125" Height="6.0186165364583371" />
+        <EntityTypeShape EntityType="AdminPayrollModel.STATE_LOCAL_PARAMETERS" Width="1.5" PointX="11" PointY="12" Height="4.2879036458333371" />
+        <EntityTypeShape EntityType="AdminPayrollModel.STATE_PARAM_VALUES" Width="1.5" PointX="13.25" PointY="12.625" Height="3.1340950520833317" />
+        <EntityTypeShape EntityType="AdminPayrollModel.TAX_AUTHORITIES" Width="1.5" PointX="8.75" PointY="19.75" Height="2.7494921875000031" />
+        <EntityTypeShape EntityType="AdminPayrollModel.TAX_PAYMENT_FREQUENCIES" Width="1.5" PointX="5.75" PointY="0.75" Height="2.5571907552083388" />
+        <EntityTypeShape EntityType="AdminPayrollModel.WORKSITE_TIMEZONES" Width="1.5" PointX="11.75" PointY="5.75" Height="2.7494921875000031" />
+        <AssociationConnector Association="AdminPayrollModel.AM1_AE2_EE_DD_FK" >
+          <ConnectorPoint PointX="5.25" PointY="8.5932014973958317" />
+          <ConnectorPoint PointX="7.041666666666667" PointY="8.5932014973958317" />
+          <ConnectorPoint PointX="7.208333333333333" PointY="8.5932014973958317" />
+          <ConnectorPoint PointX="9" PointY="8.5932014973958317" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.AM1_AE2_INVOICE_FK" >
+          <ConnectorPoint PointX="5.25" PointY="4.53125" />
+          <ConnectorPoint PointX="9" PointY="4.53125" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.AM1_AE2_INVOL_FK" >
+          <ConnectorPoint PointX="5.25" PointY="8.3660489908854156" />
+          <ConnectorPoint PointX="7.041666666666667" PointY="8.3660489908854156" />
+          <ConnectorPoint PointX="7.208333333333333" PointY="8.3660489908854156" />
+          <ConnectorPoint PointX="9" PointY="8.3660489908854156" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.AM1_AE2_OTHER_FK" >
+          <ConnectorPoint PointX="5.25" PointY="8.8203540039062478" />
+          <ConnectorPoint PointX="7.041666666666667" PointY="8.8203540039062478" />
+          <ConnectorPoint PointX="7.208333333333333" PointY="8.8203540039062478" />
+          <ConnectorPoint PointX="9" PointY="8.8203540039062478" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.AM1_AE2_VENDOR_FK" >
+          <ConnectorPoint PointX="5.25" PointY="4.734375" />
+          <ConnectorPoint PointX="9" PointY="4.734375" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.AOI_AE2_FK" >
+          <ConnectorPoint PointX="5.25" PointY="6.5381982421875" />
+          <ConnectorPoint PointX="6" PointY="6.5381982421875" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.AM1_BNK_ACC_EE_DD_FK" >
+          <ConnectorPoint PointX="8.25" PointY="18.338277994791671" />
+          <ConnectorPoint PointX="10.406252343750001" PointY="18.338277994791671" />
+          <ConnectorPoint PointX="10.406252343750001" PointY="9.7782194010416639" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.AM1_BNK_ACC_INVOICE_FK" >
+          <ConnectorPoint PointX="8.25" PointY="10.789061250000003" />
+          <ConnectorPoint PointX="10.374999375" PointY="10.789061250000003" />
+          <ConnectorPoint PointX="10.374999375" PointY="9.7782194010416639" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.AM1_BNK_ACC_INVOL_FK" >
+          <ConnectorPoint PointX="8.25" PointY="17.740944765625009" />
+          <ConnectorPoint PointX="10.260416588541666" PointY="17.740944765625009" />
+          <ConnectorPoint PointX="10.427083255208334" PointY="17.740944765625009" />
+          <ConnectorPoint PointX="10.437504843750002" PointY="17.740944765625009" />
+          <ConnectorPoint PointX="10.437504843750002" PointY="9.7782194010416639" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.AM1_BNK_ACC_OTHER_FK" >
+          <ConnectorPoint PointX="8.25" PointY="18.935611223958333" />
+          <ConnectorPoint PointX="10.343749921875" PointY="18.935611223958333" />
+          <ConnectorPoint PointX="10.343749921875" PointY="9.7782194010416639" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.AM1_BNK_ACC_VENDOR_FK" >
+          <ConnectorPoint PointX="8.25" PointY="17.44227815104168" />
+          <ConnectorPoint PointX="10.260416588541666" PointY="17.44227815104168" />
+          <ConnectorPoint PointX="10.427083255208334" PointY="17.44227815104168" />
+          <ConnectorPoint PointX="10.468752421875001" PointY="17.44227815104168" />
+          <ConnectorPoint PointX="10.468752421875001" PointY="9.7782194010416639" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.AOI_BNK_ACC_FK" >
+          <ConnectorPoint PointX="7.125" PointY="10.375" />
+          <ConnectorPoint PointX="7.125" PointY="8.201396484375" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.SLP_PS_FK" >
+          <ConnectorPoint PointX="10.25" PointY="14.240102539062502" />
+          <ConnectorPoint PointX="10.260416588541666" PointY="14.2401025390625" />
+          <ConnectorPoint PointX="10.552085755208335" PointY="14.240102539062502" />
+          <ConnectorPoint PointX="11" PointY="14.240102539062502" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.SLP_TA_FK" >
+          <ConnectorPoint PointX="10.25" PointY="21.12474609375" />
+          <ConnectorPoint PointX="11.75" PointY="21.12474609375" />
+          <ConnectorPoint PointX="11.75" PointY="16.480205078125003" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.SPV_SLP_FK" >
+          <ConnectorPoint PointX="12.5" PointY="14.2881982421875" />
+          <ConnectorPoint PointX="13.25" PointY="14.2881982421875" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdminPayrollModel.CHECK_PROFILES" Width="1.5" PointX="9" PointY="23.875" Height="4.0956022135416674" />
+        <AssociationConnector Association="AdminPayrollModel.CP2_BNK_ACC_OTH_FK" >
+          <ConnectorPoint PointX="7.5636281958007814" PointY="19.470439453125003" />
+          <ConnectorPoint PointX="7.5636281958007814" PointY="26.473002929687503" />
+          <ConnectorPoint PointX="9" PointY="26.473002929687503" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.CP2_BNK_ACC_PAYROLL_FK" >
+          <ConnectorPoint PointX="7.782944793701172" PointY="19.470439453125003" />
+          <ConnectorPoint PointX="7.782944793701172" PointY="25.692950787760427" />
+          <ConnectorPoint PointX="9" PointY="25.692950787760427" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.CP2_BNK_ACC_VENDOR_FK" >
+          <ConnectorPoint PointX="7.3443115979003908" PointY="19.470439453125003" />
+          <ConnectorPoint PointX="7.3443115979003908" PointY="27.253055071614579" />
+          <ConnectorPoint PointX="9" PointY="27.253055071614579" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.CP2_BNK_ACC_VOL_DED_FK" >
+          <ConnectorPoint PointX="8.0022613916015626" PointY="19.470439453125003" />
+          <ConnectorPoint PointX="8.0022613916015626" PointY="24.618285710690824" />
+          <ConnectorPoint PointX="9" PointY="24.618285710690824" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdminPayrollModel.SYSTEM_PAY_RECIPIENTS" Width="1.5" PointX="0.75" PointY="6.75" Height="5.2494108072916674" />
+        <EntityTypeShape EntityType="AdminPayrollModel.EMP_STATE_LOCAL_PARAMS" Width="1.5" PointX="15.5" PointY="12.375" Height="3.7109993489583388" />
+        <AssociationConnector Association="AdminPayrollModel.ESLP_SLP_FK" >
+          <ConnectorPoint PointX="12.5" PointY="16.146098632812503" />
+          <ConnectorPoint PointX="15.5" PointY="16.146098632812503" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdminPayrollModel.ESLP_SPV_FK" >
+          <ConnectorPoint PointX="14.75" PointY="14.2881982421875" />
+          <ConnectorPoint PointX="15.5" PointY="14.2881982421875" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdminPayrollModel.EMP_PAYROLL_INFO" Width="1.5" PointX="3.375" PointY="10.375" Height="10.633850911458334" />
+        <AssociationConnector Association="AdminPayrollModel.ESLP_EPI_FK" >
+          <ConnectorPoint PointX="4.875" PointY="19.6102197265625" />
+          <ConnectorPoint PointX="7.2609782645670577" PointY="19.6102197265625" />
+          <ConnectorPoint PointX="7.4276449312337238" PointY="19.6102197265625" />
+          <ConnectorPoint PointX="7.4802948624674483" PointY="19.6102197265625" />
+          <ConnectorPoint PointX="7.6469615291341144" PointY="19.6102197265625" />
+          <ConnectorPoint PointX="7.6996114603678389" PointY="19.6102197265625" />
+          <ConnectorPoint PointX="7.866278127034505" PointY="19.6102197265625" />
+          <ConnectorPoint PointX="7.9189280582682295" PointY="19.6102197265625" />
+          <ConnectorPoint PointX="8.0855947249348965" PointY="19.6102197265625" />
+          <ConnectorPoint PointX="11.666666666666666" PointY="19.6102197265625" />
+          <ConnectorPoint PointX="11.833333333333334" PointY="19.6102197265625" />
+          <ConnectorPoint PointX="16.25" PointY="19.6102197265625" />
+          <ConnectorPoint PointX="16.25" PointY="16.278300781250003" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdminPayrollModel.LEAVE_ACCRUALS" Width="1.5" PointX="5.625" PointY="20.625" Height="4.2879036458333388" />
+        <AssociationConnector Association="AdminPayrollModel.LA_EPI_FK" >
+          <ConnectorPoint PointX="4.875" PointY="20.913076171875" />
+          <ConnectorPoint PointX="5.625" PointY="20.913076171875" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdminPayrollModel.CLIENT_PAY_TIME_CODES" Width="1.5" PointX="0.75" PointY="13.125" Height="6.0186165364583317" />
+        <AssociationConnector Association="AdminPayrollModel.LA_CPTC_FK" >
+          <ConnectorPoint PointX="1.5" PointY="19.143616536458332" />
+          <ConnectorPoint PointX="1.5" PointY="23.1844287109375" />
+          <ConnectorPoint PointX="5.625" PointY="23.1844287109375" />
+        </AssociationConnector>
+        </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

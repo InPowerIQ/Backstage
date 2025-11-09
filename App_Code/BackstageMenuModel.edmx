@@ -1,0 +1,231 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BackstageMenuModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="12.1" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="BackstageMenuModelStoreContainer">
+          <EntitySet Name="BACKSTAGE_MENU_ACCESS" EntityType="BackstageMenuModel.Store.BACKSTAGE_MENU_ACCESS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="BACKSTAGE_MENUS" EntityType="BackstageMenuModel.Store.BACKSTAGE_MENUS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="BM_BM_FK" Association="BackstageMenuModel.Store.BM_BM_FK">
+            <End Role="BACKSTAGE_MENUS" EntitySet="BACKSTAGE_MENUS" />
+            <End Role="BACKSTAGE_MENUS1" EntitySet="BACKSTAGE_MENUS" />
+          </AssociationSet>
+          <AssociationSet Name="BMA_BM_FK" Association="BackstageMenuModel.Store.BMA_BM_FK">
+            <End Role="BACKSTAGE_MENUS" EntitySet="BACKSTAGE_MENUS" />
+            <End Role="BACKSTAGE_MENU_ACCESS" EntitySet="BACKSTAGE_MENU_ACCESS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BACKSTAGE_MENU_ACCESS">
+          <Key>
+            <PropertyRef Name="BAC_MEN_ACC_ID" />
+          </Key>
+          <Property Name="BAC_MEN_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRANTED_ROLE" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="BAC_MEN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="BACKSTAGE_MENUS">
+          <Key>
+            <PropertyRef Name="BAC_MEN_ID" />
+          </Key>
+          <Property Name="BAC_MEN_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="MENU_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="MENU_ACTION" Type="varchar2" MaxLength="128" />
+          <Property Name="NEED_SEPERATOR_BEFORE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DISPLAY_SEQ" Type="number" Nullable="false" Precision="6" />
+          <Property Name="PARENT_BAC_MEN_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SHOW_RPT_TYP_SEL_OPT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DEFAULT_TO_TRDX" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="BM_BM_FK">
+          <End Role="BACKSTAGE_MENUS" Type="BackstageMenuModel.Store.BACKSTAGE_MENUS" Multiplicity="0..1" />
+          <End Role="BACKSTAGE_MENUS1" Type="BackstageMenuModel.Store.BACKSTAGE_MENUS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BACKSTAGE_MENUS">
+              <PropertyRef Name="BAC_MEN_ID" />
+            </Principal>
+            <Dependent Role="BACKSTAGE_MENUS1">
+              <PropertyRef Name="PARENT_BAC_MEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BMA_BM_FK">
+          <End Role="BACKSTAGE_MENUS" Type="BackstageMenuModel.Store.BACKSTAGE_MENUS" Multiplicity="1" />
+          <End Role="BACKSTAGE_MENU_ACCESS" Type="BackstageMenuModel.Store.BACKSTAGE_MENU_ACCESS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BACKSTAGE_MENUS">
+              <PropertyRef Name="BAC_MEN_ID" />
+            </Principal>
+            <Dependent Role="BACKSTAGE_MENU_ACCESS">
+              <PropertyRef Name="BAC_MEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BackstageMenuModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="MenuEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BACKSTAGE_MENU_ACCESS" EntityType="BackstageMenuModel.BACKSTAGE_MENU_ACCESS" />
+          <EntitySet Name="BACKSTAGE_MENUS" EntityType="BackstageMenuModel.BACKSTAGE_MENUS" />
+          <AssociationSet Name="BMA_BM_FK" Association="BackstageMenuModel.BMA_BM_FK">
+            <End Role="BACKSTAGE_MENUS" EntitySet="BACKSTAGE_MENUS" />
+            <End Role="BACKSTAGE_MENU_ACCESS" EntitySet="BACKSTAGE_MENU_ACCESS" />
+          </AssociationSet>
+          <AssociationSet Name="BM_BM_FK" Association="BackstageMenuModel.BM_BM_FK">
+            <End Role="BACKSTAGE_MENUS" EntitySet="BACKSTAGE_MENUS" />
+            <End Role="BACKSTAGE_MENUS1" EntitySet="BACKSTAGE_MENUS" />
+          </AssociationSet>
+          </EntityContainer>
+        <EntityType Name="BACKSTAGE_MENU_ACCESS">
+          <Key>
+            <PropertyRef Name="BAC_MEN_ACC_ID" />
+          </Key>
+          <Property Name="BAC_MEN_ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRANTED_ROLE" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="BAC_MEN_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <NavigationProperty Name="BACKSTAGE_MENUS" Relationship="BackstageMenuModel.BMA_BM_FK" FromRole="BACKSTAGE_MENU_ACCESS" ToRole="BACKSTAGE_MENUS" />
+        </EntityType>
+        <EntityType Name="BACKSTAGE_MENUS">
+          <Key>
+            <PropertyRef Name="BAC_MEN_ID" />
+          </Key>
+          <Property Type="Int32" Name="BAC_MEN_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="MENU_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MENU_ACTION" MaxLength="128" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NEED_SEPERATOR_BEFORE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="DISPLAY_SEQ" Nullable="false" />
+          <Property Type="Int32" Name="PARENT_BAC_MEN_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="VIEW_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SHOW_RPT_TYP_SEL_OPT_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DEFAULT_TO_TRDX" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="BACKSTAGE_MENU_ACCESS" Relationship="BackstageMenuModel.BMA_BM_FK" FromRole="BACKSTAGE_MENUS" ToRole="BACKSTAGE_MENU_ACCESS" />
+          <NavigationProperty Name="BACKSTAGE_MENUS1" Relationship="BackstageMenuModel.BM_BM_FK" FromRole="BACKSTAGE_MENUS" ToRole="BACKSTAGE_MENUS1" />
+          <NavigationProperty Name="BACKSTAGE_MENUS2" Relationship="BackstageMenuModel.BM_BM_FK" FromRole="BACKSTAGE_MENUS1" ToRole="BACKSTAGE_MENUS" />
+        </EntityType>
+        <Association Name="BMA_BM_FK">
+          <End Type="BackstageMenuModel.BACKSTAGE_MENUS" Role="BACKSTAGE_MENUS" Multiplicity="1" />
+          <End Type="BackstageMenuModel.BACKSTAGE_MENU_ACCESS" Role="BACKSTAGE_MENU_ACCESS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BACKSTAGE_MENUS">
+              <PropertyRef Name="BAC_MEN_ID" />
+            </Principal>
+            <Dependent Role="BACKSTAGE_MENU_ACCESS">
+              <PropertyRef Name="BAC_MEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BM_BM_FK">
+          <End Type="BackstageMenuModel.BACKSTAGE_MENUS" Role="BACKSTAGE_MENUS" Multiplicity="0..1" />
+          <End Type="BackstageMenuModel.BACKSTAGE_MENUS" Role="BACKSTAGE_MENUS1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BACKSTAGE_MENUS">
+              <PropertyRef Name="BAC_MEN_ID" />
+            </Principal>
+            <Dependent Role="BACKSTAGE_MENUS1">
+              <PropertyRef Name="PARENT_BAC_MEN_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BackstageMenuModelStoreContainer" CdmEntityContainer="MenuEntities">
+          <EntitySetMapping Name="BACKSTAGE_MENU_ACCESS">
+            <EntityTypeMapping TypeName="BackstageMenuModel.BACKSTAGE_MENU_ACCESS">
+              <MappingFragment StoreEntitySet="BACKSTAGE_MENU_ACCESS">
+                <ScalarProperty Name="BAC_MEN_ACC_ID" ColumnName="BAC_MEN_ACC_ID" />
+                <ScalarProperty Name="GRANTED_ROLE" ColumnName="GRANTED_ROLE" />
+                <ScalarProperty Name="BAC_MEN_ID" ColumnName="BAC_MEN_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BACKSTAGE_MENUS">
+            <EntityTypeMapping TypeName="BackstageMenuModel.BACKSTAGE_MENUS">
+              <MappingFragment StoreEntitySet="BACKSTAGE_MENUS">
+                <ScalarProperty Name="DEFAULT_TO_TRDX" ColumnName="DEFAULT_TO_TRDX" />
+                <ScalarProperty Name="SHOW_RPT_TYP_SEL_OPT_FLAG" ColumnName="SHOW_RPT_TYP_SEL_OPT_FLAG" />
+                <ScalarProperty Name="VIEW_FLAG" ColumnName="VIEW_FLAG" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PARENT_BAC_MEN_ID" ColumnName="PARENT_BAC_MEN_ID" />
+                <ScalarProperty Name="DISPLAY_SEQ" ColumnName="DISPLAY_SEQ" />
+                <ScalarProperty Name="NEED_SEPERATOR_BEFORE_FLAG" ColumnName="NEED_SEPERATOR_BEFORE_FLAG" />
+                <ScalarProperty Name="MENU_ACTION" ColumnName="MENU_ACTION" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="MENU_NAME" ColumnName="MENU_NAME" />
+                <ScalarProperty Name="BAC_MEN_ID" ColumnName="BAC_MEN_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="BackstageMenuModel">
+        <EntityTypeShape EntityType="BackstageMenuModel.BACKSTAGE_MENU_ACCESS" Width="1.5" PointX="3" PointY="1.75" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="BackstageMenuModel.BACKSTAGE_MENUS" Width="1.5" PointX="0.75" PointY="0.875" Height="4.480205078125" />
+        <AssociationConnector Association="BackstageMenuModel.BMA_BM_FK" >
+          <ConnectorPoint PointX="2.25" PointY="3.12474609375" />
+          <ConnectorPoint PointX="3" PointY="3.12474609375" />
+        </AssociationConnector>
+        <AssociationConnector Association="BackstageMenuModel.BM_BM_FK" >
+          <ConnectorPoint PointX="1.2819230769230767" PointY="5.355205078125" />
+          <ConnectorPoint PointX="1.2819230769230767" PointY="5.605205078125" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="5.605205078125" />
+          <ConnectorPoint PointX="1.7284615384615383" PointY="5.355205078125" />
+        </AssociationConnector>
+        </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,1305 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="PMReceipts.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="PMReceiptsStoreContainer">
+          <EntitySet Name="ATTACHMENTS" EntityType="PMReceipts.Store.ATTACHMENTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUPS" EntityType="PMReceipts.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="INSURANCE_CARRIERS" EntityType="PMReceipts.Store.INSURANCE_CARRIERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_INSURANCE_CARRIERS" EntityType="PMReceipts.Store.PM_INSURANCE_CARRIERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_RECEIPT_APPLICATIONS" EntityType="PMReceipts.Store.PM_RECEIPT_APPLICATIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_RECEIPT_BATCHES" EntityType="PMReceipts.Store.PM_RECEIPT_BATCHES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PM_RECEIPTS" EntityType="PMReceipts.Store.PM_RECEIPTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="VW_PM_RECEIPTS" EntityType="PMReceipts.Store.VW_PM_RECEIPTS" store:Type="Views" store:Schema="ECS" store:Name="VW_PM_RECEIPTS">
+            <DefiningQuery>SELECT 
+      "VW_PM_RECEIPTS"."INS_CARR_NAME" AS "INS_CARR_NAME", 
+      "VW_PM_RECEIPTS"."INS_CARR_ADDRESS_1" AS "INS_CARR_ADDRESS_1", 
+      "VW_PM_RECEIPTS"."INS_CARR_ADDRESS_2" AS "INS_CARR_ADDRESS_2", 
+      "VW_PM_RECEIPTS"."INS_CARR_STATE" AS "INS_CARR_STATE", 
+      "VW_PM_RECEIPTS"."INS_CARR_CITY" AS "INS_CARR_CITY", 
+      "VW_PM_RECEIPTS"."INS_CARR_ZIP" AS "INS_CARR_ZIP", 
+      "VW_PM_RECEIPTS"."PM_REC_ID" AS "PM_REC_ID", 
+      "VW_PM_RECEIPTS"."PAYMENT_TYPE" AS "PAYMENT_TYPE", 
+      "VW_PM_RECEIPTS"."DOCUMENT_NUM" AS "DOCUMENT_NUM", 
+      "VW_PM_RECEIPTS"."AMOUNT" AS "AMOUNT", 
+      "VW_PM_RECEIPTS"."STATUS" AS "STATUS", 
+      "VW_PM_RECEIPTS"."BILLING_MEMO" AS "BILLING_MEMO", 
+      "VW_PM_RECEIPTS"."ACCOUNTING_MEMO" AS "ACCOUNTING_MEMO", 
+      "VW_PM_RECEIPTS"."PM_REC_BCH_ID" AS "PM_REC_BCH_ID", 
+      "VW_PM_RECEIPTS"."INS_CAR_ID" AS "INS_CAR_ID", 
+      "VW_PM_RECEIPTS"."ORG_ID" AS "ORG_ID", 
+      "VW_PM_RECEIPTS"."CREATION_DATE" AS "CREATION_DATE", 
+      "VW_PM_RECEIPTS"."CREATED_BY" AS "CREATED_BY", 
+      "VW_PM_RECEIPTS"."LAST_UPDATE_DATE" AS "LAST_UPDATE_DATE", 
+      "VW_PM_RECEIPTS"."LAST_UPDATED_BY" AS "LAST_UPDATED_BY", 
+      "VW_PM_RECEIPTS"."ERA_FLAG" AS "ERA_FLAG", 
+      "VW_PM_RECEIPTS"."GRP_ID" AS "GRP_ID", 
+      "VW_PM_RECEIPTS"."PM_INS_CAR_ID" AS "PM_INS_CAR_ID", 
+      "VW_PM_RECEIPTS"."PM_REC_BCH_DATE" AS "PM_REC_BCH_DATE", 
+      "VW_PM_RECEIPTS"."PM_REC_BCH_DESC" AS "PM_REC_BCH_DESC", 
+      "VW_PM_RECEIPTS"."GRP_NAME" AS "GRP_NAME", 
+      "VW_PM_RECEIPTS"."GRP_NUM" AS "GRP_NUM", 
+      "VW_PM_RECEIPTS"."OPEN_AMOUNT" AS "OPEN_AMOUNT", 
+      "VW_PM_RECEIPTS"."POSTED_AMOUNT" AS "POSTED_AMOUNT", 
+      "VW_PM_RECEIPTS"."EDI_ERA_ID" AS "EDI_ERA_ID", 
+      "VW_PM_RECEIPTS"."BILL_THROUGH_AMD_FLAG" AS "BILL_THROUGH_AMD_FLAG", 
+      "VW_PM_RECEIPTS"."BANK_INFO" AS "BANK_INFO"
+      FROM "ECS"."VW_PM_RECEIPTS" "VW_PM_RECEIPTS"</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="ATT_GRP_FK" Association="PMReceipts.Store.ATT_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="ATT_GRP_REJECTED_FK" Association="PMReceipts.Store.ATT_GRP_REJECTED_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="ATT_PR3_FK" Association="PMReceipts.Store.ATT_PR3_FK">
+            <End Role="PM_RECEIPTS" EntitySet="PM_RECEIPTS" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="IC1_GRP_FK" Association="PMReceipts.Store.IC1_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="INSURANCE_CARRIERS" EntitySet="INSURANCE_CARRIERS" />
+          </AssociationSet>
+          <AssociationSet Name="PR3_GRP_FK" Association="PMReceipts.Store.PR3_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="PM_RECEIPTS" EntitySet="PM_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="PR3_IC1_FK" Association="PMReceipts.Store.PR3_IC1_FK">
+            <End Role="INSURANCE_CARRIERS" EntitySet="INSURANCE_CARRIERS" />
+            <End Role="PM_RECEIPTS" EntitySet="PM_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="PR3_PIC_FK" Association="PMReceipts.Store.PR3_PIC_FK">
+            <End Role="PM_INSURANCE_CARRIERS" EntitySet="PM_INSURANCE_CARRIERS" />
+            <End Role="PM_RECEIPTS" EntitySet="PM_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="PR3_PRB1_FK" Association="PMReceipts.Store.PR3_PRB1_FK">
+            <End Role="PM_RECEIPT_BATCHES" EntitySet="PM_RECEIPT_BATCHES" />
+            <End Role="PM_RECEIPTS" EntitySet="PM_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRA_GRP_FK" Association="PMReceipts.Store.PRA_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="PM_RECEIPT_APPLICATIONS" EntitySet="PM_RECEIPT_APPLICATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PRA_PR3_FK" Association="PMReceipts.Store.PRA_PR3_FK">
+            <End Role="PM_RECEIPTS" EntitySet="PM_RECEIPTS" />
+            <End Role="PM_RECEIPT_APPLICATIONS" EntitySet="PM_RECEIPT_APPLICATIONS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ATTACHMENTS">
+          <Key>
+            <PropertyRef Name="ATT_ID" />
+          </Key>
+          <Property Name="ATT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="FILE_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CLM_HDR_ID" Type="number" Precision="10" />
+          <Property Name="PLN_ID" Type="number" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="ATT_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Precision="10" />
+          <Property Name="TRY_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="OUT_COR_ID" Type="number" Precision="10" />
+          <Property Name="LET_ID" Type="number" Precision="10" />
+          <Property Name="STAGE_ID" Type="number" Precision="10" />
+          <Property Name="DOC_TYPE" Type="varchar2" MaxLength="40" />
+          <Property Name="RECEIVED_DATE" Type="date" />
+          <Property Name="STAGE_BAT_ID" Type="number" Precision="10" />
+          <Property Name="STAGE_TYPE" Type="varchar2" MaxLength="40" />
+          <Property Name="STAGE_STATUS" Type="varchar2" MaxLength="10" />
+          <Property Name="ATT_REJ_ID" Type="number" Precision="10" />
+          <Property Name="REJECTED_GRP_ID" Type="number" Precision="10" />
+          <Property Name="ATT_COMMENT" Type="varchar2" MaxLength="80" />
+          <Property Name="GRP_ASO_TXN_ID" Type="number" Precision="10" />
+          <Property Name="COMM_REC_HDR_ID" Type="number" Precision="10" />
+          <Property Name="REF_REC_ID" Type="number" Precision="10" />
+          <Property Name="PORT_OTHER_LINK_ID" Type="number" Precision="10" />
+          <Property Name="EMP_PAY_INFO_ID" Type="number" Precision="10" />
+          <Property Name="CLIENT_PAY_INFO_ID" Type="number" Precision="10" />
+          <Property Name="PORTAL_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="COMM_GRP_ID" Type="number" Precision="10" />
+          <Property Name="STU_FILL_IN_DOC_HDR_ID" Type="number" Precision="10" />
+          <Property Name="STU_COMP_DOC_ID" Type="number" Precision="10" />
+          <Property Name="GRP_COMP_DOC_ID" Type="number" Precision="10" />
+          <Property Name="INJ_INC_ID" Type="number" Precision="10" />
+          <Property Name="GRP_ATT_TYP_ID" Type="number" Precision="10" />
+          <Property Name="STU_ID" Type="number" Precision="10" />
+          <Property Name="HIST_INJ_INC_ID" Type="number" Precision="10" />
+          <Property Name="STU_INS_INFO_ID" Type="number" Precision="10" />
+          <Property Name="FILE_PATH" Type="varchar2" Nullable="false" MaxLength="256" />
+          <Property Name="PM_REC_ID" Type="number" Precision="10" />
+          <Property Name="COUN_ATT_TYPE_ID" Type="number" Precision="10" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+          <Property Name="COUN_VISIT_ID" Type="number" Precision="10" />
+          <Property Name="VISIT_ANC_ID" Type="number" Precision="10" />
+          <Property Name="COUN_VISIT_STU_ID" Type="number" Precision="10" />
+          <Property Name="GRP_COUN_ATT_FOR" Type="varchar2" MaxLength="10" />
+          <Property Name="PATIENT_VIEW_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DRUG_LIST_ID" Type="number" Precision="10" />
+          <Property Name="RELEASE_NOTE_ID" Type="number" Precision="10" />
+          <Property Name="EDI_EXT_IMG_ID" Type="number" Precision="10" />
+          <Property Name="PM_INV_REC_ID" Type="number" Precision="10" />
+          <Property Name="BAC_MEN_ID" Type="number" Precision="10" />
+          <Property Name="PM_AR_QUEUE_TXN_ID" Type="number" Precision="10" />
+          <Property Name="ADS_REP_ID" Type="number" Precision="10" />
+          <Property Name="EDI_271_IN_BAT_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="INSURANCE_CARRIERS">
+          <Key>
+            <PropertyRef Name="INS_CAR_ID" />
+          </Key>
+          <Property Name="INS_CAR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="AMD_CAR_ID" Type="varchar2" MaxLength="30" />
+          <Property Name="CARRIER_NAME" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ADDRESS_1" Type="varchar2" MaxLength="60" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" MaxLength="40" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="AMD_CAR_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CPID" Type="varchar2" MaxLength="10" />
+          <Property Name="BENEFIT_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="STATUS_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="PRE_AUTH_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="MED_REC_FAX" Type="varchar2" MaxLength="80" />
+          <Property Name="PRE_AUTH_FAX" Type="varchar2" MaxLength="80" />
+        </EntityType>
+        <EntityType Name="PM_INSURANCE_CARRIERS">
+          <Key>
+            <PropertyRef Name="PM_INS_CAR_ID" />
+          </Key>
+          <Property Name="PM_INS_CAR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ID_PAYER" Type="number" Precision="10" />
+          <Property Name="PAYER_SHORT_NAME" Type="varchar2" Nullable="false" MaxLength="45" />
+          <Property Name="PRIMARY_IDENTIFIER" Type="varchar2" MaxLength="20" />
+          <Property Name="EMCID" Type="varchar2" MaxLength="20" />
+          <Property Name="PAYER_TYPE" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="COMMERCIAL_ID" Type="varchar2" MaxLength="30" />
+          <Property Name="PAR_STATUS" Type="varchar2" MaxLength="1" />
+          <Property Name="ENROLLMENT_TYPE" Type="varchar2" MaxLength="1" />
+          <Property Name="ERA_PROF_AVAIL" Type="varchar2" MaxLength="1" />
+          <Property Name="ERA_INST_AVAIL" Type="varchar2" MaxLength="1" />
+          <Property Name="ACTIVE_PROF" Type="varchar2" MaxLength="1" />
+          <Property Name="ACTIVE_INST" Type="varchar2" MaxLength="1" />
+          <Property Name="STATUS_5010" Type="varchar2" MaxLength="10" />
+          <Property Name="STATUS_5010_INST" Type="varchar2" MaxLength="10" />
+          <Property Name="VIVATURE_PAYER_DESC" Type="varchar2" Nullable="false" MaxLength="125" />
+          <Property Name="CPID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="PAYER_NAME" Type="varchar2" Nullable="false" MaxLength="125" />
+          <Property Name="BENEFIT_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="STATUS_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="PRE_AUTH_PHONE" Type="varchar2" MaxLength="80" />
+          <Property Name="MED_REC_FAX" Type="varchar2" MaxLength="80" />
+          <Property Name="PRE_AUTH_FAX" Type="varchar2" MaxLength="80" />
+          <Property Name="CLAIM_SUBMIT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ADDRESS_1" Type="varchar2" MaxLength="60" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" MaxLength="30" />
+          <Property Name="ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="BCBS_MAPPING_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ADDR_STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="BILLABLE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ELIG_PAYER_ID" Type="varchar2" MaxLength="10" />
+          <Property Name="PROCESS_INACTIVE_EDI_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PM_RECEIPT_APPLICATIONS">
+          <Key>
+            <PropertyRef Name="PM_REC_APP_ID" />
+          </Key>
+          <Property Name="PM_REC_APP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PM_REC_APPLIED_AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="AMD_BATCH_NUMBER" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="AMD_BATCH_DATE" Type="date" Nullable="false" />
+          <Property Name="PM_REC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="APPLIED_TO" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="PM_RECEIPT_BATCHES">
+          <Key>
+            <PropertyRef Name="PM_REC_BCH_ID" />
+          </Key>
+          <Property Name="PM_REC_BCH_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PM_REC_BCH_DATE" Type="date" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+        </EntityType>
+        <EntityType Name="PM_RECEIPTS">
+          <Key>
+            <PropertyRef Name="PM_REC_ID" />
+          </Key>
+          <Property Name="PM_REC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PAYMENT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DOCUMENT_NUM" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="BILLING_MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="ACCOUNTING_MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="PM_REC_BCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INS_CAR_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="ERA_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="PM_INS_CAR_ID" Type="number" Precision="10" />
+        </EntityType>
+        <!--Errors Found During Generation:
+      warning 6002: The table/view 'ECS.VW_PM_RECEIPTS' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.
+      -->
+        <EntityType Name="VW_PM_RECEIPTS">
+          <Key>
+            <PropertyRef Name="PM_REC_ID" />
+            <PropertyRef Name="PAYMENT_TYPE" />
+            <PropertyRef Name="DOCUMENT_NUM" />
+            <PropertyRef Name="AMOUNT" />
+            <PropertyRef Name="STATUS" />
+            <PropertyRef Name="PM_REC_BCH_ID" />
+            <PropertyRef Name="ORG_ID" />
+            <PropertyRef Name="CREATION_DATE" />
+            <PropertyRef Name="CREATED_BY" />
+            <PropertyRef Name="LAST_UPDATE_DATE" />
+            <PropertyRef Name="LAST_UPDATED_BY" />
+            <PropertyRef Name="ERA_FLAG" />
+            <PropertyRef Name="PM_REC_BCH_DATE" />
+            <PropertyRef Name="PM_REC_BCH_DESC" />
+          </Key>
+          <Property Name="INS_CARR_NAME" Type="varchar2" MaxLength="125" />
+          <Property Name="INS_CARR_ADDRESS_1" Type="varchar2" MaxLength="60" />
+          <Property Name="INS_CARR_ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="INS_CARR_STATE" Type="varchar2" MaxLength="2" />
+          <Property Name="INS_CARR_CITY" Type="varchar2" MaxLength="40" />
+          <Property Name="INS_CARR_ZIP" Type="varchar2" MaxLength="10" />
+          <Property Name="PM_REC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PAYMENT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DOCUMENT_NUM" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="AMOUNT" Type="number" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="BILLING_MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="ACCOUNTING_MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="PM_REC_BCH_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="INS_CAR_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="ERA_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="PM_INS_CAR_ID" Type="number" Precision="10" />
+          <Property Name="PM_REC_BCH_DATE" Type="date" Nullable="false" />
+          <Property Name="PM_REC_BCH_DESC" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="GRP_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="GRP_NUM" Type="varchar2" MaxLength="10" />
+          <Property Name="OPEN_AMOUNT" Type="number" />
+          <Property Name="POSTED_AMOUNT" Type="number" />
+          <Property Name="EDI_ERA_ID" Type="number" />
+          <Property Name="BILL_THROUGH_AMD_FLAG" Type="varchar2" MaxLength="1" />
+          <Property Name="BANK_INFO" Type="varchar2" />
+        </EntityType>
+        <Association Name="ATT_GRP_FK">
+          <End Role="GROUPS" Type="PMReceipts.Store.GROUPS" Multiplicity="0..1" />
+          <End Role="ATTACHMENTS" Type="PMReceipts.Store.ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ATT_GRP_REJECTED_FK">
+          <End Role="GROUPS" Type="PMReceipts.Store.GROUPS" Multiplicity="0..1" />
+          <End Role="ATTACHMENTS" Type="PMReceipts.Store.ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="REJECTED_GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ATT_PR3_FK">
+          <End Role="PM_RECEIPTS" Type="PMReceipts.Store.PM_RECEIPTS" Multiplicity="0..1" />
+          <End Role="ATTACHMENTS" Type="PMReceipts.Store.ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_RECEIPTS">
+              <PropertyRef Name="PM_REC_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="PM_REC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="IC1_GRP_FK">
+          <End Role="GROUPS" Type="PMReceipts.Store.GROUPS" Multiplicity="1" />
+          <End Role="INSURANCE_CARRIERS" Type="PMReceipts.Store.INSURANCE_CARRIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="INSURANCE_CARRIERS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PR3_GRP_FK">
+          <End Role="GROUPS" Type="PMReceipts.Store.GROUPS" Multiplicity="0..1" />
+          <End Role="PM_RECEIPTS" Type="PMReceipts.Store.PM_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="PM_RECEIPTS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PR3_IC1_FK">
+          <End Role="INSURANCE_CARRIERS" Type="PMReceipts.Store.INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Role="PM_RECEIPTS" Type="PMReceipts.Store.PM_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INSURANCE_CARRIERS">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="PM_RECEIPTS">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PR3_PIC_FK">
+          <End Role="PM_INSURANCE_CARRIERS" Type="PMReceipts.Store.PM_INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Role="PM_RECEIPTS" Type="PMReceipts.Store.PM_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_INSURANCE_CARRIERS">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="PM_RECEIPTS">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PR3_PRB1_FK">
+          <End Role="PM_RECEIPT_BATCHES" Type="PMReceipts.Store.PM_RECEIPT_BATCHES" Multiplicity="1" />
+          <End Role="PM_RECEIPTS" Type="PMReceipts.Store.PM_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_RECEIPT_BATCHES">
+              <PropertyRef Name="PM_REC_BCH_ID" />
+            </Principal>
+            <Dependent Role="PM_RECEIPTS">
+              <PropertyRef Name="PM_REC_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRA_GRP_FK">
+          <End Role="GROUPS" Type="PMReceipts.Store.GROUPS" Multiplicity="1" />
+          <End Role="PM_RECEIPT_APPLICATIONS" Type="PMReceipts.Store.PM_RECEIPT_APPLICATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="PM_RECEIPT_APPLICATIONS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRA_PR3_FK">
+          <End Role="PM_RECEIPTS" Type="PMReceipts.Store.PM_RECEIPTS" Multiplicity="1" />
+          <End Role="PM_RECEIPT_APPLICATIONS" Type="PMReceipts.Store.PM_RECEIPT_APPLICATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_RECEIPTS">
+              <PropertyRef Name="PM_REC_ID" />
+            </Principal>
+            <Dependent Role="PM_RECEIPT_APPLICATIONS">
+              <PropertyRef Name="PM_REC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="PMReceipts" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="EntitiesPMReceipt" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="GROUPS" EntityType="PMReceipts.GROUPS" />
+          <EntitySet Name="INSURANCE_CARRIERS" EntityType="PMReceipts.INSURANCE_CARRIERS" />
+          <EntitySet Name="PM_RECEIPT_APPLICATIONS" EntityType="PMReceipts.PM_RECEIPT_APPLICATIONS" />
+          <EntitySet Name="PM_RECEIPT_BATCHES" EntityType="PMReceipts.PM_RECEIPT_BATCHES" />
+          <AssociationSet Name="IC1_GRP_FK" Association="PMReceipts.IC1_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="INSURANCE_CARRIERS" EntitySet="INSURANCE_CARRIERS" />
+          </AssociationSet>
+          <AssociationSet Name="PRA_GRP_FK" Association="PMReceipts.PRA_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="PM_RECEIPT_APPLICATIONS" EntitySet="PM_RECEIPT_APPLICATIONS" />
+          </AssociationSet>
+          <EntitySet Name="PM_RECEIPTS" EntityType="PMReceipts.PM_RECEIPTS" />
+          <AssociationSet Name="PR3_GRP_FK" Association="PMReceipts.PR3_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="PM_RECEIPTS" EntitySet="PM_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="PR3_IC1_FK" Association="PMReceipts.PR3_IC1_FK">
+            <End Role="INSURANCE_CARRIERS" EntitySet="INSURANCE_CARRIERS" />
+            <End Role="PM_RECEIPTS" EntitySet="PM_RECEIPTS" />
+          </AssociationSet>
+          <AssociationSet Name="PRA_PR3_FK" Association="PMReceipts.PRA_PR3_FK">
+            <End Role="PM_RECEIPTS" EntitySet="PM_RECEIPTS" />
+            <End Role="PM_RECEIPT_APPLICATIONS" EntitySet="PM_RECEIPT_APPLICATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="PR3_PRB1_FK" Association="PMReceipts.PR3_PRB1_FK">
+            <End Role="PM_RECEIPT_BATCHES" EntitySet="PM_RECEIPT_BATCHES" />
+            <End Role="PM_RECEIPTS" EntitySet="PM_RECEIPTS" />
+          </AssociationSet>
+          <EntitySet Name="PM_INSURANCE_CARRIERS" EntityType="PMReceipts.PM_INSURANCE_CARRIERS" />
+          <AssociationSet Name="PR3_PIC_FK" Association="PMReceipts.PR3_PIC_FK">
+            <End Role="PM_INSURANCE_CARRIERS" EntitySet="PM_INSURANCE_CARRIERS" />
+            <End Role="PM_RECEIPTS" EntitySet="PM_RECEIPTS" />
+          </AssociationSet>
+          <EntitySet Name="ATTACHMENTS" EntityType="PMReceipts.ATTACHMENTS" />
+          <EntitySet Name="VW_PM_RECEIPTS" EntityType="PMReceipts.VW_PM_RECEIPTS" />
+          <AssociationSet Name="ATT_GRP_FK" Association="PMReceipts.ATT_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="ATT_GRP_REJECTED_FK" Association="PMReceipts.ATT_GRP_REJECTED_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+          <AssociationSet Name="ATT_PR3_FK" Association="PMReceipts.ATT_PR3_FK">
+            <End Role="PM_RECEIPTS" EntitySet="PM_RECEIPTS" />
+            <End Role="ATTACHMENTS" EntitySet="ATTACHMENTS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="NAME" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="TAX_ID" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="MBI_GRP_NUM" Type="String" MaxLength="12" Unicode="false" FixedLength="false" />
+          <Property Name="MPI_C_CODE" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_OFFICE_KEY" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="SCHOOL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="K_12_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CORPORATE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACA_REPORT_BASIS" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="INSURANCE_CARRIERS" Relationship="PMReceipts.IC1_GRP_FK" FromRole="GROUPS" ToRole="INSURANCE_CARRIERS" />
+          <NavigationProperty Name="PM_RECEIPT_APPLICATIONS" Relationship="PMReceipts.PRA_GRP_FK" FromRole="GROUPS" ToRole="PM_RECEIPT_APPLICATIONS" />
+          <NavigationProperty Name="PM_RECEIPTS" Relationship="PMReceipts.PR3_GRP_FK" FromRole="GROUPS" ToRole="PM_RECEIPTS" />
+          <NavigationProperty Name="ATTACHMENTS" Relationship="PMReceipts.ATT_GRP_FK" FromRole="GROUPS" ToRole="ATTACHMENTS" />
+          <NavigationProperty Name="ATTACHMENTS1" Relationship="PMReceipts.ATT_GRP_REJECTED_FK" FromRole="GROUPS" ToRole="ATTACHMENTS" />
+          </EntityType>
+        <EntityType Name="INSURANCE_CARRIERS">
+          <Key>
+            <PropertyRef Name="INS_CAR_ID" />
+          </Key>
+          <Property Name="INS_CAR_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AMD_CAR_ID" Type="String" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CARRIER_NAME" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_1" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ADDRESS_2" Type="String" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="CITY" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="STATE" Type="String" MaxLength="2" Unicode="false" FixedLength="false" />
+          <Property Name="ZIP" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="AMD_CAR_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="CPID" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="BENEFIT_PHONE" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS_PHONE" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_AUTH_PHONE" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="MED_REC_FAX" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="PRE_AUTH_FAX" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="GROUPS" Relationship="PMReceipts.IC1_GRP_FK" FromRole="INSURANCE_CARRIERS" ToRole="GROUPS" />
+          <NavigationProperty Name="PM_RECEIPTS" Relationship="PMReceipts.PR3_IC1_FK" FromRole="INSURANCE_CARRIERS" ToRole="PM_RECEIPTS" />
+        </EntityType>
+        <EntityType Name="PM_RECEIPT_APPLICATIONS">
+          <Key>
+            <PropertyRef Name="PM_REC_APP_ID" />
+          </Key>
+          <Property Name="PM_REC_APP_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PM_REC_APPLIED_AMOUNT" Type="Decimal" Nullable="false" Precision="12" Scale="2" />
+          <Property Name="AMD_BATCH_NUMBER" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="AMD_BATCH_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="PM_REC_ID" Type="Int32" Nullable="false" />
+          <Property Name="APPLIED_TO" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="GRP_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="GROUPS" Relationship="PMReceipts.PRA_GRP_FK" FromRole="PM_RECEIPT_APPLICATIONS" ToRole="GROUPS" />
+          <NavigationProperty Name="PM_RECEIPTS" Relationship="PMReceipts.PRA_PR3_FK" FromRole="PM_RECEIPT_APPLICATIONS" ToRole="PM_RECEIPTS" />
+        </EntityType>
+        <EntityType Name="PM_RECEIPT_BATCHES">
+          <Key>
+            <PropertyRef Name="PM_REC_BCH_ID" />
+          </Key>
+          <Property Name="PM_REC_BCH_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PM_REC_BCH_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="STATUS" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PM_RECEIPTS" Relationship="PMReceipts.PR3_PRB1_FK" FromRole="PM_RECEIPT_BATCHES" ToRole="PM_RECEIPTS" />
+        </EntityType>
+        <Association Name="IC1_GRP_FK">
+          <End Role="GROUPS" Type="PMReceipts.GROUPS" Multiplicity="1" />
+          <End Role="INSURANCE_CARRIERS" Type="PMReceipts.INSURANCE_CARRIERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="INSURANCE_CARRIERS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRA_GRP_FK">
+          <End Role="GROUPS" Type="PMReceipts.GROUPS" Multiplicity="1" />
+          <End Role="PM_RECEIPT_APPLICATIONS" Type="PMReceipts.PM_RECEIPT_APPLICATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="PM_RECEIPT_APPLICATIONS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PM_RECEIPTS">
+          <Key>
+            <PropertyRef Name="PM_REC_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_REC_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PAYMENT_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DOCUMENT_NUM" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="String" Name="STATUS" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BILLING_MEMO" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACCOUNTING_MEMO" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PM_REC_BCH_ID" Nullable="false" />
+          <Property Type="Int32" Name="INS_CAR_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ERA_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" />
+          <Property Type="Int32" Name="PM_INS_CAR_ID" />
+          <NavigationProperty Name="GROUPS" Relationship="PMReceipts.PR3_GRP_FK" FromRole="PM_RECEIPTS" ToRole="GROUPS" />
+          <NavigationProperty Name="INSURANCE_CARRIERS" Relationship="PMReceipts.PR3_IC1_FK" FromRole="PM_RECEIPTS" ToRole="INSURANCE_CARRIERS" />
+          <NavigationProperty Name="PM_RECEIPT_APPLICATIONS" Relationship="PMReceipts.PRA_PR3_FK" FromRole="PM_RECEIPTS" ToRole="PM_RECEIPT_APPLICATIONS" />
+          <NavigationProperty Name="PM_RECEIPT_BATCHES" Relationship="PMReceipts.PR3_PRB1_FK" FromRole="PM_RECEIPTS" ToRole="PM_RECEIPT_BATCHES" />
+          <NavigationProperty Name="PM_INSURANCE_CARRIERS" Relationship="PMReceipts.PR3_PIC_FK" FromRole="PM_RECEIPTS" ToRole="PM_INSURANCE_CARRIERS" />
+          <NavigationProperty Name="ATTACHMENTS" Relationship="PMReceipts.ATT_PR3_FK" FromRole="PM_RECEIPTS" ToRole="ATTACHMENTS" />
+        </EntityType>
+        <Association Name="PR3_GRP_FK">
+          <End Type="PMReceipts.GROUPS" Role="GROUPS" Multiplicity="0..1" />
+          <End Type="PMReceipts.PM_RECEIPTS" Role="PM_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="PM_RECEIPTS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PR3_IC1_FK">
+          <End Type="PMReceipts.INSURANCE_CARRIERS" Role="INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Type="PMReceipts.PM_RECEIPTS" Role="PM_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="INSURANCE_CARRIERS">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="PM_RECEIPTS">
+              <PropertyRef Name="INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PRA_PR3_FK">
+          <End Type="PMReceipts.PM_RECEIPTS" Role="PM_RECEIPTS" Multiplicity="1" />
+          <End Type="PMReceipts.PM_RECEIPT_APPLICATIONS" Role="PM_RECEIPT_APPLICATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_RECEIPTS">
+              <PropertyRef Name="PM_REC_ID" />
+            </Principal>
+            <Dependent Role="PM_RECEIPT_APPLICATIONS">
+              <PropertyRef Name="PM_REC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="PR3_PRB1_FK">
+          <End Type="PMReceipts.PM_RECEIPT_BATCHES" Role="PM_RECEIPT_BATCHES" Multiplicity="1" />
+          <End Type="PMReceipts.PM_RECEIPTS" Role="PM_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_RECEIPT_BATCHES">
+              <PropertyRef Name="PM_REC_BCH_ID" />
+            </Principal>
+            <Dependent Role="PM_RECEIPTS">
+              <PropertyRef Name="PM_REC_BCH_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="PM_INSURANCE_CARRIERS">
+          <Key>
+            <PropertyRef Name="PM_INS_CAR_ID" />
+          </Key>
+          <Property Type="Int32" Name="PM_INS_CAR_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ID_PAYER" />
+          <Property Type="String" Name="PAYER_SHORT_NAME" Nullable="false" MaxLength="45" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRIMARY_IDENTIFIER" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EMCID" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYER_TYPE" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="COMMERCIAL_ID" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAR_STATUS" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ENROLLMENT_TYPE" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ERA_PROF_AVAIL" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ERA_INST_AVAIL" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACTIVE_PROF" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACTIVE_INST" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS_5010" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS_5010_INST" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="VIVATURE_PAYER_DESC" Nullable="false" MaxLength="125" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CPID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PAYER_NAME" Nullable="false" MaxLength="125" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BENEFIT_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_AUTH_PHONE" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MED_REC_FAX" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PRE_AUTH_FAX" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CLAIM_SUBMIT_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_1" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CITY" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ZIP" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BCBS_MAPPING_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDR_STATE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BILLABLE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ELIG_PAYER_ID" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PROCESS_INACTIVE_EDI_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="PM_RECEIPTS" Relationship="PMReceipts.PR3_PIC_FK" FromRole="PM_INSURANCE_CARRIERS" ToRole="PM_RECEIPTS" />
+        </EntityType>
+        <Association Name="PR3_PIC_FK">
+          <End Type="PMReceipts.PM_INSURANCE_CARRIERS" Role="PM_INSURANCE_CARRIERS" Multiplicity="0..1" />
+          <End Type="PMReceipts.PM_RECEIPTS" Role="PM_RECEIPTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_INSURANCE_CARRIERS">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Principal>
+            <Dependent Role="PM_RECEIPTS">
+              <PropertyRef Name="PM_INS_CAR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ATTACHMENTS">
+          <Key>
+            <PropertyRef Name="ATT_ID" />
+          </Key>
+          <Property Type="Int32" Name="ATT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="FILE_NAME" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="CLM_HDR_ID" />
+          <Property Type="Int32" Name="PLN_ID" />
+          <Property Type="Int32" Name="GRP_ID" />
+          <Property Type="Int32" Name="ATT_TYP_ID" Nullable="false" />
+          <Property Type="Int32" Name="REP_LOC_ID" />
+          <Property Type="Int32" Name="PTY_ID" />
+          <Property Type="Int32" Name="TRY_ID" />
+          <Property Type="Int32" Name="ORG_ID" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="OUT_COR_ID" />
+          <Property Type="Int32" Name="LET_ID" />
+          <Property Type="Int32" Name="STAGE_ID" />
+          <Property Type="String" Name="DOC_TYPE" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="RECEIVED_DATE" />
+          <Property Type="Int32" Name="STAGE_BAT_ID" />
+          <Property Type="String" Name="STAGE_TYPE" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STAGE_STATUS" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ATT_REJ_ID" />
+          <Property Type="Int32" Name="REJECTED_GRP_ID" />
+          <Property Type="String" Name="ATT_COMMENT" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ASO_TXN_ID" />
+          <Property Type="Int32" Name="COMM_REC_HDR_ID" />
+          <Property Type="Int32" Name="REF_REC_ID" />
+          <Property Type="Int32" Name="PORT_OTHER_LINK_ID" />
+          <Property Type="Int32" Name="EMP_PAY_INFO_ID" />
+          <Property Type="Int32" Name="CLIENT_PAY_INFO_ID" />
+          <Property Type="String" Name="PORTAL_VIEW_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="COMM_GRP_ID" />
+          <Property Type="Int32" Name="STU_FILL_IN_DOC_HDR_ID" />
+          <Property Type="Int32" Name="STU_COMP_DOC_ID" />
+          <Property Type="Int32" Name="GRP_COMP_DOC_ID" />
+          <Property Type="Int32" Name="INJ_INC_ID" />
+          <Property Type="Int32" Name="GRP_ATT_TYP_ID" />
+          <Property Type="Int32" Name="STU_ID" />
+          <Property Type="Int32" Name="HIST_INJ_INC_ID" />
+          <Property Type="Int32" Name="STU_INS_INFO_ID" />
+          <Property Type="String" Name="FILE_PATH" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PM_REC_ID" />
+          <Property Type="Int32" Name="COUN_ATT_TYPE_ID" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <Property Type="Int32" Name="COUN_VISIT_ID" />
+          <Property Type="Int32" Name="VISIT_ANC_ID" />
+          <Property Type="Int32" Name="COUN_VISIT_STU_ID" />
+          <Property Type="String" Name="GRP_COUN_ATT_FOR" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="PATIENT_VIEW_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="DRUG_LIST_ID" />
+          <Property Type="Int32" Name="RELEASE_NOTE_ID" />
+          <Property Type="Int32" Name="EDI_EXT_IMG_ID" />
+          <Property Type="Int32" Name="PM_INV_REC_ID" />
+          <Property Type="Int32" Name="BAC_MEN_ID" />
+          <Property Type="Int32" Name="PM_AR_QUEUE_TXN_ID" />
+          <Property Type="Int32" Name="ADS_REP_ID" />
+          <Property Type="Int32" Name="EDI_271_IN_BAT_ID" />
+          <NavigationProperty Name="GROUPS" Relationship="PMReceipts.ATT_GRP_FK" FromRole="ATTACHMENTS" ToRole="GROUPS" />
+          <NavigationProperty Name="GROUPS1" Relationship="PMReceipts.ATT_GRP_REJECTED_FK" FromRole="ATTACHMENTS" ToRole="GROUPS" />
+          <NavigationProperty Name="PM_RECEIPTS" Relationship="PMReceipts.ATT_PR3_FK" FromRole="ATTACHMENTS" ToRole="PM_RECEIPTS" />
+        </EntityType>
+        <EntityType Name="VW_PM_RECEIPTS">
+          <Key>
+            <PropertyRef Name="PM_REC_ID" />
+            <PropertyRef Name="PAYMENT_TYPE" />
+            <PropertyRef Name="DOCUMENT_NUM" />
+            <PropertyRef Name="AMOUNT" />
+            <PropertyRef Name="STATUS" />
+            <PropertyRef Name="PM_REC_BCH_ID" />
+            <PropertyRef Name="ORG_ID" />
+            <PropertyRef Name="CREATION_DATE" />
+            <PropertyRef Name="CREATED_BY" />
+            <PropertyRef Name="LAST_UPDATE_DATE" />
+            <PropertyRef Name="LAST_UPDATED_BY" />
+            <PropertyRef Name="ERA_FLAG" />
+            <PropertyRef Name="PM_REC_BCH_DATE" />
+            <PropertyRef Name="PM_REC_BCH_DESC" />
+          </Key>
+          <Property Type="String" Name="INS_CARR_NAME" MaxLength="125" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="INS_CARR_ADDRESS_1" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="INS_CARR_ADDRESS_2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="INS_CARR_STATE" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="INS_CARR_CITY" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="INS_CARR_ZIP" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PM_REC_ID" Nullable="false" />
+          <Property Type="String" Name="PAYMENT_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DOCUMENT_NUM" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="AMOUNT" Nullable="false" Precision="12" Scale="2" />
+          <Property Type="String" Name="STATUS" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BILLING_MEMO" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACCOUNTING_MEMO" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="PM_REC_BCH_ID" Nullable="false" />
+          <Property Type="Int32" Name="INS_CAR_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ERA_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="GRP_ID" />
+          <Property Type="Int32" Name="PM_INS_CAR_ID" />
+          <Property Type="DateTime" Name="PM_REC_BCH_DATE" Nullable="false" />
+          <Property Type="String" Name="PM_REC_BCH_DESC" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="GRP_NAME" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="GRP_NUM" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Decimal" Name="OPEN_AMOUNT" Precision="38" Scale="0" />
+          <Property Type="Decimal" Name="POSTED_AMOUNT" Precision="38" Scale="0" />
+          <Property Type="Decimal" Name="EDI_ERA_ID" Precision="38" Scale="0" />
+          <Property Type="String" Name="BILL_THROUGH_AMD_FLAG" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="BANK_INFO" MaxLength="4000" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="ATT_GRP_FK">
+          <End Type="PMReceipts.GROUPS" Role="GROUPS" Multiplicity="0..1" />
+          <End Type="PMReceipts.ATTACHMENTS" Role="ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ATT_GRP_REJECTED_FK">
+          <End Type="PMReceipts.GROUPS" Role="GROUPS" Multiplicity="0..1" />
+          <End Type="PMReceipts.ATTACHMENTS" Role="ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="REJECTED_GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ATT_PR3_FK">
+          <End Type="PMReceipts.PM_RECEIPTS" Role="PM_RECEIPTS" Multiplicity="0..1" />
+          <End Type="PMReceipts.ATTACHMENTS" Role="ATTACHMENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PM_RECEIPTS">
+              <PropertyRef Name="PM_REC_ID" />
+            </Principal>
+            <Dependent Role="ATTACHMENTS">
+              <PropertyRef Name="PM_REC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="PMReceiptsStoreContainer" CdmEntityContainer="EntitiesPMReceipt">
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="PMReceipts.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="INSURANCE_CARRIERS">
+            <EntityTypeMapping TypeName="PMReceipts.INSURANCE_CARRIERS">
+              <MappingFragment StoreEntitySet="INSURANCE_CARRIERS">
+                <ScalarProperty Name="INS_CAR_ID" ColumnName="INS_CAR_ID" />
+                <ScalarProperty Name="AMD_CAR_ID" ColumnName="AMD_CAR_ID" />
+                <ScalarProperty Name="CARRIER_NAME" ColumnName="CARRIER_NAME" />
+                <ScalarProperty Name="ADDRESS_1" ColumnName="ADDRESS_1" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="AMD_CAR_CODE" ColumnName="AMD_CAR_CODE" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="CPID" ColumnName="CPID" />
+                <ScalarProperty Name="BENEFIT_PHONE" ColumnName="BENEFIT_PHONE" />
+                <ScalarProperty Name="STATUS_PHONE" ColumnName="STATUS_PHONE" />
+                <ScalarProperty Name="PRE_AUTH_PHONE" ColumnName="PRE_AUTH_PHONE" />
+                <ScalarProperty Name="MED_REC_FAX" ColumnName="MED_REC_FAX" />
+                <ScalarProperty Name="PRE_AUTH_FAX" ColumnName="PRE_AUTH_FAX" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_RECEIPT_APPLICATIONS">
+            <EntityTypeMapping TypeName="PMReceipts.PM_RECEIPT_APPLICATIONS">
+              <MappingFragment StoreEntitySet="PM_RECEIPT_APPLICATIONS">
+                <ScalarProperty Name="PM_REC_APP_ID" ColumnName="PM_REC_APP_ID" />
+                <ScalarProperty Name="PM_REC_APPLIED_AMOUNT" ColumnName="PM_REC_APPLIED_AMOUNT" />
+                <ScalarProperty Name="AMD_BATCH_NUMBER" ColumnName="AMD_BATCH_NUMBER" />
+                <ScalarProperty Name="AMD_BATCH_DATE" ColumnName="AMD_BATCH_DATE" />
+                <ScalarProperty Name="PM_REC_ID" ColumnName="PM_REC_ID" />
+                <ScalarProperty Name="APPLIED_TO" ColumnName="APPLIED_TO" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_RECEIPT_BATCHES">
+            <EntityTypeMapping TypeName="PMReceipts.PM_RECEIPT_BATCHES">
+              <MappingFragment StoreEntitySet="PM_RECEIPT_BATCHES">
+                <ScalarProperty Name="PM_REC_BCH_ID" ColumnName="PM_REC_BCH_ID" />
+                <ScalarProperty Name="PM_REC_BCH_DATE" ColumnName="PM_REC_BCH_DATE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_RECEIPTS">
+            <EntityTypeMapping TypeName="PMReceipts.PM_RECEIPTS">
+              <MappingFragment StoreEntitySet="PM_RECEIPTS">
+                <ScalarProperty Name="PM_INS_CAR_ID" ColumnName="PM_INS_CAR_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ERA_FLAG" ColumnName="ERA_FLAG" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="INS_CAR_ID" ColumnName="INS_CAR_ID" />
+                <ScalarProperty Name="PM_REC_BCH_ID" ColumnName="PM_REC_BCH_ID" />
+                <ScalarProperty Name="ACCOUNTING_MEMO" ColumnName="ACCOUNTING_MEMO" />
+                <ScalarProperty Name="BILLING_MEMO" ColumnName="BILLING_MEMO" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="DOCUMENT_NUM" ColumnName="DOCUMENT_NUM" />
+                <ScalarProperty Name="PAYMENT_TYPE" ColumnName="PAYMENT_TYPE" />
+                <ScalarProperty Name="PM_REC_ID" ColumnName="PM_REC_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PM_INSURANCE_CARRIERS">
+            <EntityTypeMapping TypeName="PMReceipts.PM_INSURANCE_CARRIERS">
+              <MappingFragment StoreEntitySet="PM_INSURANCE_CARRIERS">
+                <ScalarProperty Name="PROCESS_INACTIVE_EDI_FLAG" ColumnName="PROCESS_INACTIVE_EDI_FLAG" />
+                <ScalarProperty Name="ELIG_PAYER_ID" ColumnName="ELIG_PAYER_ID" />
+                <ScalarProperty Name="BILLABLE_FLAG" ColumnName="BILLABLE_FLAG" />
+                <ScalarProperty Name="ADDR_STATE" ColumnName="ADDR_STATE" />
+                <ScalarProperty Name="BCBS_MAPPING_FLAG" ColumnName="BCBS_MAPPING_FLAG" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="ADDRESS_1" ColumnName="ADDRESS_1" />
+                <ScalarProperty Name="CLAIM_SUBMIT_TYPE" ColumnName="CLAIM_SUBMIT_TYPE" />
+                <ScalarProperty Name="PRE_AUTH_FAX" ColumnName="PRE_AUTH_FAX" />
+                <ScalarProperty Name="MED_REC_FAX" ColumnName="MED_REC_FAX" />
+                <ScalarProperty Name="PRE_AUTH_PHONE" ColumnName="PRE_AUTH_PHONE" />
+                <ScalarProperty Name="STATUS_PHONE" ColumnName="STATUS_PHONE" />
+                <ScalarProperty Name="BENEFIT_PHONE" ColumnName="BENEFIT_PHONE" />
+                <ScalarProperty Name="PAYER_NAME" ColumnName="PAYER_NAME" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CPID" ColumnName="CPID" />
+                <ScalarProperty Name="VIVATURE_PAYER_DESC" ColumnName="VIVATURE_PAYER_DESC" />
+                <ScalarProperty Name="STATUS_5010_INST" ColumnName="STATUS_5010_INST" />
+                <ScalarProperty Name="STATUS_5010" ColumnName="STATUS_5010" />
+                <ScalarProperty Name="ACTIVE_INST" ColumnName="ACTIVE_INST" />
+                <ScalarProperty Name="ACTIVE_PROF" ColumnName="ACTIVE_PROF" />
+                <ScalarProperty Name="ERA_INST_AVAIL" ColumnName="ERA_INST_AVAIL" />
+                <ScalarProperty Name="ERA_PROF_AVAIL" ColumnName="ERA_PROF_AVAIL" />
+                <ScalarProperty Name="ENROLLMENT_TYPE" ColumnName="ENROLLMENT_TYPE" />
+                <ScalarProperty Name="PAR_STATUS" ColumnName="PAR_STATUS" />
+                <ScalarProperty Name="COMMERCIAL_ID" ColumnName="COMMERCIAL_ID" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="PAYER_TYPE" ColumnName="PAYER_TYPE" />
+                <ScalarProperty Name="EMCID" ColumnName="EMCID" />
+                <ScalarProperty Name="PRIMARY_IDENTIFIER" ColumnName="PRIMARY_IDENTIFIER" />
+                <ScalarProperty Name="PAYER_SHORT_NAME" ColumnName="PAYER_SHORT_NAME" />
+                <ScalarProperty Name="ID_PAYER" ColumnName="ID_PAYER" />
+                <ScalarProperty Name="PM_INS_CAR_ID" ColumnName="PM_INS_CAR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ATTACHMENTS">
+            <EntityTypeMapping TypeName="PMReceipts.ATTACHMENTS">
+              <MappingFragment StoreEntitySet="ATTACHMENTS">
+                <ScalarProperty Name="EDI_271_IN_BAT_ID" ColumnName="EDI_271_IN_BAT_ID" />
+                <ScalarProperty Name="ADS_REP_ID" ColumnName="ADS_REP_ID" />
+                <ScalarProperty Name="PM_AR_QUEUE_TXN_ID" ColumnName="PM_AR_QUEUE_TXN_ID" />
+                <ScalarProperty Name="BAC_MEN_ID" ColumnName="BAC_MEN_ID" />
+                <ScalarProperty Name="PM_INV_REC_ID" ColumnName="PM_INV_REC_ID" />
+                <ScalarProperty Name="EDI_EXT_IMG_ID" ColumnName="EDI_EXT_IMG_ID" />
+                <ScalarProperty Name="RELEASE_NOTE_ID" ColumnName="RELEASE_NOTE_ID" />
+                <ScalarProperty Name="DRUG_LIST_ID" ColumnName="DRUG_LIST_ID" />
+                <ScalarProperty Name="PATIENT_VIEW_FLAG" ColumnName="PATIENT_VIEW_FLAG" />
+                <ScalarProperty Name="GRP_COUN_ATT_FOR" ColumnName="GRP_COUN_ATT_FOR" />
+                <ScalarProperty Name="COUN_VISIT_STU_ID" ColumnName="COUN_VISIT_STU_ID" />
+                <ScalarProperty Name="VISIT_ANC_ID" ColumnName="VISIT_ANC_ID" />
+                <ScalarProperty Name="COUN_VISIT_ID" ColumnName="COUN_VISIT_ID" />
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="COUN_ATT_TYPE_ID" ColumnName="COUN_ATT_TYPE_ID" />
+                <ScalarProperty Name="PM_REC_ID" ColumnName="PM_REC_ID" />
+                <ScalarProperty Name="FILE_PATH" ColumnName="FILE_PATH" />
+                <ScalarProperty Name="STU_INS_INFO_ID" ColumnName="STU_INS_INFO_ID" />
+                <ScalarProperty Name="HIST_INJ_INC_ID" ColumnName="HIST_INJ_INC_ID" />
+                <ScalarProperty Name="STU_ID" ColumnName="STU_ID" />
+                <ScalarProperty Name="GRP_ATT_TYP_ID" ColumnName="GRP_ATT_TYP_ID" />
+                <ScalarProperty Name="INJ_INC_ID" ColumnName="INJ_INC_ID" />
+                <ScalarProperty Name="GRP_COMP_DOC_ID" ColumnName="GRP_COMP_DOC_ID" />
+                <ScalarProperty Name="STU_COMP_DOC_ID" ColumnName="STU_COMP_DOC_ID" />
+                <ScalarProperty Name="STU_FILL_IN_DOC_HDR_ID" ColumnName="STU_FILL_IN_DOC_HDR_ID" />
+                <ScalarProperty Name="COMM_GRP_ID" ColumnName="COMM_GRP_ID" />
+                <ScalarProperty Name="PORTAL_VIEW_FLAG" ColumnName="PORTAL_VIEW_FLAG" />
+                <ScalarProperty Name="CLIENT_PAY_INFO_ID" ColumnName="CLIENT_PAY_INFO_ID" />
+                <ScalarProperty Name="EMP_PAY_INFO_ID" ColumnName="EMP_PAY_INFO_ID" />
+                <ScalarProperty Name="PORT_OTHER_LINK_ID" ColumnName="PORT_OTHER_LINK_ID" />
+                <ScalarProperty Name="REF_REC_ID" ColumnName="REF_REC_ID" />
+                <ScalarProperty Name="COMM_REC_HDR_ID" ColumnName="COMM_REC_HDR_ID" />
+                <ScalarProperty Name="GRP_ASO_TXN_ID" ColumnName="GRP_ASO_TXN_ID" />
+                <ScalarProperty Name="ATT_COMMENT" ColumnName="ATT_COMMENT" />
+                <ScalarProperty Name="REJECTED_GRP_ID" ColumnName="REJECTED_GRP_ID" />
+                <ScalarProperty Name="ATT_REJ_ID" ColumnName="ATT_REJ_ID" />
+                <ScalarProperty Name="STAGE_STATUS" ColumnName="STAGE_STATUS" />
+                <ScalarProperty Name="STAGE_TYPE" ColumnName="STAGE_TYPE" />
+                <ScalarProperty Name="STAGE_BAT_ID" ColumnName="STAGE_BAT_ID" />
+                <ScalarProperty Name="RECEIVED_DATE" ColumnName="RECEIVED_DATE" />
+                <ScalarProperty Name="DOC_TYPE" ColumnName="DOC_TYPE" />
+                <ScalarProperty Name="STAGE_ID" ColumnName="STAGE_ID" />
+                <ScalarProperty Name="LET_ID" ColumnName="LET_ID" />
+                <ScalarProperty Name="OUT_COR_ID" ColumnName="OUT_COR_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="TRY_ID" ColumnName="TRY_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="ATT_TYP_ID" ColumnName="ATT_TYP_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="CLM_HDR_ID" ColumnName="CLM_HDR_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="FILE_NAME" ColumnName="FILE_NAME" />
+                <ScalarProperty Name="ATT_ID" ColumnName="ATT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VW_PM_RECEIPTS">
+            <EntityTypeMapping TypeName="PMReceipts.VW_PM_RECEIPTS">
+              <MappingFragment StoreEntitySet="VW_PM_RECEIPTS">
+                <ScalarProperty Name="BANK_INFO" ColumnName="BANK_INFO" />
+                <ScalarProperty Name="BILL_THROUGH_AMD_FLAG" ColumnName="BILL_THROUGH_AMD_FLAG" />
+                <ScalarProperty Name="EDI_ERA_ID" ColumnName="EDI_ERA_ID" />
+                <ScalarProperty Name="POSTED_AMOUNT" ColumnName="POSTED_AMOUNT" />
+                <ScalarProperty Name="OPEN_AMOUNT" ColumnName="OPEN_AMOUNT" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="GRP_NAME" ColumnName="GRP_NAME" />
+                <ScalarProperty Name="PM_REC_BCH_DESC" ColumnName="PM_REC_BCH_DESC" />
+                <ScalarProperty Name="PM_REC_BCH_DATE" ColumnName="PM_REC_BCH_DATE" />
+                <ScalarProperty Name="PM_INS_CAR_ID" ColumnName="PM_INS_CAR_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="ERA_FLAG" ColumnName="ERA_FLAG" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="INS_CAR_ID" ColumnName="INS_CAR_ID" />
+                <ScalarProperty Name="PM_REC_BCH_ID" ColumnName="PM_REC_BCH_ID" />
+                <ScalarProperty Name="ACCOUNTING_MEMO" ColumnName="ACCOUNTING_MEMO" />
+                <ScalarProperty Name="BILLING_MEMO" ColumnName="BILLING_MEMO" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="AMOUNT" ColumnName="AMOUNT" />
+                <ScalarProperty Name="DOCUMENT_NUM" ColumnName="DOCUMENT_NUM" />
+                <ScalarProperty Name="PAYMENT_TYPE" ColumnName="PAYMENT_TYPE" />
+                <ScalarProperty Name="PM_REC_ID" ColumnName="PM_REC_ID" />
+                <ScalarProperty Name="INS_CARR_ZIP" ColumnName="INS_CARR_ZIP" />
+                <ScalarProperty Name="INS_CARR_CITY" ColumnName="INS_CARR_CITY" />
+                <ScalarProperty Name="INS_CARR_STATE" ColumnName="INS_CARR_STATE" />
+                <ScalarProperty Name="INS_CARR_ADDRESS_2" ColumnName="INS_CARR_ADDRESS_2" />
+                <ScalarProperty Name="INS_CARR_ADDRESS_1" ColumnName="INS_CARR_ADDRESS_1" />
+                <ScalarProperty Name="INS_CARR_NAME" ColumnName="INS_CARR_NAME" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="PMReceiptModel" ZoomLevel="89">
+        <EntityTypeShape EntityType="PMReceipts.GROUPS" Width="1.5" PointX="0.75" PointY="1.125" Height="5.4417122395833326" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMReceipts.INSURANCE_CARRIERS" Width="1.5" PointX="3" PointY="1.125" Height="5.4417122395833317" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMReceipts.PM_RECEIPT_APPLICATIONS" Width="1.5" PointX="7.5" PointY="2" Height="3.7109993489583331" IsExpanded="true" />
+        <EntityTypeShape EntityType="PMReceipts.PM_RECEIPT_BATCHES" Width="1.5" PointX="3" PointY="20.875" Height="2.9417936197916674" IsExpanded="true" />
+        <AssociationConnector Association="PMReceipts.IC1_GRP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="3.8458561197916659" />
+          <ConnectorPoint PointX="3" PointY="3.8458561197916659" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMReceipts.PRA_GRP_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="6.8864168880208334" />
+          <ConnectorPoint PointX="6.3229141666666671" PointY="6.8864168880208325" />
+          <ConnectorPoint PointX="6.4895808333333331" PointY="6.8864168880208334" />
+          <ConnectorPoint PointX="6.651041666666667" PointY="6.8864168880208325" />
+          <ConnectorPoint PointX="6.817708333333333" PointY="6.8864168880208334" />
+          <ConnectorPoint PointX="6.9791691666666669" PointY="6.8864168880208325" />
+          <ConnectorPoint PointX="7.1458358333333329" PointY="6.8864168880208334" />
+          <ConnectorPoint PointX="8.25" PointY="6.8864168880208334" />
+          <ConnectorPoint PointX="8.25" PointY="5.7109993489583335" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMReceipts.PM_RECEIPTS" Width="1.5" PointX="6.25" PointY="8.875" Height="5.2494108072916674" />
+        <AssociationConnector Association="PMReceipts.PR3_GRP_FK" >
+          <ConnectorPoint PointX="2.25" PointY="6.7265620638020813" />
+          <ConnectorPoint PointX="6.3229141666666671" PointY="6.72656206380208" />
+          <ConnectorPoint PointX="6.4895808333333331" PointY="6.7265620638020813" />
+          <ConnectorPoint PointX="6.651041666666667" PointY="6.72656206380208" />
+          <ConnectorPoint PointX="6.817708333333333" PointY="6.7265620638020813" />
+          <ConnectorPoint PointX="7.0625025" PointY="6.7265620638020813" />
+          <ConnectorPoint PointX="7.0625025" PointY="8.875" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMReceipts.PR3_IC1_FK" >
+          <ConnectorPoint PointX="4.5" PointY="1.5312500000000002" />
+          <ConnectorPoint PointX="6.4062475" PointY="1.5312500000000002" />
+          <ConnectorPoint PointX="6.4062475" PointY="8.875" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMReceipts.PRA_PR3_FK" >
+          <ConnectorPoint PointX="6.734375" PointY="8.875" />
+          <ConnectorPoint PointX="6.734375" PointY="3.8554996744791667" />
+          <ConnectorPoint PointX="7.5" PointY="3.8554996744791667" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMReceipts.PR3_PRB1_FK" >
+          <ConnectorPoint PointX="4.5" PointY="22.345896809895834" />
+          <ConnectorPoint PointX="7" PointY="22.345896809895834" />
+          <ConnectorPoint PointX="7" PointY="14.316712239583334" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMReceipts.PM_INSURANCE_CARRIERS" Width="1.5" PointX="0.75" PointY="8.25" Height="8.7108365885416674" />
+        <AssociationConnector Association="PMReceipts.PR3_PIC_FK" >
+          <ConnectorPoint PointX="2.25" PointY="15.972880859375001" />
+          <ConnectorPoint PointX="6.5937475" PointY="15.972880859375001" />
+          <ConnectorPoint PointX="6.5937475" PointY="14.316712239583334" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="PMReceipts.ATTACHMENTS" Width="1.5" PointX="10.5" PointY="1.25" Height="12.941468098958332" />
+        <EntityTypeShape EntityType="PMReceipts.VW_PM_RECEIPTS" Width="1.5" PointX="3.375" PointY="7.75" Height="7.1724251302083353" />
+        <AssociationConnector Association="PMReceipts.ATT_GRP_FK" >
+          <ConnectorPoint PointX="1.5" PointY="6.9513151041666656" />
+          <ConnectorPoint PointX="1.5" PointY="7.5" />
+          <ConnectorPoint PointX="6.3229141666666671" PointY="7.4999999999999991" />
+          <ConnectorPoint PointX="6.4895808333333331" PointY="7.5" />
+          <ConnectorPoint PointX="6.651041666666667" PointY="7.4999999999999991" />
+          <ConnectorPoint PointX="6.817708333333333" PointY="7.5" />
+          <ConnectorPoint PointX="6.9791691666666669" PointY="7.4999999999999991" />
+          <ConnectorPoint PointX="7.1458358333333329" PointY="7.5" />
+          <ConnectorPoint PointX="9.7916666666666661" PointY="7.4999999999999991" />
+          <ConnectorPoint PointX="9.9583333333333339" PointY="7.5" />
+          <ConnectorPoint PointX="10.125" PointY="7.5" />
+          <ConnectorPoint PointX="10.125" PointY="7.7207340494791667" />
+          <ConnectorPoint PointX="10.5" PointY="7.7207340494791667" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMReceipts.ATT_GRP_REJECTED_FK" >
+          <ConnectorPoint PointX="1.9062519999999998" PointY="6.9513151041666656" />
+          <ConnectorPoint PointX="1.9062519999999998" PointY="7.25" />
+          <ConnectorPoint PointX="6.3229141666666671" PointY="7.2499999999999991" />
+          <ConnectorPoint PointX="6.4895808333333331" PointY="7.25" />
+          <ConnectorPoint PointX="6.651041666666667" PointY="7.2499999999999991" />
+          <ConnectorPoint PointX="6.817708333333333" PointY="7.25" />
+          <ConnectorPoint PointX="6.9791691666666669" PointY="7.2499999999999991" />
+          <ConnectorPoint PointX="7.1458358333333329" PointY="7.25" />
+          <ConnectorPoint PointX="9.875" PointY="7.25" />
+          <ConnectorPoint PointX="9.875" PointY="10.987353074218744" />
+          <ConnectorPoint PointX="10.5" PointY="10.987353074218744" />
+        </AssociationConnector>
+        <AssociationConnector Association="PMReceipts.ATT_PR3_FK" >
+          <ConnectorPoint PointX="7.75" PointY="12.651910586588539" />
+          <ConnectorPoint PointX="10.5" PointY="12.651910586588539" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,183 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="SetupPlanACAModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="SetupPlanACAModelStoreContainer">
+          <EntitySet Name="ACA_COVERAGES" EntityType="SetupPlanACAModel.Store.ACA_COVERAGES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_ACA_COVERAGES" EntityType="SetupPlanACAModel.Store.PLAN_ACA_COVERAGES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="PAC1_AC1_FK" Association="SetupPlanACAModel.Store.PAC1_AC1_FK">
+            <End Role="ACA_COVERAGES" EntitySet="ACA_COVERAGES" />
+            <End Role="PLAN_ACA_COVERAGES" EntitySet="PLAN_ACA_COVERAGES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACA_COVERAGES">
+          <Key>
+            <PropertyRef Name="ACA_COV_ID" />
+          </Key>
+          <Property Name="ACA_COV_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACA_CVG_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="255" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EXCLUDE_REPORT_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PLAN_ACA_COVERAGES">
+          <Key>
+            <PropertyRef Name="PLN_ACA_COV_ID" />
+          </Key>
+          <Property Name="PLN_ACA_COV_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACA_COV_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+        </EntityType>
+        <Association Name="PAC1_AC1_FK">
+          <End Role="ACA_COVERAGES" Type="SetupPlanACAModel.Store.ACA_COVERAGES" Multiplicity="1" />
+          <End Role="PLAN_ACA_COVERAGES" Type="SetupPlanACAModel.Store.PLAN_ACA_COVERAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACA_COVERAGES">
+              <PropertyRef Name="ACA_COV_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACA_COVERAGES">
+              <PropertyRef Name="ACA_COV_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SetupPlanACAModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="SetupPlansACAModel" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ACA_COVERAGES" EntityType="SetupPlanACAModel.ACA_COVERAGES" />
+          <EntitySet Name="PLAN_ACA_COVERAGES" EntityType="SetupPlanACAModel.PLAN_ACA_COVERAGES" />
+          <AssociationSet Name="PAC1_AC1_FK" Association="SetupPlanACAModel.PAC1_AC1_FK">
+            <End Role="ACA_COVERAGES" EntitySet="ACA_COVERAGES" />
+            <End Role="PLAN_ACA_COVERAGES" EntitySet="PLAN_ACA_COVERAGES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ACA_COVERAGES">
+          <Key>
+            <PropertyRef Name="ACA_COV_ID" />
+          </Key>
+          <Property Name="ACA_COV_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACA_CVG_TYP_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="255" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="EXCLUDE_REPORT_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="PLAN_ACA_COVERAGES" Relationship="SetupPlanACAModel.PAC1_AC1_FK" FromRole="ACA_COVERAGES" ToRole="PLAN_ACA_COVERAGES" />
+        </EntityType>
+        <EntityType Name="PLAN_ACA_COVERAGES">
+          <Key>
+            <PropertyRef Name="PLN_ACA_COV_ID" />
+          </Key>
+          <Property Name="PLN_ACA_COV_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACA_COV_ID" Type="Int32" Nullable="false" />
+          <Property Name="PLN_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="EFFECTIVE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="DateTime" />
+          <NavigationProperty Name="ACA_COVERAGES" Relationship="SetupPlanACAModel.PAC1_AC1_FK" FromRole="PLAN_ACA_COVERAGES" ToRole="ACA_COVERAGES" />
+        </EntityType>
+        <Association Name="PAC1_AC1_FK">
+          <End Role="ACA_COVERAGES" Type="SetupPlanACAModel.ACA_COVERAGES" Multiplicity="1" />
+          <End Role="PLAN_ACA_COVERAGES" Type="SetupPlanACAModel.PLAN_ACA_COVERAGES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ACA_COVERAGES">
+              <PropertyRef Name="ACA_COV_ID" />
+            </Principal>
+            <Dependent Role="PLAN_ACA_COVERAGES">
+              <PropertyRef Name="ACA_COV_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SetupPlanACAModelStoreContainer" CdmEntityContainer="SetupPlansACAModel">
+          <EntitySetMapping Name="ACA_COVERAGES">
+            <EntityTypeMapping TypeName="SetupPlanACAModel.ACA_COVERAGES">
+              <MappingFragment StoreEntitySet="ACA_COVERAGES">
+                <ScalarProperty Name="ACA_COV_ID" ColumnName="ACA_COV_ID" />
+                <ScalarProperty Name="ACA_CVG_TYP_CODE" ColumnName="ACA_CVG_TYP_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="EXCLUDE_REPORT_FLAG" ColumnName="EXCLUDE_REPORT_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_ACA_COVERAGES">
+            <EntityTypeMapping TypeName="SetupPlanACAModel.PLAN_ACA_COVERAGES">
+              <MappingFragment StoreEntitySet="PLAN_ACA_COVERAGES">
+                <ScalarProperty Name="PLN_ACA_COV_ID" ColumnName="PLN_ACA_COV_ID" />
+                <ScalarProperty Name="ACA_COV_ID" ColumnName="ACA_COV_ID" />
+                <ScalarProperty Name="PLN_ID" ColumnName="PLN_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="SetupPlansACAModel">
+        <EntityTypeShape EntityType="SetupPlanACAModel.ACA_COVERAGES" Width="1.5" PointX="0.75" PointY="1" Height="3.1340950520833331" IsExpanded="true" />
+        <EntityTypeShape EntityType="SetupPlanACAModel.PLAN_ACA_COVERAGES" Width="1.5" PointX="3" PointY="1" Height="3.1340950520833317" IsExpanded="true" />
+        <AssociationConnector Association="SetupPlanACAModel.PAC1_AC1_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="2.5670475260416659" />
+          <ConnectorPoint PointX="3" PointY="2.5670475260416659" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

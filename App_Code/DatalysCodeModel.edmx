@@ -1,0 +1,767 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DatalysCodesModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="DatalysCodesModelStoreContainer">
+          <EntitySet Name="DATALYS_ACTIVITIES" EntityType="DatalysCodesModel.Store.DATALYS_ACTIVITIES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="DATALYS_CONC_QUESTIONS" EntityType="DatalysCodesModel.Store.DATALYS_CONC_QUESTIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="DATALYS_CONC_RESOLUTIONS" EntityType="DatalysCodesModel.Store.DATALYS_CONC_RESOLUTIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="DATALYS_INJURY_MECHANISMS" EntityType="DatalysCodesModel.Store.DATALYS_INJURY_MECHANISMS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="DATALYS_LOCATIONS" EntityType="DatalysCodesModel.Store.DATALYS_LOCATIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="DATALYS_OUTCOMES" EntityType="DatalysCodesModel.Store.DATALYS_OUTCOMES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="DATALYS_POSITIONS" EntityType="DatalysCodesModel.Store.DATALYS_POSITIONS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="DATALYS_SEGEVENTS" EntityType="DatalysCodesModel.Store.DATALYS_SEGEVENTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="DATALYS_SIM" EntityType="DatalysCodesModel.Store.DATALYS_SIM" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="STUDENT_SPORTS" EntityType="DatalysCodesModel.Store.STUDENT_SPORTS" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="DA_SS1_FK" Association="DatalysCodesModel.Store.DA_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="DATALYS_ACTIVITIES" EntitySet="DATALYS_ACTIVITIES" />
+          </AssociationSet>
+          <AssociationSet Name="DL_SS1_FK" Association="DatalysCodesModel.Store.DL_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="DATALYS_LOCATIONS" EntitySet="DATALYS_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="DP1_SS1_FK" Association="DatalysCodesModel.Store.DP1_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="DATALYS_POSITIONS" EntitySet="DATALYS_POSITIONS" />
+          </AssociationSet>
+          <AssociationSet Name="DS1_DIM_FK" Association="DatalysCodesModel.Store.DS1_DIM_FK">
+            <End Role="DATALYS_INJURY_MECHANISMS" EntitySet="DATALYS_INJURY_MECHANISMS" />
+            <End Role="DATALYS_SIM" EntitySet="DATALYS_SIM" />
+          </AssociationSet>
+          <AssociationSet Name="DS1_SS1_FK" Association="DatalysCodesModel.Store.DS1_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="DATALYS_SIM" EntitySet="DATALYS_SIM" />
+          </AssociationSet>
+          <AssociationSet Name="DS2_SS1_FK" Association="DatalysCodesModel.Store.DS2_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="DATALYS_SEGEVENTS" EntitySet="DATALYS_SEGEVENTS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="DATALYS_ACTIVITIES">
+          <Key>
+            <PropertyRef Name="DAT_ACT_ID" />
+          </Key>
+          <Property Name="DAT_ACT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ACTIVITY_CODE" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACTIVITY_DESC" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="SPORT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="DATALYS_CONC_QUESTIONS">
+          <Key>
+            <PropertyRef Name="DAT_CONC_QUES_ID" />
+          </Key>
+          <Property Name="DAT_CONC_QUES_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="CONC_CODE" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="DATALYS_CONC_RESOLUTIONS">
+          <Key>
+            <PropertyRef Name="DAT_CONC_RES_ID" />
+          </Key>
+          <Property Name="DAT_CONC_RES_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="DATALYS_INJURY_MECHANISMS">
+          <Key>
+            <PropertyRef Name="DAT_INJ_MEC_ID" />
+          </Key>
+          <Property Name="DAT_INJ_MEC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DATALYS_INJ_MEC_DESC" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="DATALYS_INJ_MEC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="DATALYS_LOCATIONS">
+          <Key>
+            <PropertyRef Name="DAT_LOC_ID" />
+          </Key>
+          <Property Name="DAT_LOC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LOCATION_DESC" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="LOCATION_CODE" Type="number" Nullable="false" Precision="10" />
+          <Property Name="SPORT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="DATALYS_OUTCOMES">
+          <Key>
+            <PropertyRef Name="DAT_OUTCOME_ID" />
+          </Key>
+          <Property Name="DAT_OUTCOME_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="200" />
+          <Property Name="OUTCOME_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="RETURN_DATE_REQ_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="TERMINATED_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="FROM_DAYS" Type="number" Precision="10" />
+          <Property Name="TO_DAYS" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="DATALYS_POSITIONS">
+          <Key>
+            <PropertyRef Name="DAT_POS_ID" />
+          </Key>
+          <Property Name="DAT_POS_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="POSITION_DESC" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="POSITION_CODE" Type="number" Nullable="false" Precision="10" />
+          <Property Name="SPORT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="DATALYS_SEGEVENTS">
+          <Key>
+            <PropertyRef Name="DAT_SEG_ID" />
+          </Key>
+          <Property Name="DAT_SEG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="SEGEVENT_DESC" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="SEGEVENT_CODE" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="SPORT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="DATALYS_SIM">
+          <Key>
+            <PropertyRef Name="DAT_SIM_ID" />
+          </Key>
+          <Property Name="DAT_SIM_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DATALYS_SIM_DESC" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="DATALYS_SIM_CODE" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DAT_INJ_MEC_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="SPORT_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="STUDENT_SPORTS">
+          <Key>
+            <PropertyRef Name="SPORT_ID" />
+          </Key>
+          <Property Name="SPORT_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DATALYS_SPORT_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="DATALYS_REPORTING_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <Association Name="DA_SS1_FK">
+          <End Role="STUDENT_SPORTS" Type="DatalysCodesModel.Store.STUDENT_SPORTS" Multiplicity="1" />
+          <End Role="DATALYS_ACTIVITIES" Type="DatalysCodesModel.Store.DATALYS_ACTIVITIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="DATALYS_ACTIVITIES">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="DL_SS1_FK">
+          <End Role="STUDENT_SPORTS" Type="DatalysCodesModel.Store.STUDENT_SPORTS" Multiplicity="1" />
+          <End Role="DATALYS_LOCATIONS" Type="DatalysCodesModel.Store.DATALYS_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="DATALYS_LOCATIONS">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="DP1_SS1_FK">
+          <End Role="STUDENT_SPORTS" Type="DatalysCodesModel.Store.STUDENT_SPORTS" Multiplicity="1" />
+          <End Role="DATALYS_POSITIONS" Type="DatalysCodesModel.Store.DATALYS_POSITIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="DATALYS_POSITIONS">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="DS1_DIM_FK">
+          <End Role="DATALYS_INJURY_MECHANISMS" Type="DatalysCodesModel.Store.DATALYS_INJURY_MECHANISMS" Multiplicity="1" />
+          <End Role="DATALYS_SIM" Type="DatalysCodesModel.Store.DATALYS_SIM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DATALYS_INJURY_MECHANISMS">
+              <PropertyRef Name="DAT_INJ_MEC_ID" />
+            </Principal>
+            <Dependent Role="DATALYS_SIM">
+              <PropertyRef Name="DAT_INJ_MEC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="DS1_SS1_FK">
+          <End Role="STUDENT_SPORTS" Type="DatalysCodesModel.Store.STUDENT_SPORTS" Multiplicity="1" />
+          <End Role="DATALYS_SIM" Type="DatalysCodesModel.Store.DATALYS_SIM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="DATALYS_SIM">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="DS2_SS1_FK">
+          <End Role="STUDENT_SPORTS" Type="DatalysCodesModel.Store.STUDENT_SPORTS" Multiplicity="1" />
+          <End Role="DATALYS_SEGEVENTS" Type="DatalysCodesModel.Store.DATALYS_SEGEVENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="DATALYS_SEGEVENTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DatalysCodesModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="DatalysCodeEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="DATALYS_ACTIVITIES" EntityType="DatalysCodesModel.DATALYS_ACTIVITIES" />
+          <EntitySet Name="DATALYS_CONC_QUESTIONS" EntityType="DatalysCodesModel.DATALYS_CONC_QUESTIONS" />
+          <EntitySet Name="DATALYS_CONC_RESOLUTIONS" EntityType="DatalysCodesModel.DATALYS_CONC_RESOLUTIONS" />
+          <EntitySet Name="DATALYS_INJURY_MECHANISMS" EntityType="DatalysCodesModel.DATALYS_INJURY_MECHANISMS" />
+          <EntitySet Name="DATALYS_LOCATIONS" EntityType="DatalysCodesModel.DATALYS_LOCATIONS" />
+          <EntitySet Name="DATALYS_OUTCOMES" EntityType="DatalysCodesModel.DATALYS_OUTCOMES" />
+          <EntitySet Name="DATALYS_POSITIONS" EntityType="DatalysCodesModel.DATALYS_POSITIONS" />
+          <EntitySet Name="DATALYS_SEGEVENTS" EntityType="DatalysCodesModel.DATALYS_SEGEVENTS" />
+          <EntitySet Name="DATALYS_SIM" EntityType="DatalysCodesModel.DATALYS_SIM" />
+          <AssociationSet Name="DS1_DIM_FK" Association="DatalysCodesModel.DS1_DIM_FK">
+            <End Role="DATALYS_INJURY_MECHANISMS" EntitySet="DATALYS_INJURY_MECHANISMS" />
+            <End Role="DATALYS_SIM" EntitySet="DATALYS_SIM" />
+          </AssociationSet>
+          <EntitySet Name="STUDENT_SPORTS" EntityType="DatalysCodesModel.STUDENT_SPORTS" />
+          <AssociationSet Name="DA_SS1_FK" Association="DatalysCodesModel.DA_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="DATALYS_ACTIVITIES" EntitySet="DATALYS_ACTIVITIES" />
+          </AssociationSet>
+          <AssociationSet Name="DL_SS1_FK" Association="DatalysCodesModel.DL_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="DATALYS_LOCATIONS" EntitySet="DATALYS_LOCATIONS" />
+          </AssociationSet>
+          <AssociationSet Name="DP1_SS1_FK" Association="DatalysCodesModel.DP1_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="DATALYS_POSITIONS" EntitySet="DATALYS_POSITIONS" />
+          </AssociationSet>
+          <AssociationSet Name="DS2_SS1_FK" Association="DatalysCodesModel.DS2_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="DATALYS_SEGEVENTS" EntitySet="DATALYS_SEGEVENTS" />
+          </AssociationSet>
+          <AssociationSet Name="DS1_SS1_FK" Association="DatalysCodesModel.DS1_SS1_FK">
+            <End Role="STUDENT_SPORTS" EntitySet="STUDENT_SPORTS" />
+            <End Role="DATALYS_SIM" EntitySet="DATALYS_SIM" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="DATALYS_ACTIVITIES">
+          <Key>
+            <PropertyRef Name="DAT_ACT_ID" />
+          </Key>
+          <Property Name="DAT_ACT_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ACTIVITY_CODE" Type="Int32" Nullable="false" />
+          <Property Name="ACTIVITY_DESC" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SPORT_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="STUDENT_SPORTS" Relationship="DatalysCodesModel.DA_SS1_FK" FromRole="DATALYS_ACTIVITIES" ToRole="STUDENT_SPORTS" />
+        </EntityType>
+        <EntityType Name="DATALYS_CONC_QUESTIONS">
+          <Key>
+            <PropertyRef Name="DAT_CONC_QUES_ID" />
+          </Key>
+          <Property Name="DAT_CONC_QUES_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="CONC_CODE" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="DATALYS_CONC_RESOLUTIONS">
+          <Key>
+            <PropertyRef Name="DAT_CONC_RES_ID" />
+          </Key>
+          <Property Name="DAT_CONC_RES_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="DATALYS_INJURY_MECHANISMS">
+          <Key>
+            <PropertyRef Name="DAT_INJ_MEC_ID" />
+          </Key>
+          <Property Name="DAT_INJ_MEC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DATALYS_INJ_MEC_DESC" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="DATALYS_INJ_MEC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="DATALYS_SIM" Relationship="DatalysCodesModel.DS1_DIM_FK" FromRole="DATALYS_INJURY_MECHANISMS" ToRole="DATALYS_SIM" />
+        </EntityType>
+        <EntityType Name="DATALYS_LOCATIONS">
+          <Key>
+            <PropertyRef Name="DAT_LOC_ID" />
+          </Key>
+          <Property Name="DAT_LOC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LOCATION_DESC" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="LOCATION_CODE" Type="Int32" Nullable="false" />
+          <Property Name="SPORT_ID" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="STUDENT_SPORTS" Relationship="DatalysCodesModel.DL_SS1_FK" FromRole="DATALYS_LOCATIONS" ToRole="STUDENT_SPORTS" />
+        </EntityType>
+        <EntityType Name="DATALYS_OUTCOMES">
+          <Key>
+            <PropertyRef Name="DAT_OUTCOME_ID" />
+          </Key>
+          <Property Name="DAT_OUTCOME_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="200" Unicode="false" FixedLength="false" />
+          <Property Name="OUTCOME_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="RETURN_DATE_REQ_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="TERMINATED_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="FROM_DAYS" Type="Int32" />
+          <Property Name="TO_DAYS" Type="Int32" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="DATALYS_POSITIONS">
+          <Key>
+            <PropertyRef Name="DAT_POS_ID" />
+          </Key>
+          <Property Name="DAT_POS_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="POSITION_DESC" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="POSITION_CODE" Type="Int32" Nullable="false" />
+          <Property Name="SPORT_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="STUDENT_SPORTS" Relationship="DatalysCodesModel.DP1_SS1_FK" FromRole="DATALYS_POSITIONS" ToRole="STUDENT_SPORTS" />
+        </EntityType>
+        <EntityType Name="DATALYS_SEGEVENTS">
+          <Key>
+            <PropertyRef Name="DAT_SEG_ID" />
+          </Key>
+          <Property Name="DAT_SEG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SEGEVENT_DESC" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="SEGEVENT_CODE" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SPORT_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="STUDENT_SPORTS" Relationship="DatalysCodesModel.DS2_SS1_FK" FromRole="DATALYS_SEGEVENTS" ToRole="STUDENT_SPORTS" />
+        </EntityType>
+        <EntityType Name="DATALYS_SIM">
+          <Key>
+            <PropertyRef Name="DAT_SIM_ID" />
+          </Key>
+          <Property Name="DAT_SIM_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DATALYS_SIM_DESC" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="DATALYS_SIM_CODE" Type="Int32" Nullable="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DAT_INJ_MEC_ID" Type="Int32" Nullable="false" />
+          <Property Name="SPORT_ID" Type="Int32" Nullable="false" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="DISPLAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="DATALYS_INJURY_MECHANISMS" Relationship="DatalysCodesModel.DS1_DIM_FK" FromRole="DATALYS_SIM" ToRole="DATALYS_INJURY_MECHANISMS" />
+          <NavigationProperty Name="STUDENT_SPORTS" Relationship="DatalysCodesModel.DS1_SS1_FK" FromRole="DATALYS_SIM" ToRole="STUDENT_SPORTS" />
+        </EntityType>
+        <Association Name="DS1_DIM_FK">
+          <End Role="DATALYS_INJURY_MECHANISMS" Type="DatalysCodesModel.DATALYS_INJURY_MECHANISMS" Multiplicity="1" />
+          <End Role="DATALYS_SIM" Type="DatalysCodesModel.DATALYS_SIM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DATALYS_INJURY_MECHANISMS">
+              <PropertyRef Name="DAT_INJ_MEC_ID" />
+            </Principal>
+            <Dependent Role="DATALYS_SIM">
+              <PropertyRef Name="DAT_INJ_MEC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="STUDENT_SPORTS">
+          <Key>
+            <PropertyRef Name="SPORT_ID" />
+          </Key>
+          <Property Type="Int32" Name="SPORT_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="DATALYS_SPORT_CODE" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DATALYS_REPORTING_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="DATALYS_ACTIVITIES" Relationship="DatalysCodesModel.DA_SS1_FK" FromRole="STUDENT_SPORTS" ToRole="DATALYS_ACTIVITIES" />
+          <NavigationProperty Name="DATALYS_LOCATIONS" Relationship="DatalysCodesModel.DL_SS1_FK" FromRole="STUDENT_SPORTS" ToRole="DATALYS_LOCATIONS" />
+          <NavigationProperty Name="DATALYS_POSITIONS" Relationship="DatalysCodesModel.DP1_SS1_FK" FromRole="STUDENT_SPORTS" ToRole="DATALYS_POSITIONS" />
+          <NavigationProperty Name="DATALYS_SEGEVENTS" Relationship="DatalysCodesModel.DS2_SS1_FK" FromRole="STUDENT_SPORTS" ToRole="DATALYS_SEGEVENTS" />
+          <NavigationProperty Name="DATALYS_SIM" Relationship="DatalysCodesModel.DS1_SS1_FK" FromRole="STUDENT_SPORTS" ToRole="DATALYS_SIM" />
+        </EntityType>
+        <Association Name="DA_SS1_FK">
+          <End Type="DatalysCodesModel.STUDENT_SPORTS" Role="STUDENT_SPORTS" Multiplicity="1" />
+          <End Type="DatalysCodesModel.DATALYS_ACTIVITIES" Role="DATALYS_ACTIVITIES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="DATALYS_ACTIVITIES">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="DL_SS1_FK">
+          <End Type="DatalysCodesModel.STUDENT_SPORTS" Role="STUDENT_SPORTS" Multiplicity="1" />
+          <End Type="DatalysCodesModel.DATALYS_LOCATIONS" Role="DATALYS_LOCATIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="DATALYS_LOCATIONS">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="DP1_SS1_FK">
+          <End Type="DatalysCodesModel.STUDENT_SPORTS" Role="STUDENT_SPORTS" Multiplicity="1" />
+          <End Type="DatalysCodesModel.DATALYS_POSITIONS" Role="DATALYS_POSITIONS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="DATALYS_POSITIONS">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="DS2_SS1_FK">
+          <End Type="DatalysCodesModel.STUDENT_SPORTS" Role="STUDENT_SPORTS" Multiplicity="1" />
+          <End Type="DatalysCodesModel.DATALYS_SEGEVENTS" Role="DATALYS_SEGEVENTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="DATALYS_SEGEVENTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="DS1_SS1_FK">
+          <End Type="DatalysCodesModel.STUDENT_SPORTS" Role="STUDENT_SPORTS" Multiplicity="1" />
+          <End Type="DatalysCodesModel.DATALYS_SIM" Role="DATALYS_SIM" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="STUDENT_SPORTS">
+              <PropertyRef Name="SPORT_ID" />
+            </Principal>
+            <Dependent Role="DATALYS_SIM">
+              <PropertyRef Name="SPORT_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DatalysCodesModelStoreContainer" CdmEntityContainer="DatalysCodeEntities">
+          <EntitySetMapping Name="DATALYS_ACTIVITIES">
+            <EntityTypeMapping TypeName="DatalysCodesModel.DATALYS_ACTIVITIES">
+              <MappingFragment StoreEntitySet="DATALYS_ACTIVITIES">
+                <ScalarProperty Name="DAT_ACT_ID" ColumnName="DAT_ACT_ID" />
+                <ScalarProperty Name="ACTIVITY_CODE" ColumnName="ACTIVITY_CODE" />
+                <ScalarProperty Name="ACTIVITY_DESC" ColumnName="ACTIVITY_DESC" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="SPORT_ID" ColumnName="SPORT_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DATALYS_CONC_QUESTIONS">
+            <EntityTypeMapping TypeName="DatalysCodesModel.DATALYS_CONC_QUESTIONS">
+              <MappingFragment StoreEntitySet="DATALYS_CONC_QUESTIONS">
+                <ScalarProperty Name="DAT_CONC_QUES_ID" ColumnName="DAT_CONC_QUES_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CONC_CODE" ColumnName="CONC_CODE" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DATALYS_CONC_RESOLUTIONS">
+            <EntityTypeMapping TypeName="DatalysCodesModel.DATALYS_CONC_RESOLUTIONS">
+              <MappingFragment StoreEntitySet="DATALYS_CONC_RESOLUTIONS">
+                <ScalarProperty Name="DAT_CONC_RES_ID" ColumnName="DAT_CONC_RES_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DATALYS_INJURY_MECHANISMS">
+            <EntityTypeMapping TypeName="DatalysCodesModel.DATALYS_INJURY_MECHANISMS">
+              <MappingFragment StoreEntitySet="DATALYS_INJURY_MECHANISMS">
+                <ScalarProperty Name="DAT_INJ_MEC_ID" ColumnName="DAT_INJ_MEC_ID" />
+                <ScalarProperty Name="DATALYS_INJ_MEC_DESC" ColumnName="DATALYS_INJ_MEC_DESC" />
+                <ScalarProperty Name="DATALYS_INJ_MEC_CODE" ColumnName="DATALYS_INJ_MEC_CODE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DATALYS_LOCATIONS">
+            <EntityTypeMapping TypeName="DatalysCodesModel.DATALYS_LOCATIONS">
+              <MappingFragment StoreEntitySet="DATALYS_LOCATIONS">
+                <ScalarProperty Name="DAT_LOC_ID" ColumnName="DAT_LOC_ID" />
+                <ScalarProperty Name="LOCATION_DESC" ColumnName="LOCATION_DESC" />
+                <ScalarProperty Name="LOCATION_CODE" ColumnName="LOCATION_CODE" />
+                <ScalarProperty Name="SPORT_ID" ColumnName="SPORT_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DATALYS_OUTCOMES">
+            <EntityTypeMapping TypeName="DatalysCodesModel.DATALYS_OUTCOMES">
+              <MappingFragment StoreEntitySet="DATALYS_OUTCOMES">
+                <ScalarProperty Name="DAT_OUTCOME_ID" ColumnName="DAT_OUTCOME_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="OUTCOME_CODE" ColumnName="OUTCOME_CODE" />
+                <ScalarProperty Name="RETURN_DATE_REQ_FLAG" ColumnName="RETURN_DATE_REQ_FLAG" />
+                <ScalarProperty Name="TERMINATED_FLAG" ColumnName="TERMINATED_FLAG" />
+                <ScalarProperty Name="FROM_DAYS" ColumnName="FROM_DAYS" />
+                <ScalarProperty Name="TO_DAYS" ColumnName="TO_DAYS" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DATALYS_POSITIONS">
+            <EntityTypeMapping TypeName="DatalysCodesModel.DATALYS_POSITIONS">
+              <MappingFragment StoreEntitySet="DATALYS_POSITIONS">
+                <ScalarProperty Name="DAT_POS_ID" ColumnName="DAT_POS_ID" />
+                <ScalarProperty Name="POSITION_DESC" ColumnName="POSITION_DESC" />
+                <ScalarProperty Name="POSITION_CODE" ColumnName="POSITION_CODE" />
+                <ScalarProperty Name="SPORT_ID" ColumnName="SPORT_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DATALYS_SEGEVENTS">
+            <EntityTypeMapping TypeName="DatalysCodesModel.DATALYS_SEGEVENTS">
+              <MappingFragment StoreEntitySet="DATALYS_SEGEVENTS">
+                <ScalarProperty Name="DAT_SEG_ID" ColumnName="DAT_SEG_ID" />
+                <ScalarProperty Name="SEGEVENT_DESC" ColumnName="SEGEVENT_DESC" />
+                <ScalarProperty Name="SEGEVENT_CODE" ColumnName="SEGEVENT_CODE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="SPORT_ID" ColumnName="SPORT_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DATALYS_SIM">
+            <EntityTypeMapping TypeName="DatalysCodesModel.DATALYS_SIM">
+              <MappingFragment StoreEntitySet="DATALYS_SIM">
+                <ScalarProperty Name="DAT_SIM_ID" ColumnName="DAT_SIM_ID" />
+                <ScalarProperty Name="DATALYS_SIM_DESC" ColumnName="DATALYS_SIM_DESC" />
+                <ScalarProperty Name="DATALYS_SIM_CODE" ColumnName="DATALYS_SIM_CODE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DAT_INJ_MEC_ID" ColumnName="DAT_INJ_MEC_ID" />
+                <ScalarProperty Name="SPORT_ID" ColumnName="SPORT_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="DISPLAY_FLAG" ColumnName="DISPLAY_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="STUDENT_SPORTS">
+            <EntityTypeMapping TypeName="DatalysCodesModel.STUDENT_SPORTS">
+              <MappingFragment StoreEntitySet="STUDENT_SPORTS">
+                <ScalarProperty Name="DATALYS_REPORTING_FLAG" ColumnName="DATALYS_REPORTING_FLAG" />
+                <ScalarProperty Name="DATALYS_SPORT_CODE" ColumnName="DATALYS_SPORT_CODE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="SPORT_ID" ColumnName="SPORT_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="DatalysCodeModel">
+        <EntityTypeShape EntityType="DatalysCodesModel.DATALYS_ACTIVITIES" Width="1.5" PointX="5.75" PointY="0.75" Height="2.9417936197916665" IsExpanded="true" />
+        <EntityTypeShape EntityType="DatalysCodesModel.DATALYS_CONC_QUESTIONS" Width="1.5" PointX="0.75" PointY="5.75" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="DatalysCodesModel.DATALYS_CONC_RESOLUTIONS" Width="1.5" PointX="2.75" PointY="5.75" Height="2.5571907552083335" IsExpanded="true" />
+        <EntityTypeShape EntityType="DatalysCodesModel.DATALYS_INJURY_MECHANISMS" Width="1.5" PointX="0.75" PointY="1.125" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="DatalysCodesModel.DATALYS_LOCATIONS" Width="1.5" PointX="5.75" PointY="4.75" Height="2.9417936197916656" IsExpanded="true" />
+        <EntityTypeShape EntityType="DatalysCodesModel.DATALYS_OUTCOMES" Width="1.5" PointX="7.75" PointY="0.75" Height="3.518697916666667" IsExpanded="true" />
+        <EntityTypeShape EntityType="DatalysCodesModel.DATALYS_POSITIONS" Width="1.5" PointX="7.75" PointY="5.75" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="DatalysCodesModel.DATALYS_SEGEVENTS" Width="1.5" PointX="4.75" PointY="8.75" Height="2.9417936197916674" IsExpanded="true" />
+        <EntityTypeShape EntityType="DatalysCodesModel.DATALYS_SIM" Width="1.5" PointX="3" PointY="1" Height="3.3263964843749996" IsExpanded="true" />
+        <AssociationConnector Association="DatalysCodesModel.DS1_DIM_FK" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="2.5958968098958328" />
+          <ConnectorPoint PointX="2.2604166666666665" PointY="2.5958968098958324" />
+          <ConnectorPoint PointX="2.4270833333333335" PointY="2.5958968098958328" />
+          <ConnectorPoint PointX="3" PointY="2.5958968098958328" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="DatalysCodesModel.STUDENT_SPORTS" Width="1.5" PointX="0.875" PointY="9.125" Height="3.7109993489583353" />
+        <AssociationConnector Association="DatalysCodesModel.DA_SS1_FK" >
+          <ConnectorPoint PointX="2.34375" PointY="9.125" />
+          <ConnectorPoint PointX="2.34375" PointY="0.84375000000000022" />
+          <ConnectorPoint PointX="5.75" PointY="0.84375000000000022" />
+        </AssociationConnector>
+        <AssociationConnector Association="DatalysCodesModel.DL_SS1_FK" >
+          <ConnectorPoint PointX="2.359375" PointY="9.125" />
+          <ConnectorPoint PointX="2.359375" PointY="5.21875" />
+          <ConnectorPoint PointX="5.75" PointY="5.21875" />
+        </AssociationConnector>
+        <AssociationConnector Association="DatalysCodesModel.DP1_SS1_FK" >
+          <ConnectorPoint PointX="2.375" PointY="12.391297200520834" />
+          <ConnectorPoint PointX="8.5" PointY="12.391297200520834" />
+          <ConnectorPoint PointX="8.5" PointY="8.8840950520833317" />
+        </AssociationConnector>
+        <AssociationConnector Association="DatalysCodesModel.DS2_SS1_FK" >
+          <ConnectorPoint PointX="2.375" PointY="10.504547526041666" />
+          <ConnectorPoint PointX="4.75" PointY="10.504547526041666" />
+        </AssociationConnector>
+        <AssociationConnector Association="DatalysCodesModel.DS1_SS1_FK" >
+          <ConnectorPoint PointX="2.328125" PointY="9.125" />
+          <ConnectorPoint PointX="2.328125" PointY="4.3239957682291656" />
+          <ConnectorPoint PointX="3" PointY="4.3239957682291656" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://datalys01.arivium.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://datalys01.arivium.com/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">A web service for vendors to submit xml data to Datalys and to check the results of their submissions.</wsdl:documentation>
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://datalys01.arivium.com/">
+      <s:element name="SubmitXml">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Xml" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SubmitXmlResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SubmitXmlResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckSubmissionText">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Confirmation" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckSubmissionTextResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckSubmissionTextResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckSubmissionXml">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Confirmation" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckSubmissionXmlResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckSubmissionXmlResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="SubmitXmlSoapIn">
+    <wsdl:part name="parameters" element="tns:SubmitXml" />
+  </wsdl:message>
+  <wsdl:message name="SubmitXmlSoapOut">
+    <wsdl:part name="parameters" element="tns:SubmitXmlResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckSubmissionTextSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckSubmissionText" />
+  </wsdl:message>
+  <wsdl:message name="CheckSubmissionTextSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckSubmissionTextResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckSubmissionXmlSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckSubmissionXml" />
+  </wsdl:message>
+  <wsdl:message name="CheckSubmissionXmlSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckSubmissionXmlResponse" />
+  </wsdl:message>
+  <wsdl:portType name="Datalys_x0020_Xml_x0020_Web_x0020_ServicesSoap">
+    <wsdl:operation name="SubmitXml">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Submit injury data in xml format to Datalys.</wsdl:documentation>
+      <wsdl:input message="tns:SubmitXmlSoapIn" />
+      <wsdl:output message="tns:SubmitXmlSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckSubmissionText">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get the results of a previous xml submission to Datalys in text format.</wsdl:documentation>
+      <wsdl:input message="tns:CheckSubmissionTextSoapIn" />
+      <wsdl:output message="tns:CheckSubmissionTextSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckSubmissionXml">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Get the results of a previous xml submission to Datalys in xml format.</wsdl:documentation>
+      <wsdl:input message="tns:CheckSubmissionXmlSoapIn" />
+      <wsdl:output message="tns:CheckSubmissionXmlSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="Datalys_x0020_Xml_x0020_Web_x0020_ServicesSoap" type="tns:Datalys_x0020_Xml_x0020_Web_x0020_ServicesSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SubmitXml">
+      <soap:operation soapAction="http://datalys01.arivium.com/SubmitXml" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckSubmissionText">
+      <soap:operation soapAction="http://datalys01.arivium.com/CheckSubmissionText" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckSubmissionXml">
+      <soap:operation soapAction="http://datalys01.arivium.com/CheckSubmissionXml" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="Datalys_x0020_Xml_x0020_Web_x0020_ServicesSoap12" type="tns:Datalys_x0020_Xml_x0020_Web_x0020_ServicesSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="SubmitXml">
+      <soap12:operation soapAction="http://datalys01.arivium.com/SubmitXml" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckSubmissionText">
+      <soap12:operation soapAction="http://datalys01.arivium.com/CheckSubmissionText" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckSubmissionXml">
+      <soap12:operation soapAction="http://datalys01.arivium.com/CheckSubmissionXml" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Datalys_x0020_Xml_x0020_Web_x0020_Services">
+    <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">A web service for vendors to submit xml data to Datalys and to check the results of their submissions.</wsdl:documentation>
+    <wsdl:port name="Datalys_x0020_Xml_x0020_Web_x0020_ServicesSoap" binding="tns:Datalys_x0020_Xml_x0020_Web_x0020_ServicesSoap">
+      <soap:address location="https://datalys01.arivium.com/DatalysWS.asmx" />
+    </wsdl:port>
+    <wsdl:port name="Datalys_x0020_Xml_x0020_Web_x0020_ServicesSoap12" binding="tns:Datalys_x0020_Xml_x0020_Web_x0020_ServicesSoap12">
+      <soap12:address location="https://datalys01.arivium.com/DatalysWS.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

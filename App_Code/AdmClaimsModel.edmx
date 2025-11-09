@@ -1,0 +1,1675 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="AdmClaimsModel.Store" Alias="Self" Provider="Oracle.ManagedDataAccess.Client" ProviderManifestToken="11.2" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="AdmClaimsModelStoreContainer">
+          <EntitySet Name="ADDRESSES" EntityType="AdmClaimsModel.Store.ADDRESSES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="AdmClaimsModel.Store.BANK_ACCOUNTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLAIM_AUDIT_CODES" EntityType="AdmClaimsModel.Store.CLAIM_AUDIT_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLAIM_FORM_TYPES" EntityType="AdmClaimsModel.Store.CLAIM_FORM_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLAIM_ROUTING_RULES" EntityType="AdmClaimsModel.Store.CLAIM_ROUTING_RULES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CLAIM_STATUS" EntityType="AdmClaimsModel.Store.CLAIM_STATUS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CUST_SERVICE_CALL_TYPES" EntityType="AdmClaimsModel.Store.CUST_SERVICE_CALL_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="CUST_SERVICE_RESPONSE_CODES" EntityType="AdmClaimsModel.Store.CUST_SERVICE_RESPONSE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="GROUPS" EntityType="AdmClaimsModel.Store.GROUPS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="LETTER_CONTEXTS" EntityType="AdmClaimsModel.Store.LETTER_CONTEXTS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="LETTER_VARIABLE_REFS" EntityType="AdmClaimsModel.Store.LETTER_VARIABLE_REFS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="LETTERS" EntityType="AdmClaimsModel.Store.LETTERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="ORGANIZATION_USERS" EntityType="AdmClaimsModel.Store.ORGANIZATION_USERS" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_FUNDING_TYPES" EntityType="AdmClaimsModel.Store.PLAN_FUNDING_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PLAN_TYPES" EntityType="AdmClaimsModel.Store.PLAN_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PRE_ACUTE_CODES" EntityType="AdmClaimsModel.Store.PRE_ACUTE_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PRE_ADMISSION_TYPES" EntityType="AdmClaimsModel.Store.PRE_ADMISSION_TYPES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="PRE_REASON_CODES" EntityType="AdmClaimsModel.Store.PRE_REASON_CODES" store:Type="Tables" Schema="ECS" />
+          <EntitySet Name="SIGNATURES" EntityType="AdmClaimsModel.Store.SIGNATURES" store:Type="Tables" Schema="ECS" />
+          <AssociationSet Name="ADD_1_BNK_ACC_FK" Association="AdmClaimsModel.Store.ADD_1_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ADDRESSES" EntitySet="ADDRESSES" />
+          </AssociationSet>
+          <AssociationSet Name="ADD_1_GRP_FK" Association="AdmClaimsModel.Store.ADD_1_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ADDRESSES" EntitySet="ADDRESSES" />
+          </AssociationSet>
+          <AssociationSet Name="BNK_ACC_SIG_1_FK" Association="AdmClaimsModel.Store.BNK_ACC_SIG_1_FK">
+            <End Role="SIGNATURES" EntitySet="SIGNATURES" />
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="BNK_ACC_SIG_2_FK" Association="AdmClaimsModel.Store.BNK_ACC_SIG_2_FK">
+            <End Role="SIGNATURES" EntitySet="SIGNATURES" />
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_CLM_STA_FK" Association="AdmClaimsModel.Store.CLM_ROU_CLM_STA_FK">
+            <End Role="CLAIM_STATUS" EntitySet="CLAIM_STATUS" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_FRM_TYP_FK" Association="AdmClaimsModel.Store.CLM_ROU_FRM_TYP_FK">
+            <End Role="CLAIM_FORM_TYPES" EntitySet="CLAIM_FORM_TYPES" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_GRP_FK" Association="AdmClaimsModel.Store.CLM_ROU_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_ORG_USR_FK" Association="AdmClaimsModel.Store.CLM_ROU_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_ORIG_CLM_STA_FK" Association="AdmClaimsModel.Store.CLM_ROU_ORIG_CLM_STA_FK">
+            <End Role="CLAIM_STATUS" EntitySet="CLAIM_STATUS" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_PLN_FND_FK" Association="AdmClaimsModel.Store.CLM_ROU_PLN_FND_FK">
+            <End Role="PLAN_FUNDING_TYPES" EntitySet="PLAN_FUNDING_TYPES" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_PLN_TYP_FK" Association="AdmClaimsModel.Store.CLM_ROU_PLN_TYP_FK">
+            <End Role="PLAN_TYPES" EntitySet="PLAN_TYPES" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CSCT_ORG_USR_FK" Association="AdmClaimsModel.Store.CSCT_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CUST_SERVICE_CALL_TYPES" EntitySet="CUST_SERVICE_CALL_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="LET_LET_CON_FK" Association="AdmClaimsModel.Store.LET_LET_CON_FK">
+            <End Role="LETTER_CONTEXTS" EntitySet="LETTER_CONTEXTS" />
+            <End Role="LETTERS" EntitySet="LETTERS" />
+          </AssociationSet>
+          <AssociationSet Name="LET_VAR_LET_CON_FK" Association="AdmClaimsModel.Store.LET_VAR_LET_CON_FK">
+            <End Role="LETTER_CONTEXTS" EntitySet="LETTER_CONTEXTS" />
+            <End Role="LETTER_VARIABLE_REFS" EntitySet="LETTER_VARIABLE_REFS" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ADDRESSES">
+          <Key>
+            <PropertyRef Name="ADD_ID" />
+          </Key>
+          <Property Name="ADD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="ADD_TYPE_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ADDRESS_1" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ADDRESS_2" Type="varchar2" MaxLength="60" />
+          <Property Name="ADDRESS_3" Type="varchar2" MaxLength="60" />
+          <Property Name="CITY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="STATE" Type="varchar2" Nullable="false" MaxLength="2" />
+          <Property Name="ZIP" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="REP_LOC_ID" Type="number" Precision="10" />
+          <Property Name="PTY_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="BNK_ACC_ID" Type="number" Precision="10" />
+          <Property Name="PORT_SESSION_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="BNK_ACC_NUM" Type="varchar2" Nullable="false" MaxLength="20" />
+          <Property Name="INTERFACE_BNK_ACC_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_CHK_NUM" Type="number" Nullable="false" Precision="20" />
+          <Property Name="CHK_HANDLER_ID" Type="number" Precision="10" />
+          <Property Name="ROUTING_NUMBER" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="ABA_NUMBER" Type="varchar2" MaxLength="40" />
+          <Property Name="BNK_ACC_NAME" Type="varchar2" MaxLength="40" />
+          <Property Name="BNK_ACC_DESC" Type="varchar2" MaxLength="40" />
+          <Property Name="THRESHOLD_AMT" Type="number" Precision="12" Scale="2" />
+          <Property Name="SIG_ID_1" Type="number" Precision="10" />
+          <Property Name="SIG_ID_2" Type="number" Precision="10" />
+          <Property Name="PAYMENT_GROUPING_OPTION" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="CHECK_NUM_FORMAT_WIDTH" Type="number" Nullable="false" Precision="2" />
+          <Property Name="RECONCILIATION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACCOUNT_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="CC_TYPE" Type="varchar2" MaxLength="240" />
+          <Property Name="CC_NUMBER" Type="varchar2" MaxLength="20" />
+          <Property Name="CC_NAME_ON_CARD" Type="varchar2" MaxLength="80" />
+          <Property Name="CC_EXPIRY_DATE" Type="date" />
+          <Property Name="CC_ZIP" Type="varchar2" MaxLength="5" />
+          <Property Name="CC_SECURITY_CODE" Type="varchar2" MaxLength="10" />
+          <Property Name="CC_BILLING_ADDRESS" Type="varchar2" MaxLength="80" />
+          <Property Name="POSITIVE_PAY_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="DEFAULT_MAIL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="CLAIM_AUDIT_CODES">
+          <Key>
+            <PropertyRef Name="CLM_ADT_COD_ID" />
+          </Key>
+          <Property Name="CLM_ADT_COD_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLM_ADT_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLAIM_FORM_TYPES">
+          <Key>
+            <PropertyRef Name="FRM_TYP_ID" />
+          </Key>
+          <Property Name="FRM_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="FRM_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLAIM_ROUTING_RULES">
+          <Key>
+            <PropertyRef Name="CLM_ROU_ID" />
+          </Key>
+          <Property Name="ROUTING_DOLLAR_LIMIT" Type="number" Precision="12" Scale="2" />
+          <Property Name="FRM_TYP_ID" Type="number" Precision="10" />
+          <Property Name="PLN_TYP_ID" Type="number" Precision="10" />
+          <Property Name="PLN_FND_ID" Type="number" Precision="10" />
+          <Property Name="GRP_ID" Type="number" Precision="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLM_STA_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="ORG_USR_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CLM_ROU_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="ROUTING_DOLLAR_START" Type="number" Precision="12" Scale="2" />
+          <Property Name="RULE_TYPE" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="PROCESS_ORDER" Type="number" Nullable="false" Precision="3" />
+          <Property Name="ORIGINATING_CLM_STA_ID" Type="number" Precision="10" />
+        </EntityType>
+        <EntityType Name="CLAIM_STATUS">
+          <Key>
+            <PropertyRef Name="CLM_STA_ID" />
+          </Key>
+          <Property Name="CLM_STA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CLM_STA_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CUST_SERVICE_CALL_TYPES">
+          <Key>
+            <PropertyRef Name="CST_CALL_TYP_ID" />
+          </Key>
+          <Property Name="CST_CALL_TYP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CST_CALL_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="NEEDS_RESOLUTION_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="NEEDS_OUT_CORR_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="DEF_SUPR_USR_ID" Type="number" Precision="10" />
+          <Property Name="CS_TYPE" Type="varchar2" Nullable="false" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="CUST_SERVICE_RESPONSE_CODES">
+          <Key>
+            <PropertyRef Name="CST_RESP_ID" />
+          </Key>
+          <Property Name="CST_RESP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CST_RESPONSE_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Name="GRP_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="GRP_NUM" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="TAX_ID" Type="varchar2" Nullable="false" MaxLength="12" />
+          <Property Name="STATUS" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="COBRA_ADMIN" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="MBI_GRP_NUM" Type="varchar2" MaxLength="12" />
+          <Property Name="MPI_C_CODE" Type="varchar2" MaxLength="30" />
+          <Property Name="AMD_OFFICE_KEY" Type="varchar2" MaxLength="20" />
+          <Property Name="SCHOOL_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="K_12_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="CORPORATE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="ACA_REPORT_BASIS" Type="varchar2" MaxLength="10" />
+          <Property Name="AUTO_GEN_ACA_REP_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="LETTER_CONTEXTS">
+          <Key>
+            <PropertyRef Name="LET_CON_ID" />
+          </Key>
+          <Property Name="LET_CON_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LET_CON_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="CONTEXT_FUNCTION" Type="varchar2" Nullable="false" MaxLength="80" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="LETTER_VARIABLE_REFS">
+          <Key>
+            <PropertyRef Name="LET_VAR_ID" />
+          </Key>
+          <Property Name="LET_VAR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LET_VAR_NAME" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="DISPLAY_ORDER" Type="number" Nullable="false" Precision="4" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LET_CON_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="LETTERS">
+          <Key>
+            <PropertyRef Name="LET_ID" />
+          </Key>
+          <Property Name="LET_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="LET_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="REPORT_NAME" Type="varchar2" MaxLength="80" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="LET_CON_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="LETTER_TEXT" Type="varchar2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ORGANIZATION_USERS">
+          <Key>
+            <PropertyRef Name="ORG_USR_ID" />
+          </Key>
+          <Property Name="ORG_USR_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="USERNAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="FIRST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="LAST_NAME" Type="varchar2" Nullable="false" MaxLength="40" />
+          <Property Name="MIDDLE_INITIAL" Type="varchar2" MaxLength="40" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="AUDIT_PERCENT" Type="number" Precision="3" />
+          <Property Name="AUDIT_DOLLAR_THRESHOLD" Type="number" Precision="8" />
+          <Property Name="EFFECTIVE_DATE" Type="date" Nullable="false" />
+          <Property Name="TERMINATION_DATE" Type="date" />
+          <Property Name="MEMO" Type="varchar2" MaxLength="80" />
+          <Property Name="COMMENTS" Type="varchar2" />
+          <Property Name="SSO_ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+          <Property Name="SSO_PORT_USER_ID" Type="number" Precision="10" />
+          <Property Name="ACTIVE_FLAG" Type="varchar2" Nullable="false" MaxLength="1" />
+        </EntityType>
+        <EntityType Name="PLAN_FUNDING_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_FND_ID" />
+          </Key>
+          <Property Name="PLN_FND_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PLN_FND_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_TYP_ID" />
+          </Key>
+          <Property Name="PLN_TYP_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="PLN_TYP_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+          <Property Name="EDI_PLAN_TYPE" Type="varchar2" MaxLength="240" />
+        </EntityType>
+        <EntityType Name="PRE_ACUTE_CODES">
+          <Key>
+            <PropertyRef Name="PRE_ACU_ID" />
+          </Key>
+          <Property Name="PRE_ACU_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_ACU_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PRE_ADMISSION_TYPES">
+          <Key>
+            <PropertyRef Name="PRE_ADM_ID" />
+          </Key>
+          <Property Name="PRE_ADM_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_ADM_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PRE_REASON_CODES">
+          <Key>
+            <PropertyRef Name="PRE_REA_ID" />
+          </Key>
+          <Property Name="PRE_REA_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="PRE_REA_CODE" Type="varchar2" Nullable="false" MaxLength="10" />
+          <Property Name="DESCRIPTION" Type="varchar2" Nullable="false" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SIGNATURES">
+          <Key>
+            <PropertyRef Name="SIG_ID" />
+          </Key>
+          <Property Name="SIG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="NAME" Type="varchar2" MaxLength="30" />
+          <Property Name="FILE_NAME" Type="varchar2" MaxLength="60" />
+          <Property Name="ORG_ID" Type="number" Nullable="false" Precision="10" StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="CREATION_DATE" Type="date" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="varchar2" Nullable="false" MaxLength="30" />
+          <Property Name="LAST_UPDATE_DATE" Type="date" Nullable="false" />
+        </EntityType>
+        <Association Name="ADD_1_BNK_ACC_FK">
+          <End Role="BANK_ACCOUNTS" Type="AdmClaimsModel.Store.BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Role="ADDRESSES" Type="AdmClaimsModel.Store.ADDRESSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ADDRESSES">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ADD_1_GRP_FK">
+          <End Role="GROUPS" Type="AdmClaimsModel.Store.GROUPS" Multiplicity="0..1" />
+          <End Role="ADDRESSES" Type="AdmClaimsModel.Store.ADDRESSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ADDRESSES">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BNK_ACC_SIG_1_FK">
+          <End Role="SIGNATURES" Type="AdmClaimsModel.Store.SIGNATURES" Multiplicity="0..1" />
+          <End Role="BANK_ACCOUNTS" Type="AdmClaimsModel.Store.BANK_ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SIGNATURES">
+              <PropertyRef Name="SIG_ID" />
+            </Principal>
+            <Dependent Role="BANK_ACCOUNTS">
+              <PropertyRef Name="SIG_ID_1" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BNK_ACC_SIG_2_FK">
+          <End Role="SIGNATURES" Type="AdmClaimsModel.Store.SIGNATURES" Multiplicity="0..1" />
+          <End Role="BANK_ACCOUNTS" Type="AdmClaimsModel.Store.BANK_ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SIGNATURES">
+              <PropertyRef Name="SIG_ID" />
+            </Principal>
+            <Dependent Role="BANK_ACCOUNTS">
+              <PropertyRef Name="SIG_ID_2" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_CLM_STA_FK">
+          <End Role="CLAIM_STATUS" Type="AdmClaimsModel.Store.CLAIM_STATUS" Multiplicity="1" />
+          <End Role="CLAIM_ROUTING_RULES" Type="AdmClaimsModel.Store.CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_STATUS">
+              <PropertyRef Name="CLM_STA_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="CLM_STA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_FRM_TYP_FK">
+          <End Role="CLAIM_FORM_TYPES" Type="AdmClaimsModel.Store.CLAIM_FORM_TYPES" Multiplicity="0..1" />
+          <End Role="CLAIM_ROUTING_RULES" Type="AdmClaimsModel.Store.CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_FORM_TYPES">
+              <PropertyRef Name="FRM_TYP_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="FRM_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_GRP_FK">
+          <End Role="GROUPS" Type="AdmClaimsModel.Store.GROUPS" Multiplicity="0..1" />
+          <End Role="CLAIM_ROUTING_RULES" Type="AdmClaimsModel.Store.CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="AdmClaimsModel.Store.ORGANIZATION_USERS" Multiplicity="1" />
+          <End Role="CLAIM_ROUTING_RULES" Type="AdmClaimsModel.Store.CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_ORIG_CLM_STA_FK">
+          <End Role="CLAIM_STATUS" Type="AdmClaimsModel.Store.CLAIM_STATUS" Multiplicity="0..1" />
+          <End Role="CLAIM_ROUTING_RULES" Type="AdmClaimsModel.Store.CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_STATUS">
+              <PropertyRef Name="CLM_STA_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="ORIGINATING_CLM_STA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_PLN_FND_FK">
+          <End Role="PLAN_FUNDING_TYPES" Type="AdmClaimsModel.Store.PLAN_FUNDING_TYPES" Multiplicity="0..1" />
+          <End Role="CLAIM_ROUTING_RULES" Type="AdmClaimsModel.Store.CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FUNDING_TYPES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_PLN_TYP_FK">
+          <End Role="PLAN_TYPES" Type="AdmClaimsModel.Store.PLAN_TYPES" Multiplicity="0..1" />
+          <End Role="CLAIM_ROUTING_RULES" Type="AdmClaimsModel.Store.CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSCT_ORG_USR_FK">
+          <End Role="ORGANIZATION_USERS" Type="AdmClaimsModel.Store.ORGANIZATION_USERS" Multiplicity="0..1" />
+          <End Role="CUST_SERVICE_CALL_TYPES" Type="AdmClaimsModel.Store.CUST_SERVICE_CALL_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CUST_SERVICE_CALL_TYPES">
+              <PropertyRef Name="DEF_SUPR_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="LET_LET_CON_FK">
+          <End Role="LETTER_CONTEXTS" Type="AdmClaimsModel.Store.LETTER_CONTEXTS" Multiplicity="1" />
+          <End Role="LETTERS" Type="AdmClaimsModel.Store.LETTERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LETTER_CONTEXTS">
+              <PropertyRef Name="LET_CON_ID" />
+            </Principal>
+            <Dependent Role="LETTERS">
+              <PropertyRef Name="LET_CON_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="LET_VAR_LET_CON_FK">
+          <End Role="LETTER_CONTEXTS" Type="AdmClaimsModel.Store.LETTER_CONTEXTS" Multiplicity="1" />
+          <End Role="LETTER_VARIABLE_REFS" Type="AdmClaimsModel.Store.LETTER_VARIABLE_REFS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LETTER_CONTEXTS">
+              <PropertyRef Name="LET_CON_ID" />
+            </Principal>
+            <Dependent Role="LETTER_VARIABLE_REFS">
+              <PropertyRef Name="LET_CON_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="AdmClaimsModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="AdmClaimsEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BANK_ACCOUNTS" EntityType="AdmClaimsModel.BANK_ACCOUNTS" />
+          <EntitySet Name="CLAIM_AUDIT_CODES" EntityType="AdmClaimsModel.CLAIM_AUDIT_CODES" />
+          <EntitySet Name="CLAIM_FORM_TYPES" EntityType="AdmClaimsModel.CLAIM_FORM_TYPES" />
+          <EntitySet Name="CLAIM_ROUTING_RULES" EntityType="AdmClaimsModel.CLAIM_ROUTING_RULES" />
+          <EntitySet Name="CLAIM_STATUS" EntityType="AdmClaimsModel.CLAIM_STATUS" />
+          <EntitySet Name="CUST_SERVICE_CALL_TYPES" EntityType="AdmClaimsModel.CUST_SERVICE_CALL_TYPES" />
+          <EntitySet Name="CUST_SERVICE_RESPONSE_CODES" EntityType="AdmClaimsModel.CUST_SERVICE_RESPONSE_CODES" />
+          <EntitySet Name="GROUPS" EntityType="AdmClaimsModel.GROUPS" />
+          <EntitySet Name="LETTER_CONTEXTS" EntityType="AdmClaimsModel.LETTER_CONTEXTS" />
+          <EntitySet Name="LETTER_VARIABLE_REFS" EntityType="AdmClaimsModel.LETTER_VARIABLE_REFS" />
+          <EntitySet Name="LETTERS" EntityType="AdmClaimsModel.LETTERS" />
+          <EntitySet Name="ORGANIZATION_USERS" EntityType="AdmClaimsModel.ORGANIZATION_USERS" />
+          <EntitySet Name="PLAN_FUNDING_TYPES" EntityType="AdmClaimsModel.PLAN_FUNDING_TYPES" />
+          <EntitySet Name="PLAN_TYPES" EntityType="AdmClaimsModel.PLAN_TYPES" />
+          <EntitySet Name="PRE_ACUTE_CODES" EntityType="AdmClaimsModel.PRE_ACUTE_CODES" />
+          <EntitySet Name="PRE_ADMISSION_TYPES" EntityType="AdmClaimsModel.PRE_ADMISSION_TYPES" />
+          <EntitySet Name="PRE_REASON_CODES" EntityType="AdmClaimsModel.PRE_REASON_CODES" />
+          <EntitySet Name="SIGNATURES" EntityType="AdmClaimsModel.SIGNATURES" />
+          <AssociationSet Name="BNK_ACC_SIG_1_FK" Association="AdmClaimsModel.BNK_ACC_SIG_1_FK">
+            <End Role="SIGNATURES" EntitySet="SIGNATURES" />
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="BNK_ACC_SIG_2_FK" Association="AdmClaimsModel.BNK_ACC_SIG_2_FK">
+            <End Role="SIGNATURES" EntitySet="SIGNATURES" />
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_FRM_TYP_FK" Association="AdmClaimsModel.CLM_ROU_FRM_TYP_FK">
+            <End Role="CLAIM_FORM_TYPES" EntitySet="CLAIM_FORM_TYPES" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_CLM_STA_FK" Association="AdmClaimsModel.CLM_ROU_CLM_STA_FK">
+            <End Role="CLAIM_STATUS" EntitySet="CLAIM_STATUS" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_GRP_FK" Association="AdmClaimsModel.CLM_ROU_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_ORG_USR_FK" Association="AdmClaimsModel.CLM_ROU_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_ORIG_CLM_STA_FK" Association="AdmClaimsModel.CLM_ROU_ORIG_CLM_STA_FK">
+            <End Role="CLAIM_STATUS" EntitySet="CLAIM_STATUS" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_PLN_FND_FK" Association="AdmClaimsModel.CLM_ROU_PLN_FND_FK">
+            <End Role="PLAN_FUNDING_TYPES" EntitySet="PLAN_FUNDING_TYPES" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CLM_ROU_PLN_TYP_FK" Association="AdmClaimsModel.CLM_ROU_PLN_TYP_FK">
+            <End Role="PLAN_TYPES" EntitySet="PLAN_TYPES" />
+            <End Role="CLAIM_ROUTING_RULES" EntitySet="CLAIM_ROUTING_RULES" />
+          </AssociationSet>
+          <AssociationSet Name="CSCT_ORG_USR_FK" Association="AdmClaimsModel.CSCT_ORG_USR_FK">
+            <End Role="ORGANIZATION_USERS" EntitySet="ORGANIZATION_USERS" />
+            <End Role="CUST_SERVICE_CALL_TYPES" EntitySet="CUST_SERVICE_CALL_TYPES" />
+          </AssociationSet>
+          <AssociationSet Name="LET_LET_CON_FK" Association="AdmClaimsModel.LET_LET_CON_FK">
+            <End Role="LETTER_CONTEXTS" EntitySet="LETTER_CONTEXTS" />
+            <End Role="LETTERS" EntitySet="LETTERS" />
+          </AssociationSet>
+          <AssociationSet Name="LET_VAR_LET_CON_FK" Association="AdmClaimsModel.LET_VAR_LET_CON_FK">
+            <End Role="LETTER_CONTEXTS" EntitySet="LETTER_CONTEXTS" />
+            <End Role="LETTER_VARIABLE_REFS" EntitySet="LETTER_VARIABLE_REFS" />
+          </AssociationSet>
+          <EntitySet Name="ADDRESSES" EntityType="AdmClaimsModel.ADDRESSES" />
+          <AssociationSet Name="ADD_1_BNK_ACC_FK" Association="AdmClaimsModel.ADD_1_BNK_ACC_FK">
+            <End Role="BANK_ACCOUNTS" EntitySet="BANK_ACCOUNTS" />
+            <End Role="ADDRESSES" EntitySet="ADDRESSES" />
+          </AssociationSet>
+          <AssociationSet Name="ADD_1_GRP_FK" Association="AdmClaimsModel.ADD_1_GRP_FK">
+            <End Role="GROUPS" EntitySet="GROUPS" />
+            <End Role="ADDRESSES" EntitySet="ADDRESSES" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BANK_ACCOUNTS">
+          <Key>
+            <PropertyRef Name="BNK_ACC_ID" />
+          </Key>
+          <Property Name="BNK_ACC_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="BNK_ACC_CODE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="DESCRIPTION" Type="String" Nullable="false" MaxLength="60" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_NUM" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="INTERFACE_BNK_ACC_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="ORG_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CREATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="CREATION_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_UPDATED_BY" Type="String" Nullable="false" MaxLength="30" Unicode="false" FixedLength="false" />
+          <Property Name="LAST_UPDATE_DATE" Type="DateTime" Nullable="false" />
+          <Property Name="LAST_CHK_NUM" Type="Decimal" Nullable="false" Precision="20" Scale="0" />
+          <Property Name="CHK_HANDLER_ID" Type="Int32" />
+          <Property Name="ROUTING_NUMBER" Type="String" Nullable="false" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="ABA_NUMBER" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_NAME" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="BNK_ACC_DESC" Type="String" MaxLength="40" Unicode="false" FixedLength="false" />
+          <Property Name="THRESHOLD_AMT" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="SIG_ID_1" Type="Int32" />
+          <Property Name="SIG_ID_2" Type="Int32" />
+          <Property Name="PAYMENT_GROUPING_OPTION" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CHECK_NUM_FORMAT_WIDTH" Type="Int16" Nullable="false" />
+          <Property Name="RECONCILIATION_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="ACCOUNT_TYPE" Type="String" Nullable="false" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CC_TYPE" Type="String" MaxLength="240" Unicode="false" FixedLength="false" />
+          <Property Name="CC_NUMBER" Type="String" MaxLength="20" Unicode="false" FixedLength="false" />
+          <Property Name="CC_NAME_ON_CARD" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="CC_EXPIRY_DATE" Type="DateTime" />
+          <Property Name="CC_ZIP" Type="String" MaxLength="5" Unicode="false" FixedLength="false" />
+          <Property Name="CC_SECURITY_CODE" Type="String" MaxLength="10" Unicode="false" FixedLength="false" />
+          <Property Name="CC_BILLING_ADDRESS" Type="String" MaxLength="80" Unicode="false" FixedLength="false" />
+          <Property Name="POSITIVE_PAY_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <Property Name="DEFAULT_MAIL_FLAG" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="false" />
+          <NavigationProperty Name="SIGNATURES" Relationship="AdmClaimsModel.BNK_ACC_SIG_1_FK" FromRole="BANK_ACCOUNTS" ToRole="SIGNATURES" />
+          <NavigationProperty Name="SIGNATURES1" Relationship="AdmClaimsModel.BNK_ACC_SIG_2_FK" FromRole="BANK_ACCOUNTS" ToRole="SIGNATURES" />
+          <NavigationProperty Name="ADDRESSES" Relationship="AdmClaimsModel.ADD_1_BNK_ACC_FK" FromRole="BANK_ACCOUNTS" ToRole="ADDRESSES" />
+        </EntityType>
+        <EntityType Name="CLAIM_AUDIT_CODES">
+          <Key>
+            <PropertyRef Name="CLM_ADT_COD_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLM_ADT_COD_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CLM_ADT_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CLAIM_FORM_TYPES">
+          <Key>
+            <PropertyRef Name="FRM_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="FRM_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="FRM_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="CLAIM_ROUTING_RULES" Relationship="AdmClaimsModel.CLM_ROU_FRM_TYP_FK" FromRole="CLAIM_FORM_TYPES" ToRole="CLAIM_ROUTING_RULES" />
+        </EntityType>
+        <EntityType Name="CLAIM_ROUTING_RULES">
+          <Key>
+            <PropertyRef Name="CLM_ROU_ID" />
+          </Key>
+          <Property Type="Decimal" Name="ROUTING_DOLLAR_LIMIT" Precision="12" Scale="2" />
+          <Property Type="Int32" Name="FRM_TYP_ID" />
+          <Property Type="Int32" Name="PLN_TYP_ID" />
+          <Property Type="Int32" Name="PLN_FND_ID" />
+          <Property Type="Int32" Name="GRP_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="CLM_STA_ID" Nullable="false" />
+          <Property Type="Int32" Name="ORG_USR_ID" Nullable="false" />
+          <Property Type="Int32" Name="CLM_ROU_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="Decimal" Name="ROUTING_DOLLAR_START" Precision="12" Scale="2" />
+          <Property Type="String" Name="RULE_TYPE" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="PROCESS_ORDER" Nullable="false" />
+          <Property Type="Int32" Name="ORIGINATING_CLM_STA_ID" />
+          <NavigationProperty Name="CLAIM_FORM_TYPES" Relationship="AdmClaimsModel.CLM_ROU_FRM_TYP_FK" FromRole="CLAIM_ROUTING_RULES" ToRole="CLAIM_FORM_TYPES" />
+          <NavigationProperty Name="CLAIM_STATUS" Relationship="AdmClaimsModel.CLM_ROU_CLM_STA_FK" FromRole="CLAIM_ROUTING_RULES" ToRole="CLAIM_STATUS" />
+          <NavigationProperty Name="GROUPS" Relationship="AdmClaimsModel.CLM_ROU_GRP_FK" FromRole="CLAIM_ROUTING_RULES" ToRole="GROUPS" />
+          <NavigationProperty Name="ORGANIZATION_USERS" Relationship="AdmClaimsModel.CLM_ROU_ORG_USR_FK" FromRole="CLAIM_ROUTING_RULES" ToRole="ORGANIZATION_USERS" />
+          <NavigationProperty Name="CLAIM_STATUS1" Relationship="AdmClaimsModel.CLM_ROU_ORIG_CLM_STA_FK" FromRole="CLAIM_ROUTING_RULES" ToRole="CLAIM_STATUS" />
+          <NavigationProperty Name="PLAN_FUNDING_TYPES" Relationship="AdmClaimsModel.CLM_ROU_PLN_FND_FK" FromRole="CLAIM_ROUTING_RULES" ToRole="PLAN_FUNDING_TYPES" />
+          <NavigationProperty Name="PLAN_TYPES" Relationship="AdmClaimsModel.CLM_ROU_PLN_TYP_FK" FromRole="CLAIM_ROUTING_RULES" ToRole="PLAN_TYPES" />
+        </EntityType>
+        <EntityType Name="CLAIM_STATUS">
+          <Key>
+            <PropertyRef Name="CLM_STA_ID" />
+          </Key>
+          <Property Type="Int32" Name="CLM_STA_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CLM_STA_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="CLAIM_ROUTING_RULES" Relationship="AdmClaimsModel.CLM_ROU_CLM_STA_FK" FromRole="CLAIM_STATUS" ToRole="CLAIM_ROUTING_RULES" />
+          <NavigationProperty Name="CLAIM_ROUTING_RULES1" Relationship="AdmClaimsModel.CLM_ROU_ORIG_CLM_STA_FK" FromRole="CLAIM_STATUS" ToRole="CLAIM_ROUTING_RULES" />
+        </EntityType>
+        <EntityType Name="CUST_SERVICE_CALL_TYPES">
+          <Key>
+            <PropertyRef Name="CST_CALL_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="CST_CALL_TYP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CST_CALL_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NEEDS_RESOLUTION_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NEEDS_OUT_CORR_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="DEF_SUPR_USR_ID" />
+          <Property Type="String" Name="CS_TYPE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ORGANIZATION_USERS" Relationship="AdmClaimsModel.CSCT_ORG_USR_FK" FromRole="CUST_SERVICE_CALL_TYPES" ToRole="ORGANIZATION_USERS" />
+        </EntityType>
+        <EntityType Name="CUST_SERVICE_RESPONSE_CODES">
+          <Key>
+            <PropertyRef Name="CST_RESP_ID" />
+          </Key>
+          <Property Type="Int32" Name="CST_RESP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CST_RESPONSE_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="GROUPS">
+          <Key>
+            <PropertyRef Name="GRP_ID" />
+          </Key>
+          <Property Type="Int32" Name="GRP_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="GRP_NUM" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="TAX_ID" Nullable="false" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATUS" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="COBRA_ADMIN" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MBI_GRP_NUM" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MPI_C_CODE" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AMD_OFFICE_KEY" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SCHOOL_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="K_12_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CORPORATE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="EXPORT_BILLS_TO_VIVATURE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ACA_REPORT_BASIS" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="AUTO_GEN_ACA_REP_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLAIM_ROUTING_RULES" Relationship="AdmClaimsModel.CLM_ROU_GRP_FK" FromRole="GROUPS" ToRole="CLAIM_ROUTING_RULES" />
+          <NavigationProperty Name="ADDRESSES" Relationship="AdmClaimsModel.ADD_1_GRP_FK" FromRole="GROUPS" ToRole="ADDRESSES" />
+        </EntityType>
+        <EntityType Name="LETTER_CONTEXTS">
+          <Key>
+            <PropertyRef Name="LET_CON_ID" />
+          </Key>
+          <Property Type="Int32" Name="LET_CON_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="LET_CON_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CONTEXT_FUNCTION" Nullable="false" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="LETTERS" Relationship="AdmClaimsModel.LET_LET_CON_FK" FromRole="LETTER_CONTEXTS" ToRole="LETTERS" />
+          <NavigationProperty Name="LETTER_VARIABLE_REFS" Relationship="AdmClaimsModel.LET_VAR_LET_CON_FK" FromRole="LETTER_CONTEXTS" ToRole="LETTER_VARIABLE_REFS" />
+        </EntityType>
+        <EntityType Name="LETTER_VARIABLE_REFS">
+          <Key>
+            <PropertyRef Name="LET_VAR_ID" />
+          </Key>
+          <Property Type="Int32" Name="LET_VAR_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="LET_VAR_NAME" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="Int16" Name="DISPLAY_ORDER" Nullable="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="LET_CON_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="LETTER_CONTEXTS" Relationship="AdmClaimsModel.LET_VAR_LET_CON_FK" FromRole="LETTER_VARIABLE_REFS" ToRole="LETTER_CONTEXTS" />
+        </EntityType>
+        <EntityType Name="LETTERS">
+          <Key>
+            <PropertyRef Name="LET_ID" />
+          </Key>
+          <Property Type="Int32" Name="LET_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="LET_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="REPORT_NAME" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="LET_CON_ID" Nullable="false" />
+          <Property Type="String" Name="LETTER_TEXT" Nullable="false" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="LETTER_CONTEXTS" Relationship="AdmClaimsModel.LET_LET_CON_FK" FromRole="LETTERS" ToRole="LETTER_CONTEXTS" />
+        </EntityType>
+        <EntityType Name="ORGANIZATION_USERS">
+          <Key>
+            <PropertyRef Name="ORG_USR_ID" />
+          </Key>
+          <Property Type="Int32" Name="ORG_USR_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="USERNAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FIRST_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="LAST_NAME" Nullable="false" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="MIDDLE_INITIAL" MaxLength="40" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int16" Name="AUDIT_PERCENT" />
+          <Property Type="Int32" Name="AUDIT_DOLLAR_THRESHOLD" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" />
+          <Property Type="String" Name="MEMO" MaxLength="80" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="COMMENTS" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="SSO_ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="SSO_PORT_USER_ID" />
+          <Property Type="String" Name="ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLAIM_ROUTING_RULES" Relationship="AdmClaimsModel.CLM_ROU_ORG_USR_FK" FromRole="ORGANIZATION_USERS" ToRole="CLAIM_ROUTING_RULES" />
+          <NavigationProperty Name="CUST_SERVICE_CALL_TYPES" Relationship="AdmClaimsModel.CSCT_ORG_USR_FK" FromRole="ORGANIZATION_USERS" ToRole="CUST_SERVICE_CALL_TYPES" />
+        </EntityType>
+        <EntityType Name="PLAN_FUNDING_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_FND_ID" />
+          </Key>
+          <Property Type="Int32" Name="PLN_FND_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PLN_FND_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="CLAIM_ROUTING_RULES" Relationship="AdmClaimsModel.CLM_ROU_PLN_FND_FK" FromRole="PLAN_FUNDING_TYPES" ToRole="CLAIM_ROUTING_RULES" />
+        </EntityType>
+        <EntityType Name="PLAN_TYPES">
+          <Key>
+            <PropertyRef Name="PLN_TYP_ID" />
+          </Key>
+          <Property Type="Int32" Name="PLN_TYP_ID" Nullable="false" />
+          <Property Type="String" Name="PLN_TYP_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="String" Name="EDI_PLAN_TYPE" MaxLength="240" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="CLAIM_ROUTING_RULES" Relationship="AdmClaimsModel.CLM_ROU_PLN_TYP_FK" FromRole="PLAN_TYPES" ToRole="CLAIM_ROUTING_RULES" />
+        </EntityType>
+        <EntityType Name="PRE_ACUTE_CODES">
+          <Key>
+            <PropertyRef Name="PRE_ACU_ID" />
+          </Key>
+          <Property Type="Int32" Name="PRE_ACU_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PRE_ACU_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PRE_ADMISSION_TYPES">
+          <Key>
+            <PropertyRef Name="PRE_ADM_ID" />
+          </Key>
+          <Property Type="Int32" Name="PRE_ADM_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PRE_ADM_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PRE_REASON_CODES">
+          <Key>
+            <PropertyRef Name="PRE_REA_ID" />
+          </Key>
+          <Property Type="Int32" Name="PRE_REA_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="PRE_REA_CODE" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="DESCRIPTION" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SIGNATURES">
+          <Key>
+            <PropertyRef Name="SIG_ID" />
+          </Key>
+          <Property Type="Int32" Name="SIG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="NAME" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="FILE_NAME" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <NavigationProperty Name="BANK_ACCOUNTS" Relationship="AdmClaimsModel.BNK_ACC_SIG_1_FK" FromRole="SIGNATURES" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="BANK_ACCOUNTS1" Relationship="AdmClaimsModel.BNK_ACC_SIG_2_FK" FromRole="SIGNATURES" ToRole="BANK_ACCOUNTS" />
+        </EntityType>
+        <Association Name="BNK_ACC_SIG_1_FK">
+          <End Type="AdmClaimsModel.SIGNATURES" Role="SIGNATURES" Multiplicity="0..1" />
+          <End Type="AdmClaimsModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SIGNATURES">
+              <PropertyRef Name="SIG_ID" />
+            </Principal>
+            <Dependent Role="BANK_ACCOUNTS">
+              <PropertyRef Name="SIG_ID_1" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="BNK_ACC_SIG_2_FK">
+          <End Type="AdmClaimsModel.SIGNATURES" Role="SIGNATURES" Multiplicity="0..1" />
+          <End Type="AdmClaimsModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SIGNATURES">
+              <PropertyRef Name="SIG_ID" />
+            </Principal>
+            <Dependent Role="BANK_ACCOUNTS">
+              <PropertyRef Name="SIG_ID_2" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_FRM_TYP_FK">
+          <End Type="AdmClaimsModel.CLAIM_FORM_TYPES" Role="CLAIM_FORM_TYPES" Multiplicity="0..1" />
+          <End Type="AdmClaimsModel.CLAIM_ROUTING_RULES" Role="CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_FORM_TYPES">
+              <PropertyRef Name="FRM_TYP_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="FRM_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_CLM_STA_FK">
+          <End Type="AdmClaimsModel.CLAIM_STATUS" Role="CLAIM_STATUS" Multiplicity="1" />
+          <End Type="AdmClaimsModel.CLAIM_ROUTING_RULES" Role="CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_STATUS">
+              <PropertyRef Name="CLM_STA_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="CLM_STA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_GRP_FK">
+          <End Type="AdmClaimsModel.GROUPS" Role="GROUPS" Multiplicity="0..1" />
+          <End Type="AdmClaimsModel.CLAIM_ROUTING_RULES" Role="CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_ORG_USR_FK">
+          <End Type="AdmClaimsModel.ORGANIZATION_USERS" Role="ORGANIZATION_USERS" Multiplicity="1" />
+          <End Type="AdmClaimsModel.CLAIM_ROUTING_RULES" Role="CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_ORIG_CLM_STA_FK">
+          <End Type="AdmClaimsModel.CLAIM_STATUS" Role="CLAIM_STATUS" Multiplicity="0..1" />
+          <End Type="AdmClaimsModel.CLAIM_ROUTING_RULES" Role="CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CLAIM_STATUS">
+              <PropertyRef Name="CLM_STA_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="ORIGINATING_CLM_STA_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_PLN_FND_FK">
+          <End Type="AdmClaimsModel.PLAN_FUNDING_TYPES" Role="PLAN_FUNDING_TYPES" Multiplicity="0..1" />
+          <End Type="AdmClaimsModel.CLAIM_ROUTING_RULES" Role="CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_FUNDING_TYPES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="PLN_FND_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CLM_ROU_PLN_TYP_FK">
+          <End Type="AdmClaimsModel.PLAN_TYPES" Role="PLAN_TYPES" Multiplicity="0..1" />
+          <End Type="AdmClaimsModel.CLAIM_ROUTING_RULES" Role="CLAIM_ROUTING_RULES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PLAN_TYPES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Principal>
+            <Dependent Role="CLAIM_ROUTING_RULES">
+              <PropertyRef Name="PLN_TYP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="CSCT_ORG_USR_FK">
+          <End Type="AdmClaimsModel.ORGANIZATION_USERS" Role="ORGANIZATION_USERS" Multiplicity="0..1" />
+          <End Type="AdmClaimsModel.CUST_SERVICE_CALL_TYPES" Role="CUST_SERVICE_CALL_TYPES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ORGANIZATION_USERS">
+              <PropertyRef Name="ORG_USR_ID" />
+            </Principal>
+            <Dependent Role="CUST_SERVICE_CALL_TYPES">
+              <PropertyRef Name="DEF_SUPR_USR_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="LET_LET_CON_FK">
+          <End Type="AdmClaimsModel.LETTER_CONTEXTS" Role="LETTER_CONTEXTS" Multiplicity="1" />
+          <End Type="AdmClaimsModel.LETTERS" Role="LETTERS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LETTER_CONTEXTS">
+              <PropertyRef Name="LET_CON_ID" />
+            </Principal>
+            <Dependent Role="LETTERS">
+              <PropertyRef Name="LET_CON_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="LET_VAR_LET_CON_FK">
+          <End Type="AdmClaimsModel.LETTER_CONTEXTS" Role="LETTER_CONTEXTS" Multiplicity="1" />
+          <End Type="AdmClaimsModel.LETTER_VARIABLE_REFS" Role="LETTER_VARIABLE_REFS" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LETTER_CONTEXTS">
+              <PropertyRef Name="LET_CON_ID" />
+            </Principal>
+            <Dependent Role="LETTER_VARIABLE_REFS">
+              <PropertyRef Name="LET_CON_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ADDRESSES">
+          <Key>
+            <PropertyRef Name="ADD_ID" />
+          </Key>
+          <Property Type="Int32" Name="ADD_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="Int32" Name="ADD_TYPE_ID" Nullable="false" />
+          <Property Type="String" Name="ACTIVE_FLAG" Nullable="false" MaxLength="1" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_1" Nullable="false" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_2" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ADDRESS_3" MaxLength="60" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="CITY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="STATE" Nullable="false" MaxLength="2" FixedLength="false" Unicode="false" />
+          <Property Type="String" Name="ZIP" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="EFFECTIVE_DATE" Nullable="false" />
+          <Property Type="DateTime" Name="TERMINATION_DATE" />
+          <Property Type="Int32" Name="GRP_ID" />
+          <Property Type="Int32" Name="REP_LOC_ID" />
+          <Property Type="Int32" Name="PTY_ID" />
+          <Property Type="Int32" Name="ORG_ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Type="String" Name="CREATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="CREATION_DATE" Nullable="false" />
+          <Property Type="String" Name="LAST_UPDATED_BY" Nullable="false" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Type="DateTime" Name="LAST_UPDATE_DATE" Nullable="false" />
+          <Property Type="Int32" Name="BNK_ACC_ID" />
+          <Property Type="Int32" Name="PORT_SESSION_ID" />
+          <NavigationProperty Name="BANK_ACCOUNTS" Relationship="AdmClaimsModel.ADD_1_BNK_ACC_FK" FromRole="ADDRESSES" ToRole="BANK_ACCOUNTS" />
+          <NavigationProperty Name="GROUPS" Relationship="AdmClaimsModel.ADD_1_GRP_FK" FromRole="ADDRESSES" ToRole="GROUPS" />
+        </EntityType>
+        <Association Name="ADD_1_BNK_ACC_FK">
+          <End Type="AdmClaimsModel.BANK_ACCOUNTS" Role="BANK_ACCOUNTS" Multiplicity="0..1" />
+          <End Type="AdmClaimsModel.ADDRESSES" Role="ADDRESSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BANK_ACCOUNTS">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Principal>
+            <Dependent Role="ADDRESSES">
+              <PropertyRef Name="BNK_ACC_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="ADD_1_GRP_FK">
+          <End Type="AdmClaimsModel.GROUPS" Role="GROUPS" Multiplicity="0..1" />
+          <End Type="AdmClaimsModel.ADDRESSES" Role="ADDRESSES" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="GROUPS">
+              <PropertyRef Name="GRP_ID" />
+            </Principal>
+            <Dependent Role="ADDRESSES">
+              <PropertyRef Name="GRP_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="AdmClaimsModelStoreContainer" CdmEntityContainer="AdmClaimsEntities">
+          <EntitySetMapping Name="BANK_ACCOUNTS">
+            <EntityTypeMapping TypeName="AdmClaimsModel.BANK_ACCOUNTS">
+              <MappingFragment StoreEntitySet="BANK_ACCOUNTS">
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="BNK_ACC_CODE" ColumnName="BNK_ACC_CODE" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="BNK_ACC_NUM" ColumnName="BNK_ACC_NUM" />
+                <ScalarProperty Name="INTERFACE_BNK_ACC_CODE" ColumnName="INTERFACE_BNK_ACC_CODE" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_CHK_NUM" ColumnName="LAST_CHK_NUM" />
+                <ScalarProperty Name="CHK_HANDLER_ID" ColumnName="CHK_HANDLER_ID" />
+                <ScalarProperty Name="ROUTING_NUMBER" ColumnName="ROUTING_NUMBER" />
+                <ScalarProperty Name="ABA_NUMBER" ColumnName="ABA_NUMBER" />
+                <ScalarProperty Name="BNK_ACC_NAME" ColumnName="BNK_ACC_NAME" />
+                <ScalarProperty Name="BNK_ACC_DESC" ColumnName="BNK_ACC_DESC" />
+                <ScalarProperty Name="THRESHOLD_AMT" ColumnName="THRESHOLD_AMT" />
+                <ScalarProperty Name="SIG_ID_1" ColumnName="SIG_ID_1" />
+                <ScalarProperty Name="SIG_ID_2" ColumnName="SIG_ID_2" />
+                <ScalarProperty Name="PAYMENT_GROUPING_OPTION" ColumnName="PAYMENT_GROUPING_OPTION" />
+                <ScalarProperty Name="CHECK_NUM_FORMAT_WIDTH" ColumnName="CHECK_NUM_FORMAT_WIDTH" />
+                <ScalarProperty Name="RECONCILIATION_FLAG" ColumnName="RECONCILIATION_FLAG" />
+                <ScalarProperty Name="ACCOUNT_TYPE" ColumnName="ACCOUNT_TYPE" />
+                <ScalarProperty Name="CC_TYPE" ColumnName="CC_TYPE" />
+                <ScalarProperty Name="CC_NUMBER" ColumnName="CC_NUMBER" />
+                <ScalarProperty Name="CC_NAME_ON_CARD" ColumnName="CC_NAME_ON_CARD" />
+                <ScalarProperty Name="CC_EXPIRY_DATE" ColumnName="CC_EXPIRY_DATE" />
+                <ScalarProperty Name="CC_ZIP" ColumnName="CC_ZIP" />
+                <ScalarProperty Name="CC_SECURITY_CODE" ColumnName="CC_SECURITY_CODE" />
+                <ScalarProperty Name="CC_BILLING_ADDRESS" ColumnName="CC_BILLING_ADDRESS" />
+                <ScalarProperty Name="POSITIVE_PAY_FLAG" ColumnName="POSITIVE_PAY_FLAG" />
+                <ScalarProperty Name="DEFAULT_MAIL_FLAG" ColumnName="DEFAULT_MAIL_FLAG" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLAIM_AUDIT_CODES">
+            <EntityTypeMapping TypeName="AdmClaimsModel.CLAIM_AUDIT_CODES">
+              <MappingFragment StoreEntitySet="CLAIM_AUDIT_CODES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CLM_ADT_CODE" ColumnName="CLM_ADT_CODE" />
+                <ScalarProperty Name="CLM_ADT_COD_ID" ColumnName="CLM_ADT_COD_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLAIM_FORM_TYPES">
+            <EntityTypeMapping TypeName="AdmClaimsModel.CLAIM_FORM_TYPES">
+              <MappingFragment StoreEntitySet="CLAIM_FORM_TYPES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="FRM_TYP_CODE" ColumnName="FRM_TYP_CODE" />
+                <ScalarProperty Name="FRM_TYP_ID" ColumnName="FRM_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLAIM_ROUTING_RULES">
+            <EntityTypeMapping TypeName="AdmClaimsModel.CLAIM_ROUTING_RULES">
+              <MappingFragment StoreEntitySet="CLAIM_ROUTING_RULES">
+                <ScalarProperty Name="ORIGINATING_CLM_STA_ID" ColumnName="ORIGINATING_CLM_STA_ID" />
+                <ScalarProperty Name="PROCESS_ORDER" ColumnName="PROCESS_ORDER" />
+                <ScalarProperty Name="RULE_TYPE" ColumnName="RULE_TYPE" />
+                <ScalarProperty Name="ROUTING_DOLLAR_START" ColumnName="ROUTING_DOLLAR_START" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="CLM_ROU_ID" ColumnName="CLM_ROU_ID" />
+                <ScalarProperty Name="ORG_USR_ID" ColumnName="ORG_USR_ID" />
+                <ScalarProperty Name="CLM_STA_ID" ColumnName="CLM_STA_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="PLN_FND_ID" ColumnName="PLN_FND_ID" />
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+                <ScalarProperty Name="FRM_TYP_ID" ColumnName="FRM_TYP_ID" />
+                <ScalarProperty Name="ROUTING_DOLLAR_LIMIT" ColumnName="ROUTING_DOLLAR_LIMIT" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CLAIM_STATUS">
+            <EntityTypeMapping TypeName="AdmClaimsModel.CLAIM_STATUS">
+              <MappingFragment StoreEntitySet="CLAIM_STATUS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CLM_STA_CODE" ColumnName="CLM_STA_CODE" />
+                <ScalarProperty Name="CLM_STA_ID" ColumnName="CLM_STA_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CUST_SERVICE_CALL_TYPES">
+            <EntityTypeMapping TypeName="AdmClaimsModel.CUST_SERVICE_CALL_TYPES">
+              <MappingFragment StoreEntitySet="CUST_SERVICE_CALL_TYPES">
+                <ScalarProperty Name="CS_TYPE" ColumnName="CS_TYPE" />
+                <ScalarProperty Name="DEF_SUPR_USR_ID" ColumnName="DEF_SUPR_USR_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="NEEDS_OUT_CORR_FLAG" ColumnName="NEEDS_OUT_CORR_FLAG" />
+                <ScalarProperty Name="NEEDS_RESOLUTION_FLAG" ColumnName="NEEDS_RESOLUTION_FLAG" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CST_CALL_TYP_CODE" ColumnName="CST_CALL_TYP_CODE" />
+                <ScalarProperty Name="CST_CALL_TYP_ID" ColumnName="CST_CALL_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CUST_SERVICE_RESPONSE_CODES">
+            <EntityTypeMapping TypeName="AdmClaimsModel.CUST_SERVICE_RESPONSE_CODES">
+              <MappingFragment StoreEntitySet="CUST_SERVICE_RESPONSE_CODES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="CST_RESPONSE_CODE" ColumnName="CST_RESPONSE_CODE" />
+                <ScalarProperty Name="CST_RESP_ID" ColumnName="CST_RESP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="GROUPS">
+            <EntityTypeMapping TypeName="AdmClaimsModel.GROUPS">
+              <MappingFragment StoreEntitySet="GROUPS">
+                <ScalarProperty Name="AUTO_GEN_ACA_REP_FLAG" ColumnName="AUTO_GEN_ACA_REP_FLAG" />
+                <ScalarProperty Name="ACA_REPORT_BASIS" ColumnName="ACA_REPORT_BASIS" />
+                <ScalarProperty Name="EXPORT_BILLS_TO_VIVATURE_FLAG" ColumnName="EXPORT_BILLS_TO_VIVATURE_FLAG" />
+                <ScalarProperty Name="CORPORATE_FLAG" ColumnName="CORPORATE_FLAG" />
+                <ScalarProperty Name="K_12_FLAG" ColumnName="K_12_FLAG" />
+                <ScalarProperty Name="SCHOOL_FLAG" ColumnName="SCHOOL_FLAG" />
+                <ScalarProperty Name="AMD_OFFICE_KEY" ColumnName="AMD_OFFICE_KEY" />
+                <ScalarProperty Name="MPI_C_CODE" ColumnName="MPI_C_CODE" />
+                <ScalarProperty Name="MBI_GRP_NUM" ColumnName="MBI_GRP_NUM" />
+                <ScalarProperty Name="COBRA_ADMIN" ColumnName="COBRA_ADMIN" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="STATUS" ColumnName="STATUS" />
+                <ScalarProperty Name="TAX_ID" ColumnName="TAX_ID" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="GRP_NUM" ColumnName="GRP_NUM" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LETTER_CONTEXTS">
+            <EntityTypeMapping TypeName="AdmClaimsModel.LETTER_CONTEXTS">
+              <MappingFragment StoreEntitySet="LETTER_CONTEXTS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="CONTEXT_FUNCTION" ColumnName="CONTEXT_FUNCTION" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="LET_CON_CODE" ColumnName="LET_CON_CODE" />
+                <ScalarProperty Name="LET_CON_ID" ColumnName="LET_CON_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LETTER_VARIABLE_REFS">
+            <EntityTypeMapping TypeName="AdmClaimsModel.LETTER_VARIABLE_REFS">
+              <MappingFragment StoreEntitySet="LETTER_VARIABLE_REFS">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="LET_CON_ID" ColumnName="LET_CON_ID" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DISPLAY_ORDER" ColumnName="DISPLAY_ORDER" />
+                <ScalarProperty Name="LET_VAR_NAME" ColumnName="LET_VAR_NAME" />
+                <ScalarProperty Name="LET_VAR_ID" ColumnName="LET_VAR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LETTERS">
+            <EntityTypeMapping TypeName="AdmClaimsModel.LETTERS">
+              <MappingFragment StoreEntitySet="LETTERS">
+                <ScalarProperty Name="LETTER_TEXT" ColumnName="LETTER_TEXT" />
+                <ScalarProperty Name="LET_CON_ID" ColumnName="LET_CON_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="REPORT_NAME" ColumnName="REPORT_NAME" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="LET_CODE" ColumnName="LET_CODE" />
+                <ScalarProperty Name="LET_ID" ColumnName="LET_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ORGANIZATION_USERS">
+            <EntityTypeMapping TypeName="AdmClaimsModel.ORGANIZATION_USERS">
+              <MappingFragment StoreEntitySet="ORGANIZATION_USERS">
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="SSO_PORT_USER_ID" ColumnName="SSO_PORT_USER_ID" />
+                <ScalarProperty Name="SSO_ACTIVE_FLAG" ColumnName="SSO_ACTIVE_FLAG" />
+                <ScalarProperty Name="COMMENTS" ColumnName="COMMENTS" />
+                <ScalarProperty Name="MEMO" ColumnName="MEMO" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="AUDIT_DOLLAR_THRESHOLD" ColumnName="AUDIT_DOLLAR_THRESHOLD" />
+                <ScalarProperty Name="AUDIT_PERCENT" ColumnName="AUDIT_PERCENT" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="MIDDLE_INITIAL" ColumnName="MIDDLE_INITIAL" />
+                <ScalarProperty Name="LAST_NAME" ColumnName="LAST_NAME" />
+                <ScalarProperty Name="FIRST_NAME" ColumnName="FIRST_NAME" />
+                <ScalarProperty Name="USERNAME" ColumnName="USERNAME" />
+                <ScalarProperty Name="ORG_USR_ID" ColumnName="ORG_USR_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_FUNDING_TYPES">
+            <EntityTypeMapping TypeName="AdmClaimsModel.PLAN_FUNDING_TYPES">
+              <MappingFragment StoreEntitySet="PLAN_FUNDING_TYPES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PLN_FND_TYP_CODE" ColumnName="PLN_FND_TYP_CODE" />
+                <ScalarProperty Name="PLN_FND_ID" ColumnName="PLN_FND_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PLAN_TYPES">
+            <EntityTypeMapping TypeName="AdmClaimsModel.PLAN_TYPES">
+              <MappingFragment StoreEntitySet="PLAN_TYPES">
+                <ScalarProperty Name="EDI_PLAN_TYPE" ColumnName="EDI_PLAN_TYPE" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PLN_TYP_CODE" ColumnName="PLN_TYP_CODE" />
+                <ScalarProperty Name="PLN_TYP_ID" ColumnName="PLN_TYP_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRE_ACUTE_CODES">
+            <EntityTypeMapping TypeName="AdmClaimsModel.PRE_ACUTE_CODES">
+              <MappingFragment StoreEntitySet="PRE_ACUTE_CODES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PRE_ACU_CODE" ColumnName="PRE_ACU_CODE" />
+                <ScalarProperty Name="PRE_ACU_ID" ColumnName="PRE_ACU_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRE_ADMISSION_TYPES">
+            <EntityTypeMapping TypeName="AdmClaimsModel.PRE_ADMISSION_TYPES">
+              <MappingFragment StoreEntitySet="PRE_ADMISSION_TYPES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PRE_ADM_CODE" ColumnName="PRE_ADM_CODE" />
+                <ScalarProperty Name="PRE_ADM_ID" ColumnName="PRE_ADM_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PRE_REASON_CODES">
+            <EntityTypeMapping TypeName="AdmClaimsModel.PRE_REASON_CODES">
+              <MappingFragment StoreEntitySet="PRE_REASON_CODES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="DESCRIPTION" ColumnName="DESCRIPTION" />
+                <ScalarProperty Name="PRE_REA_CODE" ColumnName="PRE_REA_CODE" />
+                <ScalarProperty Name="PRE_REA_ID" ColumnName="PRE_REA_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SIGNATURES">
+            <EntityTypeMapping TypeName="AdmClaimsModel.SIGNATURES">
+              <MappingFragment StoreEntitySet="SIGNATURES">
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="FILE_NAME" ColumnName="FILE_NAME" />
+                <ScalarProperty Name="NAME" ColumnName="NAME" />
+                <ScalarProperty Name="SIG_ID" ColumnName="SIG_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ADDRESSES">
+            <EntityTypeMapping TypeName="AdmClaimsModel.ADDRESSES">
+              <MappingFragment StoreEntitySet="ADDRESSES">
+                <ScalarProperty Name="PORT_SESSION_ID" ColumnName="PORT_SESSION_ID" />
+                <ScalarProperty Name="BNK_ACC_ID" ColumnName="BNK_ACC_ID" />
+                <ScalarProperty Name="LAST_UPDATE_DATE" ColumnName="LAST_UPDATE_DATE" />
+                <ScalarProperty Name="LAST_UPDATED_BY" ColumnName="LAST_UPDATED_BY" />
+                <ScalarProperty Name="CREATION_DATE" ColumnName="CREATION_DATE" />
+                <ScalarProperty Name="CREATED_BY" ColumnName="CREATED_BY" />
+                <ScalarProperty Name="ORG_ID" ColumnName="ORG_ID" />
+                <ScalarProperty Name="PTY_ID" ColumnName="PTY_ID" />
+                <ScalarProperty Name="REP_LOC_ID" ColumnName="REP_LOC_ID" />
+                <ScalarProperty Name="GRP_ID" ColumnName="GRP_ID" />
+                <ScalarProperty Name="TERMINATION_DATE" ColumnName="TERMINATION_DATE" />
+                <ScalarProperty Name="EFFECTIVE_DATE" ColumnName="EFFECTIVE_DATE" />
+                <ScalarProperty Name="ZIP" ColumnName="ZIP" />
+                <ScalarProperty Name="STATE" ColumnName="STATE" />
+                <ScalarProperty Name="CITY" ColumnName="CITY" />
+                <ScalarProperty Name="ADDRESS_3" ColumnName="ADDRESS_3" />
+                <ScalarProperty Name="ADDRESS_2" ColumnName="ADDRESS_2" />
+                <ScalarProperty Name="ADDRESS_1" ColumnName="ADDRESS_1" />
+                <ScalarProperty Name="ACTIVE_FLAG" ColumnName="ACTIVE_FLAG" />
+                <ScalarProperty Name="ADD_TYPE_ID" ColumnName="ADD_TYPE_ID" />
+                <ScalarProperty Name="ADD_ID" ColumnName="ADD_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="False" />
+        <DesignerProperty Name="EnablePluralization" Value="False" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="AdmClaimsModel" ZoomLevel="71">
+        <EntityTypeShape EntityType="AdmClaimsModel.BANK_ACCOUNTS" Width="1.5" PointX="0.75" PointY="0.75" Height="7.1724251302083317" IsExpanded="true" />
+        <EntityTypeShape EntityType="AdmClaimsModel.CLAIM_AUDIT_CODES" Width="1.5" PointX="8.375" PointY="0.75" Height="2.5571907552083326" />
+        <EntityTypeShape EntityType="AdmClaimsModel.CLAIM_FORM_TYPES" Width="1.5" PointX="3.375" PointY="7.375" Height="2.7494921874999996" />
+        <EntityTypeShape EntityType="AdmClaimsModel.CLAIM_ROUTING_RULES" Width="1.5" PointX="5.625" PointY="1.125" Height="5.6340136718750014" />
+        <EntityTypeShape EntityType="AdmClaimsModel.CLAIM_STATUS" Width="1.5" PointX="3.375" PointY="2.5" Height="2.9417936197916656" />
+        <EntityTypeShape EntityType="AdmClaimsModel.CUST_SERVICE_CALL_TYPES" Width="1.5" PointX="5.625" PointY="17.5" Height="3.5186979166666674" />
+        <EntityTypeShape EntityType="AdmClaimsModel.CUST_SERVICE_RESPONSE_CODES" Width="1.5" PointX="8.375" PointY="4.75" Height="2.5571907552083317" />
+        <EntityTypeShape EntityType="AdmClaimsModel.GROUPS" Width="1.5" PointX="3.375" PointY="10.875" Height="5.0571093750000031" />
+        <EntityTypeShape EntityType="AdmClaimsModel.LETTER_CONTEXTS" Width="1.5" PointX="5.375" PointY="10.125" Height="3.1340950520833317" />
+        <EntityTypeShape EntityType="AdmClaimsModel.LETTER_VARIABLE_REFS" Width="1.5" PointX="7.625" PointY="8.125" Height="2.9417936197916674" />
+        <EntityTypeShape EntityType="AdmClaimsModel.LETTERS" Width="1.5" PointX="7.625" PointY="11.875" Height="3.3263964843750031" />
+        <EntityTypeShape EntityType="AdmClaimsModel.ORGANIZATION_USERS" Width="1.5" PointX="3.375" PointY="16.75" Height="5.0571093750000031" />
+        <EntityTypeShape EntityType="AdmClaimsModel.PLAN_FUNDING_TYPES" Width="1.5" PointX="3.375" PointY="22.5" Height="2.7494921875000031" />
+        <EntityTypeShape EntityType="AdmClaimsModel.PLAN_TYPES" Width="1.5" PointX="3.375" PointY="26" Height="2.9417936197916674" />
+        <EntityTypeShape EntityType="AdmClaimsModel.PRE_ACUTE_CODES" Width="1.5" PointX="10.375" PointY="0.75" Height="2.5571907552083388" />
+        <EntityTypeShape EntityType="AdmClaimsModel.PRE_ADMISSION_TYPES" Width="1.5" PointX="10.375" PointY="4.75" Height="2.5571907552083388" />
+        <EntityTypeShape EntityType="AdmClaimsModel.PRE_REASON_CODES" Width="1.5" PointX="10.375" PointY="8.75" Height="2.5571907552083388" />
+        <EntityTypeShape EntityType="AdmClaimsModel.SIGNATURES" Width="1.5" PointX="0.75" PointY="9" Height="2.9417936197916674" />
+        <AssociationConnector Association="AdmClaimsModel.BNK_ACC_SIG_1_FK" >
+          <ConnectorPoint PointX="1.2265625" PointY="9" />
+          <ConnectorPoint PointX="1.2265625" PointY="8.4993294270833335" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdmClaimsModel.BNK_ACC_SIG_2_FK" >
+          <ConnectorPoint PointX="1.80078125" PointY="9" />
+          <ConnectorPoint PointX="1.80078125" PointY="8.4993294270833335" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdmClaimsModel.CLM_ROU_FRM_TYP_FK" >
+          <ConnectorPoint PointX="4.875" PointY="8.74974609375" />
+          <ConnectorPoint PointX="4.9583333333333339" PointY="8.749746093749998" />
+          <ConnectorPoint PointX="5.3333333333333339" PointY="8.74974609375" />
+          <ConnectorPoint PointX="6.375" PointY="8.74974609375" />
+          <ConnectorPoint PointX="6.375" PointY="6.7590136718750014" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdmClaimsModel.CLM_ROU_CLM_STA_FK" >
+          <ConnectorPoint PointX="4.875" PointY="3.9708968098958328" />
+          <ConnectorPoint PointX="4.916666666666667" PointY="3.9708968098958319" />
+          <ConnectorPoint PointX="5.208333333333333" PointY="3.9708968098958328" />
+          <ConnectorPoint PointX="5.625" PointY="3.9708968098958328" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdmClaimsModel.CLM_ROU_GRP_FK" >
+          <ConnectorPoint PointX="4.875" PointY="14.7230029296875" />
+          <ConnectorPoint PointX="4.9583333333333339" PointY="14.723002929687498" />
+          <ConnectorPoint PointX="5.3333333333333339" PointY="14.7230029296875" />
+          <ConnectorPoint PointX="7.03125" PointY="14.7230029296875" />
+          <ConnectorPoint PointX="7.03125" PointY="6.7590136718750014" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdmClaimsModel.CLM_ROU_ORG_USR_FK" >
+          <ConnectorPoint PointX="4.125" PointY="16.75" />
+          <ConnectorPoint PointX="4.125" PointY="16.182109375000003" />
+          <ConnectorPoint PointX="5.125" PointY="16.182109375000003" />
+          <ConnectorPoint PointX="5.125" PointY="2.5166964049479157" />
+          <ConnectorPoint PointX="5.625" PointY="2.5166964049479157" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdmClaimsModel.CLM_ROU_ORIG_CLM_STA_FK" >
+          <ConnectorPoint PointX="4.875" PointY="4.7688452148437488" />
+          <ConnectorPoint PointX="4.916666666666667" PointY="4.7688452148437479" />
+          <ConnectorPoint PointX="5.208333333333333" PointY="4.7688452148437488" />
+          <ConnectorPoint PointX="5.625" PointY="4.7688452148437488" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdmClaimsModel.CLM_ROU_PLN_FND_FK" >
+          <ConnectorPoint PointX="4.125" PointY="22.5" />
+          <ConnectorPoint PointX="4.125" PointY="22.057109375000003" />
+          <ConnectorPoint PointX="4.9583333333333339" PointY="22.057109375000003" />
+          <ConnectorPoint PointX="5.125" PointY="22.057109375000003" />
+          <ConnectorPoint PointX="5.25" PointY="22.057109375000003" />
+          <ConnectorPoint PointX="5.25" PointY="5.7951814433593754" />
+          <ConnectorPoint PointX="5.625" PointY="5.7951814433593754" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdmClaimsModel.CLM_ROU_PLN_TYP_FK" >
+          <ConnectorPoint PointX="4.125" PointY="26" />
+          <ConnectorPoint PointX="4.125" PointY="25.499492187500003" />
+          <ConnectorPoint PointX="5.041666666666667" PointY="25.499492187500003" />
+          <ConnectorPoint PointX="5.041666666666667" PointY="3.2437966074218743" />
+          <ConnectorPoint PointX="5.625" PointY="3.2437966074218743" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdmClaimsModel.CSCT_ORG_USR_FK" >
+          <ConnectorPoint PointX="4.875" PointY="19.259348958333334" />
+          <ConnectorPoint PointX="4.916666666666667" PointY="19.259348958333334" />
+          <ConnectorPoint PointX="5.083333333333333" PointY="19.259348958333334" />
+          <ConnectorPoint PointX="5.166666666666667" PointY="19.259348958333334" />
+          <ConnectorPoint PointX="5.333333333333333" PointY="19.259348958333334" />
+          <ConnectorPoint PointX="5.625" PointY="19.259348958333334" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdmClaimsModel.LET_LET_CON_FK" >
+          <ConnectorPoint PointX="6.875" PointY="12.567047526041666" />
+          <ConnectorPoint PointX="6.947916666666667" PointY="12.567047526041666" />
+          <ConnectorPoint PointX="7.114583333333333" PointY="12.567047526041666" />
+          <ConnectorPoint PointX="7.625" PointY="12.567047526041666" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdmClaimsModel.LET_VAR_LET_CON_FK" >
+          <ConnectorPoint PointX="6.875" PointY="10.595896809895834" />
+          <ConnectorPoint PointX="6.947916666666667" PointY="10.595896809895834" />
+          <ConnectorPoint PointX="7.114583333333333" PointY="10.595896809895834" />
+          <ConnectorPoint PointX="7.625" PointY="10.595896809895834" />
+        </AssociationConnector>
+        <EntityTypeShape EntityType="AdmClaimsModel.ADDRESSES" Width="1.5" PointX="12.625" PointY="5.75" Height="5.4417122395833388" />
+        <AssociationConnector Association="AdmClaimsModel.ADD_1_BNK_ACC_FK" >
+          <ConnectorPoint PointX="2.25" PointY="4.6246647135416667" />
+          <ConnectorPoint PointX="3.125" PointY="4.6246647135416667" />
+          <ConnectorPoint PointX="3.125" PointY="7.0090136718750014" />
+          <ConnectorPoint PointX="4.9583333333333339" PointY="7.0090136718750005" />
+          <ConnectorPoint PointX="5.3333333333333339" PointY="7.0090136718750014" />
+          <ConnectorPoint PointX="6.291666666666667" PointY="7.0090136718750005" />
+          <ConnectorPoint PointX="6.458333333333333" PointY="7.0090136718750014" />
+          <ConnectorPoint PointX="6.947916666666667" PointY="7.0090136718750005" />
+          <ConnectorPoint PointX="7.114583333333333" PointY="7.0090136718750014" />
+          <ConnectorPoint PointX="8.125" PointY="7.0090136718750014" />
+          <ConnectorPoint PointX="8.125" PointY="4.5" />
+          <ConnectorPoint PointX="13.375" PointY="4.5" />
+          <ConnectorPoint PointX="13.375" PointY="5.75" />
+        </AssociationConnector>
+        <AssociationConnector Association="AdmClaimsModel.ADD_1_GRP_FK" >
+          <ConnectorPoint PointX="4.875" PointY="15.694153645833335" />
+          <ConnectorPoint PointX="4.9583333333333339" PointY="15.694153645833334" />
+          <ConnectorPoint PointX="5.3333333333333339" PointY="15.694153645833335" />
+          <ConnectorPoint PointX="13.375" PointY="15.694153645833335" />
+          <ConnectorPoint PointX="13.375" PointY="11.191712239583339" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>
